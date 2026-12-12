@@ -77,29 +77,754 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
 ```json canon-data
 {
   "entries": [
-    {"id":"INV-001","statement":"No scene or prompt text holds a bare name or pronoun; it uses {{id}} tokens. This includes the art ledger.","evidence":[{"file":"inventory/PARITY-MATRIX.md","line":14}],"owning_repo":"continuity-bible","enforcement":{"status":"existing","coverage":"partial","mechanism":"scripts/check.mjs covers registered surfaces only"},"directive":"Add a token and pronoun test to scripts/check-art-ledger.mjs."},
-    {"id":"INV-002","statement":"For every try with a path and sha256, the hash of the file on disk equals the recorded hash.","evidence":[{"file":"inventory/PARITY-MATRIX.md","line":15},{"file":"inventory/OWNERSHIP.md","line":16}],"owning_repo":"continuity-bible","enforcement":{"status":"proposed","mechanism":"scripts/check-art-ledger.mjs reads the file and recomputes the hash"},"directive":"Recompute the hash from the file in scripts/check-art-ledger.mjs."},
-    {"id":"INV-003","statement":"The art ledger check runs on each real ledger file, not only on fixtures.","evidence":[{"file":"inventory/PARITY-MATRIX.md","line":16},{"file":"inventory/OWNERSHIP.md","line":15}],"owning_repo":"continuity-bible","enforcement":{"status":"existing","coverage":"partial","mechanism":"package.json runs --test only"},"directive":"Call the check with a real ledger path in the gate relator-app runs."},
-    {"id":"INV-004","statement":"Every graded try names a maker and a different judge.","evidence":[{"file":"inventory/PARITY-MATRIX.md","line":17},{"file":"inventory/OWNERSHIP.md","line":18}],"owning_repo":"continuity-bible","enforcement":{"status":"existing","coverage":"partial","mechanism":"scripts/check-art-ledger.mjs:113-114 tests the grade only"},"directive":"Add maker and judge fields to schemas/art-ledger.v1.schema.json and check they differ."},
-    {"id":"INV-005","statement":"A try's prompt is real text; a placeholder does not count.","evidence":[{"file":"inventory/PARITY-MATRIX.md","line":18}],"owning_repo":"continuity-bible","enforcement":{"status":"existing","coverage":"partial","mechanism":"scripts/check-art-ledger.mjs accepts any non-empty string"},"directive":"Reject known placeholder text unless the try is marked legacy with a reason."},
-    {"id":"INV-006","statement":"A try has a picture path and a hash together, or neither.","evidence":[{"file":"inventory/PARITY-MATRIX.md","line":19}],"owning_repo":"continuity-bible","enforcement":{"status":"existing","coverage":"full","mechanism":"scripts/check-art-ledger.mjs:62-66"}},
-    {"id":"INV-007","statement":"The banned-word list has one home, the ledger schema, and no prompt holds a word from it.","evidence":[{"file":"inventory/PARITY-MATRIX.md","line":20},{"file":"inventory/OWNERSHIP.md","line":17}],"owning_repo":"continuity-bible","enforcement":{"status":"existing","coverage":"full","mechanism":"scripts/check-art-ledger.mjs:56-60"}},
-    {"id":"INV-008","statement":"A scene or character picture is placed in one spot only; icons may repeat.","evidence":[{"file":"inventory/PARITY-MATRIX.md","line":21},{"file":"inventory/OWNERSHIP.md","line":19}],"owning_repo":"continuity-bible","enforcement":{"status":"existing","coverage":"partial","mechanism":"scripts/check-panel-contract.mjs:96 covers panel files only"},"directive":"Extend the check to story placements."},
-    {"id":"INV-009","statement":"Every scripts/check-*.mjs is called from verify, a hook, or a named exception list.","evidence":[{"file":"inventory/PARITY-MATRIX.md","line":22},{"file":"inventory/OWNERSHIP.md","line":30}],"owning_repo":"continuity-bible","enforcement":{"status":"proposed","mechanism":"Add three scripts to verify and a test that lists unwired checks"},"directive":"Add check-panel-contract, check-affordance and check-pixel-readings to verify."},
-    {"id":"INV-010","statement":"Every page under docs/ scores grade 8.0 or below on scripts/reading-grade.mjs.","evidence":[{"file":"inventory/PARITY-MATRIX.md","line":23},{"file":"inventory/OWNERSHIP.md","line":21}],"owning_repo":"continuity-bible","enforcement":{"status":"existing","coverage":"partial","mechanism":"scripts/reading-grade.mjs is applied to headers and the film glossary only"},"directive":"Run the scorer over all docs/**/*.md."},
-    {"id":"INV-011","statement":"main changes only through a merged request on origin; no direct push.","evidence":[{"file":"inventory/PARITY-MATRIX.md","line":24},{"file":"inventory/OWNERSHIP.md","line":23}],"owning_repo":"continuity-bible","enforcement":{"status":"existing","coverage":"partial","mechanism":"scripts/git-hooks/pre-push:22-28 runs only where installed"},"directive":"Add a server-side pipeline that runs npm run verify."},
-    {"id":"INV-012","statement":"github receives main only, fast-forward, from the publish script.","evidence":[{"file":"inventory/PARITY-MATRIX.md","line":25},{"file":"inventory/OWNERSHIP.md","line":23}],"owning_repo":"continuity-bible","enforcement":{"status":"existing","coverage":"full","mechanism":"scripts/guard-publish-target.mjs and test/publish-guard.test.mjs"}},
-    {"id":"INV-013","statement":"Every trailer a commit needs is written in AGENTS.md, and a repo script checks them.","evidence":[{"file":"inventory/PARITY-MATRIX.md","line":26},{"file":"inventory/OWNERSHIP.md","line":24}],"owning_repo":"continuity-bible","enforcement":{"status":"existing","coverage":"partial","mechanism":"scripts/git-hooks/commit-msg:9-10 hands off to a guard outside the repo"},"directive":"Name all required trailers in AGENTS.md and add a repo-local Agent: check."},
-    {"id":"INV-014","statement":"Files under .context/scratch/ are never committed.","evidence":[{"file":"inventory/PARITY-MATRIX.md","line":27},{"file":"inventory/OWNERSHIP.md","line":26}],"owning_repo":"continuity-bible","enforcement":{"status":"existing","coverage":"full","mechanism":"scripts/git-hooks/pre-commit:12-22"}},
-    {"id":"INV-015","statement":"No personal data, local path, key or private project name is committed.","evidence":[{"file":"inventory/PARITY-MATRIX.md","line":28},{"file":"inventory/OWNERSHIP.md","line":25}],"owning_repo":"continuity-bible","enforcement":{"status":"existing","coverage":"full","mechanism":"scripts/check-private.mjs"}},
-    {"id":"INV-016","statement":"Each script, doc and schema opens with the four header lines.","evidence":[{"file":"inventory/PARITY-MATRIX.md","line":29},{"file":"inventory/OWNERSHIP.md","line":22}],"owning_repo":"continuity-bible","enforcement":{"status":"existing","coverage":"full","mechanism":"scripts/check-self-explaining.mjs with a shrink-only baseline of 84 parts"}},
-    {"id":"INV-017","statement":"package.json has no dependencies key.","evidence":[{"file":"inventory/PARITY-MATRIX.md","line":30}],"owning_repo":"continuity-bible","enforcement":{"status":"proposed","mechanism":"A test that fails on any dependencies entry"},"directive":"Add a test that fails if dependencies is present and non-empty."},
-    {"id":"INV-018","statement":"Every path a shipped script reads is in the files list in package.json.","evidence":[{"file":"inventory/PARITY-MATRIX.md","line":31},{"file":"inventory/OWNERSHIP.md","line":29}],"owning_repo":"continuity-bible","enforcement":{"status":"proposed","mechanism":"A test that checks each relative read path against files"},"directive":"Add schemas/ to files and add the test."},
-    {"id":"INV-019","statement":"Package name, URLs and schema $id name the repo they live in.","evidence":[{"file":"inventory/PARITY-MATRIX.md","line":32},{"file":"inventory/OWNERSHIP.md","line":29}],"owning_repo":"continuity-bible","enforcement":{"status":"proposed","mechanism":"A test that compares package.json and every $id"},"directive":"Keep the repo name in one place and test it."},
-    {"id":"INV-020","statement":"relator-app pins one engine version and runs sync-continuity-ssot.mjs in CI.","evidence":[{"file":"inventory/PARITY-MATRIX.md","line":33},{"file":"inventory/OWNERSHIP.md","line":27}],"owning_repo":"continuity-bible","enforcement":{"status":"existing","coverage":"partial","mechanism":"scripts/sync-continuity-ssot.mjs in the bible; relator-app use UNVERIFIED"},"directive":"Read relator-app's gate file in a later phase and confirm the CI call."},
-    {"id":"INV-021","statement":"story.mjs check runs on every story in the repo, not only the example.","evidence":[{"file":"inventory/PARITY-MATRIX.md","line":34}],"owning_repo":"continuity-bible","enforcement":{"status":"existing","coverage":"partial","mechanism":"verify checks examples/story only"},"directive":"Make verify loop over each story folder."},
-    {"id":"INV-022","statement":"No picture, panel, slot or prompt is deleted or overwritten; a new version gets a new file name.","evidence":[{"file":"inventory/PARITY-MATRIX.md","line":34},{"file":"inventory/OWNERSHIP.md","line":20}],"owning_repo":"continuity-bible","enforcement":{"status":"existing","coverage":"partial","mechanism":"scripts/check-story-retired.mjs covers the example story only"},"directive":"Extend the retired-file check beyond the example story."},
-    {"id":"INV-023","statement":"Schemas live in schemas/; no scripts/*.schema.json copies exist.","evidence":[{"file":"inventory/OWNERSHIP.md","line":35}],"owning_repo":"continuity-bible","enforcement":{"status":"proposed","mechanism":"A test for stray scripts/*.schema.json files"},"directive":"Move or link script-side schemas and add the test."}
+    {
+      "id": "INV-001",
+      "statement": "No scene or prompt text holds a bare name or pronoun; it uses {{id}} tokens. This includes the art ledger.",
+      "evidence": [
+        {
+          "file": "gates/continuity.gates.json",
+          "line": 12
+        },
+        {
+          "file": "scripts/verify-continuity.mjs",
+          "line": 173
+        }
+      ],
+      "owning_repo": "continuity-bible",
+      "enforcement": {
+        "status": "existing",
+        "coverage": "partial",
+        "mechanism": "G01-prompt-tokens (blocker) at gates/continuity.gates.json:12, run by scripts/verify-continuity.mjs:173"
+      },
+      "directive": "Add a token and pronoun test to scripts/check-art-ledger.mjs."
+    },
+    {
+      "id": "INV-002",
+      "statement": "For every try with a path and sha256, the hash of the file on disk equals the recorded hash.",
+      "evidence": [
+        {
+          "file": "gates/continuity.gates.json",
+          "line": 27
+        },
+        {
+          "file": "scripts/verify-continuity.mjs",
+          "line": 174
+        }
+      ],
+      "owning_repo": "continuity-bible",
+      "enforcement": {
+        "status": "existing",
+        "coverage": "partial",
+        "mechanism": "G02-picture-hash (blocker) at gates/continuity.gates.json:27, run by scripts/verify-continuity.mjs:174"
+      },
+      "directive": "Record a real ledger at data/art-ledger.json so G02 stops skipping. The recompute is written and wired."
+    },
+    {
+      "id": "INV-003",
+      "statement": "The art ledger check runs on each real ledger file, not only on fixtures.",
+      "evidence": [
+        {
+          "file": "gates/continuity.gates.json",
+          "line": 43
+        },
+        {
+          "file": "scripts/verify-continuity.mjs",
+          "line": 175
+        }
+      ],
+      "owning_repo": "continuity-bible",
+      "enforcement": {
+        "status": "existing",
+        "coverage": "partial",
+        "mechanism": "G03-real-ledger-run (warn) at gates/continuity.gates.json:43, run by scripts/verify-continuity.mjs:175"
+      },
+      "directive": "Call the check with a real ledger path in the gate relator-app runs."
+    },
+    {
+      "id": "INV-004",
+      "statement": "Every graded try names a maker and a different judge.",
+      "evidence": [
+        {
+          "file": "gates/continuity.gates.json",
+          "line": 56
+        },
+        {
+          "file": "scripts/verify-continuity.mjs",
+          "line": 179
+        }
+      ],
+      "owning_repo": "continuity-bible",
+      "enforcement": {
+        "status": "existing",
+        "coverage": "partial",
+        "mechanism": "G04-maker-judge (warn) at gates/continuity.gates.json:56, run by scripts/verify-continuity.mjs:179"
+      },
+      "directive": "Add maker and judge fields to schemas/art-ledger.v1.schema.json and check they differ."
+    },
+    {
+      "id": "INV-005",
+      "statement": "A try's prompt is real text; a placeholder does not count.",
+      "evidence": [
+        {
+          "file": "gates/continuity.gates.json",
+          "line": 71
+        },
+        {
+          "file": "scripts/verify-continuity.mjs",
+          "line": 180
+        }
+      ],
+      "owning_repo": "continuity-bible",
+      "enforcement": {
+        "status": "existing",
+        "coverage": "partial",
+        "mechanism": "G05-prompt-placeholder (warn) at gates/continuity.gates.json:71, run by scripts/verify-continuity.mjs:180"
+      },
+      "directive": "Reject known placeholder text unless the try is marked legacy with a reason."
+    },
+    {
+      "id": "INV-006",
+      "statement": "A try has a picture path and a hash together, or neither.",
+      "evidence": [
+        {
+          "file": "gates/continuity.gates.json",
+          "line": 86
+        },
+        {
+          "file": "scripts/verify-continuity.mjs",
+          "line": 181
+        }
+      ],
+      "owning_repo": "continuity-bible",
+      "enforcement": {
+        "status": "existing",
+        "coverage": "full",
+        "mechanism": "G06-path-hash-pair (info) at gates/continuity.gates.json:86, run by scripts/verify-continuity.mjs:181"
+      }
+    },
+    {
+      "id": "INV-007",
+      "statement": "The banned-word list has one home, the ledger schema, and no prompt holds a word from it.",
+      "evidence": [
+        {
+          "file": "gates/continuity.gates.json",
+          "line": 101
+        },
+        {
+          "file": "scripts/verify-continuity.mjs",
+          "line": 182
+        }
+      ],
+      "owning_repo": "continuity-bible",
+      "enforcement": {
+        "status": "existing",
+        "coverage": "full",
+        "mechanism": "G07-banned-words (info) at gates/continuity.gates.json:101, run by scripts/verify-continuity.mjs:182"
+      }
+    },
+    {
+      "id": "INV-008",
+      "statement": "A scene or character picture is placed in one spot only; icons may repeat.",
+      "evidence": [
+        {
+          "file": "gates/continuity.gates.json",
+          "line": 117
+        },
+        {
+          "file": "scripts/verify-continuity.mjs",
+          "line": 183
+        }
+      ],
+      "owning_repo": "continuity-bible",
+      "enforcement": {
+        "status": "existing",
+        "coverage": "partial",
+        "mechanism": "G08-one-place (warn) at gates/continuity.gates.json:117, run by scripts/verify-continuity.mjs:183"
+      },
+      "directive": "Extend the check to story placements."
+    },
+    {
+      "id": "INV-009",
+      "statement": "Every scripts/check-*.mjs is called from verify, a hook, or a named exception list.",
+      "evidence": [
+        {
+          "file": "gates/continuity.gates.json",
+          "line": 132
+        },
+        {
+          "file": "scripts/verify-continuity.mjs",
+          "line": 184
+        }
+      ],
+      "owning_repo": "continuity-bible",
+      "enforcement": {
+        "status": "existing",
+        "coverage": "partial",
+        "mechanism": "G09-wired-checks (blocker) at gates/continuity.gates.json:132, run by scripts/verify-continuity.mjs:184"
+      },
+      "directive": "Wire the remaining check-*.mjs scripts that are on G09's allow list. G09 already fails on an unwired one."
+    },
+    {
+      "id": "INV-010",
+      "statement": "Every page under docs/ scores grade 8.0 or below on scripts/reading-grade.mjs.",
+      "evidence": [
+        {
+          "file": "gates/continuity.gates.json",
+          "line": 146
+        },
+        {
+          "file": "scripts/verify-continuity.mjs",
+          "line": 193
+        }
+      ],
+      "owning_repo": "continuity-bible",
+      "enforcement": {
+        "status": "existing",
+        "coverage": "partial",
+        "mechanism": "G10-docs-grade (warn) at gates/continuity.gates.json:146, run by scripts/verify-continuity.mjs:193"
+      },
+      "directive": "Run the scorer over all docs/**/*.md."
+    },
+    {
+      "id": "INV-011",
+      "statement": "main changes only through a merged request on origin; no direct push.",
+      "evidence": [
+        {
+          "file": "gates/continuity.gates.json",
+          "line": 159
+        },
+        {
+          "file": "scripts/verify-continuity.mjs",
+          "line": 214
+        }
+      ],
+      "owning_repo": "continuity-bible",
+      "enforcement": {
+        "status": "existing",
+        "coverage": "partial",
+        "mechanism": "G11-server-pipeline (warn) at gates/continuity.gates.json:159, run by scripts/verify-continuity.mjs:214"
+      },
+      "directive": "Add a server-side pipeline that runs npm run verify."
+    },
+    {
+      "id": "INV-012",
+      "statement": "github receives main only, fast-forward, from the publish script.",
+      "evidence": [
+        {
+          "file": "gates/continuity.gates.json",
+          "line": 172
+        },
+        {
+          "file": "scripts/verify-continuity.mjs",
+          "line": 221
+        }
+      ],
+      "owning_repo": "continuity-bible",
+      "enforcement": {
+        "status": "existing",
+        "coverage": "full",
+        "mechanism": "G12-publish-guard (info) at gates/continuity.gates.json:172, run by scripts/verify-continuity.mjs:221"
+      }
+    },
+    {
+      "id": "INV-013",
+      "statement": "Every trailer a commit needs is written in AGENTS.md, and a repo script checks them.",
+      "evidence": [
+        {
+          "file": "gates/continuity.gates.json",
+          "line": 186
+        },
+        {
+          "file": "scripts/verify-continuity.mjs",
+          "line": 225
+        }
+      ],
+      "owning_repo": "continuity-bible",
+      "enforcement": {
+        "status": "existing",
+        "coverage": "partial",
+        "mechanism": "G13-trailers-documented (warn) at gates/continuity.gates.json:186, run by scripts/verify-continuity.mjs:225"
+      },
+      "directive": "Name all required trailers in AGENTS.md and add a repo-local Agent: check."
+    },
+    {
+      "id": "INV-014",
+      "statement": "Files under .context/scratch/ are never committed.",
+      "evidence": [
+        {
+          "file": "gates/continuity.gates.json",
+          "line": 199
+        },
+        {
+          "file": "scripts/verify-continuity.mjs",
+          "line": 234
+        }
+      ],
+      "owning_repo": "continuity-bible",
+      "enforcement": {
+        "status": "existing",
+        "coverage": "full",
+        "mechanism": "G14-scratch-guard (info) at gates/continuity.gates.json:199, run by scripts/verify-continuity.mjs:234"
+      }
+    },
+    {
+      "id": "INV-015",
+      "statement": "No personal data, local path, key or private project name is committed.",
+      "evidence": [
+        {
+          "file": "gates/continuity.gates.json",
+          "line": 212
+        },
+        {
+          "file": "scripts/verify-continuity.mjs",
+          "line": 239
+        }
+      ],
+      "owning_repo": "continuity-bible",
+      "enforcement": {
+        "status": "existing",
+        "coverage": "full",
+        "mechanism": "G15-private-gate (info) at gates/continuity.gates.json:212, run by scripts/verify-continuity.mjs:239"
+      }
+    },
+    {
+      "id": "INV-016",
+      "statement": "Each script, doc and schema opens with the four header lines.",
+      "evidence": [
+        {
+          "file": "gates/continuity.gates.json",
+          "line": 225
+        },
+        {
+          "file": "scripts/verify-continuity.mjs",
+          "line": 244
+        }
+      ],
+      "owning_repo": "continuity-bible",
+      "enforcement": {
+        "status": "existing",
+        "coverage": "full",
+        "mechanism": "G16-header-gate (info) at gates/continuity.gates.json:225, run by scripts/verify-continuity.mjs:244"
+      }
+    },
+    {
+      "id": "INV-017",
+      "statement": "package.json has no dependencies key.",
+      "evidence": [
+        {
+          "file": "gates/continuity.gates.json",
+          "line": 238
+        },
+        {
+          "file": "scripts/verify-continuity.mjs",
+          "line": 249
+        }
+      ],
+      "owning_repo": "continuity-bible",
+      "enforcement": {
+        "status": "existing",
+        "coverage": "full",
+        "mechanism": "G17-no-dependencies (info) at gates/continuity.gates.json:238, run by scripts/verify-continuity.mjs:249"
+      }
+    },
+    {
+      "id": "INV-018",
+      "statement": "Every path a shipped script reads is in the files list in package.json.",
+      "evidence": [
+        {
+          "file": "gates/continuity.gates.json",
+          "line": 251
+        },
+        {
+          "file": "scripts/verify-continuity.mjs",
+          "line": 255
+        }
+      ],
+      "owning_repo": "continuity-bible",
+      "enforcement": {
+        "status": "existing",
+        "coverage": "partial",
+        "mechanism": "G18-files-cover-reads (blocker) at gates/continuity.gates.json:251, run by scripts/verify-continuity.mjs:255"
+      },
+      "directive": "Extend G18 to walk every read path, not only schemas/ and scripts/."
+    },
+    {
+      "id": "INV-019",
+      "statement": "Package name, URLs and schema $id name the repo they live in.",
+      "evidence": [
+        {
+          "file": "gates/continuity.gates.json",
+          "line": 265
+        },
+        {
+          "file": "scripts/verify-continuity.mjs",
+          "line": 265
+        }
+      ],
+      "owning_repo": "continuity-bible",
+      "enforcement": {
+        "status": "existing",
+        "coverage": "full",
+        "mechanism": "G19-package-identity (warn) at gates/continuity.gates.json:265, run by scripts/verify-continuity.mjs:265"
+      }
+    },
+    {
+      "id": "INV-020",
+      "statement": "relator-app pins one engine version and runs sync-continuity-ssot.mjs in CI.",
+      "evidence": [
+        {
+          "file": "gates/continuity.gates.json",
+          "line": 279
+        },
+        {
+          "file": "scripts/verify-continuity.mjs",
+          "line": 276
+        }
+      ],
+      "owning_repo": "continuity-bible",
+      "enforcement": {
+        "status": "existing",
+        "coverage": "partial",
+        "mechanism": "G20-relator-sync-ci (warn) at gates/continuity.gates.json:279, run by scripts/verify-continuity.mjs:276"
+      },
+      "directive": "Read relator-app's gate file in a later phase and confirm the CI call."
+    },
+    {
+      "id": "INV-021",
+      "statement": "story.mjs check runs on every story in the repo, not only the example.",
+      "evidence": [
+        {
+          "file": "gates/continuity.gates.json",
+          "line": 299
+        },
+        {
+          "file": "scripts/verify-continuity.mjs",
+          "line": 300
+        }
+      ],
+      "owning_repo": "continuity-bible",
+      "enforcement": {
+        "status": "existing",
+        "coverage": "partial",
+        "mechanism": "G21-stories-covered (warn) at gates/continuity.gates.json:299, run by scripts/verify-continuity.mjs:300"
+      },
+      "directive": "Make verify loop over each story folder."
+    },
+    {
+      "id": "INV-022",
+      "statement": "No picture, panel, slot or prompt is deleted or overwritten; a new version gets a new file name.",
+      "evidence": [
+        {
+          "file": "gates/continuity.gates.json",
+          "line": 313
+        },
+        {
+          "file": "scripts/verify-continuity.mjs",
+          "line": 310
+        }
+      ],
+      "owning_repo": "continuity-bible",
+      "enforcement": {
+        "status": "existing",
+        "coverage": "partial",
+        "mechanism": "G22-retired-guard (warn) at gates/continuity.gates.json:313, run by scripts/verify-continuity.mjs:310"
+      },
+      "directive": "Extend the retired-file check beyond the example story."
+    },
+    {
+      "id": "INV-023",
+      "statement": "Schemas live in schemas/; no scripts/*.schema.json copies exist.",
+      "evidence": [
+        {
+          "file": "gates/continuity.gates.json",
+          "line": 458
+        },
+        {
+          "file": "scripts/verify-continuity.mjs",
+          "line": 364
+        }
+      ],
+      "owning_repo": "continuity-bible",
+      "enforcement": {
+        "status": "existing",
+        "coverage": "partial",
+        "mechanism": "G34-schema-home (warn) at gates/continuity.gates.json:458, run by scripts/verify-continuity.mjs:364; no script-side schema copy remains, and the 15 moved copies are recorded in docs/3-reference/SCHEMA-MOVE-MAP.json"
+      },
+      "directive": "Move or link the 15 script-side schema copies into schemas/, then add the gate that keeps them out."
+    },
+    {
+      "id": "INV-024",
+      "statement": "Every prop record names a real owner from the registry and the proof that shows it.",
+      "evidence": [
+        {
+          "file": "gates/continuity.gates.json",
+          "line": 339
+        },
+        {
+          "file": "scripts/verify-continuity.mjs",
+          "line": 316
+        }
+      ],
+      "owning_repo": "continuity-bible",
+      "enforcement": {
+        "status": "existing",
+        "coverage": "full",
+        "mechanism": "G24-props (blocker) at gates/continuity.gates.json:339, run by scripts/verify-continuity.mjs:316"
+      },
+      "directive": "Run G24 after any prop change; the store writes through the spine."
+    },
+    {
+      "id": "INV-025",
+      "statement": "An agent change to canon lands as a proposal until it is approved; a proposal never writes canon.",
+      "evidence": [
+        {
+          "file": "gates/continuity.gates.json",
+          "line": 351
+        },
+        {
+          "file": "scripts/verify-continuity.mjs",
+          "line": 317
+        }
+      ],
+      "owning_repo": "continuity-bible",
+      "enforcement": {
+        "status": "existing",
+        "coverage": "full",
+        "mechanism": "G25-proposals (blocker) at gates/continuity.gates.json:351, run by scripts/verify-continuity.mjs:317"
+      },
+      "directive": "Write the proposal under proposals/, approve it, then apply it through core/store.mjs."
+    },
+    {
+      "id": "INV-026",
+      "statement": "A world entry grows by version; an old version is superseded, never overwritten.",
+      "evidence": [
+        {
+          "file": "gates/continuity.gates.json",
+          "line": 364
+        },
+        {
+          "file": "scripts/verify-continuity.mjs",
+          "line": 318
+        }
+      ],
+      "owning_repo": "continuity-bible",
+      "enforcement": {
+        "status": "existing",
+        "coverage": "full",
+        "mechanism": "G26-world (warn) at gates/continuity.gates.json:364, run by scripts/verify-continuity.mjs:318"
+      },
+      "directive": "Add the next version as a new file and point supersedes at the one it replaces."
+    },
+    {
+      "id": "INV-027",
+      "statement": "Every fact has a story point that sets it, and no two facts repeat one statement.",
+      "evidence": [
+        {
+          "file": "gates/continuity.gates.json",
+          "line": 376
+        },
+        {
+          "file": "scripts/verify-continuity.mjs",
+          "line": 319
+        }
+      ],
+      "owning_repo": "continuity-bible",
+      "enforcement": {
+        "status": "existing",
+        "coverage": "full",
+        "mechanism": "G27-facts (blocker) at gates/continuity.gates.json:376, run by scripts/verify-continuity.mjs:319"
+      },
+      "directive": "Read a fact set through readFacts with an asOf point."
+    },
+    {
+      "id": "INV-028",
+      "statement": "A run proves what it read: one receipt binds the input hashes to the output.",
+      "evidence": [
+        {
+          "file": "gates/continuity.gates.json",
+          "line": 388
+        },
+        {
+          "file": "scripts/verify-continuity.mjs",
+          "line": 320
+        }
+      ],
+      "owning_repo": "continuity-bible",
+      "enforcement": {
+        "status": "existing",
+        "coverage": "full",
+        "mechanism": "G28-receipts (warn) at gates/continuity.gates.json:388, run by scripts/verify-continuity.mjs:320"
+      },
+      "directive": "Read the newest receipt and compare it to the files on disk."
+    },
+    {
+      "id": "INV-029",
+      "statement": "Every change to canon or a record is one hash-chained history line; a hand edit is named, not absorbed.",
+      "evidence": [
+        {
+          "file": "gates/continuity.gates.json",
+          "line": 400
+        },
+        {
+          "file": "scripts/verify-continuity.mjs",
+          "line": 326
+        }
+      ],
+      "owning_repo": "continuity-bible",
+      "enforcement": {
+        "status": "existing",
+        "coverage": "full",
+        "mechanism": "G29-journal (blocker) at gates/continuity.gates.json:400, run by scripts/verify-continuity.mjs:326"
+      },
+      "directive": "Run node scripts/spine.mjs journal-verify after a change."
+    },
+    {
+      "id": "INV-030",
+      "statement": "No legacy script, gate, schema, test or npm command is lost after the spine work.",
+      "evidence": [
+        {
+          "file": "gates/continuity.gates.json",
+          "line": 412
+        },
+        {
+          "file": "scripts/verify-continuity.mjs",
+          "line": 332
+        }
+      ],
+      "owning_repo": "continuity-bible",
+      "enforcement": {
+        "status": "existing",
+        "coverage": "full",
+        "mechanism": "G30-inventory (blocker) at gates/continuity.gates.json:412, run by scripts/verify-continuity.mjs:332"
+      },
+      "directive": "Run node scripts/check-inventory.mjs against the frozen inventory."
+    },
+    {
+      "id": "INV-031",
+      "statement": "A pinned manifest carries every file its engine imports, once, and no file appears twice.",
+      "evidence": [
+        {
+          "file": "gates/continuity.gates.json",
+          "line": 424
+        },
+        {
+          "file": "scripts/verify-continuity.mjs",
+          "line": 338
+        }
+      ],
+      "owning_repo": "continuity-bible",
+      "enforcement": {
+        "status": "existing",
+        "coverage": "full",
+        "mechanism": "G31-pins (warn) at gates/continuity.gates.json:424, run by scripts/verify-continuity.mjs:338"
+      },
+      "directive": "Run node scripts/check-pin-closure.mjs before a pull."
+    },
+    {
+      "id": "INV-032",
+      "statement": "The same input composes to the same hash in every process; a volatile field never changes it.",
+      "evidence": [
+        {
+          "file": "gates/continuity.gates.json",
+          "line": 436
+        },
+        {
+          "file": "scripts/verify-continuity.mjs",
+          "line": 344
+        }
+      ],
+      "owning_repo": "continuity-bible",
+      "enforcement": {
+        "status": "existing",
+        "coverage": "full",
+        "mechanism": "G32-spine-identity (blocker) at gates/continuity.gates.json:436, run by scripts/verify-continuity.mjs:344"
+      },
+      "directive": "Compose twice and compare the hashes."
+    },
+    {
+      "id": "INV-033",
+      "statement": "A known miss may stand only at a counted size and only until a dated day.",
+      "evidence": [
+        {
+          "file": "gates/continuity.gates.json",
+          "line": 446
+        },
+        {
+          "file": "scripts/verify-continuity.mjs",
+          "line": 354
+        }
+      ],
+      "owning_repo": "continuity-bible",
+      "enforcement": {
+        "status": "existing",
+        "coverage": "full",
+        "mechanism": "G33-gaps (warn) at gates/continuity.gates.json:446, run by scripts/verify-continuity.mjs:354"
+      },
+      "directive": "Lower the count when the real miss count falls; delete the entry at zero."
+    },
+    {
+      "id": "INV-034",
+      "statement": "Each schema has one home and one $id; a stray copy is counted in the dated gap ledger.",
+      "evidence": [
+        {
+          "file": "gates/continuity.gates.json",
+          "line": 458
+        },
+        {
+          "file": "scripts/verify-continuity.mjs",
+          "line": 364
+        }
+      ],
+      "owning_repo": "continuity-bible",
+      "enforcement": {
+        "status": "existing",
+        "coverage": "full",
+        "mechanism": "G34-schema-home (warn) at gates/continuity.gates.json:458, run by scripts/verify-continuity.mjs:364"
+      },
+      "directive": "Move a stray schema with a dated migration note, then lower the gap count."
+    },
+    {
+      "id": "INV-035",
+      "statement": "Every check file fires in verify or is retired in writing with a reason, owner and date.",
+      "evidence": [
+        {
+          "file": "gates/continuity.gates.json",
+          "line": 468
+        },
+        {
+          "file": "scripts/verify-continuity.mjs",
+          "line": 379
+        }
+      ],
+      "owning_repo": "continuity-bible",
+      "enforcement": {
+        "status": "existing",
+        "coverage": "full",
+        "mechanism": "G35-silent-checks (blocker) at gates/continuity.gates.json:468, run by scripts/verify-continuity.mjs:379"
+      },
+      "directive": "Wire the check into verify, or retire it in the gate ledger."
+    },
+    {
+      "id": "INV-036",
+      "statement": "A character acts only on a fact it has learned by that story point; a fact learned later is refused.",
+      "evidence": [
+        {
+          "file": "gates/continuity.gates.json",
+          "line": 327
+        },
+        {
+          "file": "scripts/verify-continuity.mjs",
+          "line": 315
+        }
+      ],
+      "owning_repo": "continuity-bible",
+      "enforcement": {
+        "status": "existing",
+        "coverage": "full",
+        "mechanism": "G23-knowledge (blocker) at gates/continuity.gates.json:327, run by scripts/verify-continuity.mjs:315"
+      },
+      "directive": "Read a character's knowledge through readKnowledge with an asOf point."
+    }
   ]
 }
 ```

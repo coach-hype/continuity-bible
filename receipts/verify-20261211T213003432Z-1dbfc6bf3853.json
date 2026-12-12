@@ -1,0 +1,49 @@
+{
+  "runId": "verify-20261211T213003432Z-1dbfc6bf3853",
+  "startedAt": "2026-12-11T21:30:03.432Z",
+  "canonHash": "sha256:f298f82fae0c2d37b656a4e7040a526ab8efb2a678b2e2e04003365502a7afef",
+  "indexHash": "sha256:1dbfc6bf38533edf0f2ec9fcb9357be6893695873c9341e3faaaf93032c3b454",
+  "inputs": [
+    {
+      "path": "canon/CANON.md",
+      "sha256": "sha256:5f7d11e6a3730bc7aad906ccd69359e7b2dbd26e751ac7cf811fa29f12098752"
+    },
+    {
+      "path": "character-registry.json",
+      "sha256": "sha256:f1200025b669593afc7331ec15a231ce6f3d1fdff6bc5f11272959bf0c40225e"
+    },
+    {
+      "path": "registry/facts.json",
+      "sha256": "sha256:a9b01948c1e2b03bd06a82fc1a1fc97ac6e8352d4eae5492d9696aa1d7193cdf"
+    },
+    {
+      "path": "registry/knowledge/jordan-lee.json",
+      "sha256": "sha256:2befffa5e8f6cb9a4fa2e46145cd24bc09c6b98e823e139a8d762f365564efde"
+    },
+    {
+      "path": "registry/props.json",
+      "sha256": "sha256:c268c1c054bd8f0e10d52e03240adb49188e8ce92bfb1de86ed78140d5562322"
+    },
+    {
+      "path": "registry/timeline.json",
+      "sha256": "sha256:6a3c21c713baa9312c1cb9a504de702a0826aa8c9e1caa671511d833eb82e437"
+    },
+    {
+      "path": "registry/world/workshop/v1.json",
+      "sha256": "sha256:1e0e95514b7b778dc8e857b226d92a5657c89c7bef02e00d9f6e7815fc4f7f72"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "registry/.index/bundles.json",
+      "sha256": "sha256:af6189601f98e07e5a370bacc1f64bd12636e462e0a91b4cd1c53f1d2f89edaa"
+    }
+  ],
+  "gates": [
+    {
+      "id": "spine",
+      "status": "pass"
+    }
+  ],
+  "ok": true
+}
