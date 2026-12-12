@@ -68,7 +68,7 @@ When the grade is `fail`, write a `failure_reason` that says what you can see. U
 
 ## 5. A different judge, then wire
 
-The tool that made the picture does not grade it. A different judge sets `pass` or `fail`.
+The tool that made the picture does not grade it. A different judge sets `pass` or `fail`. Write that judge's id in the try's `judge` field. Old tries graded with no judge stay on `art-ledger.unjudged.json` and count as UNVERIFIED.
 
 Set `verified` only when the last try passed and the hash is filled in. Set `wired` only after that, when the story points at that file.
 

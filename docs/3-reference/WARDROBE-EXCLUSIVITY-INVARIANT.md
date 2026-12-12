@@ -31,12 +31,12 @@ next: Run npm test. The prop check must pass with no clashes.
 
 Think of a **signature wardrobe item**. It is like Thor's hammer, Cinderella's glass slipper, or Batman's cape. Only one character may have it.
 * **Only ONE character is allowed to have it.**
-* In the Rel8r universe:
-  * **Aleksandra** owns the **metallic magenta sequined 4-inch boots** and **Barnaby Bear**.
-  * **Coach Hype** owns the **3D block COACH baseball cap**, **leather chest harness**, and **firefighter bunker pants**.
-  * **Milo** owns the **oversized cream chunky fisherman cable-knit sweater**.
-  * **Soren** owns the **ultralight titanium wheelchair with neon yellow hubs** and **architectural rectangular sunglasses**.
-  * **Vesper** owns the **asymmetrical dark hair with the neon-magenta streak** and **industrial welding goggles around the neck**.
+* In an example cast:
+  * **Character A** owns the **metallic magenta sequined 4-inch boots** and a **pink plush teddy bear**.
+  * **Character B** owns the **3D block-letter baseball cap**, **leather chest harness**, and **firefighter bunker pants**.
+  * **Character C** owns the **oversized cream chunky fisherman cable-knit sweater**.
+  * **Character D** owns the **ultralight titanium wheelchair with neon yellow hubs** and **architectural rectangular sunglasses**.
+  * **Character E** owns the **asymmetrical dark hair with the neon-magenta streak** and **industrial welding goggles around the neck**.
 
 ### The Problem (Why Computers Make Mistakes)
 AI image tools draw a group of people standing together. Those tools include ChatGPT DALL-E, Stable Diffusion and Midjourney. The computer gets "confused." It sees the words *"metallic magenta sequined boots"*. Then it puts sparkly pink boots on **every woman in the picture**.
@@ -60,7 +60,6 @@ Governed by [`schemas/wardrobe-and-props.v1.schema.json`](../../schemas/wardrobe
     "metallic magenta sequined boots",
     "pink sequin boots",
     "pink glitter stiletto boots",
-    "Barnaby Bear",
     "pink plush teddy bear"
   ]
 }

@@ -78,6 +78,8 @@ A row moves one way only. Do not skip. Do not move back.
 | `sha256` | 64 hex letters for that file, or empty. Set only when the path is set. |
 | `grade` | `pending`, `pass`, or `fail`. |
 | `failure_reason` | The physical miss when the grade is `fail`. Empty otherwise. |
+| `maker` | Optional. The id of the tool that made this try. When it is missing, the row `model` is the maker. |
+| `judge` | The id of the tool that graded this try. A `pass` or `fail` needs it, and it must not be the maker. |
 
 Only the last try may pass. An older pass means someone patched an old file. Keep the old file. The next try is a [fresh render, not a patch](../4-explanation/concepts/FRESH-RENDER-NOT-A-PATCH.md).
 
@@ -115,6 +117,7 @@ These are [rules the computer checks](../4-explanation/concepts/RULES-THE-COMPUT
 - Try numbers run 1, 2, 3 with no gaps.
 - A path and a hash are both set, or both empty.
 - A fail has a physical `failure_reason`. A pass or a pending grade does not.
+- A pass or a fail names a `judge` that is not the maker. A try graded before judges were recorded stays UNVERIFIED on `art-ledger.unjudged.json`, which only shrinks.
 - `pending` has no tries. `prompt_ready` has no file yet. `candidate` has a file and is not a pass.
 - `verified` and `wired` need a passing last try.
 - The prompt has none of the banned cartoon words.

@@ -5,7 +5,7 @@
 **How to use it:** run `node scripts/mutation-matrix.mjs` and compare the table.
 **Next step:** add a probe for the next gate, rerun, and commit the page.
 
-Generated: 2026-12-12T03:15:00.127Z. Firing gates with a probe: 34 of 34. Failed probes: 0.
+Generated: 2026-12-12T04:16:41.350Z. Firing gates with a probe: 34 of 34. Failed probes: 0.
 
 | Gate | State | Probe | Valid → invalid → restored | What the probe changed |
 | :--- | :--- | :--- | :--- | :--- |
