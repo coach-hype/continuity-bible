@@ -170,6 +170,49 @@ function relInside(realRoot, file) {
   return rel.split(path.sep).join("/");
 }
 
+/** Each function of one coverage entry that ran, keyed by name and start offset, with how often it ran. The module body (offset 0) is left out. */
+function functionCounts(script) {
+  const counts = new Map();
+  for (const fn of script.functions || []) {
+    const range = fn.ranges && fn.ranges[0];
+    if (!range || range.startOffset <= 0 || range.count <= 0) continue;
+    const key = `${fn.functionName}@${range.startOffset}`;
+    counts.set(key, (counts.get(key) || 0) + range.count);
+  }
+  return counts;
+}
+
+/**
+ * What loading one module alone runs: a fresh node process imports it and does nothing else, with V8 coverage on.
+ * Returns the function counts that load makes, or null when the module cannot be loaded alone. Null fails closed:
+ * the module is then not counted as called, so it must run as a program or be retired.
+ */
+function loadOnlyCounts(realRoot, rel, baseEnv) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "continuity-load-"));
+  try {
+    const env = { ...baseEnv, NODE_V8_COVERAGE: dir };
+    delete env[TRACE_ENV];
+    delete env.NODE_OPTIONS;
+    if (process.env.NODE_OPTIONS) env.NODE_OPTIONS = process.env.NODE_OPTIONS;
+    const url = pathToFileURL(path.join(realRoot, rel)).href;
+    const run = spawnSync(process.execPath, ["--input-type=module", "-e", `await import(${JSON.stringify(url)});`], { cwd: realRoot, env, stdio: "ignore", timeout: 60 * 1000 });
+    if (run.status !== 0) return null;
+    const counts = new Map();
+    for (const name of fs.readdirSync(dir).filter((file) => file.endsWith(".json"))) {
+      const data = JSON.parse(fs.readFileSync(path.join(dir, name), "utf8"));
+      for (const script of data.result || []) {
+        if (script.url !== url) continue;
+        for (const [key, count] of functionCounts(script)) counts.set(key, (counts.get(key) || 0) + count);
+      }
+    }
+    return counts;
+  } catch {
+    return null;
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 /**
  * What npm run verify actually executes, found by running it. Each step of the real verify command runs in the repo
  * with a probe loaded into every node process (scripts/exec-trace.mjs records the program each process ran) and with
@@ -202,6 +245,7 @@ export function executionEvidence(root, verifyScript) {
     }
     const mains = new Set();
     const runs = [];
+    const excluded = new Set();
     for (const line of fs.readFileSync(trace, "utf8").split("\n")) {
       if (!line.trim()) continue;
       let row;
@@ -210,14 +254,23 @@ export function executionEvidence(root, verifyScript) {
       } catch {
         continue;
       }
+      // A test process, or a process a test started, is never wiring. Its coverage is dropped below as well.
+      if (row.excluded) {
+        excluded.add(String(row.pid));
+        continue;
+      }
       const rel = relInside(realRoot, String(row.main || ""));
       if (!rel) continue;
       mains.add(rel);
       runs.push({ rel, args: Array.isArray(row.args) ? row.args.map(String) : [], code: row.code });
     }
     const called = new Set();
+    const loadOnly = new Map();
     const files = fs.existsSync(coverage) ? fs.readdirSync(coverage).filter((name) => name.endsWith(".json")) : [];
     for (const name of files) {
+      // Node names each file coverage-<pid>-<time>-<n>.json. A file from an excluded process proves nothing.
+      const pid = (name.match(/^coverage-(\d+)-/) || [])[1];
+      if (!pid || excluded.has(pid)) continue;
       let data;
       try {
         data = JSON.parse(fs.readFileSync(path.join(coverage, name), "utf8"));
@@ -228,9 +281,15 @@ export function executionEvidence(root, verifyScript) {
         if (!String(script.url || "").startsWith("file:")) continue;
         const rel = relInside(realRoot, fileURLToPath(script.url));
         if (!rel || called.has(rel)) continue;
-        // The function that starts at offset 0 is the module body. Loading a module runs it, so it proves nothing.
-        const ran = (script.functions || []).some((fn) => fn.ranges && fn.ranges[0] && fn.ranges[0].startOffset > 0 && fn.ranges[0].count > 0);
-        if (ran) called.add(rel);
+        // Loading a module runs its body, and the body may call the module's own functions. Neither proves that
+        // anything else used it. A module counts as called only when, in one process, a function ran more times than
+        // loading the module alone makes it run.
+        const counts = functionCounts(script);
+        if (counts.size === 0) continue;
+        if (!loadOnly.has(rel)) loadOnly.set(rel, loadOnlyCounts(realRoot, rel, env));
+        const baseline = loadOnly.get(rel);
+        if (baseline === null) continue;
+        if ([...counts].some(([key, count]) => count > (baseline.get(key) || 0))) called.add(rel);
       }
     }
     const evidence = { mains, runs, called, failures, steps: steps.length };

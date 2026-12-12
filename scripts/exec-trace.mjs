@@ -8,12 +8,22 @@ import fs from "node:fs";
 
 const file = process.env.CONTINUITY_EXEC_TRACE;
 const main = process.argv[1];
+// The mark a test process leaves in its environment. Every process a test starts inherits it, however the verify
+// step was spelled, so a check that only a test runs is never recorded as a run.
+const IN_TEST = "CONTINUITY_EXEC_IN_TEST";
+// node --test runs each test file in a child process with a fresh environment. That child has no --test flag, but
+// node gives it its --test-* options (such as --test-isolation). Any --test flag marks a test process. A plain node
+// process a test starts has none, so it is caught by the inherited mark instead.
+const isTestRunner = process.execArgv.some((arg) => arg === "--test" || arg.startsWith("--test=") || arg.startsWith("--test-"));
+if (isTestRunner) process.env[IN_TEST] = "1";
 // node --check only parses a file, and node --test runs tests. Neither runs a check, so neither is recorded.
-const notARun = process.execArgv.some((arg) => arg === "--check" || arg === "-c" || arg === "--test" || arg.startsWith("--test="));
-if (file && main && !notARun) {
+const notARun = isTestRunner || process.env[IN_TEST] === "1" || process.execArgv.some((arg) => arg === "--check" || arg === "-c");
+if (file && (main || notARun)) {
   process.on("exit", (code) => {
     try {
-      fs.appendFileSync(file, `${JSON.stringify({ main, args: process.argv.slice(2), code })}\n`);
+      // An excluded process is still written down by pid, so the gate also drops its coverage file.
+      const row = notARun ? { pid: process.pid, excluded: true } : { pid: process.pid, main, args: process.argv.slice(2), code };
+      fs.appendFileSync(file, `${JSON.stringify(row)}\n`);
     } catch {
       // A probe that cannot write leaves no record, so the gate reads the check as not run. It fails closed.
     }

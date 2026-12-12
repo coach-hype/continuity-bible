@@ -33,6 +33,10 @@ function tempRepo() {
   // The parts map lists every file. Rebuild it in the copy so an unrelated new file in the working tree cannot fail the hook.
   spawnSync(process.execPath, ["scripts/parts-map.mjs"], { cwd: dir, encoding: "utf8" });
   assert.equal(git(dir, "init", "-q", "-b", "feature").status, 0);
+  // No background housekeeping in a throwaway repo. Auto gc detaches and keeps writing .git/objects/info after the
+  // hook returns, so deleting the copy failed with ENOTEMPTY. git's own test suite turns it off the same way.
+  assert.equal(git(dir, "config", "gc.auto", "0").status, 0);
+  assert.equal(git(dir, "config", "maintenance.auto", "false").status, 0);
   // Add what the real repo tracks, including files a .gitignore pattern would skip, then anything new in the tree.
   const tracked = spawnSync("git", ["-C", ROOT, "ls-files", "-z"], { encoding: "utf8" }).stdout;
   const listFile = path.join(os.tmpdir(), `tracked-${path.basename(dir)}`);
@@ -53,7 +57,8 @@ function runHook(dir, hook, { args = [], input = "", pathPrefix } = {}) {
   const result = spawnSync("bash", [path.join(dir, "scripts", "git-hooks", hook), ...args], { cwd: dir, env, input, encoding: "utf8", timeout: 300000 });
   const ran = fs.existsSync(trace) ? fs.readFileSync(trace, "utf8").trim().split("\n").filter(Boolean).map((line) => JSON.parse(line)) : [];
   fs.rmSync(trace, { force: true });
-  return { result, mains: ran.map((row) => path.relative(dir, row.main).split(path.sep).join("/")) };
+  // A row marked excluded is a test process, or one a test started. It names no program run.
+  return { result, mains: ran.filter((row) => !row.excluded && row.main).map((row) => path.relative(dir, row.main).split(path.sep).join("/")) };
 }
 
 test("CI runs exactly npm run verify, the command pre-push runs", () => {

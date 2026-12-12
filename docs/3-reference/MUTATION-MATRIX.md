@@ -5,7 +5,7 @@
 **How to use it:** run `node scripts/mutation-matrix.mjs` and compare the table.
 **Next step:** add a probe for the next gate, rerun, and commit the page.
 
-Generated: 2026-12-12T04:16:41.350Z. Firing gates with a probe: 34 of 34. Failed probes: 0.
+Generated: 2026-12-12T14:29:00.675Z. Firing gates with a probe: 34 of 34. Failed probes: 0.
 
 | Gate | State | Probe | Valid → invalid → restored | What the probe changed |
 | :--- | :--- | :--- | :--- | :--- |
@@ -17,7 +17,7 @@ Generated: 2026-12-12T04:16:41.350Z. Firing gates with a probe: 34 of 34. Failed
 | G06-path-hash-pair | firing | defined | pass → fail → pass | picture path is kept while sha256 is cleared, then is restored |
 | G07-banned-words | firing | defined | pass → fail → pass | prompt adds a banned word, then is restored |
 | G08-one-place | firing | defined | pass → fail → pass | two plates point to the same picture file, then are restored |
-| G09-wired-checks | firing | defined | pass → fail → pass | a probe check that verify runs passes, the same call kept only in a dead branch fails, the call put back passes; the name alone in a line comment, block comment, string and template literal, unrelated test, unused import, unreachable invocation is rejected |
+| G09-wired-checks | firing | defined | pass → fail → pass | a probe check that verify runs passes, the same call kept only in a dead branch fails, the call put back passes; the name alone in a line comment, block comment, string and template literal, unrelated test, unused import, unreachable invocation, test step disguised by an env prefix is rejected |
 | G10-docs-grade | firing | defined | pass → fail → pass | a doc reading above grade 8 is added, then removed |
 | G11-server-pipeline | firing | defined | pass → fail → pass | the CI file stops calling npm run verify, then is restored |
 | G12-publish-guard | firing | defined | pass → fail → pass | the publish guard is removed, then restored |
@@ -43,5 +43,5 @@ Generated: 2026-12-12T04:16:41.350Z. Firing gates with a probe: 34 of 34. Failed
 | G32-spine-identity | firing | defined | pass → fail → pass | hash stops dropping a volatile field, then is restored |
 | G33-gaps | firing | defined | pass → fail → pass | a gap claims 0 misses while the count is not zero, then is restored |
 | G34-schema-home | firing | defined | pass → fail → pass | a second schema home appears under scripts/, then is removed |
-| G35-silent-checks | firing | defined | pass → fail → pass | a probe check that verify runs passes, the same call kept only in a dead branch fails, the call put back passes; the name alone in a line comment, block comment, string and template literal, unrelated test, unused import, unreachable invocation is rejected |
+| G35-silent-checks | firing | defined | pass → fail → pass | a probe check that verify runs passes, the same call kept only in a dead branch fails, the call put back passes; the name alone in a line comment, block comment, string and template literal, unrelated test, unused import, unreachable invocation, test step disguised by an env prefix is rejected; a gate helper verify calls passes, its call kept only in a dead branch fails, put back passes; a helper loaded by an unused import, its body calling its own function is rejected |
 | explain mode | runner | defined | pass → fail → fail → pass | explain and normal runs agree on G27-facts: valid exit 0, duplicated fact exit 1 with its reason, missing facts exit 1 with the missing-input reason, restored exit 0 |

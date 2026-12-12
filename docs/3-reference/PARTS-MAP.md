@@ -25,7 +25,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 
 **Next step:** Run node scripts/parts-map.mjs after you add a part. The check fails if this page is out of date.
 
-467 parts. 435 explain themselves. The rest are in the baseline and get their header when next changed.
+468 parts. 436 explain themselves. The rest are in the baseline and get their header when next changed.
 
 ## (top folder)
 
@@ -173,6 +173,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [docs/4-explanation/decisions/ADR-024-a-gate-that-cannot-fire-fails.md](../4-explanation/decisions/ADR-024-a-gate-that-cannot-fire-fails.md) | the decision that a gate is either firing or retired in writing, with a reason, an owner and a date. |
 | [docs/4-explanation/decisions/ADR-025-the-pin-proves-a-copy-did-not-move-not-that-it-is-current.md](../4-explanation/decisions/ADR-025-the-pin-proves-a-copy-did-not-move-not-that-it-is-current.md) | the decision that a pinned manifest proves bytes match a commit, and a second check proves the commit is current. |
 | [docs/4-explanation/decisions/ADR-026-every-graded-try-names-its-judge.md](../4-explanation/decisions/ADR-026-every-graded-try-names-its-judge.md) | the decision that each picture try graded pass or fail records the tool that judged it, and that the judge is never the maker. |
+| [docs/4-explanation/decisions/ADR-027-loading-is-not-a-call-and-a-test-is-never-wiring.md](../4-explanation/decisions/ADR-027-loading-is-not-a-call-and-a-test-is-never-wiring.md) | the decision on how gates G09 and G35 tell a real run from a fake one. It covers two holes that an audit of the Block C fix found. |
 | [docs/4-explanation/OPERATING-CONSTITUTION.md](../4-explanation/OPERATING-CONSTITUTION.md) | The binding rules for code tools in this project. |
 | [docs/4-explanation/relator-continuity-unification-plan.md](../4-explanation/relator-continuity-unification-plan.md) | A four-step plan to merge `relator-app` and `continuity-bible` files. |
 | [docs/4-explanation/REPOSITORY-NORMS.md](../4-explanation/REPOSITORY-NORMS.md) | The principles and rules that govern this public repository. |

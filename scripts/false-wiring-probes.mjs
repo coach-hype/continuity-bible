@@ -43,7 +43,7 @@ function plant(dir) {
 const INVOKE = `probeSpawn(process.execPath, [path.join(path.dirname(new URL(import.meta.url).pathname), "${PROBE_NAME}")], { stdio: "inherit" });`;
 const IMPORT_SPAWN = `import { spawnSync as probeSpawn } from "node:child_process";`;
 
-/** Six places a check's name can sit without the check ever running. Each leaves the probe otherwise unwired. */
+/** Places a check's name can sit without the check ever running. Each leaves the probe otherwise unwired. */
 export const FALSE_WIRING = [
   { name: "line comment", apply: (dir) => { plant(dir); afterImports(dir, [`// node scripts/${PROBE_NAME}`]); } },
   { name: "block comment", apply: (dir) => { plant(dir); afterImports(dir, [`/* node scripts/${PROBE_NAME} */`]); } },
@@ -68,7 +68,54 @@ export const FALSE_WIRING = [
     name: "unreachable invocation",
     apply: (dir) => { plant(dir); afterImports(dir, [IMPORT_SPAWN, `function neverCalled() { ${INVOKE} }`, "void neverCalled;"]); },
   },
+  {
+    // A test step spelled so it does not look like one. The replay then runs the test, and the test runs the probe.
+    name: "test step disguised by an env prefix",
+    apply: (dir) => {
+      FALSE_WIRING_TEST.apply(dir);
+      const file = path.join(dir, "package.json");
+      const pkg = JSON.parse(fs.readFileSync(file, "utf8"));
+      pkg.scripts.verify = pkg.scripts.verify.replace("node --test --test-concurrency=1", "env CI=1 node --test test/false-wiring-probe.test.mjs");
+      fs.writeFileSync(file, `${JSON.stringify(pkg, null, 2)}\n`);
+    },
+  },
 ];
+const FALSE_WIRING_TEST = FALSE_WIRING.find((row) => row.name === "unrelated test");
+
+/** A gate helper that is not a check-*.mjs file. G35 counts it when a verify step calls one of its functions. */
+export const HELPER = "scripts/gates/false-wiring-helper.mjs";
+const HELPER_SOURCE = `/**
+ * What this is: a harmless gate helper planted by the false-wiring probes.
+ * Why it exists: G35 must fail while nothing calls it, even though its own body calls a function when it loads.
+ * How to use it: nothing; the probes write it into a temp copy of the repo and delete the copy.
+ * Next step: none.
+ */
+function prepare() { return 1; }
+export const ready = prepare();
+export function useHelper() { return ready + 1; }
+`;
+const plantHelper = (dir) => write(dir, HELPER, HELPER_SOURCE);
+const HELPER_IMPORT = `import { useHelper as probeUseHelper, ready as probeReady } from "./gates/false-wiring-helper.mjs";`;
+const HELPER_CALL = "probeUseHelper();";
+
+/** Places a helper can sit without anything using it. Loading it runs its body, and its body calls its own function. */
+export const HELPER_FALSE_WIRING = [
+  { name: "helper loaded by an unused import, its body calling its own function", apply: (dir) => { plantHelper(dir); afterImports(dir, [HELPER_IMPORT, "void probeReady;"]); } },
+];
+
+/** The real thing: check.mjs calls the helper's function on every verify run. */
+export function wireHelperForReal(dir) {
+  plantHelper(dir);
+  afterImports(dir, [HELPER_IMPORT, HELPER_CALL]);
+}
+/** Turn the helper call off and keep every word of it. */
+export function disableHelperWiring(dir) {
+  write(dir, CALLER, read(dir, CALLER).replace(`\n${HELPER_CALL}`, `\nif (process.env.CONTINUITY_PROBE_NEVER_SET === "on") ${HELPER_CALL}`));
+}
+/** Turn the helper call back on. */
+export function restoreHelperWiring(dir) {
+  write(dir, CALLER, read(dir, CALLER).replace(`\nif (process.env.CONTINUITY_PROBE_NEVER_SET === "on") ${HELPER_CALL}`, `\n${HELPER_CALL}`));
+}
 
 /** The real thing: check.mjs runs the probe as a program on every verify run. */
 export function wireForReal(dir) {

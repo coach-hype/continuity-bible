@@ -13,7 +13,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { isTestStep, verifySteps } from "../scripts/verify-continuity.mjs";
-import { FALSE_WIRING, PROBE, wireForReal, disableRealWiring, restoreRealWiring } from "../scripts/false-wiring-probes.mjs";
+import { FALSE_WIRING, PROBE, wireForReal, disableRealWiring, restoreRealWiring, HELPER, HELPER_FALSE_WIRING, wireHelperForReal, disableHelperWiring, restoreHelperWiring } from "../scripts/false-wiring-probes.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const GATE = path.join(ROOT, "scripts", "verify-continuity.mjs");
@@ -303,6 +303,40 @@ test("G09 and G35 pass a check verify really runs, fail when the call is kept on
     restoreRealWiring(dir);
     const restored = node(GATE, ["--config", config, "--root", dir, "--fail-on", "info"]);
     assert.equal(restored.code, 0, `the restored call passes: ${restored.stderr}`);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+const HELPER_REASON = /scripts\/gates\/false-wiring-helper\.mjs runs in no check and is not retired/;
+
+test("G35 counts a gate helper only when verify calls it: not when an unused import makes its own body call it", () => {
+  for (const row of HELPER_FALSE_WIRING) {
+    const dir = makeTempRepo();
+    try {
+      row.apply(dir);
+      assert.ok(fs.existsSync(path.join(dir, HELPER)), `${row.name}: the helper is planted`);
+      const run = node(GATE, ["--config", wiringConfig(dir), "--root", dir, "--fail-on", "info"]);
+      assert.equal(run.code, 1, `${row.name}: loading is not a call, so G35 must fail`);
+      assert.match(run.stderr, HELPER_REASON, `${row.name}: G35 names the helper and why`);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }
+  const dir = makeTempRepo();
+  try {
+    const config = wiringConfig(dir);
+    wireHelperForReal(dir);
+    const valid = node(GATE, ["--config", config, "--root", dir, "--fail-on", "info"]);
+    assert.equal(valid.code, 0, `a helper verify really calls passes: ${valid.stderr}`);
+    disableHelperWiring(dir);
+    assert.match(fs.readFileSync(path.join(dir, "scripts", "check.mjs"), "utf8"), /probeUseHelper\(\)/, "the text still calls the helper");
+    const invalid = node(GATE, ["--config", config, "--root", dir, "--fail-on", "info"]);
+    assert.equal(invalid.code, 1, "a helper call that never runs fails, though its text and import are still there");
+    assert.match(invalid.stderr, HELPER_REASON);
+    restoreHelperWiring(dir);
+    const restored = node(GATE, ["--config", config, "--root", dir, "--fail-on", "info"]);
+    assert.equal(restored.code, 0, `the restored helper call passes: ${restored.stderr}`);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }

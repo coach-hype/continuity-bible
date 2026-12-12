@@ -10,7 +10,7 @@ import os from "node:os";
 import path from "node:path";
 import { spawn, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { FALSE_WIRING, wireForReal, disableRealWiring, restoreRealWiring } from "./false-wiring-probes.mjs";
+import { FALSE_WIRING, wireForReal, disableRealWiring, restoreRealWiring, HELPER_FALSE_WIRING, wireHelperForReal, disableHelperWiring, restoreHelperWiring } from "./false-wiring-probes.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
@@ -117,8 +117,8 @@ const fileProbe = (id, sev, relPaths, mutate, expected, detail) => () => {
 
 /**
  * Execution-wiring probe for G09 and G35. A probe check that verify really runs passes; the same call kept as text in a
- * branch that never runs fails; the call put back passes. Then six copies each name the probe only in a place that is
- * not a run (line comment, block comment, string or template literal, an unrelated test, an unused import, an
+ * branch that never runs fails; the call put back passes. Then one copy per FALSE_WIRING case names the probe only in a
+ * place that is not a run (comments, strings, an unrelated test, a disguised test step, an unused import, an
  * unreachable call), and the gate must fail on every one with its own id and reason.
  */
 const wiringProbe = (id, expected) => async () => {
@@ -145,10 +145,42 @@ const wiringProbe = (id, expected) => async () => {
       fs.rmSync(copy.parent, { recursive: true, force: true });
     }
   }));
+  // G35 also judges gate helpers. A helper verify really calls passes, the call kept only as text fails, the call put
+  // back passes; a helper loaded by an unused import, whose own body calls its function, is rejected.
+  let helperDetail = "";
+  let helperOk = true;
+  if (id === "G35-silent-checks") {
+    const helperFails = (run) => run.status === 1 && /false-wiring-helper\.mjs runs in no check and is not retired/.test(`${run.stdout}${run.stderr}`);
+    const h = copyRepo();
+    let helperThree = false;
+    try {
+      wireHelperForReal(h.dir);
+      const s1 = await gateAsync(h.dir, id, "info");
+      disableHelperWiring(h.dir);
+      const s2 = await gateAsync(h.dir, id, "info");
+      restoreHelperWiring(h.dir);
+      const s3 = await gateAsync(h.dir, id, "info");
+      helperThree = s1.status === 0 && helperFails(s2) && s3.status === 0;
+    } finally {
+      fs.rmSync(h.parent, { recursive: true, force: true });
+    }
+    const helperCases = await Promise.all(HELPER_FALSE_WIRING.map(async (row) => {
+      const copy = copyRepo();
+      try {
+        row.apply(copy.dir);
+        return { name: row.name, rejected: helperFails(await gateAsync(copy.dir, id, "info")) };
+      } finally {
+        fs.rmSync(copy.parent, { recursive: true, force: true });
+      }
+    }));
+    const helperMissed = helperCases.filter((row) => !row.rejected).map((row) => row.name);
+    helperOk = helperThree && helperMissed.length === 0;
+    helperDetail = `; a gate helper verify calls passes, its call kept only in a dead branch fails, put back passes; a ${helperCases.map((row) => row.name).join(", ")} is rejected${helperMissed.length ? ` (NOT rejected: ${helperMissed.join(", ")})` : ""}${helperThree ? "" : " (helper 3-state FAILED)"}`;
+  }
   const missed = cases.filter((row) => !row.rejected).map((row) => row.name);
   return {
-    pass: threeState && missed.length === 0,
-    detail: `a probe check that verify runs passes, the same call kept only in a dead branch fails, the call put back passes; the name alone in a ${cases.map((row) => row.name).join(", ")} is rejected${missed.length ? ` (NOT rejected: ${missed.join(", ")})` : ""}${threeState ? "" : " (3-state FAILED)"}`,
+    pass: threeState && missed.length === 0 && helperOk,
+    detail: `a probe check that verify runs passes, the same call kept only in a dead branch fails, the call put back passes; the name alone in a ${cases.map((row) => row.name).join(", ")} is rejected${missed.length ? ` (NOT rejected: ${missed.join(", ")})` : ""}${threeState ? "" : " (3-state FAILED)"}${helperDetail}`,
   };
 };
 
