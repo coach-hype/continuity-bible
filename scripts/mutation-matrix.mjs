@@ -28,9 +28,10 @@ const copyRepo = () => {
   const parent = fs.realpathSync(fs.mkdtempSync(path.join(TMP, "mutate-matrix-")));
   const dir = path.join(parent, "continuity-bible");
   fs.mkdirSync(dir);
-  for (const rel of [".git", "canon", "registry", "schemas", "core", "scripts", "examples", "gaps", "gates", "docs", "character-registry.json", "package.json", "logs", "test", "test-support", "research", "proposals", "receipts", ".gitlab-ci.yml", ".gitignore", "AGENTS.md", "README.md"]) {
-    const from = path.join(ROOT, rel);
-    if (fs.existsSync(from)) fs.cpSync(from, path.join(dir, rel), { recursive: true });
+  // The whole tree, so the inventory gate sees every baseline file. Only installed packages stay behind.
+  for (const rel of fs.readdirSync(ROOT)) {
+    if (rel === "node_modules") continue;
+    fs.cpSync(path.join(ROOT, rel), path.join(dir, rel), { recursive: true });
   }
   return { parent, dir };
 };

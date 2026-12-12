@@ -14,7 +14,6 @@
     "research/SOURCES.json": 2,
     "schemas/climax-index.schema.json": 3,
     "schemas/customer-simulation.v1.schema.json": 1,
-    "schemas/wardrobe-and-props.v1.schema.json": 1,
     "test/customer-simulation-schema.test.mjs": 1
   }
 }

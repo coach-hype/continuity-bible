@@ -95,7 +95,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     process.exit(0);
   }
   if (args.includes("--test")) {
-    const { resolveSceneContext } = await import("../resolve-scene-context.mjs");
+    // In this repo the resolver is one folder up. In a pulled story repo it lands beside this file.
+    const { resolveSceneContext } = await (fs.existsSync(new URL("./resolve-scene-context.mjs", import.meta.url)) ? import("./resolve-scene-context.mjs") : import("../resolve-scene-context.mjs"));
     const storyDir = path.resolve(HERE, "../../examples/synthetic-story");
     const data = {
       chronology: JSON.parse(fs.readFileSync(path.join(storyDir, "chronology.json"), "utf8")),

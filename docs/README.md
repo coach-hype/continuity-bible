@@ -56,6 +56,9 @@ It stays private until the owner opens it (Owner, 2026-11-02: "I'm not ready to 
 
 ## 3. Look up (`3-reference/`)
 
+- [Block D: what the rebuild kept](3-reference/BLOCK-D-PRESERVATION.md). The baseline file list, the schema moves and the check behind each claim.
+- [Block E: how the engine keeps its promises](3-reference/BLOCK-E-ARCHITECTURE.md). Each engine promise, the file that keeps it and its test.
+- [Block F: the folio](3-reference/BLOCK-F-FOLIO.md). What the folio shows, how it fails closed, and the test for each part.
 - [Naming, availability and the parked domain decision](3-reference/NAMING.md). What this project is called, and why. The rejected names are listed. Each has its trademark number. The RDAP sweep for free names. The parked domain decision.
 - [Story audit framework](3-reference/STORY-AUDIT-FRAMEWORK.md). The console architecture. The dual-view UX contract. Eight defect types apply. They fit any story. The receipt spec.
 - [Model transfer standard](3-reference/MODEL-AGNOSTIC-ART-STYLE-TRANSFER-SSOT.md). The 3-slot reference architecture. The materiality vocabulary lock. The spatial magnet law. The [model-agnostic art style](4-explanation/concepts/MODEL-AGNOSTIC-ART-STYLE.md) [quality gate](4-explanation/concepts/GATE.md).

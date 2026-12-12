@@ -11,6 +11,9 @@ import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { projectLaterality } from "./check-prop-continuity.mjs";
 import { sha256File, validateInspection } from "./inspector-port.mjs";
+// In this repo the gap engine is core/gaps.mjs, one folder up. In a pulled story repo it lands in ./core beside this file.
+// Both imports are literal so the pin check sees them; the one that exists is loaded.
+const { gapOpen } = await (fs.existsSync(new URL("./core/gaps.mjs", import.meta.url)) ? import("./core/gaps.mjs") : import("../core/gaps.mjs"));
 
 /** The question this check asks. Bump the version when its text changes; old readings then stop counting. */
 export const PROP_SIDE_QUESTION = {
@@ -56,7 +59,8 @@ function expectedWrist(registry, characterId, propId) {
  *   registry: { characters: { id: { props: [{ item_id, intrinsic_laterality }] } } }
  *   panels: [{ slug, file, character_id, prop_id }]. This list is the coverage floor: every one needs readings.
  *   readings: inspection records (see inspector-port.mjs).
- *   exemptions: [{ slug, reason, expires: "YYYY-MM-DD" }]. One panel, a reason, an end date. Expired ones do nothing.
+ *   exemptions: [{ slug, reason, expires: "YYYY-MM-DD" }]. One panel, a reason, an end date. The date test is gapOpen in
+ *   core/gaps.mjs, the same one every dated gap uses. An expired or undated one does nothing, so the panel is checked.
  *   minReaders: how many different models must agree (default 2).
  *   today: "YYYY-MM-DD" (default: the current UTC date).
  * Returns { ok, summary, results, floor }. A run over zero panels is never ok.
@@ -70,7 +74,7 @@ export function checkPixelReadings({ registry, panels, readings, exemptions = []
   for (const panel of panels) {
     const row = { slug: panel.slug, file: panel.file, status: "fail", problems: [], readers: [] };
     results.push(row);
-    const ex = exemptions.find((e) => e.slug === panel.slug && e.reason && e.expires && e.expires >= today);
+    const ex = exemptions.find((e) => e.slug === panel.slug && e.reason && gapOpen(e.expires, today));
     if (ex) { row.status = "exempt"; row.problems.push(`exempt until ${ex.expires}: ${ex.reason}`); continue; }
     const want = expectedWrist(registry || {}, panel.character_id, panel.prop_id);
     if (want.error) { row.problems.push(want.error); continue; }

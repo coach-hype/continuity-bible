@@ -51,7 +51,9 @@ import { loadStory, readParked, isSlot, SLUG, closest } from "./story.mjs";
 import { readJson, loadRegistry, buildIndex, resolve } from "./lib.mjs";
 import { atomicLabels, labelRegExp, TOKEN } from "./names.mjs";
 import { projectLaterality, validatePropLateralityRegistry, lintPromptLaterality } from "./check-prop-continuity.mjs";
-import { applyMutation } from "../core/store.mjs";
+// In this repo the store is core/store.mjs, one folder up. In a pulled story repo it lands in ./core beside this file.
+// Both imports are literal so the pin check sees them; the one that exists is loaded.
+const { applyMutation } = await (fs.existsSync(new URL("./core/store.mjs", import.meta.url)) ? import("./core/store.mjs") : import("../core/store.mjs"));
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 /** This script as the current folder sees it, for the Fix: lines (scripts/mutate.mjs here; a story repo's pinned path there). */

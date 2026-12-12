@@ -16,7 +16,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { gapVerdict } from "../core/gaps.mjs";
+import { gapVerdict, gapExpired } from "../core/gaps.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SCHEMA_DIRS = [path.resolve(HERE), path.resolve(HERE, "..", "schemas"), path.resolve(HERE, "..", "..", "schemas")];
@@ -96,7 +96,8 @@ export function checkRulesOn({ manifest, manifestFile = "visual-continuity.json"
 
       const label = `${id} ${gap.rule}`;
       if (!counts) {
-        if (gap.until < today) fail(`[EXPIRED] ${label}: the gap was open until ${gap.until}, and today is ${today}. Fix: fill the misses until the count is 0, then delete the gap.`);
+        const expired = gapExpired({ gap, today, label });
+        if (expired) fail(expired);
         lines.push(`[NOT_COUNTED] ${label}: ${gap.count} misses allowed until ${gap.until}. No counts were passed, so only the date and shape were checked. Fix: run the story engine's check, which counts.`);
         continue;
       }

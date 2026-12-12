@@ -492,3 +492,90 @@ test("G31 pin closure fails on missing pin, duplicate pin, and modified source b
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+/** A gate list with only G03 and G21, so one replay of verify judges both gates at once. */
+function ledgerStoryConfig(dir) {
+  const config = JSON.parse(fs.readFileSync(SHIPPED, "utf8"));
+  config.gates = config.gates.filter((gate) => gate.id === "G03-real-ledger-run" || gate.id === "G21-stories-covered");
+  const file = path.join(dir, "ledger-story.gates.json");
+  fs.writeFileSync(file, `${JSON.stringify(config, null, 2)}\n`);
+  return file;
+}
+
+/** Rewrite the verify script of a temp repo. */
+function editVerify(dir, change) {
+  const file = path.join(dir, "package.json");
+  const pkg = JSON.parse(fs.readFileSync(file, "utf8"));
+  pkg.scripts.verify = change(pkg.scripts.verify);
+  fs.writeFileSync(file, `${JSON.stringify(pkg, null, 2)}\n`);
+}
+
+const LEDGER_STEP = "node scripts/check-art-ledger.mjs --test";
+const STORY_STEP = "node scripts/story.mjs check examples/story";
+const G03_REASON = /^FAIL G03-real-ledger-run INV-003 \[warn\]: .*npm run verify never executed check-art-ledger\.mjs/m;
+const G21_REASON = /^(FAIL G21-stories-covered INV-021 \[warn\]: .*|\s+G21-stories-covered: )examples\/story is never checked by npm run verify: no verify step ran node scripts\/story\.mjs check examples\/story/m;
+
+test("G03 and G21 pass checks verify really runs, fail when the steps are kept only as text, and pass when restored", () => {
+  const dir = makeTempRepo();
+  try {
+    const config = ledgerStoryConfig(dir);
+    const run = () => node(GATE, ["--config", config, "--root", dir, "--fail-on", "info"]);
+    const valid = run();
+    assert.equal(valid.code, 0, `real runs pass: ${valid.stderr}`);
+    assert.match(valid.stdout, /^ok   G03-real-ledger-run .*verify ran check-art-ledger\.mjs \(--test\) and it passed/m);
+    assert.match(valid.stdout, /^ok   G21-stories-covered .*verify ran the story check on examples\/story/m);
+
+    // Keep every word of both steps in the verify text, but make the shell only echo them.
+    const original = JSON.parse(fs.readFileSync(path.join(dir, "package.json"), "utf8")).scripts.verify;
+    assert.ok(original.includes(LEDGER_STEP) && original.includes(STORY_STEP), "the shipped verify runs both steps");
+    editVerify(dir, (verify) => verify.replace(LEDGER_STEP, `echo ${LEDGER_STEP}`).replace(STORY_STEP, `echo ${STORY_STEP}`));
+    const text = JSON.parse(fs.readFileSync(path.join(dir, "package.json"), "utf8")).scripts.verify;
+    assert.ok(text.includes("check-art-ledger") && text.includes("examples/story"), "the text still names both checks");
+    const invalid = run();
+    assert.equal(invalid.code, 1, "a step that is only text fails, though its words are still in verify");
+    assert.match(invalid.stderr, G03_REASON);
+    assert.match(invalid.stderr, G21_REASON);
+
+    editVerify(dir, () => original);
+    const restored = run();
+    assert.equal(restored.code, 0, `the restored steps pass: ${restored.stderr}`);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("G03 fails when a real ledger exists but verify never reads it, and when the ledger check exits non-zero", () => {
+  const dir = makeTempRepo();
+  try {
+    const config = ledgerStoryConfig(dir);
+    const run = () => node(GATE, ["--config", config, "--root", dir, "--fail-on", "info"]);
+    fs.mkdirSync(path.join(dir, "data"), { recursive: true });
+    fs.writeFileSync(path.join(dir, "data", "art-ledger.json"), `${JSON.stringify({ schema_version: "art-ledger.v1", "plate-x": { history: [{ unknown: true }] } })}\n`);
+    const unread = run();
+    assert.equal(unread.code, 1, "a real ledger that verify never reads fails");
+    assert.match(unread.stderr, /data\/art-ledger\.json is in this repo, but npm run verify only ran check-art-ledger\.mjs on other input/);
+
+    editVerify(dir, (verify) => verify.replace(LEDGER_STEP, `${LEDGER_STEP} && node scripts/check-art-ledger.mjs data/art-ledger.json`));
+    const broken = run();
+    assert.equal(broken.code, 1, "a ledger check that exits non-zero fails");
+    assert.match(broken.stderr, /check-art-ledger\.mjs data\/art-ledger\.json ran during verify and exited 1/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("G21 cannot pass with no story to check: an examples folder without scenes.json fails closed", () => {
+  const dir = makeTempRepo();
+  try {
+    fs.rmSync(path.join(dir, "examples", "story", "scenes.json"));
+    const config = JSON.parse(fs.readFileSync(ledgerStoryConfig(dir), "utf8"));
+    config.gates = config.gates.filter((gate) => gate.id === "G21-stories-covered");
+    const file = path.join(dir, "g21.gates.json");
+    fs.writeFileSync(file, JSON.stringify(config));
+    const none = node(GATE, ["--config", file, "--root", dir, "--fail-on", "info"]);
+    assert.equal(none.code, 1, "a gate with nothing to check fails instead of passing");
+    assert.match(none.stderr, /no story folder \(a folder with scenes\.json\) is under examples\//);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

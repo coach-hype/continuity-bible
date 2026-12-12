@@ -87,8 +87,7 @@
               "description": "Ordered rubric levels for score primitives (lowest index 0 to highest index N)."
             }
           ]
-        },
-        "description": "Field properties. What it holds."
+        }
       },
       "allOf": [
         {
@@ -96,8 +95,7 @@
             "properties": {
               "type": {
                 "const": "choice"
-              },
-              "description": "Field properties. What it holds."
+              }
             },
             "description": "Field if. What it holds."
           },
@@ -124,8 +122,7 @@
             "properties": {
               "type": {
                 "const": "score"
-              },
-              "description": "Field properties. What it holds."
+              }
             },
             "description": "Field if. What it holds."
           },
@@ -159,15 +156,15 @@
       ],
       "properties": {
         "type": {
-          "const": "noul"
+          "const": "noul",
+          "description": "Answer kind. Always \"noul\" for a 0 to 1 likelihood."
         },
         "noul": {
           "type": "number",
           "minimum": 0.0,
           "maximum": 1.0,
           "description": "Field noul. What it holds."
-        },
-        "description": "Field properties. What it holds."
+        }
       },
       "description": "Field noul answer. What it holds."
     },
@@ -181,7 +178,8 @@
       ],
       "properties": {
         "type": {
-          "const": "choice"
+          "const": "choice",
+          "description": "Answer kind. Always \"choice\" for a pick from fixed options."
         },
         "choice": {
           "type": "string",
@@ -202,8 +200,7 @@
           "minimum": 0.0,
           "maximum": 1.0,
           "description": "Field confidence. What it holds."
-        },
-        "description": "Field properties. What it holds."
+        }
       },
       "description": "Field choice answer. What it holds."
     },
@@ -216,7 +213,8 @@
       ],
       "properties": {
         "type": {
-          "const": "score"
+          "const": "score",
+          "description": "Answer kind. Always \"score\" for a rubric score."
         },
         "score": {
           "type": "number",
@@ -235,8 +233,7 @@
           "minimum": 0.0,
           "maximum": 1.0,
           "description": "Field confidence. What it holds."
-        },
-        "description": "Field properties. What it holds."
+        }
       },
       "description": "Field score answer. What it holds."
     }

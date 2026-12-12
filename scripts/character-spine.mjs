@@ -15,6 +15,9 @@ export const SPINE_CONFIG_PATH = path.join(HERE, "character-spine.config.json");
 export const SLOT_SPECS_PATH = path.join(HERE, "reference-pack-slot-specs.v1.json");
 const SCHEMA_PATH = resolveSchema("character-registry.v2.schema.json");
 const readJson = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
+// A maker or judge must be a real name. A placeholder such as "unrecorded" would let a picture pass with no judge at all.
+const PLACEHOLDER = /^(unrecorded|unknown|none|null|n\/?a|tbd|todo|pending|self|-+|\?+)$/i;
+const realName = (value) => (typeof value === "string" && value.trim() && !PLACEHOLDER.test(value.trim()) ? value.trim().toLowerCase() : "");
 let cache;
 let slotSpecsCache;
 
@@ -209,8 +212,8 @@ export function checkSpine(id, entry, { root, file, policy: registryPolicy } = {
     if (!fs.existsSync(full)) { failures.push(`${at}.reference_pack.${s.where}: ${slot.image} does not exist. Fix: correct the path or set status to todo`); continue; }
     if (slot.sha256 && crypto.createHash("sha256").update(fs.readFileSync(full)).digest("hex") !== slot.sha256) failures.push(`${at}.reference_pack.${s.where}: ${slot.image} is not the file that was checked (sha256 differs). Fix: check the new file and record its sha256`);
     if (slot.status === "approved") {
-      if (!slot.made_by || !slot.checked_by) failures.push(`${at}.reference_pack.${s.where}: approved, but made_by or checked_by is missing. Fix: name both the maker and the judge`);
-      else if (slot.made_by === slot.checked_by) failures.push(`${at}.reference_pack.${s.where}: made and checked by ${slot.made_by}. The maker does not grade its own work. Fix: have a different tool check it`);
+      if (!realName(slot.made_by) || !realName(slot.checked_by)) failures.push(`${at}.reference_pack.${s.where}: approved, but made_by or checked_by is missing or a placeholder (${JSON.stringify(slot.made_by ?? null)}, ${JSON.stringify(slot.checked_by ?? null)}). Fix: name both the maker and the judge`);
+      else if (realName(slot.made_by) === realName(slot.checked_by)) failures.push(`${at}.reference_pack.${s.where}: made and checked by ${slot.made_by}. The maker does not grade its own work. Fix: have a different tool check it`);
       if (!slot.sha256) failures.push(`${at}.reference_pack.${s.where}: approved without a sha256, so a swapped file would pass. Fix: record the sha256 of the checked file`);
     }
     if (slot.status === "draft") gaps.push(`gap: ${id}.spine.reference_pack.${s.where} is a draft, not yet checked`);

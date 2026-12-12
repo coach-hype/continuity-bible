@@ -175,7 +175,7 @@ function relInside(realRoot, file) {
  * with a probe loaded into every node process (scripts/exec-trace.mjs records the program each process ran) and with
  * V8 coverage on (which shows the functions a step called inside a module it loaded). Test steps are left out: a test
  * is never wiring. Returns {mains, called, failures}: the scripts that ran as a program, the modules with at least one
- * function that ran, and the steps that exited non-zero. A file name that only sits in a comment, a string, a test,
+ * function that ran, and the steps that exited non-zero. runs lists each recorded program run as {rel, args, code}. A file name that only sits in a comment, a string, a test,
  * an unused import or a branch that never runs leaves no record in either set.
  */
 export function executionEvidence(root, verifyScript) {
@@ -201,6 +201,7 @@ export function executionEvidence(root, verifyScript) {
       if (run.status !== 0 && !isRunnerStep(step)) failures.push(`"${step}" exited ${run.status ?? run.signal ?? "without a status"}`);
     }
     const mains = new Set();
+    const runs = [];
     for (const line of fs.readFileSync(trace, "utf8").split("\n")) {
       if (!line.trim()) continue;
       let row;
@@ -210,7 +211,9 @@ export function executionEvidence(root, verifyScript) {
         continue;
       }
       const rel = relInside(realRoot, String(row.main || ""));
-      if (rel) mains.add(rel);
+      if (!rel) continue;
+      mains.add(rel);
+      runs.push({ rel, args: Array.isArray(row.args) ? row.args.map(String) : [], code: row.code });
     }
     const called = new Set();
     const files = fs.existsSync(coverage) ? fs.readdirSync(coverage).filter((name) => name.endsWith(".json")) : [];
@@ -230,7 +233,7 @@ export function executionEvidence(root, verifyScript) {
         if (ran) called.add(rel);
       }
     }
-    const evidence = { mains, called, failures, steps: steps.length };
+    const evidence = { mains, runs, called, failures, steps: steps.length };
     evidenceCache.set(realRoot, evidence);
     return evidence;
   } finally {
@@ -246,6 +249,23 @@ function nestedResult() {
 /** One note naming the verify steps that failed while the evidence was gathered. */
 function stepNote(evidence) {
   return evidence.failures.length ? `verify steps that exited non-zero during the replay: ${evidence.failures.join("; ")}` : undefined;
+}
+
+/** Every story folder under examples/, as repo-relative paths: examples/<name>/story or examples/<name>, holding scenes.json. */
+function storyFolders(root) {
+  const examples = path.join(root, "examples");
+  if (!fs.existsSync(examples)) return [];
+  const found = [];
+  for (const entry of fs.readdirSync(examples, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    for (const rel of [`examples/${entry.name}/story`, `examples/${entry.name}`]) {
+      if (fs.existsSync(path.join(root, rel, "scenes.json"))) {
+        found.push(rel);
+        break;
+      }
+    }
+  }
+  return found.sort();
 }
 
 /** Find the ledger files the art gates should read. In consumer mode, only real data/art-ledger.json is accepted. */
@@ -303,8 +323,24 @@ async function buildChecks(root, ledgers, config) {
     "prompt-tokens": () => art((ledger, fixtureRoot) => invOnly("INV-001")(proposals.style.run({ ledger, root: fixtureRoot, banned })), proposals.style, "lint-prompt-style.mjs"),
     "picture-hash": () => art((ledger, fixtureRoot) => invOnly("INV-002")(proposals.prov.run({ ledger, root: fixtureRoot })), proposals.prov, "verify-art-provenance.mjs"),
     "real-ledger-run": () => {
-      if (verifyScript.includes("check-art-ledger")) return { status: "ok" };
-      return { status: "fail", problems: ["npm run verify never calls check-art-ledger.mjs, so a broken ledger passes every check."] };
+      // The ledger check counts only when verify really ran it and it passed. Its name in the verify text proves nothing.
+      const evidence = executionEvidence(root, verifyScript);
+      if (evidence.nested) return nestedResult();
+      const runs = evidence.runs.filter((run) => run.rel === "scripts/check-art-ledger.mjs");
+      if (runs.length === 0) {
+        return { status: "fail", problems: ["npm run verify never executed check-art-ledger.mjs, so a broken ledger passes every check. A name in a comment, string or echo is not a run. Fix: make a verify step run it."], note: stepNote(evidence) };
+      }
+      const failed = runs.filter((run) => run.code !== 0);
+      if (failed.length) {
+        return { status: "fail", problems: failed.map((run) => `check-art-ledger.mjs ${run.args.join(" ")} ran during verify and exited ${run.code}. Fix: repair the ledger it names.`), note: stepNote(evidence) };
+      }
+      const real = path.join(root, "data", "art-ledger.json");
+      if (fs.existsSync(real)) {
+        const onReal = runs.some((run) => run.args.some((arg) => path.resolve(root, arg) === path.resolve(real)));
+        if (!onReal) return { status: "fail", problems: ["data/art-ledger.json is in this repo, but npm run verify only ran check-art-ledger.mjs on other input, so the real ledger is never read. Fix: run node scripts/check-art-ledger.mjs data/art-ledger.json in verify."], note: stepNote(evidence) };
+        return { status: "ok", note: "verify ran check-art-ledger.mjs on data/art-ledger.json and it passed" };
+      }
+      return { status: "ok", note: `verify ran check-art-ledger.mjs (${runs.map((run) => run.args.join(" ") || "no arguments").join("; ")}) and it passed. This repo has no data/art-ledger.json, so there is no real ledger to read.` };
     },
     "maker-judge": () => art((ledger, fixtureRoot) => invOnly("INV-004")(proposals.prov.run({ ledger, root: fixtureRoot })), proposals.prov, "verify-art-provenance.mjs"),
     "prompt-placeholder": () => art((ledger, fixtureRoot) => invOnly("INV-005")(proposals.style.run({ ledger, root: fixtureRoot, banned })), proposals.style, "lint-prompt-style.mjs"),
@@ -436,13 +472,20 @@ async function buildChecks(root, ledgers, config) {
         : { status: "fail", problems: ["relator-app's pipeline never runs the sync check."] };
     },
     "stories-covered": () => {
-      const stories = fs.existsSync(path.join(root, "examples"))
-        ? fs.readdirSync(path.join(root, "examples"), { withFileTypes: true }).filter((entry) => entry.isDirectory() && fs.existsSync(path.join(root, "examples", entry.name, "story"))).map((entry) => entry.name)
-        : [];
-      const uncovered = stories.filter((name) => !verifyScript.includes(`examples/${name}`));
-      return uncovered.length
-        ? { status: "fail", problems: uncovered.map((name) => `examples/${name}/story is never checked by npm run verify.`) }
-        : { status: "ok" };
+      // A story is examples/<name>/story or examples/<name> itself, holding scenes.json: the same shape core/journal.mjs tracks.
+      const stories = storyFolders(root);
+      if (stories.length === 0) return { status: "skip", note: "no story folder (a folder with scenes.json) is under examples/, so this gate has nothing to check" };
+      const evidence = executionEvidence(root, verifyScript);
+      if (evidence.nested) return nestedResult();
+      const checks = evidence.runs.filter((run) => run.rel === "scripts/story.mjs" && run.args[0] === "check" && run.args[1]);
+      const problems = [];
+      for (const rel of stories) {
+        const target = path.resolve(root, rel);
+        const hits = checks.filter((run) => path.resolve(root, run.args[1]) === target);
+        if (hits.length === 0) problems.push(`${rel} is never checked by npm run verify: no verify step ran node scripts/story.mjs check ${rel}. A folder name in the verify text is not a run.`);
+        else if (hits.every((run) => run.code !== 0)) problems.push(`${rel} was checked during verify, but node scripts/story.mjs check ${rel} exited ${hits[0].code}. Fix: repair the story it names.`);
+      }
+      return problems.length ? { status: "fail", problems, note: stepNote(evidence) } : { status: "ok", note: `verify ran the story check on ${stories.join(", ")}` };
     },
     "retired-guard": () => {
       const file = path.join(root, "scripts", "check-story-retired.mjs");

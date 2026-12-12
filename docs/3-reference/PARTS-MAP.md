@@ -25,7 +25,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 
 **Next step:** Run node scripts/parts-map.mjs after you add a part. The check fails if this page is out of date.
 
-455 parts. 415 explain themselves. The rest are in the baseline and get their header when next changed.
+465 parts. 433 explain themselves. The rest are in the baseline and get their header when next changed.
 
 ## (top folder)
 
@@ -33,15 +33,15 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 |---|---|
 | [AGENTS.md](../../AGENTS.md) | the rules for any coding agent in this repo (Claude Code, Codex, Cursor, Copilot, Gemini, and others). |
 | [character-registry.json](../../character-registry.json) | The one file that holds every character's name, forms and look, plus the props and the rules the checker reads. |
-| [CLAUDE.md](../../CLAUDE.md) | *no header yet (in the baseline)* |
-| [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md) | *no header yet (in the baseline)* |
+| [CLAUDE.md](../../CLAUDE.md) | A pointer file. It loads AGENTS.md, which holds the rules for agents. |
+| [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md) | The rules for how people treat each other in this project. |
 | [CONTRIBUTING.md](../../CONTRIBUTING.md) | how to send a change to this repo, and where each kind of file goes. |
 | [GEMINI.md](../../GEMINI.md) | the file Gemini tools load first in this repo. |
 | [package.json](../../package.json) | The package file. It names this project and lists the commands you can run with npm. |
 | [PRODUCT.md](../../PRODUCT.md) | the list of what this repo ships, who it is for, and when each piece is done. |
 | [README.md](../../README.md) | a free tool that keeps the people in an AI story the same from the first picture to the last. One file says who they are; a checker catches the slip. |
 | [REPORT.md](../../REPORT.md) | the closing report for Phase 4. It says what was run, what the runs found, and what a human should apply. |
-| [SECURITY.md](../../SECURITY.md) | *no header yet (in the baseline)* |
+| [SECURITY.md](../../SECURITY.md) | How to report a security problem, and what this project keeps out. |
 | [TASK_SPEC.md](../../TASK_SPEC.md) | A task sheet for writing the story rules canon. > |
 
 ## docs/
@@ -51,10 +51,10 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [docs/_registry/concept_index.json](../_registry/concept_index.json) | The list of concept terms this repository explains. Each term has one page. The concept link lint (scripts/concept-links.mjs, run by scripts/check-docs.mjs) reads this file. |
 | [docs/_registry/doc_index.json](../_registry/doc_index.json) | The list of every canonical doc: its id, title, kind and path. |
 | [docs/_registry/open_loops.md](../_registry/open_loops.md) | the list of open loops: doc questions nobody has settled yet. |
-| [docs/1-tutorials/START-HERE.md](../1-tutorials/START-HERE.md) | *no header yet (in the baseline)* |
+| [docs/1-tutorials/START-HERE.md](../1-tutorials/START-HERE.md) | "A first walk-through: one scene, two characters and a chatbot that draws." |
 | [docs/2-how-to/authoring-rules.md](../2-how-to/authoring-rules.md) | the steps for authoring rules: how a writer adds or changes an invariant (a rule that must stay true) in `canon/CANON.md`. |
 | [docs/2-how-to/HOW-TO-ADOPT-THE-REGISTRY.md](../2-how-to/HOW-TO-ADOPT-THE-REGISTRY.md) | The steps to set up the bible's engine and character list in your own story repo. |
-| [docs/2-how-to/HOW-TO-CHECK-A-SIMULATED-PANEL.md](../2-how-to/HOW-TO-CHECK-A-SIMULATED-PANEL.md) | *no header yet (in the baseline)* |
+| [docs/2-how-to/HOW-TO-CHECK-A-SIMULATED-PANEL.md](../2-how-to/HOW-TO-CHECK-A-SIMULATED-PANEL.md) | "Steps to check answer files from a simulated reader panel." |
 | [docs/2-how-to/HOW-TO-EMULATE-ART-STYLES-ACROSS-MODELS.md](../2-how-to/HOW-TO-EMULATE-ART-STYLES-ACROSS-MODELS.md) | A five-step guide to match an art style on any new picture tool. |
 | [docs/2-how-to/HOW-TO-ENFORCE-STORY-INVARIANTS-AND-AFFORDANCES.md](../2-how-to/HOW-TO-ENFORCE-STORY-INVARIANTS-AND-AFFORDANCES.md) | A guide to stopping four common AI story and art mistakes with rules. |
 | [docs/2-how-to/HOW-TO-GATE-A-PLAN.md](../2-how-to/HOW-TO-GATE-A-PLAN.md) | A short guide to turn a written plan into checks that fail until the work is real. |
@@ -73,11 +73,15 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [docs/2-how-to/HOW-TO-RUN-AN-ART-LEDGER.md](../2-how-to/HOW-TO-RUN-AN-ART-LEDGER.md) | A short guide to track each picture try so the prompt and the fail reason are not lost. |
 | [docs/2-how-to/HOW-TO-SYNC-A-PRODUCT-REPO.md](../2-how-to/HOW-TO-SYNC-A-PRODUCT-REPO.md) | A way to copy files from this bible into a product repo and keep the copies in sync. |
 | [docs/2-how-to/HOW-TO-TEST-A-CHANGE-BEFORE-YOU-MAKE-IT.md](../2-how-to/HOW-TO-TEST-A-CHANGE-BEFORE-YOU-MAKE-IT.md) | A guide to testing a change to your story's words before it reaches your files. |
-| [docs/2-how-to/HOW-TO-TRACK-PROPS-AND-WARDROBE.md](../2-how-to/HOW-TO-TRACK-PROPS-AND-WARDROBE.md) | *no header yet (in the baseline)* |
+| [docs/2-how-to/HOW-TO-TRACK-PROPS-AND-WARDROBE.md](../2-how-to/HOW-TO-TRACK-PROPS-AND-WARDROBE.md) | "Steps to keep a prop or a piece of clothing the same on every page." |
 | [docs/2-how-to/HOW-TO-WORK-FROM-A-BROWSER-CHATBOT.md](../2-how-to/HOW-TO-WORK-FROM-A-BROWSER-CHATBOT.md) | A guide to making every picture for a story from a browser chatbot tab. |
 | [docs/3-reference/AFFORDANCE-AND-DEICTIC-PROJECTION-STANDARD.md](AFFORDANCE-AND-DEICTIC-PROJECTION-STANDARD.md) | A rule that keeps hand-held tools and screens turned toward the person who uses them. |
 | [docs/3-reference/ART-RUN-LEDGER-AND-PROMPT-AUDIT-SSOT.md](ART-RUN-LEDGER-AND-PROMPT-AUDIT-SSOT.md) | The rule book for a ledger that tracks each picture try, the prompt, the anchors, the file hash, and the grade. |
 | [docs/3-reference/BALLOON-RULES.md](BALLOON-RULES.md) | the five rules for speech and thought balloons in a picture. |
+| [docs/3-reference/BASELINE-TREE.json](BASELINE-TREE.json) | The baseline tree: every file git held at the old base commit. It gives each file its hash and lists the 45 npm commands. It also says where each lost file went. |
+| [docs/3-reference/BLOCK-D-PRESERVATION.md](BLOCK-D-PRESERVATION.md) | "The Block D record: what the rebuild kept from base commit bdb76ea, and the check behind each claim." |
+| [docs/3-reference/BLOCK-E-ARCHITECTURE.md](BLOCK-E-ARCHITECTURE.md) | "The Block E record: each engine promise, the file that keeps it, and the test that goes red when it breaks." |
+| [docs/3-reference/BLOCK-F-FOLIO.md](BLOCK-F-FOLIO.md) | "The Block F record: what the folio page shows, how it fails closed, and the test for each part." |
 | [docs/3-reference/CAMERA-AND-LOOK-EXPLAINERS-A-D.md](CAMERA-AND-LOOK-EXPLAINERS-A-D.md) | Where the first 73 film word entries came from, and the record of how they were researched, read-checked and dry-run. |
 | [docs/3-reference/CHARACTER-SPINE-FIELDS.md](CHARACTER-SPINE-FIELDS.md) | Every field of the character spine, the full reference for one character, with the plain word first and the trade term after it. |
 | [docs/3-reference/CINEMATIC-NARRATIVE-ENGINE-GENERIC-SPEC.md](CINEMATIC-NARRATIVE-ENGINE-GENERIC-SPEC.md) | A guide for the motion comic engine. |
@@ -117,7 +121,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [docs/3-reference/VARIANTS-AND-THE-APPLIED-RECORD.md](VARIANTS-AND-THE-APPLIED-RECORD.md) | Every field of a variants file and the applied record that a win leaves. |
 | [docs/3-reference/VISION-CALIBRATION-SSOT.md](VISION-CALIBRATION-SSOT.md) | The rulebook for how the portrait vision gate finds a face, where it measures, and where its limits come from. |
 | [docs/3-reference/WARDROBE-EXCLUSIVITY-INVARIANT.md](WARDROBE-EXCLUSIVITY-INVARIANT.md) | The wardrobe rule. Each signature item has one owner. No one else may wear it. |
-| [docs/4-explanation/BEFORE-AND-AFTER-A-DRIFTED-LEAD.md](../4-explanation/BEFORE-AND-AFTER-A-DRIFTED-LEAD.md) | *no header yet (in the baseline)* |
+| [docs/4-explanation/BEFORE-AND-AFTER-A-DRIFTED-LEAD.md](../4-explanation/BEFORE-AND-AFTER-A-DRIFTED-LEAD.md) | "A worked case of a lead character whose look drifted, and how it was fixed." |
 | [docs/4-explanation/concepts/APPROVAL-STEPS.md](../4-explanation/concepts/APPROVAL-STEPS.md) | The steps a picture moves through. They are draft, approved and rejected. Each step has a rule. Meet the rule to move on. |
 | [docs/4-explanation/concepts/ASSET-LIBRARY.md](../4-explanation/concepts/ASSET-LIBRARY.md) | The one place that keeps finished pictures and other files. Each file has a name. It has a version. It has details you can search. |
 | [docs/4-explanation/concepts/BACKSLIDE.md](../4-explanation/concepts/BACKSLIDE.md) | A thing that used to work. It broke again after a change. |
@@ -213,7 +217,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [schemas/human-audio-review.v1.schema.json](../../schemas/human-audio-review.v1.schema.json) | A form for a sound review. |
 | [schemas/image-asset-catalog.v1.schema.json](../../schemas/image-asset-catalog.v1.schema.json) | The schema for the image asset catalog in a story repo. |
 | [schemas/image-check-contract.v1.schema.json](../../schemas/image-check-contract.v1.schema.json) | Shared shapes for image checks. |
-| [schemas/jev-system-one.v1.schema.json](../../schemas/jev-system-one.v1.schema.json) | JEV System One Decision Primitives and Narrative Questions Schema, Version 1. *(header not finished; in the baseline)* |
+| [schemas/jev-system-one.v1.schema.json](../../schemas/jev-system-one.v1.schema.json) | JEV System One Decision Primitives and Narrative Questions Schema, Version 1. |
 | [schemas/judge-rubric.schema.json](../../schemas/judge-rubric.schema.json) | the judge rubric schema for single questions. |
 | [schemas/narrative-semantic-contract.v1.schema.json](../../schemas/narrative-semantic-contract.v1.schema.json) | The narrative semantic contract schema for story scenes. |
 | [schemas/panel-contract.v1.schema.json](../../schemas/panel-contract.v1.schema.json) | The shape of one story chapter as panels, with one field for each job a panel does. |
@@ -247,7 +251,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/check-affordance.mjs](../../scripts/check-affordance.mjs) | an affordance checker (an "affordance" is what a tool lets a person do, such as reading a screen) that stops phones, screens and writing from facing the camera instead of the character. |
 | [scripts/check-art-ledger.mjs](../../scripts/check-art-ledger.mjs) | The art ledger check. It reads a ledger file and says if each plate row is valid. |
 | [scripts/check-docs.mjs](../../scripts/check-docs.mjs) | the docs registry gate. Every canonical document is registered, every registered path exists, front matter is present and consistent, and docs/README.md links each one. |
-| [scripts/check-inventory.mjs](../../scripts/check-inventory.mjs) | a set comparison between docs/3-reference/PRE-SPINE-INVENTORY.md and this working tree. |
+| [scripts/check-inventory.mjs](../../scripts/check-inventory.mjs) | a set comparison between the legacy baseline and this working tree. It reads two lists: the frozen 202-row docs/3-reference/PRE-SPINE-INVENTORY.md, and docs/3-reference/BASELINE-TREE.json, which is every path git holds at the baseline commit, with a disposition for each file that left its old path. |
 | [scripts/check-panel-contract.mjs](../../scripts/check-panel-contract.mjs) | The panel contract check. It reads one chapter file and says which panels pass the rules. |
 | [scripts/check-panel-spec.mjs](../../scripts/check-panel-spec.mjs) | a check for one panel spec: the prompt, the cast, and the pictures sent with it. |
 | [scripts/check-pin-closure.mjs](../../scripts/check-pin-closure.mjs) | a check on examples/continuity-sync.template.json. |
@@ -277,7 +281,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/dialogue-framework/core/dramatic-schema.mjs](../../scripts/dialogue-framework/core/dramatic-schema.mjs) | the dramatic schema for macro beats, tactics, and state shifts. |
 | [scripts/dialogue-framework/prompt-engine.mjs](../../scripts/dialogue-framework/prompt-engine.mjs) | a prompt engine that builds four craft prompts per scene. |
 | [scripts/dialogue-framework/README.md](../../scripts/dialogue-framework/README.md) | The shared dialogue framework for building and checking scene lines. |
-| [scripts/exec-trace.mjs](../../scripts/exec-trace.mjs) | a tiny probe that every node process in a traced verify run loads first. It writes down which script ran as the program. |
+| [scripts/exec-trace.mjs](../../scripts/exec-trace.mjs) | a tiny probe that every node process in a traced verify run loads first. It writes down which script ran as the program, with its arguments and exit code. |
 | [scripts/false-wiring-probes.mjs](../../scripts/false-wiring-probes.mjs) | the shared false-wiring probes for G09 and G35. Each one plants a harmless check and names it somewhere that is not a run. |
 | [scripts/film-glossary.mjs](../../scripts/film-glossary.mjs) | the tool that turns scripts/film-terms.v1.json into the glossary page and one small sketch per term. |
 | [scripts/film-presets.v1.json](../../scripts/film-presets.v1.json) | Film presets: named looks a beginner can pick for a shot, such as toy town, instead of typing camera numbers. |
@@ -312,7 +316,9 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/fixtures/gates/g27-facts/invalid/registry/facts.json](../../scripts/fixtures/gates/g27-facts/invalid/registry/facts.json) | An invalid facts fixture for the g27 facts gate. |
 | [scripts/fixtures/gates/g27-facts/valid/evidence.md](../../scripts/fixtures/gates/g27-facts/valid/evidence.md) | the proof file a facts fixture points at. |
 | [scripts/fixtures/gates/g27-facts/valid/registry/facts.json](../../scripts/fixtures/gates/g27-facts/valid/registry/facts.json) | A valid facts fixture for the g27 facts gate. |
-| [scripts/folio.mjs](../../scripts/folio.mjs) | the read-only folio. It renders what the spine holds as one plain page, with no script and no write back. |
+| [scripts/folio-entry.mjs](../../scripts/folio-entry.mjs) | entryFor() gives {sourcePath, sha256, generatedAt} for one spine source. checkReceipt() says if a receipt still holds. The folio page and the folio server both use these two, so they agree. |
+| [scripts/folio-server.mjs](../../scripts/folio-server.mjs) | GET /api/entry?path=<repo path>[&expect=sha256:<hex>] answers {sourcePath, sha256, generatedAt}. GET / builds the folio page fresh from the spine on every request. Nothing else is served. |
+| [scripts/folio.mjs](../../scripts/folio.mjs) | the read-only folio. One plain page that browses a story's scenes and shots from checked spine records, and shows canon, what is derived, what is only proposed, and the evidence, each with a receipt. |
 | [scripts/gates/calibrate-thresholds.mjs](../../scripts/gates/calibrate-thresholds.mjs) | The calibrate tool for the gate thresholds. It computes every limit from real pictures. |
 | [scripts/gates/calibration/real-probes-2026-11-19.json](../../scripts/gates/calibration/real-probes-2026-11-19.json) | Old real-probes file with past test pictures and scores. |
 | [scripts/gates/check-character-state.mjs](../../scripts/gates/check-character-state.mjs) | a gate that checks character state and knowledge across scenes. |
@@ -449,6 +455,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [test/fixtures/garment-topology/yellow-tracksuit-contract.json](../../test/fixtures/garment-topology/yellow-tracksuit-contract.json) | Yellow tracksuit contract fixture for garment topology tests. |
 | [test/fixtures/garment-topology/yellow-tracksuit-good.json](../../test/fixtures/garment-topology/yellow-tracksuit-good.json) | Good yellow tracksuit observation fixture for garment topology tests. |
 | [test/fixtures/image-check-contract/valid-records.json](../../test/fixtures/image-check-contract/valid-records.json) | Valid records for the image check contract. |
+| [test/fixtures/preservation/character-spine.bdb76ea.json](../../test/fixtures/preservation/character-spine.bdb76ea.json) | What the eight character-spine functions returned at base commit bdb76ea, on fixed inputs. |
 | [test/fixtures/regression/bearded-desmond.json](../../test/fixtures/regression/bearded-desmond.json) | A test receipt for bearded Desmond. |
 | [test/fixtures/regression/hardcoded-story-title.json](../../test/fixtures/regression/hardcoded-story-title.json) | A test file with a hardcoded story title. |
 | [test/fixtures/regression/hash-only-gate-verified.json](../../test/fixtures/regression/hash-only-gate-verified.json) | A test receipt with hash checks only. |
@@ -456,11 +463,12 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [test/fixtures/regression/pale-skin-tyler.json](../../test/fixtures/regression/pale-skin-tyler.json) | A test receipt for pale skin Tyler. |
 | [test/fixtures/vision/png.mjs](../../test/fixtures/vision/png.mjs) | Builds real PNG files for the vision gate tests, pixel by pixel. |
 | [test/fixtures/vision/thresholds.test.json](../../test/fixtures/vision/thresholds.test.json) | The vision gate thresholds data file. |
-| [test/folio.test.mjs](../../test/folio.test.mjs) | the folio test. It proves the page states what is canon, what is derived, what is proposed and the evidence. |
+| [test/folio.test.mjs](../../test/folio.test.mjs) | the folio test. It proves the page browses scenes and shots from checked records, labels every block with one of four states, keeps the look the spec names, shows receipts that fail closed, and changes no verdict. |
 | [test/gaps.test.mjs](../../test/gaps.test.mjs) | the gaps test. It proves the four ways a dated gap fails: a rise, a fall left uncounted, an expired date, and an empty miss. |
 | [test/garment-topology.test.mjs](../../test/garment-topology.test.mjs) | Tests for the garment topology rules in schemas, prompts, and checks. |
 | [test/gate.test.mjs](../../test/gate.test.mjs) | tests for the gate script that guards narrative tokens and schemas. |
 | [test/guard-engine-boundary.test.mjs](../../test/guard-engine-boundary.test.mjs) | tests for the boundary check. Each case uses a tiny git repo. |
+| [test/hook-ci-parity.test.mjs](../../test/hook-ci-parity.test.mjs) | hook-to-CI parity tests. They run the real pre-commit and pre-push hooks in a temp repo, record what each one actually starts, and compare that with what CI runs. |
 | [test/image-check-contract.test.mjs](../../test/image-check-contract.test.mjs) | Tests for the image check rules. |
 | [test/invariants.test.mjs](../../test/invariants.test.mjs) | tests for the story invariants gate and semantic contract validator. |
 | [test/jev-narrative-linter.test.mjs](../../test/jev-narrative-linter.test.mjs) | *no header yet (in the baseline)* |
@@ -478,11 +486,12 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [test/panel-contract.test.mjs](../../test/panel-contract.test.mjs) | tests for the panel contract schema, its check and the sample chapter. |
 | [test/panel.test.mjs](../../test/panel.test.mjs) | tests for panel.mjs, checking simulated reader panels and quotes. |
 | [test/pixel-readings.test.mjs](../../test/pixel-readings.test.mjs) | tests for the Inspector port and the pixel check of worn props. |
+| [test/preservation.test.mjs](../../test/preservation.test.mjs) | preservation tests, which prove the baseline survived: they cover the baseline file list, the 15 schema moves, the eight character-spine functions and the retired climax plates. Each proof has a negative control that breaks a temp copy and shows the check fails. |
 | [test/projection-invariant.test.mjs](../../test/projection-invariant.test.mjs) | tests for the spread projection invariant and shot checks. |
 | [test/pronoun-tokens.test.mjs](../../test/pronoun-tokens.test.mjs) | tests for pronoun tokens such as {{alex-rivera:subject}}, which names.mjs fills from the registry. |
 | [test/prop-continuity.test.mjs](../../test/prop-continuity.test.mjs) | tests for prop side checks and prompt continuity. |
 | [test/prop-index.test.mjs](../../test/prop-index.test.mjs) | tests for the prop index schema and chirality checks. |
-| [test/propagation.test.mjs](../../test/propagation.test.mjs) | propagation and identity proofs. Closure, double pins, missing sources, and CLI versus module hashes. |
+| [test/propagation.test.mjs](../../test/propagation.test.mjs) | propagation and identity proofs. Closure, double pins, missing sources, imports after a pull, and CLI versus module hashes. |
 | [test/publish-guard.test.mjs](../../test/publish-guard.test.mjs) | tests for the publish guard. Each case makes a tiny git repo with a fake github remote and pushes to it. |
 | [test/reading-grade.test.mjs](../../test/reading-grade.test.mjs) | the test for the reading grade. It feeds known text to `gradeOf` and checks what the score does and does not include. |
 | [test/receipts.test.mjs](../../test/receipts.test.mjs) | The tests for the receipt tools. It checks the mint tool and the chain lint tool. |
@@ -498,6 +507,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [test/spine.test.mjs](../../test/spine.test.mjs) | tests for the spine in core/ — canon loading, aliases, index freshness, bundle hashing and asOf reads. |
 | [test/store-lifecycle.test.mjs](../../test/store-lifecycle.test.mjs) | the store lifecycle test. One prop reads, composes, proposes, refuses, writes, gates, replays and receipts. |
 | [test/story-audit.test.mjs](../../test/story-audit.test.mjs) | tests for the story audit console, builder, and receipt schema. |
+| [test/story-noun-contamination.test.mjs](../../test/story-noun-contamination.test.mjs) | story-noun contamination tests. The nouns come from real downstream content, read at run time: the cast ids of the retired product climax plates in git (bdb76ea:registry/climax-plates.json), plus any names in a downstream checkout named by CONTINUITY_DOWNSTREAM_NAMES (a file with one name per line). No noun is written to this repo. |
 | [test/story-variants.test.mjs](../../test/story-variants.test.mjs) | tests for scripts/story-variants.mjs, the way to try a change to the words before you make it. |
 | [test/story.test.mjs](../../test/story.test.mjs) | tests for story editions and scene files. |
 | [test/sync-continuity-ssot.test.mjs](../../test/sync-continuity-ssot.test.mjs) | tests for scripts/sync-continuity-ssot.mjs, the pinned-manifest sync between the bible and a product repo. |

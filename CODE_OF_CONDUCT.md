@@ -1,5 +1,10 @@
 # Code of Conduct
 
+**What this is:** The rules for how people treat each other in this project.
+**Why it exists:** Everyone should be able to take part without harm or fear.
+**How to use it:** Read it before you join in, and follow it in every space of the project.
+**Next step:** To report a problem, use the steps under Enforcement below.
+
 ## Our pledge
 
 We as members, contributors and maintainers pledge to make participation in this project a harassment-free experience for everyone, regardless of age, body size, visible or invisible disability, ethnicity, sex characteristics, gender identity and expression, level of experience, education, socio-economic status, nationality, personal appearance, race, religion, or sexual identity and orientation.
