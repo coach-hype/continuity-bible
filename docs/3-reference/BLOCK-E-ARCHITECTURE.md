@@ -19,7 +19,24 @@ Every row names the code that keeps a promise and the test that proves it. "Not 
 
 ## E1. The 14 technical principles
 
-Not proven. The text of the 14 principles was not in the Block E prompt, the repo, COA-1241, COA-1116 or the shared Drive. A disposition matrix needs each principle's own words, so this page does not invent one. The seven rules in `docs/4-explanation/OPERATING-CONSTITUTION.md` are a different list. When the 14 are supplied, add one row each here with: kept by, test, or retired with a reason.
+Source: the forensic report `2026-12-11_TECHNICAL-TERMS-AND-PRINCIPLES.md`, supplied by the owner on 2026-12-12. Each row says how the engine keeps the principle and the test that goes red when it breaks. No principle is retired. "Partly kept" names the open gap, which is open work, not done.
+
+| # | Principle | Disposition | Kept by | Proof |
+|---|---|---|---|---|
+| 1 | Event sourcing: state comes from an append-only log | Kept | `core/journal.mjs` and `core/store.mjs` (`applyMutation`) write the change and its log line together. `spine.mjs journal-verify` in verify replays the log and names any hand edit. | `test/store-lifecycle.test.mjs`: "a hand edit is named, not absorbed" and "checkpoint and payload replay reconstruct exact bytes per revision"; gate G29 |
+| 2 | Hash-chained receipts, hashes recomputed from bytes | Kept | Each journal entry stores the previous hash (`prev`). `scripts/receipts/chain-lint.mjs` checks receipt chains. G02 rehashes each picture file. | `test/receipts.test.mjs`, `test/continuity-gate.test.mjs`; gates G02, G28 and G29 |
+| 3 | Two clocks: story time and when the system learned it | Partly kept | Story time: `requireAsOf` in `core/spine.mjs` refuses a read with no point and hides facts set later. System time: the journal replays any past revision. | `test/store-lifecycle.test.mjs`: "asOf read refuses without a point". Open: no one query asks both clocks at once. |
+| 4 | One door for every change, guards run first | Kept | `applyMutation` takes a lock, runs the verify step, and puts the bytes back when it fails. `scripts/mutate.mjs` is the command door. A change that skips the door shows up in `journal-verify`. | `test/store-lifecycle.test.mjs`: "a change that fails verification is put back byte for byte"; `test/mutate.test.mjs` |
+| 5 | Continuity checks act like a compiler, with no SKIP | Kept | Every gate fires or is retired with a reason (ADR-024). G35 fails a check that verify never runs. | Verify shows 0 SKIP. The mutation matrix breaks each of the 34 firing gates and sees it fail (`docs/3-reference/MUTATION-MATRIX.md`). |
+| 6 | One home for each schema, a note for each move | Kept | G34 fails a stray schema copy. `schema/migrations/` holds one note for each of the 15 moves. | `test/continuity-gate.test.mjs` (G34), `test/preservation.test.mjs` |
+| 7 | A derived index is a cache rebuilt from the spine | Partly kept | `core/spine.mjs` checks the index against its inputs (`staleness`). Each generated page has a `--check` mode in verify. | `test/spine.test.mjs`; each `--check` exits 1 when stale. Open: some generated pages, such as the parts map, are committed so readers can browse them. |
+| 8 | AI output lands as a proposal; approval is the only way into canon | Kept | `scripts/gates/g25-proposals.mjs` checks proposal records. The store refuses a pending, stale or canon-naming proposal. The folio marks proposals NOT CANON. | `test/store-lifecycle.test.mjs`: "a proposal that names canon is refused"; gate G25; `test/folio.test.mjs` |
+| 9 | Runs are transactions: verify, then wire or roll back | Kept for records | The store rolls back a failed change. A plate can only be `verified` or `wired` after a pass by a judge that is not the maker (ADR-026). Picture tools stay outside the engine on purpose, so it works with any of them. | `test/store-lifecycle.test.mjs`, `test/art-ledger-judge.test.mjs`, `test/art-ledger.test.mjs` |
+| 10 | Known debt is counted, dated and only shrinks | Kept | The boundary list, the self-explaining list and the art ledger's unjudged list only shrink. `core/gaps.mjs` refuses an undated or expired gap. | `test/gaps.test.mjs`, `test/art-ledger-judge.test.mjs`; gate G33 |
+| 11 | Downstream pins upstream by commit and per-file hash | Kept | `scripts/check-pin-closure.mjs` and the sync tool. See E5. | `test/propagation.test.mjs`, `test/sync-continuity-ssot.test.mjs`; gate G31 |
+| 12 | The engine holds no story nouns | Kept | `scripts/guard-engine-boundary.mjs` and its [shrink-only list](../4-explanation/concepts/SHRINK-ONLY-LIST.md). See E3. | `test/story-noun-contamination.test.mjs` |
+| 13 | One id per run; replaying a step applies it once | Partly kept | `applyMutation` takes an `idempotencyKey` and refuses a second write. Receipts carry a `runId`. | `test/store-lifecycle.test.mjs`: "the same proposal twice applies once". Open: agent relays and picture runs do not yet share one id end to end. |
+| 14 | Fail closed: anything missing is a named failure | Kept | A read with no point, a missing judge, a stray schema, a check that never ran, and a bad `/api/entry` path each fail with a reason. | `test/store-lifecycle.test.mjs`, `test/art-ledger-judge.test.mjs`, `test/folio.test.mjs` (F5); gates G34 and G35 |
 
 ## E2. The ten downstream mechanisms, P1 to P10
 
@@ -77,7 +94,7 @@ No check issues its own exception. A gap needs a dated row in `gaps/continuity-g
 
 ## Left open
 
-- E1 cannot be filled until the 14 principles' text is supplied.
+- E1: principles 3, 7 and 13 are partly kept. Each row names its open gap.
 - The P1 to P10 packets were not supplied. Each row above matches the mechanism by its name only.
-- Two docs and two tests still name one downstream character in prose. The engine boundary guard does not cover docs or tests. Changing that guard would widen Block E, so it is listed here.
+- The facial-DNA cast page still names a downstream cast. It sits on the boundary guard's shrink-only list and belongs in the story repo.
 - Some schemas and registry roles carry labels about how people attach to each other. They sit in the boundary guard's baseline and were not changed.
