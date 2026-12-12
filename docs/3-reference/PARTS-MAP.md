@@ -25,7 +25,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 
 **Next step:** Run node scripts/parts-map.mjs after you add a part. The check fails if this page is out of date.
 
-453 parts. 413 explain themselves. The rest are in the baseline and get their header when next changed.
+455 parts. 415 explain themselves. The rest are in the baseline and get their header when next changed.
 
 ## (top folder)
 
@@ -277,6 +277,8 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/dialogue-framework/core/dramatic-schema.mjs](../../scripts/dialogue-framework/core/dramatic-schema.mjs) | the dramatic schema for macro beats, tactics, and state shifts. |
 | [scripts/dialogue-framework/prompt-engine.mjs](../../scripts/dialogue-framework/prompt-engine.mjs) | a prompt engine that builds four craft prompts per scene. |
 | [scripts/dialogue-framework/README.md](../../scripts/dialogue-framework/README.md) | The shared dialogue framework for building and checking scene lines. |
+| [scripts/exec-trace.mjs](../../scripts/exec-trace.mjs) | a tiny probe that every node process in a traced verify run loads first. It writes down which script ran as the program. |
+| [scripts/false-wiring-probes.mjs](../../scripts/false-wiring-probes.mjs) | the shared false-wiring probes for G09 and G35. Each one plants a harmless check and names it somewhere that is not a run. |
 | [scripts/film-glossary.mjs](../../scripts/film-glossary.mjs) | the tool that turns scripts/film-terms.v1.json into the glossary page and one small sketch per term. |
 | [scripts/film-presets.v1.json](../../scripts/film-presets.v1.json) | Film presets: named looks a beginner can pick for a shot, such as toy town, instead of typing camera numbers. |
 | [scripts/film-shot-list.mjs](../../scripts/film-shot-list.mjs) | the renderer for a diorama film (ADR-009 film fields). It reads <dir>/shot-sheet.json, <dir>/copy/film.json, the film's own character-registry.json (or the repo's) and research/SOURCES.json, and prints one block per cut: camera angle, focus band, lighting, grade, scale, doll staging, action and timed overlays. The balloon page is the same overlays as HTML and CSS only. |

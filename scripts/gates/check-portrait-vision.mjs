@@ -2,7 +2,7 @@
 /**
  * What this is: The portrait vision gate checks a picture by reading its pixels.
  * Why it exists: A portrait must match the character in every picture. Every number must come from pixels.
- * How to use it: Run node scripts/gates/check-portrait-vision.mjs with an image, a registry, a character and an era.
+ * How to use it: Run node scripts/gates/check-portrait-vision.mjs with an image, a registry, a character and an era. npm run verify runs it with --test.
  * Next step: Mint a receipt from the results.
  * Governance: continuity-bible framework SSOT.
  *
@@ -657,9 +657,67 @@ export function verifyPortraitVision(options) {
   return { allPassed, verifierResults, firstFailing };
 }
 
+/**
+ * Self-test for npm run verify: draws an on-model and an off-model portrait in a temp folder and proves the gate
+ * passes the first and fails the second, using the deterministic test locator and adapter the unit tests use.
+ * Returns a one-line report and throws when the gate does not tell the two apart.
+ */
+export async function selfTest(repoRoot = path.join(HERE, "..", "..")) {
+  const { writePng, portrait } = await import(new URL("../../test/fixtures/vision/png.mjs", import.meta.url).href);
+  const thresholdsPath = path.join(repoRoot, "test", "fixtures", "vision", "thresholds.test.json");
+  const os = await import("node:os");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "portrait-vision-selftest-"));
+  try {
+    const sha = (file) => crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
+    const onModel = path.join(dir, "on-model.png");
+    const offModel = path.join(dir, "off-model.png");
+    const anchor = path.join(dir, "anchor.png");
+    writePng(onModel, 256, 256, portrait({ hoop: true }));
+    writePng(offModel, 256, 256, portrait({ hoop: true, stubble: true }));
+    writePng(anchor, 256, 256, portrait({ skin: [95, 62, 45], stripePhase: 1, faceScale: 1.06, hoop: true }));
+    const registryPath = path.join(dir, "registry.json");
+    fs.writeFileSync(registryPath, JSON.stringify({
+      registry_version: 1,
+      characters: {
+        hero: {
+          character_id: "hero",
+          anchors: [{ path: "anchor.png", sha256: sha(anchor) }],
+          attributes: {
+            face: { eye_color: "dark_brown", facial_hair: "none" },
+            skin: { tone: "chocolate" },
+            hair: { color: "black", texture: "coily_4c", lifecycle: { "era:2026": { color: "black", texture: "coily_4c" } } }
+          },
+          signature_items: [{ item: "gold_hoops", scope: "always" }],
+          never: [{ violation: "beard" }]
+        }
+      }
+    }, null, 2));
+    const run = (imagePath) => verifyPortraitVision({ imagePath, registryPath, characterId: "hero", era: "2026", thresholdsPath, workDir: path.join(dir, "prepared") });
+    const pass = run(onModel);
+    if (!pass.allPassed) throw new Error(`on-model portrait failed at ${pass.firstFailing?.check_id}`);
+    const fail = run(offModel);
+    if (fail.allPassed) throw new Error("off-model portrait (stubble on a clean-shaven character) passed");
+    if (!["hero.facial_hair", "hero.never.beard"].includes(fail.firstFailing?.check_id)) {
+      throw new Error(`off-model portrait failed for the wrong reason: ${fail.firstFailing?.check_id}`);
+    }
+    return `check-portrait-vision --test: pass (on-model accepted with ${pass.verifierResults.checks.length} measured checks, off-model rejected at ${fail.firstFailing.check_id})`;
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 // CLI entrypoint
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const args = process.argv.slice(2);
+  if (args.includes("--test")) {
+    try {
+      console.log(await selfTest());
+      process.exit(0);
+    } catch (err) {
+      console.error(`check-portrait-vision --test: fail: ${err.message}`);
+      process.exit(1);
+    }
+  }
   let imagePath = null;
   let registryPath = null;
   let characterId = null;

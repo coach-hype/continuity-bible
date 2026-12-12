@@ -137,8 +137,8 @@
         "scripts/",
         "package.json"
       ],
-      "message": "A check script is not called from verify, a hook, or the named allow list.",
-      "fix": "wire it into npm run verify, or list it in the allow list with a reason.",
+      "message": "A check script is not executed by npm run verify.",
+      "fix": "make a verify step run it. A name in a comment, string, test, unused import or dead branch is not a run.",
       "state": "firing",
       "requires": []
     },
@@ -216,8 +216,8 @@
       "targets": [
         "scripts/check-private.mjs"
       ],
-      "message": "The private word check is missing from the repo.",
-      "fix": "restore check-private.mjs and call it from verify.",
+      "message": "The private word check is missing, or npm run verify never executes it.",
+      "fix": "restore check-private.mjs and make a verify step run it.",
       "state": "firing",
       "requires": []
     },
@@ -229,8 +229,8 @@
       "targets": [
         "scripts/check-self-explaining.mjs"
       ],
-      "message": "The four-header-line check is missing.",
-      "fix": "restore check-self-explaining.mjs and call it from verify.",
+      "message": "The four-header-line check is missing, or npm run verify never executes it.",
+      "fix": "restore check-self-explaining.mjs and make a verify step run it.",
       "state": "firing",
       "requires": []
     },
@@ -318,8 +318,8 @@
         "scripts/check-story-retired.mjs",
         "examples/"
       ],
-      "message": "Nothing checks that a retired scene keeps its record and its pictures.",
-      "fix": "restore the retired-scene check and call it from verify.",
+      "message": "Nothing executes the check that a retired scene keeps its record and its pictures.",
+      "fix": "restore the retired-scene check and make a verify step run it.",
       "state": "firing",
       "requires": []
     },
@@ -471,26 +471,14 @@
       "severity": "blocker",
       "state": "firing",
       "requires": [],
-      "message": "Every check fires in verify or is retired in writing.",
-      "fix": "Wire the check, or retire it with a reason, owner and date."
+      "message": "Every check executes in verify or is retired in writing, and no retired check still runs.",
+      "fix": "Make a verify step run the check, or retire it with a reason, owner and date. Drop a retirement for a file verify runs."
     }
   ],
   "retired_checks": [
     {
       "file": "scripts/gates/calibrate-thresholds.mjs",
       "reason": "A maintainer tool that tunes vision thresholds from a manifest the bible does not hold. It runs where the pictures live, never in verify.",
-      "owner": "continuity-bible",
-      "date": "2026-12-11"
-    },
-    {
-      "file": "scripts/gates/face-locate.mjs",
-      "reason": "A maintainer tool that locates faces in a picture the bible does not hold. It runs in the picture pipeline, never as a repo gate.",
-      "owner": "continuity-bible",
-      "date": "2026-12-11"
-    },
-    {
-      "file": "scripts/gates/prepare-image.mjs",
-      "reason": "A maintainer tool that prepares a picture for a vision check. It runs in the picture pipeline, never as a repo gate.",
       "owner": "continuity-bible",
       "date": "2026-12-11"
     }

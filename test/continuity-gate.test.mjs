@@ -6,13 +6,14 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { named } from "../scripts/verify-continuity.mjs";
+import { isTestStep, verifySteps } from "../scripts/verify-continuity.mjs";
+import { FALSE_WIRING, PROBE, wireForReal, disableRealWiring, restoreRealWiring } from "../scripts/false-wiring-probes.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const GATE = path.join(ROOT, "scripts", "verify-continuity.mjs");
@@ -108,11 +109,13 @@ test("the clean repo fixture passes every legacy gate and fails closed on a miss
   assert.doesNotMatch(stdout + stderr, /SKIP/, "no gate may hide in SKIP");
 });
 
-test("a check counts as wired when the caller leaves the .mjs off", () => {
-  const caller = 'const gates = ["check-story-built", "check-story-retired"];';
-  assert.equal(named(caller, "check-story-retired.mjs"), true, "story.mjs lists its gates without the ending");
-  assert.equal(named(caller, "check-story-art.mjs"), false, "a name the caller never uses is still unwired");
-  assert.equal(named("node scripts/check-private.mjs", "check-private.mjs"), true);
+test("the runner replays the real verify steps and leaves tests out of the wiring evidence", () => {
+  assert.deepEqual(verifySteps('node a.mjs && node b.mjs --x "p && q" && npm run c'), ["node a.mjs", 'node b.mjs --x "p && q"', "npm run c"]);
+  assert.equal(isTestStep("node --test --test-concurrency=1"), true, "node's test runner is a test step");
+  assert.equal(isTestStep("npm test"), true);
+  assert.equal(isTestStep("node scripts/check-art-ledger.mjs --test"), false, "a script's own --test flag is a run of that script");
+  const verify = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8")).scripts.verify;
+  assert.ok(verifySteps(verify).some((step) => isTestStep(step)), "the real verify has a test step, and it is left out");
 });
 
 test("the shipped gate list covers every rule once and names a real check", () => {
@@ -149,7 +152,7 @@ test("a file path is not a typed character name", () => {
 /** Copy a minimal repo root for isolated production-runner regression tests. */
 function makeTempRepo() {
   const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "cg-reg-")));
-  for (const rel of ["canon", "registry", "schemas", "core", "scripts", "examples", "gaps", "gates", "docs", "character-registry.json", "package.json", "logs", "test", "proposals", "receipts", ".gitlab-ci.yml", ".gitignore", "AGENTS.md", "README.md"]) {
+  for (const rel of ["canon", "registry", "schemas", "core", "scripts", "examples", "gaps", "gates", "docs", "character-registry.json", "package.json", "logs", "test", "test-support", "research", "proposals", "receipts", ".gitlab-ci.yml", ".gitignore", "AGENTS.md", "README.md"]) {
     const src = path.join(ROOT, rel);
     if (fs.existsSync(src)) fs.cpSync(src, path.join(dir, rel), { recursive: true });
   }
@@ -191,18 +194,144 @@ test("consumer mode requires real data/art-ledger.json, rejects missing or inval
 
 test("explain mode lists all mandatory gates and exits nonzero when a mandatory gate fails", () => {
   const ok = node(GATE, ["--root", ROOT, "--explain"]);
-  assert.equal(ok.code, 0, "explain mode exits 0 when all mandatory gates pass");
+  assert.equal(ok.code, 0, `explain mode exits 0 when all mandatory gates pass: ${ok.stderr}`);
   assert.match(ok.stdout, /explain: 35 gates, 34 firing, 1 retired/);
+  assert.match(ok.stdout, /continuity gate: pass/, "explain prints the same verdict line as a normal run");
+});
 
+test("explain mode exposes the real failure and agrees with a normal run: valid, invalid, missing, restored", () => {
   const dir = makeTempRepo();
   try {
-    fs.rmSync(path.join(dir, "registry", "facts.json"));
-    const fail = node(GATE, ["--root", dir, "--explain"]);
-    assert.equal(fail.code, 1, "explain mode must exit nonzero when a mandatory gate fails");
-    assert.match(fail.stdout, /G27-facts/);
+    const facts = path.join(dir, "registry", "facts.json");
+    const original = fs.readFileSync(facts);
+    const both = () => ({
+      explain: node(GATE, ["--root", dir, "--only", "G27-facts", "--explain"]),
+      normal: node(GATE, ["--root", dir, "--only", "G27-facts"]),
+    });
+    const failLine = (run) => (run.stderr.match(/^FAIL G27-facts .*$/m) || [""])[0];
+
+    const valid = both();
+    assert.equal(valid.explain.code, 0, `valid facts pass in explain mode: ${valid.explain.stderr}`);
+    assert.equal(valid.normal.code, 0);
+    assert.match(valid.explain.stdout, /^G27-facts\s+INV-027\s+blocker\s+OK /m, "explain shows each gate's id, severity and status");
+
+    const data = JSON.parse(original);
+    data.facts.push({ ...data.facts[0] });
+    fs.writeFileSync(facts, `${JSON.stringify(data, null, 2)}\n`);
+    const invalid = both();
+    assert.equal(invalid.explain.code, 1, "a duplicated fact fails in explain mode");
+    assert.match(invalid.explain.stdout, /^G27-facts\s+INV-027\s+blocker\s+FAIL /m);
+    assert.match(invalid.explain.stderr, /^FAIL G27-facts INV-027 \[blocker\]: .*id is listed twice/m, "explain prints the failure reason, not only metadata");
+    assert.equal(invalid.normal.code, invalid.explain.code, "explain and normal runs give the same verdict");
+    assert.equal(failLine(invalid.explain), failLine(invalid.normal), "explain and normal runs print the same FAIL line");
+
+    fs.rmSync(facts);
+    const missing = both();
+    assert.equal(missing.explain.code, 1, "missing facts fail in explain mode");
+    assert.match(missing.explain.stderr, /^FAIL G27-facts INV-027 \[blocker\]: .*missing required input "registry\/facts\.json"/m);
+    assert.equal(missing.normal.code, missing.explain.code);
+    assert.equal(failLine(missing.explain), failLine(missing.normal));
+
+    fs.writeFileSync(facts, original);
+    const restored = both();
+    assert.equal(restored.explain.code, 0, `restored facts pass in explain mode: ${restored.explain.stderr}`);
+    assert.equal(restored.normal.code, 0);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
+});
+
+/** A gate list with only G09 and G35, so one replay of verify judges both gates at once. */
+function wiringConfig(dir) {
+  const config = JSON.parse(fs.readFileSync(SHIPPED, "utf8"));
+  config.gates = config.gates.filter((gate) => gate.id === "G09-wired-checks" || gate.id === "G35-silent-checks");
+  const file = path.join(dir, "wiring.gates.json");
+  fs.writeFileSync(file, `${JSON.stringify(config, null, 2)}\n`);
+  return file;
+}
+
+/** Run the production runner without blocking, so separate temp copies can run side by side. */
+function gateAsync(args) {
+  return new Promise((resolve) => {
+    const child = spawn(process.execPath, [GATE, ...args]);
+    let stdout = "";
+    let stderr = "";
+    child.stdout.on("data", (chunk) => { stdout += chunk; });
+    child.stderr.on("data", (chunk) => { stderr += chunk; });
+    child.on("close", (code) => resolve({ code, stdout, stderr }));
+  });
+}
+
+const G09_REASON = /^FAIL G09-wired-checks INV-009 \[blocker\]: .*scripts\/check-false-wiring-probe\.mjs runs in no check: npm run verify never executed it/m;
+const G35_REASON = /^(FAIL G35-silent-checks INV-035 \[blocker\]: .*|\s+G35-silent-checks: )scripts\/check-false-wiring-probe\.mjs runs in no check and is not retired/m;
+
+test("G09 and G35 reject a check whose name only sits in a comment, string, test, unused import or dead branch", async () => {
+  const runs = await Promise.all(FALSE_WIRING.map(async (row) => {
+    const dir = makeTempRepo();
+    try {
+      row.apply(dir);
+      assert.ok(fs.existsSync(path.join(dir, PROBE)), `${row.name}: the probe check is planted`);
+      return { name: row.name, ...(await gateAsync(["--config", wiringConfig(dir), "--root", dir, "--fail-on", "info"])) };
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }));
+  for (const run of runs) {
+    assert.equal(run.code, 1, `${run.name}: a name that never runs must fail`);
+    assert.match(run.stderr, G09_REASON, `${run.name}: G09 names the probe and why`);
+    assert.match(run.stderr, G35_REASON, `${run.name}: G35 names the probe and why`);
+  }
+});
+
+test("G09 and G35 pass a check verify really runs, fail when the call is kept only as text, and pass when it is restored", () => {
+  const dir = makeTempRepo();
+  try {
+    const config = wiringConfig(dir);
+    wireForReal(dir);
+    const valid = node(GATE, ["--config", config, "--root", dir, "--fail-on", "info"]);
+    assert.equal(valid.code, 0, `a genuinely invoked check passes: ${valid.stderr}`);
+    assert.match(valid.stdout, /^ok   G09-wired-checks/m);
+    assert.match(valid.stdout, /^ok   G35-silent-checks/m);
+
+    disableRealWiring(dir);
+    assert.match(fs.readFileSync(path.join(dir, "scripts", "check.mjs"), "utf8"), /check-false-wiring-probe\.mjs/, "the text still names the probe");
+    const invalid = node(GATE, ["--config", config, "--root", dir, "--fail-on", "info"]);
+    assert.equal(invalid.code, 1, "a call that never runs fails, though its text is still there");
+    assert.match(invalid.stderr, G09_REASON);
+    assert.match(invalid.stderr, G35_REASON);
+
+    restoreRealWiring(dir);
+    const restored = node(GATE, ["--config", config, "--root", dir, "--fail-on", "info"]);
+    assert.equal(restored.code, 0, `the restored call passes: ${restored.stderr}`);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("G35 fails a retirement for a file verify runs, and a retirement for a file that is gone", () => {
+  const dir = makeTempRepo();
+  try {
+    const config = JSON.parse(fs.readFileSync(wiringConfig(dir), "utf8"));
+    config.gates = config.gates.filter((gate) => gate.id === "G35-silent-checks");
+    config.retired_checks.push(
+      { file: "scripts/check-private.mjs", reason: "probe: a stale retirement", owner: "probe", date: "2026-12-12" },
+      { file: "scripts/gates/no-such-tool.mjs", reason: "probe: a missing file", owner: "probe", date: "2026-12-12" },
+    );
+    const file = path.join(dir, "stale.gates.json");
+    fs.writeFileSync(file, JSON.stringify(config));
+    const run = node(GATE, ["--config", file, "--root", dir, "--fail-on", "info"]);
+    assert.equal(run.code, 1);
+    assert.match(run.stderr, /scripts\/check-private\.mjs is retired in the ledger, but npm run verify executed it/);
+    assert.match(run.stderr, /scripts\/gates\/no-such-tool\.mjs is retired in the ledger but is not in the repo/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a traced replay cannot judge itself: the execution gates fail closed when the trace variable is set", () => {
+  const out = spawnSync(process.execPath, [GATE, "--root", ROOT, "--only", "G09-wired-checks"], { encoding: "utf8", env: { ...process.env, CONTINUITY_EXEC_TRACE: path.join(os.tmpdir(), "unused-trace.jsonl") } });
+  assert.equal(out.status, 1);
+  assert.match(out.stderr, /FAIL G09-wired-checks .*inside a traced verify replay/);
 });
 
 test("missing checkers, gate implementations, authority files, schemas, and requires fail closed", () => {

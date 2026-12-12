@@ -8,8 +8,9 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { FALSE_WIRING, wireForReal, disableRealWiring, restoreRealWiring } from "./false-wiring-probes.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
@@ -27,12 +28,22 @@ const copyRepo = () => {
   const parent = fs.realpathSync(fs.mkdtempSync(path.join(TMP, "mutate-matrix-")));
   const dir = path.join(parent, "continuity-bible");
   fs.mkdirSync(dir);
-  for (const rel of [".git", "canon", "registry", "schemas", "core", "scripts", "examples", "gaps", "gates", "docs", "character-registry.json", "package.json", "logs", "test", "proposals", "receipts", ".gitlab-ci.yml", ".gitignore", "AGENTS.md", "README.md"]) {
+  for (const rel of [".git", "canon", "registry", "schemas", "core", "scripts", "examples", "gaps", "gates", "docs", "character-registry.json", "package.json", "logs", "test", "test-support", "research", "proposals", "receipts", ".gitlab-ci.yml", ".gitignore", "AGENTS.md", "README.md"]) {
     const from = path.join(ROOT, rel);
     if (fs.existsSync(from)) fs.cpSync(from, path.join(dir, rel), { recursive: true });
   }
   return { parent, dir };
 };
+
+/** The same gate command as gate(), run without blocking, so independent copies can be probed side by side. */
+const gateAsync = (dir, id, sev = "info") => new Promise((resolve) => {
+  const child = spawn(process.execPath, [path.join(dir, "scripts", "verify-continuity.mjs"), "--root", dir, "--only", id, "--fail-on", sev], { cwd: dir });
+  let stdout = "";
+  let stderr = "";
+  child.stdout.on("data", (chunk) => { stdout += chunk; });
+  child.stderr.on("data", (chunk) => { stderr += chunk; });
+  child.on("close", (status) => resolve({ status, stdout, stderr }));
+});
 
 const copyCleanArt = () => {
   const parent = fs.realpathSync(fs.mkdtempSync(path.join(TMP, "mutate-art-")));
@@ -103,6 +114,77 @@ const fileProbe = (id, sev, relPaths, mutate, expected, detail) => () => {
   }
 };
 
+/**
+ * Execution-wiring probe for G09 and G35. A probe check that verify really runs passes; the same call kept as text in a
+ * branch that never runs fails; the call put back passes. Then six copies each name the probe only in a place that is
+ * not a run (line comment, block comment, string or template literal, an unrelated test, an unused import, an
+ * unreachable call), and the gate must fail on every one with its own id and reason.
+ */
+const wiringProbe = (id, expected) => async () => {
+  const fails = (run) => run.status === 1 && `${run.stdout}${run.stderr}`.includes(`FAIL ${id}`) && expected.test(`${run.stdout}${run.stderr}`);
+  const { parent, dir } = copyRepo();
+  let threeState = false;
+  try {
+    wireForReal(dir);
+    const s1 = await gateAsync(dir, id, "info");
+    disableRealWiring(dir);
+    const s2 = await gateAsync(dir, id, "info");
+    restoreRealWiring(dir);
+    const s3 = await gateAsync(dir, id, "info");
+    threeState = s1.status === 0 && fails(s2) && s3.status === 0;
+  } finally {
+    fs.rmSync(parent, { recursive: true, force: true });
+  }
+  const cases = await Promise.all(FALSE_WIRING.map(async (row) => {
+    const copy = copyRepo();
+    try {
+      row.apply(copy.dir);
+      return { name: row.name, rejected: fails(await gateAsync(copy.dir, id, "info")) };
+    } finally {
+      fs.rmSync(copy.parent, { recursive: true, force: true });
+    }
+  }));
+  const missed = cases.filter((row) => !row.rejected).map((row) => row.name);
+  return {
+    pass: threeState && missed.length === 0,
+    detail: `a probe check that verify runs passes, the same call kept only in a dead branch fails, the call put back passes; the name alone in a ${cases.map((row) => row.name).join(", ")} is rejected${missed.length ? ` (NOT rejected: ${missed.join(", ")})` : ""}${threeState ? "" : " (3-state FAILED)"}`,
+  };
+};
+
+/**
+ * Explain-mode probe. Explain must give the same verdict and the same FAIL line as a normal run: valid facts pass,
+ * a duplicated fact fails G27 with its reason, a missing facts file fails G27 with the missing-input reason, and the
+ * restored file passes.
+ */
+const explainProbe = () => {
+  const { parent, dir } = copyRepo();
+  try {
+    const facts = path.join(dir, "registry", "facts.json");
+    const original = fs.readFileSync(facts);
+    const both = () => {
+      const explain = node([path.join(dir, "scripts", "verify-continuity.mjs"), "--root", dir, "--only", "G27-facts", "--explain"], dir);
+      const normal = node([path.join(dir, "scripts", "verify-continuity.mjs"), "--root", dir, "--only", "G27-facts"], dir);
+      const failLine = (run) => (run.stderr.match(/^FAIL G27-facts .*$/m) || [""])[0];
+      return { explain, normal, agree: explain.status === normal.status && failLine(explain) === failLine(normal) };
+    };
+    const valid = both();
+    editJson(dir, "registry/facts.json", (d) => { d.facts.push({ ...d.facts[0] }); });
+    const invalid = both();
+    fs.rmSync(facts);
+    const missing = both();
+    fs.writeFileSync(facts, original);
+    const restored = both();
+    const pass = [valid, invalid, missing, restored].every((row) => row.agree)
+      && valid.explain.status === 0
+      && invalid.explain.status === 1 && /FAIL G27-facts .*id is listed twice/.test(invalid.explain.stderr)
+      && missing.explain.status === 1 && /FAIL G27-facts .*missing required input "registry\/facts\.json"/.test(missing.explain.stderr)
+      && restored.explain.status === 0;
+    return { pass, detail: "explain and normal runs agree on G27-facts: valid exit 0, duplicated fact exit 1 with its reason, missing facts exit 1 with the missing-input reason, restored exit 0" };
+  } finally {
+    fs.rmSync(parent, { recursive: true, force: true });
+  }
+};
+
 const PROBES = {
   "G01-prompt-tokens": artProbe(
     "G01-prompt-tokens",
@@ -157,14 +239,7 @@ const PROBES = {
     /placed on 2 plates|one place/i,
     "two plates point to the same picture file, then are restored"
   ),
-  "G09-wired-checks": fileProbe(
-    "G09-wired-checks",
-    "blocker",
-    "scripts/check-unwired-probe.mjs",
-    (dir) => write(dir, "scripts/check-unwired-probe.mjs", "#!/usr/bin/env node\n// What this is: a check nothing calls.\n// Why it exists: to prove the wired-check gate fails.\n// How to use it: never; it is a probe.\n// Next step: delete it.\nconsole.log('unwired');\n"),
-    /check-unwired-probe\.mjs runs in no check/i,
-    "an unwired check file is added, then removed"
-  ),
+  "G09-wired-checks": wiringProbe("G09-wired-checks", /check-false-wiring-probe\.mjs runs in no check: npm run verify never executed it/),
   "G10-docs-grade": fileProbe(
     "G10-docs-grade",
     "warn",
@@ -258,7 +333,7 @@ const PROBES = {
     "warn",
     "scripts/story.mjs",
     (dir) => edit(dir, "scripts/story.mjs", (t) => t.split("check-story-retired").join("check-story-other")),
-    /nothing in the verify chain calls it/i,
+    /check-story-retired\.mjs exists but npm run verify never executed it/i,
     "story.mjs stops calling check-story-retired, then is restored"
   ),
   "G23-knowledge": fileProbe(
@@ -381,17 +456,10 @@ const PROBES = {
     /schema file\(s\) still live under scripts\//i,
     "a second schema home appears under scripts/, then is removed"
   ),
-  "G35-silent-checks": fileProbe(
-    "G35-silent-checks",
-    "blocker",
-    "scripts/check-unwired-probe.mjs",
-    (dir) => write(dir, "scripts/check-unwired-probe.mjs", "#!/usr/bin/env node\n// What this is: a check nothing calls.\n// Why it exists: to prove the silent-check gate fails.\n// How to use it: never.\n// Next step: delete it.\nconsole.log('unwired');\n"),
-    /runs in no check and is not retired/i,
-    "a check file runs in no gate and is not retired, then is removed"
-  ),
+  "G35-silent-checks": wiringProbe("G35-silent-checks", /check-false-wiring-probe\.mjs runs in no check and is not retired/),
 };
 
-function main() {
+async function main() {
   const ledger = JSON.parse(fs.readFileSync(LEDGER, "utf8"));
   const rows = [];
   for (const entry of ledger.gates) {
@@ -406,9 +474,11 @@ function main() {
       rows.push({ id: entry.id, state: entry.state, probe: "missing", result: "FAILED", detail: "no probe is defined for this firing gate" });
       continue;
     }
-    const result = probe();
+    const result = await probe();
     rows.push({ id: entry.id, state: entry.state, probe: "defined", result: result.pass ? "pass → fail → pass" : "FAILED PROBE", detail: result.detail });
   }
+  const explain = explainProbe();
+  rows.push({ id: "explain mode", state: "runner", probe: "defined", result: explain.pass ? "pass → fail → fail → pass" : "FAILED PROBE", detail: explain.detail });
   const firing = rows.filter((row) => row.state === "firing");
   const defined = firing.filter((row) => row.probe === "defined").length;
   const failed = rows.filter((row) => row.result.startsWith("FAILED")).length;
@@ -431,4 +501,4 @@ ${rows.map((row) => `| ${row.id} | ${row.state} | ${row.probe} | ${row.result} |
   process.exit(failed ? 1 : 0);
 }
 
-main();
+await main();
