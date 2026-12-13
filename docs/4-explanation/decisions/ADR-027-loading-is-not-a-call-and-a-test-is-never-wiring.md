@@ -44,3 +44,7 @@ Option C is the only one that keeps every rule. `isTestStep` stays: it skips a p
 ## Also called
 
 execution evidence, coverage baseline, [separation of duties](../concepts/SECOND-CHECKER.md), fail closed.
+
+## Added 2026-12-12: the test mark must hold on Node 22
+
+The server check runs Node 22. There the "env CI=1 node --test" probe got through. Two fixes: a test step stays a test step with an environment in front of it, and the probe marks any process inside the replay that carries `NODE_TEST_CONTEXT`.

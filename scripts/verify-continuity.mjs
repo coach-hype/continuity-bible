@@ -248,6 +248,7 @@ export function executionEvidence(root, verifyScript) {
   const env = gitEnvFor();
   delete env.NODE_TEST_CONTEXT;
   env[TRACE_ENV] = trace;
+  env.CONTINUITY_EXEC_REPLAY = "1";
   env.NODE_V8_COVERAGE = coverage;
   env.NODE_OPTIONS = [process.env.NODE_OPTIONS, `--import=${JSON.stringify(probe)}`].filter(Boolean).join(" ");
   const steps = verifySteps(verifyScript).filter((step) => !isTestStep(step));

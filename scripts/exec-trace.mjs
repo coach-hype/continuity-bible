@@ -17,8 +17,9 @@ const IN_TEST = "CONTINUITY_EXEC_IN_TEST";
 const isTestRunner = process.execArgv.some((arg) => arg === "--test" || arg.startsWith("--test=") || arg.startsWith("--test-"));
 // Node itself marks every test file process with NODE_TEST_CONTEXT, and a process a test starts inherits it.
 // That mark survives where the one above does not: some Node versions give a test file a fresh environment,
-// so the runner's own mark never reaches the test or anything the test spawns.
-const inTestContext = Boolean(process.env.NODE_TEST_CONTEXT) || /\.test\.[cm]?js$/.test(main || "");
+// so the runner's own mark never reaches the test or anything the test spawns. NODE_TEST_CONTEXT counts only inside
+// the gate's replay, which clears it first: other users of this probe may themselves be running inside a test.
+const inTestContext = Boolean(process.env.CONTINUITY_EXEC_REPLAY && process.env.NODE_TEST_CONTEXT) || /\.test\.[cm]?js$/.test(main || "");
 if (isTestRunner || inTestContext) process.env[IN_TEST] = "1";
 // node --check only parses a file, and node --test runs tests. Neither runs a check, so neither is recorded.
 const notARun = isTestRunner || inTestContext || process.env[IN_TEST] === "1" || process.execArgv.some((arg) => arg === "--check" || arg === "-c");
