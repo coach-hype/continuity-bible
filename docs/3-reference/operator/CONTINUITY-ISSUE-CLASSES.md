@@ -70,13 +70,13 @@ registry or character-registry). That garment appears on a different character.
 No transfer verb is written (`placed`, `set`, `gave`, `handed`, `draped`).
 
 **Example warn:**
-- Scene N: Theo wears his charcoal wool coat
-- Scene N+1: Sam wears the charcoal wool coat, but no transfer is described
+- Scene N: Morgan wears his charcoal wool coat
+- Scene N+1: Alex wears the charcoal wool coat, but no transfer is described
 
 **Severity:** WARN. A wardrobe transfer can be a valid story beat. But the
 author must write it. An unwritten transfer reads as an image continuity error.
 
-**Fix:** Insert a transfer beat (Theo places the coat on Sam's shoulders).
+**Fix:** Insert a transfer beat (Morgan places the coat on Alex's shoulders).
 Or remove the coat from the description of the character who does not own it.
 
 ---
@@ -118,7 +118,7 @@ into strict mode.
 
 The reference linter is `scripts/check-story-coherence.mjs`. Downstream projects
 inherit these four classes. They write their own linter (e.g.
-relator-app's `scripts/check-story-visual-coherence.mjs`).
+story-repo's `scripts/check-story-visual-coherence.mjs`).
 
 Run it:
 

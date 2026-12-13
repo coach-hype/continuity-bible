@@ -35,13 +35,13 @@ test("outfitNegatives extracts negative tokens from matching outfits", () => {
 test("assemblePositivePrompt layers visual description, characters, props, and suffix", () => {
   const result = assemblePositivePrompt({
     visualDescription: "Night, heavy rain on Mercer St.",
-    continuityNotes: "Sam: tailored wool coat over silk blouse.",
+    continuityNotes: "Alex: tailored wool coat over silk blouse.",
     propBlocks: ["Gold tonneau watch on left wrist."],
     promptSuffix: "Draw no words."
   });
   assert.equal(
     result,
-    "Night, heavy rain on Mercer St. Sam: tailored wool coat over silk blouse. Gold tonneau watch on left wrist. Draw no words."
+    "Night, heavy rain on Mercer St. Alex: tailored wool coat over silk blouse. Gold tonneau watch on left wrist. Draw no words."
   );
 });
 
@@ -57,12 +57,12 @@ test("assembleNegativePrompt deduplicates negative tokens across props and outfi
 
 test("assembleReferenceAttachments writes the roles the panel spec check reads", () => {
   const attachments = assembleReferenceAttachments({
-    identityAnchors: [{ character: "sam-hayes", path: "references/sam_identity.png" }],
+    identityAnchors: [{ character: "alex-rivera", path: "references/alex_identity.png" }],
     styleAnchors: ["references/style_master.png"],
     propAnchors: ["references/props/watch_iso.png"]
   });
   assert.equal(attachments.length, 3);
-  assert.deepEqual(attachments[0], { role: "identity", character: "sam-hayes", kind: "face_and_turnaround", path: "references/sam_identity.png", description: "Subject identity anchor" });
+  assert.deepEqual(attachments[0], { role: "identity", character: "alex-rivera", kind: "face_and_turnaround", path: "references/alex_identity.png", description: "Subject identity anchor" });
   assert.deepEqual(attachments[1], { role: "style", kind: "lighting_and_palette", path: "references/style_master.png", description: "Style and atmosphere anchor" });
   assert.deepEqual(attachments[2], { role: "prop", kind: "hero_prop_turnaround", path: "references/props/watch_iso.png", description: "Hero prop detail anchor" });
 });
@@ -73,7 +73,7 @@ test("compilePanel produces a valid panel prompt specification matching schemas"
     story: "dating-red-flags",
     story_day: "day-3-saturday-loft",
     in_universe_time: "Saturday Night — 11:45 PM",
-    visualDescription: "Night, heavy rain. Sam stands soaked at the corner of Mercer and Prince.",
+    visualDescription: "Night, heavy rain. Alex stands soaked at the corner of Mercer and Prince.",
     prompt_suffix: "Draw no words, letters, numerals, or timestamps.",
     atmosphere_anchor: "references/atmosphere_mercer.png",
     characters: [
@@ -87,13 +87,13 @@ test("compilePanel produces a valid panel prompt specification matching schemas"
         },
         hair_and_makeup: "dark curls plastered with rain",
         action: "clutching jacket closed at collar",
-        identity_anchor: "references/sam_identity.png",
+        identity_anchor: "references/alex_identity.png",
         props: [
           {
             name: "Art Deco tonneau watch",
             prompt_tokens: "Vintage Art Deco tonneau watch worn on left wrist.",
             negative_tokens: ["circular watch", "round bezel", "smartwatch"],
-            reference_image_path: "references/props/sam_watch_iso.png"
+            reference_image_path: "references/props/alex_watch_iso.png"
           }
         ]
       }
@@ -141,7 +141,7 @@ const cornerScene = (extra = {}) => ({
   visualDescription: "Night, heavy rain. {{jordan-lee}} stands alone on a street corner, a cracked phone held up close.",
   prompt_suffix: "Draw no words, letters, numerals, or timestamps.",
   style_anchor: "examples/story/art/main_the-porch.png",
-  characters: [{ name: "{{jordan-lee}}", wardrobe: { outer: "black jacket", base: "grey top", footwear: "boots" }, identity_anchor: "docs/4-explanation/assets/before-after/sam-face-review.jpg" }],
+  characters: [{ name: "{{jordan-lee}}", wardrobe: { outer: "black jacket", base: "grey top", footwear: "boots" }, identity_anchor: "examples/story/art/main_the-porch.png" }],
   ...extra
 });
 

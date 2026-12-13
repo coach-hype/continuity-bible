@@ -20,9 +20,9 @@
 // never inside an existing token. Longest labels go first. What is replaced, per registry entry:
 //   the entry's name                         -> {{id}}
 //   each value of its forms map and full_name -> {{id:<form>}}
-//   a card's scene_name that is not the registry name (Young Sam) -> {{<card key>}}, when the story is known
-// A label two entries share is skipped and reported. A composite label ("Sam & Theo") and a compound alias ("Narrator (Chloe)",
-// "Chloe, LMHC") are not replaced as a whole: the name inside them is. Prints the counts; --dry-run writes nothing. The caller proves the build is byte-identical.
+//   a card's scene_name that is not the registry name (Young Alex) -> {{<card key>}}, when the story is known
+// A label two entries share is skipped and reported. A composite label ("Alex & Morgan") and a compound alias ("Narrator (Jordan)",
+// "Jordan, LMHC") are not replaced as a whole: the name inside them is. Prints the counts; --dry-run writes nothing. The caller proves the build is byte-identical.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

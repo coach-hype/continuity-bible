@@ -65,7 +65,7 @@ Six parts, each one built and checked by a script.
 | 7 | the questions led with film words | each question now leads with the plain question; the film word follows on its own line ("Film word: Azimuth ...") |
 | 8 | Toy town said "as the task brief asks" and UNVERIFIED | reworded: "Not checked yet (UNVERIFIED): no source we checked says ..." |
 | 10 | it typed the words when asked who speaks, and had to type them again | an answer that looks like words (three or more, or ending in a full stop) is kept for the words question, and the speaker is asked again |
-| 11 | a plain "Sam" in the action line was not caught until the checker | names typed in the action line or in the words become tokens at once, and the tool says so |
+| 11 | a plain "Alex" in the action line was not caught until the checker | names typed in the action line or in the words become tokens at once, and the tool says so |
 | 12 | "Add the copy file to token_sources" with no way to do it | the tool offers to add it (Enter = yes) and writes the registry; it also says when a new copy file needs `git add` |
 | 13 | one Enter at "Plan another shot?" ended the run | while the shots add up to less than the target, Enter means yes; `done` stops; the last lines say how to carry on later |
 | 14 | both bubbles went to `above-left` | the second bubble in a shot goes to the other side, and two bubbles in one place at one time get a warning |
@@ -83,7 +83,7 @@ Words it did not know, which led to the plain-first questions and the inline exp
 | 2 | typed `6` for the lens (a phone's number) | a note about phone lens numbers | partly; now it asks, and the gate prints a gap |
 | 3 | typed "make it look tiny" at the shot size | "not one of the usual words ... That sounds like the look Toy town" | yes |
 | 4 | typed `crossfade` | "→ dissolve (crossfade means dissolve)" | yes |
-| 5 | typed `Chloe` as the speaker | "→ {{chloe-jenkins}} (names are always written as tokens)" | yes |
+| 5 | typed `Jordan` as the speaker | "→ {{jordan-lee}} (names are always written as tokens)" | yes |
 | 6a | wrote `"15 down"` in the sheet by hand | "words in quotes, but it takes a number ... Fix: Write -15 with no quotes (down is minus)" | yes |
 | 6b | wrote `"text": "..."` in an overlay that had a `text_ref` | "Did you mean text_ref? Fix: rename it" | partly; now it says text_ref is already set, so delete text, and the words live in the copy file |
 | 6c | set the focus band to `540` | "a share of the frame from 0 to 1, not pixels. 540 px of a 1080 px frame is 0.5" | yes |
@@ -96,7 +96,7 @@ Words it did not know, which led to the plain-first questions and the inline exp
 | 1 | `20`, meaning tipped down | "20 means tipped 20 degrees UP, looking up. For down, type -20 ... Keep 20?" | yes |
 | 2 | `4` for the lens | "4 looks like a real lens number from a phone ... 24 is wide, 50 is normal and 85 is close. Keep 4?" | yes |
 | 3 | the bubble's words typed as the speaker | "That looks like the words, not who says them. They are kept for the next question." | yes |
-| 4 | `Theo reads the note` as the action | "→ {{theo-vance}} reads the note (names are written as tokens)" | yes |
+| 4 | `Morgan reads the note` as the action | "→ {{morgan-chen}} reads the note (names are written as tokens)" | yes |
 | 5 | "the lamp is on and it's dark outside" as the light | "could mean interior-practical or night-practical", plus a wrong look hint | partly |
 | 6 | azimuth `-30`, transition `"fade out"`, scale `"87:1"`, by hand | "Did you mean 330?", "Did you mean fade?", "Write 1:87" | yes |
 | 7 | preset `"dreamy"` | "Did you mean dream (Dreamy)?" | yes |
@@ -114,7 +114,7 @@ It rated the checker's messages 5 of 5 and the questions and the safe answers 4 
 | "lamp is on and dark outside" was ambiguous, and drew a look hint | lamp light in the dark reads as night-practical; the choices in a "could mean" line are said in plain words; looks are hinted only where a look is picked |
 | the plain summary showed the transition and the blur twice, and called soft blur "dreamy" | each line now says which one (in, out); soft is "fades gently" |
 | a caption's out time came out 1 s after it came in, for 3 words | the shortest time any words stay up is now 1.5 s, the DCMP's floor of 1 s and 10 frames rounded up (finding `ftcs-05`) |
-| the action named Theo, who was not listed in the shot | the tool offers to add anyone the action names |
+| the action named Morgan, who was not listed in the shot | the tool offers to add anyone the action names |
 
 One point it raised is outside these fields. It is now its own task: the compiled block prints the CAMERA and TIMING lines but not the scene's light or grade (COA-371).
 

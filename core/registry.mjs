@@ -858,7 +858,7 @@ export function withoutNotes(value) {
 }
 
 /**
- * The registry id a cast reference means: a token ({{sam-hayes}}, {{sam-hayes:first}}), a bare id, a { who } object, or a
+ * The registry id a cast reference means: a token ({{alex-rivera}}, {{alex-rivera:first}}), a bare id, a { who } object, or a
  * label the index resolves to exactly one entry (so a typed name still computes state while the token-source scan reports
  * it). Null when unknown.
  */

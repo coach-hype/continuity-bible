@@ -13,15 +13,15 @@ Never type a character's name in a scene, prompt or manifest. Write a token:
 
 | Write | Becomes |
 | :--- | :--- |
-| `{{sam-hayes}}` | Sam |
-| `{{sam-hayes:full}}` | Samantha Hayes |
-| `{{sam-hayes:formal}}` | Samantha (any key under `forms`) |
-| `{{sam-hayes:first}}` | first word of the display name |
-| `{{sam-hayes:initial}}` | S |
+| `{{alex-rivera}}` | Alex |
+| `{{alex-rivera:full}}` | Alex Rivera |
+| `{{alex-rivera:formal}}` | Alexandra (any key under `forms`) |
+| `{{alex-rivera:first}}` | first word of the display name |
+| `{{alex-rivera:initial}}` | S |
 
 Ids live in `character-registry.json`. An unknown token fails the build on purpose. Never guess an id: add the entry first.
 
-Pronouns follow the same rule. They come from the character's entry, never from memory. Write a pronoun token: `{{sam-hayes:subject}}`, `:object`, `:possessive`, `:independent` (hers, his) or `:reflexive`. The build reads the word from the entry's `pronouns`. If the entry says `unknown`, has no `pronouns`, or holds two words in one slot, the build stops.
+Pronouns follow the same rule. They come from the character's entry, never from memory. Write a pronoun token: `{{alex-rivera:subject}}`, `:object`, `:possessive`, `:independent` (hers, his) or `:reflexive`. The build reads the word from the entry's `pronouns`. If the entry says `unknown`, has no `pronouns`, or holds two words in one slot, the build stops.
 
 ### When something fails
 

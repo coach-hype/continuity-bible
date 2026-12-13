@@ -126,7 +126,7 @@ if (exists(scanCfg.moment_packs)) {
 // Image records show several dolls at once, so only props and companions are checked there: a locked prop must
 // travel with its owner's token.
 if (exists(scanCfg.image_records)) {
-  // relator-app keeps alt text on the slot records (site-src/images.json "slots"); "images" there is the list of
+  // story-repo keeps alt text on the slot records (site-src/images.json "slots"); "images" there is the list of
   // optimized outputs. A repo that keeps records under "images" as a map works too.
   const doc = read(scanCfg.image_records)
   const imgs = { ...(Array.isArray(doc.images) ? {} : doc.images || {}), ...(doc.slots || {}) }

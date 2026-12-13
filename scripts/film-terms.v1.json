@@ -326,7 +326,7 @@
    {
     "field": "speaker",
     "term": "speaker",
-    "q": "Who says them? Type their token, like {{sam-hayes}}.",
+    "q": "Who says them? Type their token, like {{alex-rivera}}.",
     "when": {
      "field": "type",
      "in": [
@@ -4166,7 +4166,7 @@
     "who talks",
     "who says it"
    ],
-   "plain": "The character who says the words, written as a name token like {{sam-hayes}}.",
+   "plain": "The character who says the words, written as a name token like {{alex-rivera}}.",
    "does_to_picture": "The bubble points at them, and the tool checks they are in this story.",
    "when_to_pick": "Every bubble or thought. Leave it out for a caption.",
    "safe_default": "The token of the character whose mouth moves.",

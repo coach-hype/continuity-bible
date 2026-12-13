@@ -99,7 +99,7 @@ Eight ways a character-and-continuity system goes silent. They came from real us
 
 ## 9. Bilateral Hand-Action Decoupling (Diffusion Laterality Inversion)
 
-> **Origin:** Production story prompt feedback in `coachhype/relator-app` (Prologue Spread 8 / Spread 12, 2026-10-20 & 2026-10-21).
+> **Origin:** Production story prompt feedback in `the story repo` (Prologue Spread 8 / Spread 12, 2026-10-20 & 2026-10-21).
 
 **Symptom.** Watches or one-sided gear drift between left and right wrists across panels. They also land on the wrong hand during actions (gripping portfolio handles, checking time, holding phones). In one spread, a character's watch sits on their left wrist. The other character's watch flips to their right wrist.
 
@@ -116,7 +116,7 @@ Eight ways a character-and-continuity system goes silent. They came from real us
 2. **Deterministic Projection Matrix:** The compiler turns the body-side value into a screen direction. It reads which way the subject faces first. Then it writes the prompt:
    $$\text{Screen Wrist} = \begin{cases} \text{SCREEN RIGHT}, & \text{if Anatomical Wrist} = \text{Left and Subject Faces Camera} \\ \text{SCREEN LEFT}, & \text{if Anatomical Wrist} = \text{Left and Subject Back to Camera} \\ \text{NEAR SIDE (FOREGROUND)}, & \text{if Anatomical Wrist} = \text{Left and Subject Profiles Screen-Left} \\ \text{FAR SIDE (OCCLUDED)}, & \text{if Anatomical Wrist} = \text{Left and Subject Profiles Screen-Right} \end{cases}$$
 3. **Explicit Dual-Limb Action Choreography:** A prompt must name both hands, the one at work and the one at rest:
-   *"Theo faces the camera; his right hand (screen-left) grips the leather handle while his left wrist (screen-right) clearly displays his matte-black stepped-tank watch."*
+   *"Morgan faces the camera; his right hand (screen-left) grips the leather handle while his left wrist (screen-right) clearly displays his matte-black stepped-tank watch."*
 4. **Negative Token Suppression:** Negative prompts block these words: `['right wrist', 'circular watch', 'round dial', 'smartwatch']`.
 5. **Hero Isometric Visual Anchors:** Pass a 1:1 isometric asset (`references/props/<item>_hero_iso.png`) into the image run. It pins the real shape.
 6. **Automated Pixel Verification Gate:** A vision check runs after each render (`scripts/check-prop-continuity.mjs`). It confirms the image matches the body-side assignment. It does not trust the JSON data alone.
@@ -124,7 +124,7 @@ Eight ways a character-and-continuity system goes silent. They came from real us
 
 ## 10. Backstage-to-Public Leakage (Dual-Use Prompt Conflation)
 
-> **Origin:** Production web reader leak in `coachhype/relator-app` (`products/rel8r/reader/index.html`, 2026-10-20).
+> **Origin:** Production web reader leak in `the story repo` (the built web reader, 2026-10-20).
 
 **Symptom.** Internal build notes appear on public reading pages. So do AI prompt lines, camera angles ("Extreme close-up") and clinical words ("Somatic Neuroception"). So do internal diorama scales ("Noir diorama, one-to-six doll scale"). They can also appear in HTML `alt` tags under `<strong>Scene:</strong>`.
 
@@ -138,7 +138,7 @@ Eight ways a character-and-continuity system goes silent. They came from real us
 
 ## 11. Cross-Lane VBL Contamination (Style Boundary Bleed)
 
-> **Origin:** Style collision between Lane 1 (Graphic Novel) and Lanes 2 & 3 (Noir Diorama) in `coachhype/relator-app` (2026-10-20).
+> **Origin:** Style collision between Lane 1 (Graphic Novel) and Lanes 2 & 3 (Noir Diorama) in `the story repo` (2026-10-20).
 
 **Symptom.** Words, framing or scale from one visual style show up in prompts or prose of another lane. Example: "Noir diorama, one-to-six doll scale" pasted into a 2D graphic novel panel.
 
@@ -150,7 +150,7 @@ Eight ways a character-and-continuity system goes silent. They came from real us
 
 ## 12. False Delete/Replace Assumption on Additive Assertions (The Additive Expansion Law)
 
-> **Origin:** Owner mandate in `coachhype/relator-app` (2026-10-20, `wl-eb204e32-2b4a-4522-9390-190d2252daa6`).
+> **Origin:** Owner mandate in `the story repo` (2026-10-20, `wl-eb204e32-2b4a-4522-9390-190d2252daa6`).
 
 **Symptom.** An author says artwork is missing from a story segment. Or the author asks for more story beats. An agent then plans to overwrite, delete or replace an existing panel or prompt. That is an error.
 
@@ -163,7 +163,7 @@ Eight ways a character-and-continuity system goes silent. They came from real us
 
 ## 13. Text-Visual Semantic Divergence (Cross-Modal Conflict)
 
-> **Origin:** Narrative graphic novel production in `coachhype/relator-app` (2026-11-06, Linear `COA-484`).
+> **Origin:** Narrative graphic novel production in `the story repo` (2026-11-06, Linear `COA-484`).
 
 **Symptom.** A spread's prose describes actions, poses, settings, props or moods. These clash with the paired art. Or the prose runs past 100 words under one art plate. That tires the reader. It also pushes the art off a phone screen.
 

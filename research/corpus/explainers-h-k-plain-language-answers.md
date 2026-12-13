@@ -317,7 +317,7 @@ Raw output of the COA-73 research prompt (`research/corpus/prompts/explainers-h-
 
 ### Speaker
 
-1. **Plain words** The character who says the words, written as a name token like {{sam-hayes}}.
+1. **Plain words** The character who says the words, written as a name token like {{alex-rivera}}.
 2. **On the picture** The bubble points at them, and the tool checks they are in this story.
 3. **Pick it when** Every bubble or thought. Leave it out for a caption.
 4. **Not sure?** The token of the character whose mouth moves.

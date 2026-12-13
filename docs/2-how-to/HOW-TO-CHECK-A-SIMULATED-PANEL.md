@@ -17,12 +17,12 @@ next: "Fix the first answer file it names, then run it again."
 
 Outcome: you can check answer files against the text a reader was given. A quoted line must appear in the spread it names. A reader who was not given the story must score at the floor of the quiz, or the quiz is thrown out. The same readers on two texts produce one paired difference. The script writes that difference and then refuses a report that does not match the recomputation. It does not decide which text wins. Simulated answers are not a human audience.
 
-This page uses `examples/story/built/sam-first.txt` and `examples/panel/`. The numbers in those files are an arithmetic example, not a study. Field by field the story stays in [how the story is kept as records](HOW-TO-REORDER-AND-RETIRE-SPREADS.md). Which text is written back stays in [how to test a change before you make it](HOW-TO-TEST-A-CHANGE-BEFORE-YOU-MAKE-IT.md). Why the machine does not pick the winner: [ADR-008](../4-explanation/decisions/ADR-008-simulated-panel-checks.md).
+This page uses `examples/story/built/alex-first.txt` and `examples/panel/`. The numbers in those files are an arithmetic example, not a study. Field by field the story stays in [how the story is kept as records](HOW-TO-REORDER-AND-RETIRE-SPREADS.md). Which text is written back stays in [how to test a change before you make it](HOW-TO-TEST-A-CHANGE-BEFORE-YOU-MAKE-IT.md). Why the machine does not pick the winner: [ADR-008](../4-explanation/decisions/ADR-008-simulated-panel-checks.md).
 
 ## 1. Check the quotes
 
 ```bash
-node scripts/panel.mjs quotes --text examples/story/built/sam-first.txt --answers examples/panel/quotes-ok.json
+node scripts/panel.mjs quotes --text examples/story/built/alex-first.txt --answers examples/panel/quotes-ok.json
 ```
 
 `panel: quotes OK (1 quotes)` means the one quoted line is a verbatim substring of spread 1. A paraphrase fails and names the reader and the spread.

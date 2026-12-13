@@ -56,12 +56,12 @@ Each step says who does it and how you know it is done.
 2. **Merge.** A human merges. Nobody pushes to `main`.
 3. **Set the About description and topics.** Run `gh repo edit enclave402/narrative-token-ssot --description "<the sentence above>"`, then `gh repo edit enclave402/narrative-token-ssot --add-topic <topic>` for each topic. Done when the repository page shows both, logged out.
 4. **Check the security reporting path.** Run `gh api /repos/enclave402/narrative-token-ssot/private-vulnerability-reporting`. Done when it returns `enabled: true`. If it does not, turn the setting on, or change `SECURITY.md` to a path that works.
-5. **Point the hero picture at its scene.** Done 2026-11-05: both hero pictures link to [Before and after: a drifted lead](../4-explanation/BEFORE-AND-AFTER-A-DRIFTED-LEAD.md) in this repository. Owner, 2026-11-05: pictures in this repository only demonstrate or advertise Continuity Bible, so they link to nothing outside it.
+5. **Point the hero picture at its scene.** Done 2026-11-05: both hero pictures link to the before-and-after page, since moved to that story's own repo (2026-12-12). Owner, 2026-11-05: pictures in this repository only demonstrate or advertise Continuity Bible, so they link to nothing outside it.
 6. **Look at the README as a stranger would.** Open the repository page logged out, in light mode and in dark mode. Done when the pair shows on the first screen in both, nothing glares or vanishes, and every link opens.
 7. **Check the language bar.** Done when it does not misdescribe the project. If it does, mark generated files in `.gitattributes`.
-8. **Settle the owner decisions in part 3.** Then do the plan steps they unlock: the license table (step 5), the two number and wording fixes (step 6), the gallery of rel8r.me pages (step 7), badges (step 11) and a dated release (step 12).
+8. **Settle the owner decisions in part 3.** Then do the plan steps they unlock: the license table (step 5), the two number and wording fixes (step 6), the gallery of the story site pages (step 7), badges (step 11) and a dated release (step 12).
 9. **Upload the social preview** once the owner has picked the pair. Done when a shared link shows the card.
-10. **Launch through outside posts** (step 13), only after steps 1 to 9. The outreach engine drafts the posts and the first comment from the fact bank, Jev System One scores them, and they go out through the Rel8r channels (COA-435). No person writes or approves them first (Owner: "I need live posting going"). Show HN links straight to the repository with nothing in the way. Each post opens with the hero pair. Done when the launch is logged with its links and the first week's clone and click counts.
+10. **Launch through outside posts** (step 13), only after steps 1 to 9. The outreach engine drafts the posts and the first comment from the fact bank, Jev System One scores them, and they go out through the the story site channels (COA-435). No person writes or approves them first (Owner: "I need live posting going"). Show HN links straight to the repository with nothing in the way. Each post opens with the hero pair. Done when the launch is logged with its links and the first week's clone and click counts.
 
 ### What to measure
 
@@ -81,15 +81,15 @@ These are quoted word for word from the plan. The repository's norms reserve the
 
 From the plan's list of owner decisions:
 
-> 1. **License for the story artwork in this repo.** Today the MIT license arguably covers it, which would let anyone reuse the rel8r.me pictures. Options: keep all rights reserved for the art; a Creative Commons license (for example CC BY-NC-ND); or MIT for everything.
+> 1. **License for the story artwork in this repo.** Today the MIT license arguably covers it, which would let anyone reuse the the story site pictures. Options: keep all rights reserved for the art; a Creative Commons license (for example CC BY-NC-ND); or MIT for everything.
 > 2. **Hosted check for this public repo.** The norms say local gates instead of hosted runners (`ADR-001:19`). A live check badge needs one GitHub Actions job. Allow it, or keep the dated "verified" line.
 > 3. **Which panels and pairs go public**, since story panels are the owner's creative lane.
 
 From the plan's step 1, "Settle the facts the pictures and disclosure depend on (owner, short)":
 
-> - The license the rel8r.me artwork carries in this repo (see Owner decisions).
+> - The license the the story site artwork carries in this repo (see Owner decisions).
 > - Which panels and before-and-after pairs may go public. Story panels are the owner's creative lane, so the owner picks them.
-> - The maker sentence: who makes rel8r.me, and whether rel8r.me is free or paid.
+> - The maker sentence: who makes the story site, and whether the story site is free or paid.
 > - **Done when:** the three answers are written in the repo's `PRODUCT.md` or worklog, in the owner's words.
 
 From the plan's step 6, which keeps the owner's voice and so waits for the owner:
@@ -100,5 +100,5 @@ From the plan's step 6, which keeps the owner's voice and so waits for the owner
 What the README does in the meantime:
 
 - The hero uses the one pair already published in this repository's before-and-after page. It is shown as the problem, a redo with no declared reference, because no redraw made with the tool has been approved yet. The owner may swap it.
-- The maker sentence says Coach Hype sells rel8r.me and the Antidote Kit. If rel8r.me is free, change "sells rel8r.me and" to "also sells".
+- The maker sentence says Coach Hype sells the story site and the Antidote Kit. If the story site is free, change "sells the story site and" to "also sells".
 - The License section still says MIT with no exception for the art, until decision 1.

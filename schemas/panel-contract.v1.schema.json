@@ -59,7 +59,7 @@
     "token": {
       "type": "string",
       "pattern": "^\\{\\{[a-z0-9][a-z0-9-]*(:[a-z]+)?\\}\\}$",
-      "description": "A name token such as {{sam-hayes}}. The id must be in character-registry.json."
+      "description": "A name token such as {{alex-rivera}}. The id must be in character-registry.json."
     },
     "finding_id": {
       "type": "string",

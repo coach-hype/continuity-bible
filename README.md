@@ -13,14 +13,9 @@ This framework makes sure a character looks like the SAME person in every pictur
 >
 > *SSOT* stands for single source of truth: one place where each fact about your story lives.
 
-This is the problem, in one real pair from a published illustrated story: the same scene, asked for twice, a day apart.
+AI picture tools drift: a face, a coat or a phone changes between two tries at the same scene. The [fix showcase](docs/SHOWCASE.md) shows common mistakes, each next to its fix.
 
-<p align="center">
-  <a href="docs/4-explanation/BEFORE-AND-AFTER-A-DRIFTED-LEAD.md"><img src="docs/4-explanation/assets/before-after/the-prosecutors-finger-before.jpg" width="300" alt="First version: the story's lead, dark curls and light olive skin, in a dark coat at a marble café table, while her friend points at the phone between them."></a>
-  <a href="docs/4-explanation/BEFORE-AND-AFTER-A-DRIFTED-LEAD.md"><img src="docs/4-explanation/assets/before-after/the-prosecutors-finger-after.jpg" width="300" alt="Redone the next day: the same moment, but the room is now a sunny kitchen table with croissants, the lead wears a cream knit sweater, and her skin reads warmer."></a>
-</p>
-
-<p align="center"><em>Left: 2026-10-15. Right: the author's redo on 2026-10-16. The redo changed her skin, her clothes and the room. Both are real pictures from the book. Checked afterwards at face size against the one picture this tool helped pick as her reference, the redo matches it, so it stays. A redo with no declared reference is a coin toss; this tool is how the next one stops being one. The whole case, with every number: <a href="docs/4-explanation/BEFORE-AND-AFTER-A-DRIFTED-LEAD.md">Before and after: a drifted lead</a>.</em></p>
+This repo holds the method only. It works for any story. Each story keeps its own people, pictures and theory in its own repo. [PRODUCT.md](PRODUCT.md) says what ships here and where the line is.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-pink.svg)](LICENSE)
 
@@ -98,7 +93,7 @@ Run `npm run check` to verify your new entry.
 
 You ask an AI for a picture of your hero. It is wonderful. On page 3 her hair is different. On page 7 she is a different child. By the end of the book you are pasting the same long description every time, and the AI still forgets.
 
-Names slip too. Samantha turns into Sam, then Sammy, then the AI gives her a new last name. If you ever rename someone, you hunt through every page and every prompt and hope you caught them all.
+Names slip too. Alexandra turns into Alex, then Sammy, then the AI gives her a new last name. If you ever rename someone, you hunt through every page and every prompt and hope you caught them all.
 
 A rule at the top of the chat ("always keep her hair red") makes this rarer. It does not make it impossible, because nothing checks.
 
@@ -387,8 +382,8 @@ node scripts/story.mjs list examples/story
 ```
 
 ```text
-Six Hours: 6 scene(s), 2 edition(s) (sam-first, theo-first), 1 retired in every edition.
-slug                      sam-first  theo-first  title
+Six Hours: 6 scene(s), 2 edition(s) (alex-first, morgan-first), 1 retired in every edition.
+slug                      alex-first  morgan-first  title
 the-porch                 1          3           The porch
 read-at-1152              2          4           Read at 11:52
 the-napkin-timeline       retired    retired     The napkin timeline
@@ -397,21 +392,21 @@ morning-at-the-workbench  4          2           Morning at the workbench
 the-text-sent             5          5           The text, sent
 ```
 
-The porch is spread 1 in one telling and spread 3 in the other, and nobody typed either number. `node scripts/story.mjs render examples/story theo-first` prints that telling the way a reader meets it; `node scripts/story.mjs check examples/story` runs the three checks. Moving a spread, resting one, and telling the story in a new order, step by step: [How to retire a spread without losing it, and tell the same story in two orders](docs/2-how-to/HOW-TO-REORDER-AND-RETIRE-SPREADS.md).
+The porch is spread 1 in one telling and spread 3 in the other, and nobody typed either number. `node scripts/story.mjs render examples/story morgan-first` prints that telling the way a reader meets it; `node scripts/story.mjs check examples/story` runs the three checks. Moving a spread, resting one, and telling the story in a new order, step by step: [How to retire a spread without losing it, and tell the same story in two orders](docs/2-how-to/HOW-TO-REORDER-AND-RETIRE-SPREADS.md).
 
 ### Tests a change to the words before you make it, and writes the winner back
 
 Try an edit on readers before it touches your files. A variant is a named change to the text (replace a phrase in one spread or in every spread, leave a spread out, a line to the reader, a spread from a draft), applied to the text a reader meets, never to your records, so the text a reader tested can be made again from its name. With the example story, from the repository folder:
 
 ```bash
-node scripts/story-variants.mjs diff examples/story sam-first shorter-porch+rest-the-workshop
+node scripts/story-variants.mjs diff examples/story alex-first shorter-porch+rest-the-workshop
 ```
 
 ```text
-shorter-porch+rest-the-workshop on sam-first: 4 spreads (base has 5); 1 changed, 1 dropped, 0 added, banner unchanged
+shorter-porch+rest-the-workshop on alex-first: 4 spreads (base has 5); 1 changed, 1 dropped, 0 added, banner unchanged
 spread 1 of 4: the-porch: 1 line(s) out, 1 in
-  - Chloe dug through her bag for her keys while Sam read the message again under the porch bulb. It was the fourth time since the cab.
-  + Chloe dug through her bag for her keys while Sam read the message again under the porch bulb. The fourth time since the cab.
+  - Jordan dug through her bag for her keys while Alex read the message again under the porch bulb. It was the fourth time since the cab.
+  + Jordan dug through her bag for her keys while Alex read the message again under the porch bulb. The fourth time since the cab.
 dropped: across-town (was spread 3 of 5; retired in every edition when applied)
 ```
 
@@ -488,7 +483,7 @@ node scripts/research/ask.mjs "how do I keep a prop consistent across panels"
 
 It came out of, and still runs, the build for an illustrated graphic novel by the same maker:
 
-- **82 illustrated scenes** across two dual-narrative editions (Sam-first and Theo-first), with every character name resolved from one registry file.
+- **82 illustrated scenes** across two dual-narrative editions (Alex-first and Morgan-first), with every character name resolved from one registry file.
 
 ---
 

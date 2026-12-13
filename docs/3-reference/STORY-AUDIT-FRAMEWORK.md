@@ -100,8 +100,8 @@ When you click Export Receipt, the browser saves a JSON file. The file matches `
       "art_path": "examples/story/art/main_read-at-1152.png",
       "flagged": true,
       "categories": ["wardrobe_mismatch"],
-      "affected_characters": ["sam-hayes"],
-      "notes": "Samantha is wearing outdoor coat at kitchen table. Prompt cream knit sweater."
+      "affected_characters": ["alex-rivera"],
+      "notes": "Alexandra is wearing outdoor coat at kitchen table. Prompt cream knit sweater."
     }
   ]
 }

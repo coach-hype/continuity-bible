@@ -3,7 +3,7 @@
     "what": "The gate ledger: every continuity gate, its state, and the input it needs.",
     "why": "A gate that cannot fire must fail or be retired in writing. SKIP is not a state.",
     "how": "Read it with node scripts/verify-continuity.mjs --explain. A gate is firing or retired(reason, owner, date).",
-    "next": "Phase 4 decides which of these gates apply to this repo and which apply to relator-app."
+    "next": "Phase 4 decides which of these gates apply to this repo and which apply to story-repo."
   },
   "version": "gates.v1+spine",
   "failOn": "blocker",
@@ -281,16 +281,16 @@
       "severity": "warn",
       "check": "relator-sync-ci",
       "targets": [
-        "../relator-app/.gitlab-ci.yml"
+        "../story-repo/.gitlab-ci.yml"
       ],
-      "message": "relator-app does not run the sync check in its pipeline.",
-      "fix": "add the sync check to relator-app's pipeline, with a human approval first.",
+      "message": "story-repo does not run the sync check in its pipeline.",
+      "fix": "add the sync check to story-repo's pipeline, with a human approval first.",
       "state": "retired",
       "requires": [
-        "relator-app"
+        "story-repo"
       ],
       "retired": {
-        "reason": "relator-app will never sit beside the bible. Its sync runs in its own CI against a pinned bible commit.",
+        "reason": "story-repo will never sit beside the bible. Its sync runs in its own CI against a pinned bible commit.",
         "owner": "continuity-bible",
         "date": "2026-12-11"
       }

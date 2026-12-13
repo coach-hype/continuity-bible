@@ -155,7 +155,7 @@ export function loadStory(dir, { registry: registryFile } = {}) {
     try { resolved[slug] = names.resolveDeep(scene, storyId); }
     catch (e) { problems.push(`${sceneShown}: ${slug}: ${e.message.replace(/^names: /, "")}`); }
   }
-  // an edition's title and banner are token sources too ("{{sam-hayes}} first"); the reader meets the name
+  // an edition's title and banner are token sources too ("{{alex-rivera}} first"); the reader meets the name
   for (const edition of Object.values(editions)) {
     for (const key of ["title", "banner"]) {
       if (edition[key] === undefined) continue;

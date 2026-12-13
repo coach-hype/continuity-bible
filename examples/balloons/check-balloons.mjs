@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// What this is: the reference balloon check, copied from relator-app's check for the bible. It fails a balloon that cannot point at its speaker, and with --browser it measures the drawn tails.
+// What this is: the reference balloon check, copied from story-repo's check for the bible. It fails a balloon that cannot point at its speaker, and with --browser it measures the drawn tails.
 // Why it exists: balloons were placed by hand and landed anywhere. A speech tail must point at the mouth, a thought trail
 //   at the head, and no balloon may sit on a face (docs/3-reference/BALLOON-RULES.md; findings ehk-14, ehk-15, ehk-10).
 // How to use it: node examples/balloons/check-balloons.mjs --dir examples/balloons (static). Add --browser --url http://127.0.0.1:8463 to load

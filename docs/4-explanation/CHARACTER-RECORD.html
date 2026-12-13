@@ -321,7 +321,7 @@ ol.plan li p{color:var(--soft);font-size:.93rem;margin-top:4px}
   <div class="head">
     <p class="eyebrow">Answer 3</p>
     <h2>Where character facts live today, and where each one goes</h2>
-    <p class="col">I counted 19 homes for character facts across Continuity Bible and relator-app. Sorting them by kind shows the fix. Master facts move into the one record. Built things are generated from it. Logs keep pointing at it. Copies are deleted. Click a row to see the move.</p>
+    <p class="col">I counted 19 homes for character facts across Continuity Bible and story-repo. Sorting them by kind shows the fix. Master facts move into the one record. Built things are generated from it. Logs keep pointing at it. Copies are deleted. Click a row to see the move.</p>
   </div>
   <div class="legend" role="group" aria-label="Filter by kind">
     <button class="chip" data-k="all" aria-pressed="true">All</button>
@@ -349,7 +349,7 @@ ol.plan li p{color:var(--soft);font-size:.93rem;margin-top:4px}
     <li><div><h3>Generate the built things</h3><p><code>forms.look</code>, <code>forms.face</code>, the prompt tokens and the canon tags become build output, with a <code>--check</code> mode in CI that fails a hand edit, the same way the art manifest works today.</p></div></li>
     <li><div><h3>Point the logs at ids</h3><p>Continuity cards name an outfit id instead of retyping it. The state ledger and the art log name the character id and the reference slot.</p></div></li>
     <li><div><h3>Ship the engine as a package and a starter</h3><p>Zero-dependency package, one CLI, and a starter that lays out a story repo. Copy-in stays as the offline fallback.</p></div></li>
-    <li><div><h3>Migrate relator-app</h3><p>Pin bible 2.0, run the migration, put the 63 person entries on the pending list, then empty that list one character at a time, making each reference pack before any more panels.</p></div></li>
+    <li><div><h3>Migrate story-repo</h3><p>Pin bible 2.0, run the migration, put the 63 person entries on the pending list, then empty that list one character at a time, making each reference pack before any more panels.</p></div></li>
   </ol>
 </section>
 
@@ -374,7 +374,7 @@ ol.plan li p{color:var(--soft);font-size:.93rem;margin-top:4px}
         <li>B3: derived fields built, never typed.</li>
         <li>B4: logs point at ids. B5: delete the copy schema.</li>
         <li>B6: package, CLI and starter template.</li>
-        <li>C1 to C5: migrate relator-app and make each character's reference pack. No reference pictures exist yet.</li>
+        <li>C1 to C5: migrate story-repo and make each character's reference pack. No reference pictures exist yet.</li>
       </ul>
     </div>
   </div>

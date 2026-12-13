@@ -23,7 +23,7 @@ This page says how this public [single-source-of-truth](concepts/ONE-HOME-FOR-EA
 
 ## 1. Public by default, private by construction
 
-Everything in the tree is for anyone. That is a construction rule, not a hope. `scripts/check-private.mjs` runs on every commit. It refuses keys, tokens, emails, local home paths, overlay-network and LAN addresses, private-key blocks and the words in your own gitignored `.private-terms`. A research card is deleted on the spot if the gate finds anything in it. The owner's private project names, people and machines never appear here. The private project uses this repository's mechanisms and keeps its own data at home. Examples, docs and tests use the public example cast in `character-registry.json` (Chloe, Sam and Theo, plus its example props). Nothing else.
+Everything in the tree is for anyone. That is a construction rule, not a hope. `scripts/check-private.mjs` runs on every commit. It refuses keys, tokens, emails, local home paths, overlay-network and LAN addresses, private-key blocks and the words in your own gitignored `.private-terms`. A research card is deleted on the spot if the gate finds anything in it. The owner's private project names, people and machines never appear here. The private project uses this repository's mechanisms and keeps its own data at home. Examples, docs and tests use the public example cast in `character-registry.json` (Jordan, Alex and Morgan, plus its example props). Nothing else.
 
 ## 2. Nothing hardcoded
 

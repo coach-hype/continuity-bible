@@ -21,7 +21,7 @@ canonical: true
 
 **How to use it:** Write one log per character in the shape of `schemas/character-art-log.v1.schema.json`. Key it by the character's token in the registry. Name the folders that hold their pictures. A check walks those folders and fails on a picture with no row.
 
-**Next step:** Copy `examples/character-art-log/theo-vance.json` into your story repo and write the log for your lead.
+**Next step:** Copy `examples/character-art-log/morgan-chen.json` into your story repo and write the log for your lead.
 
 ## The parts of a row
 

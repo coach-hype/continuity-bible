@@ -64,52 +64,52 @@ test("embedFaces runs the named tool, normalises vectors and refuses a broken an
 });
 
 test("assignFaces gives each face to one character, best pairs first", () => {
-  // Face 0 looks like both, but more like sam; face 1 is theo's. One-to-one keeps theo off face 0.
+  // Face 0 looks like both, but more like alex; face 1 is morgan's. One-to-one keeps morgan off face 0.
   const faces = [{ kps: big(0), embedding: l2normalize([1, 0.5, 0]) }, { kps: big(100), embedding: B }];
-  const r = assignFaces({ faces, cast: ["sam", "theo"], references: { sam: [A], theo: [B] }, threshold: 0.6, minEyeScale: 1 });
-  assert.equal(r.verdicts.sam.face, 0);
-  assert.equal(r.verdicts.sam.verdict, "on-model");
-  assert.equal(r.verdicts.theo.face, 1);
-  assert.equal(r.verdicts.theo.verdict, "on-model");
-  // Greedy highest-edge matching would take sam/face 0 then theo/face 1 (0.7 + 0.1).
-  // The complete assignment has a stronger total score: sam/face 1 plus theo/face 0 (0.65 + 0.68).
+  const r = assignFaces({ faces, cast: ["alex", "morgan"], references: { alex: [A], morgan: [B] }, threshold: 0.6, minEyeScale: 1 });
+  assert.equal(r.verdicts.alex.face, 0);
+  assert.equal(r.verdicts.alex.verdict, "on-model");
+  assert.equal(r.verdicts.morgan.face, 1);
+  assert.equal(r.verdicts.morgan.verdict, "on-model");
+  // Greedy highest-edge matching would take alex/face 0 then morgan/face 1 (0.7 + 0.1).
+  // The complete assignment has a stronger total score: alex/face 1 plus morgan/face 0 (0.65 + 0.68).
   const global = assignFaces({
     faces: [
       { kps: big(0), embedding: [0.7, 0.68, Math.sqrt(0.0476)] },
       { kps: big(100), embedding: [0.65, 0.1, Math.sqrt(0.5675)] }
     ],
-    cast: ["sam", "theo"], references: { sam: [A], theo: [B] }, threshold: 0.2, minEyeScale: 1
+    cast: ["alex", "morgan"], references: { alex: [A], morgan: [B] }, threshold: 0.2, minEyeScale: 1
   });
-  assert.equal(global.verdicts.sam.face, 1);
-  assert.equal(global.verdicts.theo.face, 0);
+  assert.equal(global.verdicts.alex.face, 1);
+  assert.equal(global.verdicts.morgan.face, 0);
 });
 
 test("assignFaces never fails someone it cannot see or measure", () => {
-  const refs = { sam: [A], theo: [B] };
+  const refs = { alex: [A], morgan: [B] };
   // No faces at all: no-face, not off-model.
-  assert.equal(assignFaces({ faces: [], cast: ["sam"], references: refs, threshold: 0.6 }).verdicts.sam.verdict, "no-face");
+  assert.equal(assignFaces({ faces: [], cast: ["alex"], references: refs, threshold: 0.6 }).verdicts.alex.verdict, "no-face");
   // Only a tiny face: not-judgeable.
-  const tinyOnly = assignFaces({ faces: [{ kps: tiny(0), embedding: A }], cast: ["sam"], references: refs, threshold: 0.6, minEyeScale: 1 });
-  assert.equal(tinyOnly.verdicts.sam.verdict, "not-judgeable");
+  const tinyOnly = assignFaces({ faces: [{ kps: tiny(0), embedding: A }], cast: ["alex"], references: refs, threshold: 0.6, minEyeScale: 1 });
+  assert.equal(tinyOnly.verdicts.alex.verdict, "not-judgeable");
   assert.deepEqual(tinyOnly.unassigned, [0]);
   // No threshold, or too few references: uncalibrated.
-  assert.equal(assignFaces({ faces: [], cast: ["sam"], references: refs, threshold: null }).verdicts.sam.verdict, "uncalibrated");
-  assert.equal(assignFaces({ faces: [], cast: ["sam"], references: refs, threshold: 0.6, minReferences: 3 }).verdicts.sam.verdict, "uncalibrated");
+  assert.equal(assignFaces({ faces: [], cast: ["alex"], references: refs, threshold: null }).verdicts.alex.verdict, "uncalibrated");
+  assert.equal(assignFaces({ faces: [], cast: ["alex"], references: refs, threshold: 0.6, minReferences: 3 }).verdicts.alex.verdict, "uncalibrated");
   // Not in the story's calibrated list: uncalibrated.
-  assert.equal(assignFaces({ faces: [], cast: ["sam"], references: refs, threshold: 0.6, calibrated: [] }).verdicts.sam.verdict, "uncalibrated");
+  assert.equal(assignFaces({ faces: [], cast: ["alex"], references: refs, threshold: 0.6, calibrated: [] }).verdicts.alex.verdict, "uncalibrated");
 });
 
 test("assignFaces: off-model, face-missing with a companion, and ambiguous", () => {
-  const refs = { sam: [A] };
+  const refs = { alex: [A] };
   // A clear face that matches nobody, with no companion: off-model.
-  assert.equal(assignFaces({ faces: [{ kps: big(0), embedding: C }], cast: ["sam"], references: refs, threshold: 0.6, minEyeScale: 1 }).verdicts.sam.verdict, "off-model");
-  // Same face, but the cast has a companion (a plush bear): the face is the bear's, and sam's face is missing.
-  const comp = assignFaces({ faces: [{ kps: big(0), embedding: C }], cast: ["sam"], references: refs, threshold: 0.6, minEyeScale: 1, companions: true });
-  assert.equal(comp.verdicts.sam.verdict, "face-missing");
+  assert.equal(assignFaces({ faces: [{ kps: big(0), embedding: C }], cast: ["alex"], references: refs, threshold: 0.6, minEyeScale: 1 }).verdicts.alex.verdict, "off-model");
+  // Same face, but the cast has a companion (a plush bear): the face is the bear's, and alex's face is missing.
+  const comp = assignFaces({ faces: [{ kps: big(0), embedding: C }], cast: ["alex"], references: refs, threshold: 0.6, minEyeScale: 1, companions: true });
+  assert.equal(comp.verdicts.alex.verdict, "face-missing");
   assert.deepEqual(comp.unassigned, [0]);
   // A low score while an uncalibrated cast member is in the scene and fewer faces than cast: ambiguous, not off-model.
-  const amb = assignFaces({ faces: [{ kps: big(0), embedding: C }], cast: ["sam", "lee"], references: refs, threshold: 0.6, minEyeScale: 1 });
-  assert.equal(amb.verdicts.sam.verdict, "ambiguous");
+  const amb = assignFaces({ faces: [{ kps: big(0), embedding: C }], cast: ["alex", "lee"], references: refs, threshold: 0.6, minEyeScale: 1 });
+  assert.equal(amb.verdicts.alex.verdict, "ambiguous");
   assert.equal(amb.verdicts.lee.verdict, "uncalibrated");
 });
 
@@ -121,25 +121,25 @@ test("check-scene-faces reads story references, skips the image itself, and exit
   fs.writeFileSync(img + ".faces.json", JSON.stringify({ faces: [{ box: [0, 0, 50, 50], kps: big(0), embedding: A }] }));
   const refs = path.join(dir, "refs.jsonl");
   fs.writeFileSync(refs, [
-    JSON.stringify({ character: "sam", sha256: "other", embedding: A }),
-    JSON.stringify({ character: "sam", sha256: "self-to-skip", embedding: C })
+    JSON.stringify({ character: "alex", sha256: "other", embedding: A }),
+    JSON.stringify({ character: "alex", sha256: "self-to-skip", embedding: C })
   ].join("\n") + "\n");
-  assert.equal(loadReferences(refs, "self-to-skip").sam.length, 1);
+  assert.equal(loadReferences(refs, "self-to-skip").alex.length, 1);
   const cal = path.join(dir, "cal.json");
-  fs.writeFileSync(cal, JSON.stringify({ identity: { threshold: 0.6, min_eye_scale: 1, min_references: 1 }, table: [{ character: "sam", calibrated: true }] }));
+  fs.writeFileSync(cal, JSON.stringify({ identity: { threshold: 0.6, min_eye_scale: 1, min_references: 1 }, table: [{ character: "alex", calibrated: true }] }));
   const thr = path.join(dir, "thr.json");
   fs.writeFileSync(thr, JSON.stringify(thresholdsWith(tool)));
-  const out = checkSceneFaces({ imagePath: img, cast: ["sam"], referencesPath: refs, calibration: JSON.parse(fs.readFileSync(cal, "utf8")), thresholdsData: JSON.parse(fs.readFileSync(thr, "utf8")) });
-  assert.equal(out.verdicts.sam.verdict, "on-model");
+  const out = checkSceneFaces({ imagePath: img, cast: ["alex"], referencesPath: refs, calibration: JSON.parse(fs.readFileSync(cal, "utf8")), thresholdsData: JSON.parse(fs.readFileSync(thr, "utf8")) });
+  assert.equal(out.verdicts.alex.verdict, "on-model");
   assert.equal(out.status, "pass");
-  const incomplete = checkSceneFaces({ imagePath: img, cast: ["sam", "unqualified"], referencesPath: refs, calibration: JSON.parse(fs.readFileSync(cal, "utf8")), thresholdsData: JSON.parse(fs.readFileSync(thr, "utf8")) });
+  const incomplete = checkSceneFaces({ imagePath: img, cast: ["alex", "unqualified"], referencesPath: refs, calibration: JSON.parse(fs.readFileSync(cal, "utf8")), thresholdsData: JSON.parse(fs.readFileSync(thr, "utf8")) });
   assert.equal(incomplete.status, "incomplete", "an uncalibrated cast member cannot produce a complete pass");
   const cli = (cast) => spawnSync(process.execPath, [path.join(ROOT, "scripts/gates/check-scene-faces.mjs"), "--image", img, "--cast", cast, "--references", refs, "--calibration", cal, "--thresholds", thr], { encoding: "utf8" });
-  assert.equal(cli("sam").status, 0);
+  assert.equal(cli("alex").status, 0);
   fs.writeFileSync(img + ".faces.json", JSON.stringify({ faces: [{ box: [0, 0, 50, 50], kps: big(0), embedding: B }] }));
-  const bad = cli("sam");
+  const bad = cli("alex");
   assert.equal(bad.status, 1);
-  assert.equal(JSON.parse(bad.stdout.trim()).verdicts.sam.verdict, "off-model");
+  assert.equal(JSON.parse(bad.stdout.trim()).verdicts.alex.verdict, "off-model");
   assert.equal(spawnSync(process.execPath, [path.join(ROOT, "scripts/gates/check-scene-faces.mjs")], { encoding: "utf8" }).status, 2);
 });
 

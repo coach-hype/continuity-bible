@@ -24,19 +24,19 @@ const v1Fixture = () => ({
   registry_version: 1,
   surfaces: [{ file: "scenes.json", type: "scenes", story: "main-story" }],
   characters: {
-    "sam-hayes": {
-      name: "Sam",
-      full_name: "Samantha Hayes",
+    "alex-rivera": {
+      name: "Alex",
+      full_name: "Alex Rivera",
       kind: "person",
       story: "main-story",
       also_in: ["side-story"],
       role: "lead",
-      forms: { formal: "Samantha", surname: "Hayes" },
+      forms: { formal: "Alexandra", surname: "Rivera" },
       pronouns: { subject: "she", object: "her", possessive: "her", possessive_pronoun: "hers", reflexive: "herself", source: "scenes.json" },
-      aliases: ["Sam Hayes"],
+      aliases: ["Alex Rivera"],
       retired: ["Sammy"],
     },
-    "sam-watch": {
+    "alex-watch": {
       name: "Art Deco tonneau watch",
       kind: "prop",
       story: "main-story",
@@ -51,16 +51,16 @@ const v2Fixture = () => ({
   spine_policy: { required_for: ["person"], pending: {} },
   surfaces: [{ file: "scenes.json", type: "scenes", story: "main-story" }],
   characters: {
-    "sam-hayes": {
+    "alex-rivera": {
       identity: {
-        name: "Sam",
-        full_name: "Samantha Hayes",
+        name: "Alex",
+        full_name: "Alex Rivera",
         kind: "person",
         stories: { story: "main-story", also_in: ["side-story"] },
         role: "lead",
-        forms: { formal: "Samantha", surname: "Hayes" },
+        forms: { formal: "Alexandra", surname: "Rivera" },
         pronouns: { subject: "she", object: "her", possessive: "her", possessive_pronoun: "hers", reflexive: "herself" },
-        aliases: ["Sam Hayes"],
+        aliases: ["Alex Rivera"],
         retired: ["Sammy"],
       },
       spine: {
@@ -88,7 +88,7 @@ const v2Fixture = () => ({
         body: { face: ["unknown"] },
       },
     },
-    "sam-watch": {
+    "alex-watch": {
       identity: {
         name: "Art Deco tonneau watch",
         kind: "prop",
@@ -96,7 +96,7 @@ const v2Fixture = () => ({
         role: "prop",
       },
       spine: {
-        owner: "sam-hayes",
+        owner: "alex-rivera",
         body: { face: ["gold tonneau watch"] },
       },
     },
@@ -106,9 +106,9 @@ const v2Fixture = () => ({
 const sampleScenes = () => ({
   scenes: {
     "opening": {
-      characters: ["{{sam-hayes}}"],
-      props: ["sam-watch"],
-      text: "{{sam-hayes:formal}} {{sam-hayes:surname}} checked {{sam-hayes:possessive}} {{sam-watch}} with dark eyes.",
+      characters: ["{{alex-rivera}}"],
+      props: ["alex-watch"],
+      text: "{{alex-rivera:formal}} {{alex-rivera:surname}} checked {{alex-rivera:possessive}} {{alex-watch}} with dark eyes.",
     },
   },
 });
@@ -116,7 +116,7 @@ const sampleScenes = () => ({
 test("v1 fixture resolves tokens and passes checkRegistry", () => {
   const dir = makeTempStory(v1Fixture(), sampleScenes());
   const names = loadNames(dir);
-  assert.equal(names.resolveTokens("{{sam-hayes}} {{sam-hayes:surname}} ({{sam-hayes:subject}})", "main-story"), "Sam Hayes (she)");
+  assert.equal(names.resolveTokens("{{alex-rivera}} {{alex-rivera:surname}} ({{alex-rivera:subject}})", "main-story"), "Alex Rivera (she)");
   const report = checkRegistry(loadRegistry(path.join(dir, "character-registry.json")));
   assert.deepEqual(report.failures, []);
 });
@@ -124,16 +124,16 @@ test("v1 fixture resolves tokens and passes checkRegistry", () => {
 test("v2 fixture resolves identity forms, derived forms, pronouns, props, and unknown sentinels cleanly", () => {
   const dir = makeTempStory(v2Fixture(), sampleScenes());
   const names = loadNames(dir);
-  assert.equal(names.nameOf("sam-hayes"), "Sam");
-  assert.equal(names.nameOf("sam-watch"), "Art Deco tonneau watch");
-  assert.equal(names.resolveTokens("{{sam-hayes:formal}} {{sam-hayes:surname}} ({{sam-hayes:subject}})", "main-story"), "Samantha Hayes (she)");
-  assert.equal(names.resolveTokens("{{sam-hayes:face}}", "main-story"), "dark eyes.");
+  assert.equal(names.nameOf("alex-rivera"), "Alex");
+  assert.equal(names.nameOf("alex-watch"), "Art Deco tonneau watch");
+  assert.equal(names.resolveTokens("{{alex-rivera:formal}} {{alex-rivera:surname}} ({{alex-rivera:subject}})", "main-story"), "Alexandra Rivera (she)");
+  assert.equal(names.resolveTokens("{{alex-rivera:face}}", "main-story"), "dark eyes.");
 
   // derived.forms must not pollute atomicLabels, while identity labels and props are tracked
   const { list } = atomicLabels(v2Fixture().characters);
   const labels = list.map(([label]) => label);
-  assert.ok(labels.includes("Sam"));
-  assert.ok(labels.includes("Samantha"));
+  assert.ok(labels.includes("Alex"));
+  assert.ok(labels.includes("Alexandra"));
   assert.ok(labels.includes("Art Deco tonneau watch"));
   assert.equal(labels.includes("dark eyes."), false);
 
@@ -150,37 +150,37 @@ test("v2 checkRegistry still catches retired names and v2 schema violations", ()
   assert.ok(report.failures.some((f) => f.includes('retired name "Sammy"')));
 
   const badReg = v2Fixture();
-  delete badReg.characters["sam-hayes"].identity.stories;
+  delete badReg.characters["alex-rivera"].identity.stories;
   const dir2 = makeTempStory(badReg, sampleScenes());
   const report2 = checkRegistry(loadRegistry(path.join(dir2, "character-registry.json")));
   assert.ok(report2.failures.some((f) => f.includes("missing stories")));
 });
 
 test("normalizeEntry leaves v1 flat entries unchanged and flattens v2 entries", () => {
-  const v1 = v1Fixture().characters["sam-hayes"];
+  const v1 = v1Fixture().characters["alex-rivera"];
   assert.equal(normalizeEntry(v1), v1);
-  const v2 = normalizeEntry(v2Fixture().characters["sam-hayes"]);
-  assert.equal(v2.name, "Sam");
+  const v2 = normalizeEntry(v2Fixture().characters["alex-rivera"]);
+  assert.equal(v2.name, "Alex");
   assert.equal(v2.story, "main-story");
   assert.deepEqual(v2.also_in, ["side-story"]);
-  assert.equal(v2.forms.surname, "Hayes");
+  assert.equal(v2.forms.surname, "Rivera");
   assert.equal(v2.spine.identity.born, "unknown");
 });
 
 test("v2 schema validates spine.body.somatotype, spine.body.somatotype_rating, and spine.anatomy.front_bulge", () => {
   const okReg = v2Fixture();
-  okReg.characters["sam-hayes"].spine.body.somatotype = "mesomorph";
-  okReg.characters["sam-hayes"].spine.body.somatotype_rating = [2.5, 5.0, 2.0];
-  okReg.characters["sam-hayes"].spine.anatomy = { front_bulge: false };
+  okReg.characters["alex-rivera"].spine.body.somatotype = "mesomorph";
+  okReg.characters["alex-rivera"].spine.body.somatotype_rating = [2.5, 5.0, 2.0];
+  okReg.characters["alex-rivera"].spine.anatomy = { front_bulge: false };
   const dirOk = makeTempStory(okReg, sampleScenes());
   const okReport = checkRegistry(loadRegistry(path.join(dirOk, "character-registry.json")));
   assert.deepEqual(okReport.failures, []);
   assert.ok(!okReport.gaps.some((g) => g.includes("front_bulge")), "front_bulge never surfaces as a gap or blocker");
 
   const badReg = v2Fixture();
-  badReg.characters["sam-hayes"].spine.body.somatotype = "athletic";
-  badReg.characters["sam-hayes"].spine.body.somatotype_rating = [2, 5];
-  badReg.characters["sam-hayes"].spine.anatomy = { front_bulge: "yes" };
+  badReg.characters["alex-rivera"].spine.body.somatotype = "athletic";
+  badReg.characters["alex-rivera"].spine.body.somatotype_rating = [2, 5];
+  badReg.characters["alex-rivera"].spine.anatomy = { front_bulge: "yes" };
   const dirBad = makeTempStory(badReg, sampleScenes());
   const badOut = checkRegistry(loadRegistry(path.join(dirBad, "character-registry.json"))).failures.join("\n");
   assert.match(badOut, /somatotype/);

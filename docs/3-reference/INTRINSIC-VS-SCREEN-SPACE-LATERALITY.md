@@ -82,7 +82,7 @@ Every prop definition announces its own purpose. It also gives its transform rul
   "_comment": "CONTINUITY STRUCTURE: Intrinsic Anatomical Laterality & Chirality Invariant (Andrej Karpathy Self-Announcing Standard)",
   "_engineering_purpose": "Prevents Diffusion Laterality Inversion by enforcing Intrinsic Coordinates over Deictic Screen Coordinates",
   "_projection_rule": "When the character faces the camera, their Intrinsic Left hand projects to Screen Right. When their back is to the camera, their Intrinsic Left hand projects to Screen Left. All prompts compile through this projection matrix.",
-  "item_id": "sam-tonneau-watch",
+  "item_id": "alex-tonneau-watch",
   "name": "Art Deco tonneau watch",
   "worn_on": "LEFT_WRIST_ONLY",
   "intrinsic_laterality": "ANATOMICAL_LEFT_WRIST",
@@ -93,7 +93,7 @@ Every prop definition announces its own purpose. It also gives its transform rul
     "profile_facing_screen_right": "FAR_SIDE_OCCLUDED"
   },
   "geometry": "tonneau-rectangular with curved flanks and cream vellum dial",
-  "reference_image": "examples/anchor/sam_watch_iso.png",
+  "reference_image": "examples/anchor/alex_watch_iso.png",
   "prompt_tokens": "vintage tonneau-shaped gold watch on cognac leather strap, worn on left wrist only",
   "negative_tokens": [
     "round watch",

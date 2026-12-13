@@ -1,7 +1,7 @@
 {
   "_about": {
-    "what": "A test receipt for honey-toned Chloe.",
-    "why": "It proves the check catches honey-toned skin drift on Chloe.",
+    "what": "A test receipt for honey-toned Jordan.",
+    "why": "It proves the check catches honey-toned skin drift on Jordan.",
     "how": "Run the test suite to check this fixture.",
     "next": "Fix the check if this ever passes."
   },
@@ -14,7 +14,7 @@
   "provenance": "gate-verified",
   "calibration_event_id": null,
   "artifact": {
-    "path": "scripts/characters/sheets/dating-red-flags/chloe-jenkins/chloe-jenkins-portrait-front-v1.png",
+    "path": "scripts/characters/sheets/dating-red-flags/jordan-lee/jordan-lee-portrait-front-v1.png",
     "sha256": "3459754aabf8f8032fa92bc2d3a7621615ddcd4c2b4dda4b2c1e36171d1a5883",
     "width": 1024,
     "height": 1024,
@@ -23,7 +23,7 @@
   "ssot_refs": {
     "registry_path": "character-registry.json",
     "registry_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
-    "character_id": "chloe-jenkins",
+    "character_id": "jordan-lee",
     "model_sheet_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
     "anchor_panel": {
       "path": "assets/panels/drf_the_peer_tribunal.png",

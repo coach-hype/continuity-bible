@@ -33,13 +33,13 @@ night-in-the-time-line: every evening TIME line says night, so a reader who skim
   replace "Thursday, " with "Thursday night, " in every spread
 shorter-porch: the porch opens with a shorter second sentence
   replace "It was the fourth time since the cab." with "The fourth time since the cab." in the-porch
-a-bill-not-invoices: {{theo-vance}} reads the text the way he reads a bill, not invoices; one spread holds the phrase
+a-bill-not-invoices: {{morgan-chen}} reads the text the way he reads a bill, not invoices; one spread holds the phrase
   replace "the way he read invoices" with "the way he read a bill" in one spread
-rest-the-workshop: the reader meets {{theo-vance}} for the first time in the morning, not in the workshop at night
+rest-the-workshop: the reader meets {{morgan-chen}} for the first time in the morning, not in the workshop at night
   drop across-town
 a-note-first: one line to the reader before the first spread
   banner "Read it in one sitting if you can: the whole ..."
-the-hallway: a spread between the porch and the kitchen, where {{sam-hayes}} still has not looked up; a draft to test, and a slot if it wins
+the-hallway: a spread between the porch and the kitchen, where {{alex-rivera}} still has not looked up; a draft to test, and a slot if it wins
   add new-the-hallway after the-porch (draft: "The hallway")
 ```
 
@@ -54,19 +54,19 @@ Each variant is a few lines in `examples/story/variants.json`. The first one rea
 }
 ```
 
-Names in a variant are tokens, like everywhere else in this repository (`{{sam-hayes}}`, never Sam). The machine puts the name in before it looks for the phrase. `"in"` is a spread's slug, `"every spread"`, or `"one spread"`. `"one spread"` means exactly one spread must hold the phrase. The variant fails if none or several do. So a phrase that moved does not change the wrong page by accident.
+Names in a variant are tokens, like everywhere else in this repository (`{{alex-rivera}}`, never Alex). The machine puts the name in before it looks for the phrase. `"in"` is a spread's slug, `"every spread"`, or `"one spread"`. `"one spread"` means exactly one spread must hold the phrase. The variant fails if none or several do. So a phrase that moved does not change the wrong page by accident.
 
 Now make the two texts you will compare. Both go to files in the repository folder. You delete them at the end.
 
 ```bash
-node scripts/story-variants.mjs render examples/story sam-first base > base.txt
+node scripts/story-variants.mjs render examples/story alex-first base > base.txt
 ```
 
 ```bash
-node scripts/story-variants.mjs render examples/story sam-first night-in-the-time-line+shorter-porch > night.txt
+node scripts/story-variants.mjs render examples/story alex-first night-in-the-time-line+shorter-porch > night.txt
 ```
 
-The `+` joins two variants: the steps of the first, then the second. `base.txt` is the same text as `examples/story/built/sam-first.txt`. `night.txt` is the story as a reader would meet it with both changes made. Nothing in `examples/story` has changed.
+The `+` joins two variants: the steps of the first, then the second. `base.txt` is the same text as `examples/story/built/alex-first.txt`. `night.txt` is the story as a reader would meet it with both changes made. Nothing in `examples/story` has changed.
 
 ## 2. Measure it
 
@@ -79,16 +79,16 @@ If you want a tested text to stand as the record of what the readers saw, keep t
 Before writing anything, read the difference the way the machine sees it:
 
 ```bash
-node scripts/story-variants.mjs diff examples/story sam-first night-in-the-time-line+shorter-porch
+node scripts/story-variants.mjs diff examples/story alex-first night-in-the-time-line+shorter-porch
 ```
 
 ```text
-night-in-the-time-line+shorter-porch on sam-first: 5 spreads (base has 5); 3 changed, 0 dropped, 0 added, banner unchanged
+night-in-the-time-line+shorter-porch on alex-first: 5 spreads (base has 5); 3 changed, 0 dropped, 0 added, banner unchanged
 spread 1 of 5: the-porch: 2 line(s) out, 2 in
   - TIME: Thursday, 11:50 PM
   + TIME: Thursday night, 11:50 PM
-  - Chloe dug through her bag for her keys while Sam read the message again under the porch bulb. It was the fourth time since the cab.
-  + Chloe dug through her bag for her keys while Sam read the message again under the porch bulb. The fourth time since the cab.
+  - Jordan dug through her bag for her keys while Alex read the message again under the porch bulb. It was the fourth time since the cab.
+  + Jordan dug through her bag for her keys while Alex read the message again under the porch bulb. The fourth time since the cab.
 spread 2 of 5: read-at-1152: 1 line(s) out, 1 in
   - TIME: Thursday, 11:58 PM
   + TIME: Thursday night, 11:58 PM
@@ -104,7 +104,7 @@ Three spreads hold "Thursday, " and all three change. The morning spreads do not
 Say the readers chose `night.txt`. Give the apply step the variant's name and the tested file:
 
 ```bash
-node scripts/story-variants.mjs apply examples/story sam-first night-in-the-time-line+shorter-porch --tested night.txt
+node scripts/story-variants.mjs apply examples/story alex-first night-in-the-time-line+shorter-porch --tested night.txt
 ```
 
 ```text
@@ -112,8 +112,8 @@ story-variants: the-porch: time: written as tokens
 story-variants: the-porch: paragraphs[0]: written as tokens
 story-variants: read-at-1152: time: written as tokens
 story-variants: across-town: time: written as tokens
-story-variants: wrote examples/story/scenes.json, examples/story/built/sam-first.txt, examples/story/built/theo-first.txt, examples/story/variants-applied.json
-story-variants: verified: sam-first renders equal to the tested text: 5 spreads compared, 0 differences
+story-variants: wrote examples/story/scenes.json, examples/story/built/alex-first.txt, examples/story/built/morgan-first.txt, examples/story/variants-applied.json
+story-variants: verified: alex-first renders equal to the tested text: 5 spreads compared, 0 differences
 story-variants: next: node scripts/story.mjs check examples/story, then commit the story folder
 ```
 
@@ -122,8 +122,8 @@ What happened, in order. First the machine checked that every record of the stor
 The records changed by exactly those lines (`git diff examples/story/scenes.json` shows them):
 
 ```diff
--        "{{chloe-jenkins}} dug through her bag for her keys while {{sam-hayes}} read the message again under the porch bulb. It was the fourth time since the cab.",
-+        "{{chloe-jenkins}} dug through her bag for her keys while {{sam-hayes}} read the message again under the porch bulb. The fourth time since the cab.",
+-        "{{jordan-lee}} dug through her bag for her keys while {{alex-rivera}} read the message again under the porch bulb. It was the fourth time since the cab.",
++        "{{jordan-lee}} dug through her bag for her keys while {{alex-rivera}} read the message again under the porch bulb. The fourth time since the cab.",
 ```
 
 ```diff
@@ -151,36 +151,36 @@ From now on `base` is the new text. The variant you applied is done. You can del
 Now the other kind of change. The `the-hallway` variant adds a spread between the porch and the kitchen from a draft. `rest-the-workshop` leaves the night-time workshop out. Test them together:
 
 ```bash
-node scripts/story-variants.mjs diff examples/story sam-first the-hallway+rest-the-workshop
+node scripts/story-variants.mjs diff examples/story alex-first the-hallway+rest-the-workshop
 ```
 
 ```text
-the-hallway+rest-the-workshop on sam-first: 5 spreads (base has 5); 0 changed, 1 dropped, 1 added, banner unchanged
+the-hallway+rest-the-workshop on alex-first: 5 spreads (base has 5); 0 changed, 1 dropped, 1 added, banner unchanged
 spread 2 of 5: new-the-hallway (added after the-porch; a slot when applied)
   + PART: Part one: six hours
   + TITLE: The hallway
-  + PICTURE: A narrow hallway at night, Sam with one shoe off and the phone still lit in her hand, Chloe ahead of her at the kitchen door.
+  + PICTURE: A narrow hallway at night, Alex with one shoe off and the phone still lit in her hand, Jordan ahead of her at the kitchen door.
   + TIME: Thursday, 11:54 PM
   + 
-  + In the hallway Sam took her shoes off one-handed. The phone stayed in the other hand, and she did not look up from it.
+  + In the hallway Alex took her shoes off one-handed. The phone stayed in the other hand, and she did not look up from it.
   + 
   + DIALOGUE:
-  +   Chloe: Kitchen. Tea. Then the phone.
+  +   Jordan: Kitchen. Tea. Then the phone.
 dropped: across-town (was spread 3 of 5; retired in every edition when applied)
 ```
 
 Readers see the hallway as a real spread, with its words, in its place. Say they prefer this version. Apply it:
 
 ```bash
-node scripts/story-variants.mjs apply examples/story sam-first the-hallway+rest-the-workshop
+node scripts/story-variants.mjs apply examples/story alex-first the-hallway+rest-the-workshop
 ```
 
 ```text
 story-variants: across-town: retired in every edition
 story-variants: main_across-town.png: parked (retired on 2026-10-19 by variant the-hallway+rest-the-workshop)
-story-variants: new-the-hallway: a slot after the-porch (sam-first: spread 2; theo-first: spread 3); its words are the author's: the tested draft is the _draft note on its record, nothing is in its fields
-story-variants: wrote examples/story/scenes.json, examples/story/editions/sam-first.json, examples/story/editions/theo-first.json, examples/story/parked-art.json, examples/story/built/sam-first.txt, examples/story/built/theo-first.txt, examples/story/variants-applied.json
-story-variants: verified: sam-first renders equal to the tested text: 5 spreads compared, 0 differences; 1 slot compared by position only (the words are the author's)
+story-variants: new-the-hallway: a slot after the-porch (alex-first: spread 2; morgan-first: spread 3); its words are the author's: the tested draft is the _draft note on its record, nothing is in its fields
+story-variants: wrote examples/story/scenes.json, examples/story/editions/alex-first.json, examples/story/editions/morgan-first.json, examples/story/parked-art.json, examples/story/built/alex-first.txt, examples/story/built/morgan-first.txt, examples/story/variants-applied.json
+story-variants: verified: alex-first renders equal to the tested text: 5 spreads compared, 0 differences; 1 slot compared by position only (the words are the author's)
 story-variants: next: node scripts/story.mjs check examples/story, then commit the story folder; the slot waits for your words
 ```
 
@@ -191,8 +191,8 @@ node scripts/story.mjs list examples/story
 ```
 
 ```text
-Six Hours: 7 scene(s), 2 edition(s) (sam-first, theo-first), 2 retired in every edition.
-slug                      sam-first  theo-first  title
+Six Hours: 7 scene(s), 2 edition(s) (alex-first, morgan-first), 2 retired in every edition.
+slug                      alex-first  morgan-first  title
 the-porch                 1          2           The porch
 read-at-1152              3          4           Read at 11:52
 the-napkin-timeline       retired    retired     The napkin timeline

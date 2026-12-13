@@ -1,6 +1,11 @@
 #!/usr/bin/env node
 /**
  * scripts/check-prop-continuity.mjs
+ *
+ * What this is: the check that a prop stays on the correct side of a character's body.
+ * Why it exists: picture models often swap left and right.
+ * How to use it: run node scripts/check-prop-continuity.mjs, or npm run check:props.
+ * Next step: fix the scene or prop entry that the first failure names.
  * 
  * CONTINUITY GATE: Intrinsic Anatomical Laterality & Screen Projection Linter
  * 
@@ -98,7 +103,7 @@ export function lintPromptLaterality(promptText, options = {}) {
   const errors = [];
   
   // Failure Mode: Mixing screen macro tags with bare anatomical left/right without disambiguation
-  // e.g. "Left: Theo's left wrist checks the watch" -> Ambiguity between screen-left plate and body-left wrist
+  // e.g. "Left: Morgan's left wrist checks the watch" -> Ambiguity between screen-left plate and body-left wrist
   const hasScreenSplit = /Split macro plate|Left:|Right:/i.test(promptText);
   const hasBareAnatomicalLeft = /\bleft wrist\b/i.test(promptText);
   const hasBareAnatomicalRight = /\bright wrist\b/i.test(promptText);

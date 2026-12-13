@@ -15,27 +15,8 @@ Every case says what kind of pictures it shows: **real pictures** from an AI too
 
 ## Cases
 
-- [The Prosecutor's Finger: a redo with no anchor is a coin toss](#the-prosecutors-finger) (One look chosen and kept)
 - [Backwards Phone: screen to the camera, eyes on the back](#backwards-phone) (Objects held the right way)
 - [Phantom Hoodie vs. Attached Cowl](#phantom-hoodie) (Clothes in layers)
-
-<a id="the-prosecutors-finger"></a>
-
-## The Prosecutor's Finger: a redo with no anchor is a coin toss
-
-**Kind of fix:** One look chosen and kept (`anchor`). **What the pictures are:** Real pictures: both images came out of an AI picture tool.
-
-| First version, 2026-10-15 | Redone the next day, before an anchor existed |
-|---|---|
-| ![Before: The Prosecutor's Finger: a redo with no anchor is a coin toss](../showcase/cases/the-prosecutors-finger/before.jpg) | ![After: The Prosecutor's Finger: a redo with no anchor is a coin toss](../showcase/cases/the-prosecutors-finger/after.jpg) |
-
-**What broke:** The author redid this scene the day after it was first made. Nothing told the AI which version of the lead was the right one, so the redo moved her skin to a warmer brown and changed the room, her clothes and the light as well. Each redo was a coin toss, and across the book the same woman ended up with two skin tones.
-
-**How it was fixed:** The anchor policy (scripts/anchor.mjs, ADR-004) asks the author two questions: what must never change (for her, eye colour) and, for everything else, which look to keep (fewest redraws). It picks one anchor picture and records it on her registry entry. Every later redo sends a close-up from that anchor and says: change only her face, skin and hair to match it, keep the eyes amber-brown, keep everything else. Both pictures here were made before the anchor existed, so they show the problem, not the fix at work. Checked at face size against the anchor later, the redone version happens to match it, so it stays.
-
-No prompts were saved for this pair.
-
-**Where the fix lives in this repository:** [`scripts/anchor.mjs`](../scripts/anchor.mjs), [`docs/4-explanation/decisions/ADR-004-retrospective-anchor-policy.md`](../docs/4-explanation/decisions/ADR-004-retrospective-anchor-policy.md), [`docs/4-explanation/BEFORE-AND-AFTER-A-DRIFTED-LEAD.md`](../docs/4-explanation/BEFORE-AND-AFTER-A-DRIFTED-LEAD.md)
 
 <a id="backwards-phone"></a>
 

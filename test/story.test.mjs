@@ -13,8 +13,8 @@ import { loadStory, renderEdition, spreadsOf, positionsOf } from "../scripts/sto
 const SKIP = new Set([".git", "node_modules", ".worktrees", ".context", "research"]);
 const STORY = "examples/story";
 const SCENES = `${STORY}/scenes.json`;
-const SAM = `${STORY}/editions/alex-first.json`;
-const THEO = `${STORY}/editions/morgan-first.json`;
+const ALEX = `${STORY}/editions/alex-first.json`;
+const MORGAN = `${STORY}/editions/morgan-first.json`;
 const PARKED = `${STORY}/parked-art.json`;
 function copyRepo() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ntssot-story-"));
@@ -51,10 +51,10 @@ function gitRepo() {
 test("the example story loads, both editions render with no token left, and spread numbers come from position", () => {
   const s = loadStory(STORY);
   assert.deepEqual(Object.keys(s.editions).sort(), ["alex-first", "morgan-first"]);
-  const sam = spreadsOf(s, "alex-first"), theo = spreadsOf(s, "morgan-first");
-  assert.equal(sam[0].slug, "the-porch"); assert.equal(sam[0].number, 1); assert.equal(sam[0].of, 5);
-  assert.equal(theo.find((x) => x.slug === "the-porch").number, 3, "the same record is spread 3 when the workshop comes first");
-  assert.ok(!sam.some((x) => x.slug === "the-napkin-timeline") && !theo.some((x) => x.slug === "the-napkin-timeline"), "the retired spread is read in neither edition");
+  const alex = spreadsOf(s, "alex-first"), morgan = spreadsOf(s, "morgan-first");
+  assert.equal(alex[0].slug, "the-porch"); assert.equal(alex[0].number, 1); assert.equal(alex[0].of, 5);
+  assert.equal(morgan.find((x) => x.slug === "the-porch").number, 3, "the same record is spread 3 when the workshop comes first");
+  assert.ok(!alex.some((x) => x.slug === "the-napkin-timeline") && !morgan.some((x) => x.slug === "the-napkin-timeline"), "the retired spread is read in neither edition");
   assert.ok(s.scenes["the-napkin-timeline"], "but its record is still there");
   assert.deepEqual(positionsOf(s).get("the-napkin-timeline"), { "alex-first": "retired", "morgan-first": "retired" });
   for (const id of ["alex-first", "morgan-first"]) {
@@ -110,7 +110,7 @@ test("the names gate covers the story: a typed name in a scene fails with the to
 });
 
 test("an edition that names an unknown slug, lists one twice, or places and retires the same scene fails, every problem at once", () => {
-  const r = planted((dir) => editJson(dir, SAM, (j) => { j.order[1] = "read-at-1125"; j.order.push("the-porch"); j.retired.push("across-town"); }));
+  const r = planted((dir) => editJson(dir, ALEX, (j) => { j.order[1] = "read-at-1125"; j.order.push("the-porch"); j.retired.push("across-town"); }));
   assert.equal(r.status, 1);
   assert.match(r.stderr, /editions\/alex-first\.json: order names "read-at-1125", which is not a scene in scenes\.json \(did you mean "read-at-1152"\?\)\. Fix: correct the slug, or add the scene first/);
   assert.match(r.stderr, /editions\/alex-first\.json: "the-porch" is listed twice in order\. Fix: a scene is read once in an edition; remove one/);
@@ -120,11 +120,11 @@ test("an edition that names an unknown slug, lists one twice, or places and reti
 });
 
 test("a scene neither placed nor retired fails in the edition that forgot it; a retired slug the story lacks fails", () => {
-  let r = planted((dir) => editJson(dir, THEO, (j) => { j.order = j.order.filter((s) => s !== "the-porch"); }));
+  let r = planted((dir) => editJson(dir, MORGAN, (j) => { j.order = j.order.filter((s) => s !== "the-porch"); }));
   assert.equal(r.status, 1);
   assert.match(r.stderr, /editions\/morgan-first\.json: a scene is neither placed nor retired: the-porch\./);
   assert.doesNotMatch(r.stderr, /alex-first/);
-  r = planted((dir) => editJson(dir, THEO, (j) => { j.retired = ["the-napkin-timelin"]; }));
+  r = planted((dir) => editJson(dir, MORGAN, (j) => { j.retired = ["the-napkin-timelin"]; }));
   assert.equal(r.status, 1);
   assert.match(r.stderr, /retired names "the-napkin-timelin", which is not a scene in scenes\.json \(did you mean "the-napkin-timeline"\?\)\. Fix: correct the slug \(a retired scene keeps its record; nothing is deleted\)/);
 });
@@ -150,7 +150,7 @@ test("a scene record is checked: layout and picture count, a picture not named a
 test("built output equals source: retiring a spread without rebuilding fails with the edition, the line and the fix; build makes it pass", () => {
   const dir = copyRepo();
   try {
-    editJson(dir, SAM, (j) => retire(j, "across-town"));
+    editJson(dir, ALEX, (j) => retire(j, "across-town"));
     let r = gate(dir, "check-story-built");
     assert.equal(r.status, 1);
     assert.match(r.stderr, /examples\/story\/built\/alex-first\.txt differs from the source \(first difference at line 1: built says "SIX HOURS \(Six Hours, Alex first\): 5 spreads, read in order\.", the source renders "SIX HOURS \(Six Hours, Alex first\): 4 spreads, read in order\."\)\. Fix: node scripts\/story\.mjs build examples\/story, then commit built\/; built output is never edited by hand/);
@@ -181,7 +181,7 @@ test("every picture is accounted for: a missing picture, an unparked one, a park
   r = planted((dir) => fs.copyFileSync(path.join(dir, STORY, "art/main_the-porch.png"), path.join(dir, STORY, "art/main_the-porch-v2.png")), (dir) => gate(dir, "check-story-art"));
   assert.equal(r.status, 1);
   assert.match(r.stderr, /examples\/story\/art\/main_the-porch-v2\.png is in the art folder, loaded by no spread of any edition, and not listed in examples\/story\/parked-art\.json\. Fix: list it under a scene's art, or park it with a reason: node scripts\/check-story-art\.mjs examples\/story --park --reason "<why it is kept>"/);
-  r = planted((dir) => { editJson(dir, SAM, (j) => { j.retired = []; j.order.push("the-napkin-timeline"); }); }, (dir) => gate(dir, "check-story-art"));
+  r = planted((dir) => { editJson(dir, ALEX, (j) => { j.retired = []; j.order.push("the-napkin-timeline"); }); }, (dir) => gate(dir, "check-story-art"));
   assert.equal(r.status, 1);
   assert.match(r.stderr, /parked-art\.json: parked lists main_the-napkin-timeline\.png as loaded by nothing, but the-napkin-timeline loads it\. Fix: remove the entry; a loaded picture is not parked/);
   r = planted((dir) => fs.unlinkSync(path.join(dir, STORY, "art/main_read-at-1152-first-try.png")), (dir) => gate(dir, "check-story-art"));
@@ -196,7 +196,7 @@ test("every picture is accounted for: a missing picture, an unparked one, a park
 test("--park writes the parked list for every picture nothing loads and keeps the reasons already there", () => {
   const dir = copyRepo();
   try {
-    for (const ed of [SAM, THEO]) editJson(dir, ed, (j) => retire(j, "across-town"));
+    for (const ed of [ALEX, MORGAN]) editJson(dir, ed, (j) => retire(j, "across-town"));
     assert.equal(gate(dir, "check-story-art").status, 1);
     const p = node(dir, "check-story-art.mjs", [STORY, "--park", "--reason", "retired on 2026-10-19: the workshop came too early"]);
     assert.equal(p.status, 0, p.stderr);

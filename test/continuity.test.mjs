@@ -334,9 +334,9 @@ test("a card that names an outfit id gets every layer, the outfit's negative tok
     assert.doesNotMatch(kitchen.stdout, /WEARING: Floor-grazing/);
     assert.match(kitchen.stdout, /CHARACTER 1 has taken off the Floor-grazing cream silk-satin long overcoat[^\n]* with Deep Renaissance cowl hood/);
     const json = JSON.parse(run(dir, "compile-shot.mjs", ["13-the-porch", "--json"]).stdout);
-    const sam = json.shots[0].characters.find((c) => c.id === "alex-rivera");
-    assert.equal(sam.outfit, "evening-entrance");
-    assert.deepEqual(sam.outfit_avoid, ["bare leg", "exposed calf", "short coat", "detached hood", "casual hoodie"]);
+    const alex = json.shots[0].characters.find((c) => c.id === "alex-rivera");
+    assert.equal(alex.outfit, "evening-entrance");
+    assert.deepEqual(alex.outfit_avoid, ["bare leg", "exposed calf", "short coat", "detached hood", "casual hoodie"]);
   } finally { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 20 }); }
 });
 

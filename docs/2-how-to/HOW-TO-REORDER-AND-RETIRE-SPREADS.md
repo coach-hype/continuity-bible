@@ -28,8 +28,8 @@ node scripts/story.mjs list examples/story
 ```
 
 ```text
-Six Hours: 6 scene(s), 2 edition(s) (sam-first, theo-first), 1 retired in every edition.
-slug                      sam-first  theo-first  title
+Six Hours: 6 scene(s), 2 edition(s) (alex-first, morgan-first), 1 retired in every edition.
+slug                      alex-first  morgan-first  title
 the-porch                 1          3           The porch
 read-at-1152              2          4           Read at 11:52
 the-napkin-timeline       retired    retired     The napkin timeline
@@ -45,21 +45,21 @@ The story folder holds:
 | File | What it is |
 |---|---|
 | `scenes.json` | one record per scene, keyed by slug; names are `{{id}}` tokens |
-| `editions/sam-first.json`, `editions/theo-first.json` | one reading order each: `order` (slugs) and `retired` (slugs) |
+| `editions/alex-first.json`, `editions/morgan-first.json` | one reading order each: `order` (slugs) and `retired` (slugs) |
 | `art/` | every picture, named after its scene (`main_the-porch.png`) |
 | `parked-art.json` | every picture nothing loads, with a reason; and a note for any picture that was removed |
-| `built/sam-first.txt`, `built/theo-first.txt` | output: each edition as a reader meets it, rebuilt, never edited |
+| `built/alex-first.txt`, `built/morgan-first.txt` | output: each edition as a reader meets it, rebuilt, never edited |
 
 ## 2. Read an edition, and check the story
 
 ```bash
-node scripts/story.mjs render examples/story theo-first
+node scripts/story.mjs render examples/story morgan-first
 ```
 
 The first spread it prints is the workshop. That edition's list starts with `across-town`:
 
 ```text
-SIX HOURS (Six Hours, Theo first): 5 spreads, read in order.
+SIX HOURS (Six Hours, Morgan first): 5 spreads, read in order.
 Each spread has a picture; the PICTURE line says what it shows.
 
 === SPREAD 1 OF 5 ===
@@ -86,13 +86,13 @@ story: pass (6 scenes, 2 editions: built output current, every picture accounted
 
 Say the workshop scene, `across-town`, comes too early. You want it out of the book for now. You will not delete anything. You move its slug, rebuild, and park its picture.
 
-**Move the slug.** Open `examples/story/editions/sam-first.json`. Take `"across-town"` out of `order`. Add it to `retired`, so the file reads:
+**Move the slug.** Open `examples/story/editions/alex-first.json`. Take `"across-town"` out of `order`. Add it to `retired`, so the file reads:
 
 ```json
 {
   "$schema": "../../../schemas/edition.v1.schema.json",
   "_about": "The reading order that opens on the porch. Position in order is the spread number; nothing is numbered by hand.",
-  "title": "Six Hours, {{sam-hayes}} first",
+  "title": "Six Hours, {{alex-rivera}} first",
   "order": [
     "the-porch",
     "read-at-1152",
@@ -107,7 +107,7 @@ Say the workshop scene, `across-town`, comes too early. You want it out of the b
 }
 ```
 
-Do the same in `examples/story/editions/theo-first.json`: take `"across-town"` out of `order` and add it to `retired`. A scene retired in one edition and read in another is fine too. It is only "retired in every edition" when no edition reads it.
+Do the same in `examples/story/editions/morgan-first.json`: take `"across-town"` out of `order` and add it to `retired`. A scene retired in one edition and read in another is fine too. It is only "retired in every edition" when no edition reads it.
 
 **Run the check.** It fails twice. Each line says what to do:
 
@@ -116,8 +116,8 @@ node scripts/story.mjs check examples/story
 ```
 
 ```text
-examples/story/built/sam-first.txt differs from the source (first difference at line 1: built says "SIX HOURS (Six Hours, Sam first): 5 spreads, read in order.", the source renders "SIX HOURS (Six Hours, Sam first): 4 spreads, read in order."). Fix: node scripts/story.mjs build examples/story, then commit built/; built output is never edited by hand
-examples/story/built/theo-first.txt differs from the source (first difference at line 1: built says "SIX HOURS (Six Hours, Theo first): 5 spreads, read in order.", the source renders "SIX HOURS (Six Hours, Theo first): 4 spreads, read in order."). Fix: node scripts/story.mjs build examples/story, then commit built/; built output is never edited by hand
+examples/story/built/alex-first.txt differs from the source (first difference at line 1: built says "SIX HOURS (Six Hours, Alex first): 5 spreads, read in order.", the source renders "SIX HOURS (Six Hours, Alex first): 4 spreads, read in order."). Fix: node scripts/story.mjs build examples/story, then commit built/; built output is never edited by hand
+examples/story/built/morgan-first.txt differs from the source (first difference at line 1: built says "SIX HOURS (Six Hours, Morgan first): 5 spreads, read in order.", the source renders "SIX HOURS (Six Hours, Morgan first): 4 spreads, read in order."). Fix: node scripts/story.mjs build examples/story, then commit built/; built output is never edited by hand
 check-story-built: fail (2 problem(s))
 examples/story/art/main_across-town.png is in the art folder, loaded by no spread of any edition, and not listed in examples/story/parked-art.json. Fix: list it under a scene's art, or park it with a reason: node scripts/check-story-art.mjs examples/story --park --reason "<why it is kept>"
 check-story-art: fail (1 problem(s))
@@ -134,8 +134,8 @@ node scripts/story.mjs build examples/story
 ```
 
 ```text
-story: wrote examples/story/built/sam-first.txt (built output, do not edit)
-story: wrote examples/story/built/theo-first.txt (built output, do not edit)
+story: wrote examples/story/built/alex-first.txt (built output, do not edit)
+story: wrote examples/story/built/morgan-first.txt (built output, do not edit)
 ```
 
 ```bash
@@ -165,8 +165,8 @@ node scripts/story.mjs list examples/story
 ```
 
 ```text
-Six Hours: 6 scene(s), 2 edition(s) (sam-first, theo-first), 2 retired in every edition.
-slug                      sam-first  theo-first  title
+Six Hours: 6 scene(s), 2 edition(s) (alex-first, morgan-first), 2 retired in every edition.
+slug                      alex-first  morgan-first  title
 the-porch                 1          2           The porch
 read-at-1152              2          3           Read at 11:52
 the-napkin-timeline       retired    retired     The napkin timeline
@@ -197,8 +197,8 @@ node scripts/story.mjs build examples/story
 
 ```text
 story: wrote examples/story/built/kitchen-first.txt (built output, do not edit)
-story: wrote examples/story/built/sam-first.txt (built output, do not edit)
-story: wrote examples/story/built/theo-first.txt (built output, do not edit)
+story: wrote examples/story/built/alex-first.txt (built output, do not edit)
+story: wrote examples/story/built/morgan-first.txt (built output, do not edit)
 ```
 
 ```bash
@@ -206,8 +206,8 @@ node scripts/story.mjs list examples/story
 ```
 
 ```text
-Six Hours: 6 scene(s), 3 edition(s) (kitchen-first, sam-first, theo-first), 2 retired in every edition.
-slug                      kitchen-first  sam-first  theo-first  title
+Six Hours: 6 scene(s), 3 edition(s) (kitchen-first, alex-first, morgan-first), 2 retired in every edition.
+slug                      kitchen-first  alex-first  morgan-first  title
 the-porch                 2              1          2           The porch
 read-at-1152              1              2          3           Read at 11:52
 the-napkin-timeline       retired        retired    retired     The napkin timeline
@@ -248,7 +248,7 @@ With that note the checks pass. The note stays in the file as the record of who 
 
 ## 6. Your own story
 
-Make a folder next to your registry (the tutorial's `my-story/` is fine). Inside it, make a story folder, say `book/`. It needs `scenes.json`, an `editions/` folder and an `art/` folder. Copy `examples/story/scenes.json` as a start and replace its scenes with yours. For each spread give a slug, a `title`, the `paragraphs` and `dialogue` with `{{id}}` tokens for every name (people and props alike), the `picture` sentence, the `time`, a `layout` from the `layouts` block, and the picture file names under `art`. Each file name starts with the `art_prefix` and the slug. Copy `examples/story/editions/sam-first.json` as your first edition and list your slugs in `order`. Then tell the gate about the files in `character-registry.json`:
+Make a folder next to your registry (the tutorial's `my-story/` is fine). Inside it, make a story folder, say `book/`. It needs `scenes.json`, an `editions/` folder and an `art/` folder. Copy `examples/story/scenes.json` as a start and replace its scenes with yours. For each spread give a slug, a `title`, the `paragraphs` and `dialogue` with `{{id}}` tokens for every name (people and props alike), the `picture` sentence, the `time`, a `layout` from the `layouts` block, and the picture file names under `art`. Each file name starts with the `art_prefix` and the slug. Copy `examples/story/editions/alex-first.json` as your first edition and list your slugs in `order`. Then tell the gate about the files in `character-registry.json`:
 
 ```json
 "surfaces": [

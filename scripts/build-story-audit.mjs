@@ -79,7 +79,7 @@ export const DEFECT_CATEGORIES = [
   }
 ];
 
-/** Extract character IDs from scene tokens (e.g. {{sam-hayes}} -> sam-hayes). */
+/** Extract character IDs from scene tokens (e.g. {{alex-rivera}} -> alex-rivera). */
 function extractCharacterIds(charTokens = []) {
   const ids = [];
   for (const raw of charTokens) {

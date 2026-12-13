@@ -481,7 +481,7 @@
             "forms": {
               "type": "object",
               "additionalProperties": {
-                "description": "A string (formal: Samantha) rendered by {{id:<form>}}, or a contextual form { \"by\": \"<field>\", \"values\": { \"<value>\": \"text\", \"default\": \"text\" } } whose text is picked by the field of the unit being resolved (a scene's stage, story_day, time_of_day). No default and no matching value means the build fails instead of guessing."
+                "description": "A string (formal: Alexandra) rendered by {{id:<form>}}, or a contextual form { \"by\": \"<field>\", \"values\": { \"<value>\": \"text\", \"default\": \"text\" } } whose text is picked by the field of the unit being resolved (a scene's stage, story_day, time_of_day). No default and no matching value means the build fails instead of guessing."
               },
               "description": "Named forms. A form here overrides the built-ins first, short, full, initial."
             },

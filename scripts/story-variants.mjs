@@ -16,7 +16,7 @@
  *
  * A variant is a named list of steps applied to the rendered text of an edition, never to the records: replace a phrase in
  * one spread, in every spread, or in the one spread that holds it (none or several fail); drop spreads; set a banner line;
- * add a spread from a draft. Every phrase in variants.json is a token source ({{sam-hayes}}), resolved before it is looked
+ * add a spread from a draft. Every phrase in variants.json is a token source ({{alex-rivera}}), resolved before it is looked
  * for, so the text a reader tested is reproducible from the variant's name alone.
  *
  * apply writes the winning variant back: it checks first that every record reads back from its own built text, renders the
@@ -526,7 +526,7 @@ export function planApply(story, editionId, composed, { tested } = {}) {
         if (prev.length > after.length) changed.push(`${s.slug}: ${prev.length - after.length} dialogue line(s) removed`);
       } else {
         record[field] = put(after, field);
-        if (field === "margin_author" && !TOKEN.test(record[field])) problems.push(`${s.slug}: margin_author ${quote(after)} names no character of the story. Fix: name a character (a qualifier in parentheses is fine: {{sam-hayes}} (looking back))`);
+        if (field === "margin_author" && !TOKEN.test(record[field])) problems.push(`${s.slug}: margin_author ${quote(after)} names no character of the story. Fix: name a character (a qualifier in parentheses is fine: {{alex-rivera}} (looking back))`);
         TOKEN.lastIndex = 0;
         changed.push(`${s.slug}: ${field}`);
       }

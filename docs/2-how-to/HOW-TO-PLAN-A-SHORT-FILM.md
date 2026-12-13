@@ -66,7 +66,7 @@ The gate fails a `grade` that is not a key of `grades`, and a practical that is 
 Every caption and bubble is one line in a copy file. The shot sheet only points at it. Make `copy/film.json`:
 
 ```json
-{ "lines": { "s14-bubble-1": { "kind": "bubble", "speaker": "{{sam-hayes}}", "text": "{{chloe-jenkins:nickname}}, is this a red flag?" } } }
+{ "lines": { "s14-bubble-1": { "kind": "bubble", "speaker": "{{alex-rivera}}", "text": "{{jordan-lee:nickname}}, is this a red flag?" } } }
 ```
 
 Then declare it as a token source in `character-registry.json`, so a name typed into a line fails like anywhere else:
@@ -84,7 +84,7 @@ Give each moving shot a `camera`, a `timing` and its `overlays`:
   "id": "14b", "size": "close-up",
   "camera": { "elevation_deg": 0, "azimuth_deg": 30, "lens_equiv_mm": 85, "camera_move": "static" },
   "timing": { "duration_s": 7, "motion_cadence": "twos", "transition_in": "cut", "transition_out": "dissolve", "transition_s": 1 },
-  "overlays": [{ "id": "14b-1", "type": "bubble", "speaker": "{{sam-hayes}}", "anchor": { "who": "{{sam-hayes}}", "offset": "above-left" }, "in_s": 1, "out_s": 5, "text_ref": "copy/film.json#s14-bubble-1" }]
+  "overlays": [{ "id": "14b-1", "type": "bubble", "speaker": "{{alex-rivera}}", "anchor": { "who": "{{alex-rivera}}", "offset": "above-left" }, "in_s": 1, "out_s": 5, "text_ref": "copy/film.json#s14-bubble-1" }]
 }
 ```
 
@@ -115,14 +115,14 @@ It runs every check on the film fields, along with everything it already checked
 |---|---|---|
 | `overlay 14b-1: shows 7 words for 1 s; at 3 words a second it needs 2.333 s` | the words leave before they can be read | keep it up longer, or cut the line |
 | `text_ref "copy/film.json#s14-bubble-2" does not resolve` | no such line in the copy file | write the line, or fix the id |
-| `speaker "{{sam}}" is no registry id, token or known name` | the speaker is not a character of the story | write the token of a real entry |
+| `speaker "{{alex}}" is no registry id, token or known name` | the speaker is not a character of the story | write the token of a real entry |
 | `leaves at 8 s but the shot lasts 7 s` | the text outlives its shot | end it sooner, or lengthen the shot |
 | `tc_in 00:00:05:02 leaves a gap of 2 frame(s) after ...` | the cut has a hole in it | set `tc_in` to the shot before's `tc_out` |
 | `has frame 24, but at 24 frames a second the frame field runs 00 to 23` | not a real timecode | count frames from 00 |
 | `grade "day" is not a key of grades` | a look you did not write | add it to `grades`, or fix the name |
 | `names "Wes Anderson", a reference-only work` | a prompt or template names a work you may only study | describe the look in your own words on the surface |
 | `gap: ... the shots in the cut run 14 s, 2 s over edit.target_runtime_s (12 s)` | the film is longer than you aimed | trim, or change the target |
-| `gap: ... a wide shot shows a whole figure, and Sam speaks in it` | a speaker may be too small to know | check the frame, or tighten the shot |
+| `gap: ... a wide shot shows a whole figure, and Alex speaks in it` | a speaker may be too small to know | check the frame, or tighten the shot |
 
 A line that starts with `gap:` passes. It asks you to look.
 
