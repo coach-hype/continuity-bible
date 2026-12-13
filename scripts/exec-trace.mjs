@@ -15,9 +15,13 @@ const IN_TEST = "CONTINUITY_EXEC_IN_TEST";
 // node gives it its --test-* options (such as --test-isolation). Any --test flag marks a test process. A plain node
 // process a test starts has none, so it is caught by the inherited mark instead.
 const isTestRunner = process.execArgv.some((arg) => arg === "--test" || arg.startsWith("--test=") || arg.startsWith("--test-"));
-if (isTestRunner) process.env[IN_TEST] = "1";
+// Node itself marks every test file process with NODE_TEST_CONTEXT, and a process a test starts inherits it.
+// That mark survives where the one above does not: some Node versions give a test file a fresh environment,
+// so the runner's own mark never reaches the test or anything the test spawns.
+const inTestContext = Boolean(process.env.NODE_TEST_CONTEXT) || /\.test\.[cm]?js$/.test(main || "");
+if (isTestRunner || inTestContext) process.env[IN_TEST] = "1";
 // node --check only parses a file, and node --test runs tests. Neither runs a check, so neither is recorded.
-const notARun = isTestRunner || process.env[IN_TEST] === "1" || process.execArgv.some((arg) => arg === "--check" || arg === "-c");
+const notARun = isTestRunner || inTestContext || process.env[IN_TEST] === "1" || process.execArgv.some((arg) => arg === "--check" || arg === "-c");
 if (file && (main || notARun)) {
   process.on("exit", (code) => {
     try {

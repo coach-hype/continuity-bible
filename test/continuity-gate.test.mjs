@@ -113,6 +113,10 @@ test("the runner replays the real verify steps and leaves tests out of the wirin
   assert.deepEqual(verifySteps('node a.mjs && node b.mjs --x "p && q" && npm run c'), ["node a.mjs", 'node b.mjs --x "p && q"', "npm run c"]);
   assert.equal(isTestStep("node --test --test-concurrency=1"), true, "node's test runner is a test step");
   assert.equal(isTestStep("npm test"), true);
+  assert.equal(isTestStep("env CI=1 node --test test/x.test.mjs"), true, "an env prefix does not disguise a test step");
+  assert.equal(isTestStep("CI=1 node --test"), true, "a bare assignment does not disguise a test step");
+  assert.equal(isTestStep("env -i node --test"), true);
+  assert.equal(isTestStep("env CI=1 node scripts/check.mjs"), false, "an env prefix on a check is still a check run");
   assert.equal(isTestStep("node scripts/check-art-ledger.mjs --test"), false, "a script's own --test flag is a run of that script");
   const verify = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8")).scripts.verify;
   assert.ok(verifySteps(verify).some((step) => isTestStep(step)), "the real verify has a test step, and it is left out");

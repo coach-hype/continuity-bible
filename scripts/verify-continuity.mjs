@@ -143,6 +143,20 @@ export function verifySteps(command) {
 /** True when a step runs tests. A test can name or spawn a check, but a test run is never what wires a check. */
 export function isTestStep(step) {
   const words = String(step).trim().split(/\s+/);
+  // A test step spelled with an environment in front of it is still a test step: "env CI=1 node --test",
+  // "CI=1 node --test" and "env -i node --test" all run tests, so none of them is wiring evidence.
+  while (words.length) {
+    if (/^[A-Za-z_][A-Za-z0-9_]*=/.test(words[0])) { words.shift(); continue; }
+    if (words[0] === "env" || words[0] === "cross-env") {
+      words.shift();
+      while (words.length && (words[0].startsWith("-") || /^[A-Za-z_][A-Za-z0-9_]*=/.test(words[0]))) {
+        const option = words.shift();
+        if (option === "-u" || option === "--unset") words.shift();
+      }
+      continue;
+    }
+    break;
+  }
   if (words[0] === "npm" && (words[1] === "test" || words[1] === "t" || (words[1] === "run" && words[2] === "test"))) return true;
   if (words[0] !== "node") return false;
   for (const word of words.slice(1)) {
