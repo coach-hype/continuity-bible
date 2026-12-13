@@ -108,9 +108,9 @@ test("assignFaces: off-model, face-missing with a companion, and ambiguous", () 
   assert.equal(comp.verdicts.sam.verdict, "face-missing");
   assert.deepEqual(comp.unassigned, [0]);
   // A low score while an uncalibrated cast member is in the scene and fewer faces than cast: ambiguous, not off-model.
-  const amb = assignFaces({ faces: [{ kps: big(0), embedding: C }], cast: ["sam", "milo"], references: refs, threshold: 0.6, minEyeScale: 1 });
+  const amb = assignFaces({ faces: [{ kps: big(0), embedding: C }], cast: ["sam", "lee"], references: refs, threshold: 0.6, minEyeScale: 1 });
   assert.equal(amb.verdicts.sam.verdict, "ambiguous");
-  assert.equal(amb.verdicts.milo.verdict, "uncalibrated");
+  assert.equal(amb.verdicts.lee.verdict, "uncalibrated");
 });
 
 test("check-scene-faces reads story references, skips the image itself, and exits by verdict", () => {

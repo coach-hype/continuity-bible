@@ -64,6 +64,8 @@ The tool that made the picture does not grade it. A [second checker](../4-explan
 
 Use the [on-model check](../4-explanation/concepts/ON-MODEL-CHECK.md) for the face, the hair, and the skin. Use the [quality gate](../4-explanation/concepts/GATE.md) in the style rule book for edges, distance, cloth, and wrists.
 
+Write who graded it. Set `judge` on the try to the id of the tool that judged it, such as `picture-judge`. If a different tool made this try than the row `model`, set `maker` too. The check fails a graded try with no judge, or one where the judge is the maker. See [ADR-026](../4-explanation/decisions/ADR-026-every-graded-try-names-its-judge.md).
+
 If it fails, set `grade` to `fail`. Write a `failure_reason` you can see: harsh edges, a wide gap, flat cloth, a wrong wrist, or a face that is off-model.
 
 If it passes, set `grade` to `pass`, clear `failure_reason`, and set `status` to `verified`.

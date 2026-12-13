@@ -183,7 +183,7 @@
                   "reference_image": { "type": "string" },
                   "exclusive_signature": {
                     "type": "boolean",
-                    "description": "If true, this prop or companion is permanently exclusive to this character token (e.g. Barnaby Bear to {{aleksandr}}). No other character may carry or possess it.",
+                    "description": "If true, this prop or companion is permanently exclusive to this character token (e.g. one child's stuffed bear). No other character may carry or possess it.",
                     "default": false
                   },
                   "prohibited_on_others": {

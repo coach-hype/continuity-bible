@@ -7,6 +7,10 @@ canonical_path: docs/2-how-to/HOW-TO-TRACK-PROPS-AND-WARDROBE.md
 status: active
 last_reviewed: 2026-10-22
 canonical: true
+what: "Steps to keep a prop or a piece of clothing the same on every page."
+why: "A watch or coat that changes from page to page breaks the story."
+how: "Copy the commands below, one prop or garment at a time."
+next: "For each field, read the prop and visual continuity reference."
 ---
 
 # How to track props and wardrobe

@@ -27,18 +27,47 @@ function parseArgs(argv) {
 
 const toPosix = (value) => value.split(path.sep).join("/");
 
-/** Static relative imports of one .mjs file, resolved to repo-relative paths. */
-export function localImports(root, rel) {
+/**
+ * Relative imports of one .mjs file, resolved to repo-relative paths: `import x from "./a"`, `export * from "./a"`,
+ * a bare `import "./a"` and a literal `import("./a")`. A file any of these loads must travel with the pin.
+ */
+const IMPORT_PATTERNS = [/(?:import|export)[^;]*?from\s*["'](\.[^"']+)["']/g, /\bimport\s*["'](\.[^"']+)["']/g, /\bimport\s*\(\s*["'](\.[^"']+)["']\s*\)/g];
+
+/** Every literal relative specifier in one .mjs file, as written ("./a.mjs", "../core/b.mjs"). */
+export function importSpecifiers(root, rel) {
   const text = fs.readFileSync(path.join(root, rel), "utf8");
+  return [...new Set(IMPORT_PATTERNS.flatMap((pattern) => [...text.matchAll(pattern)].map((match) => match[1])))].sort();
+}
+
+export function localImports(root, rel) {
   const found = new Set();
-  for (const match of text.matchAll(/(?:import|export)[^;]*?from\s*["'](\.[^"']+)["']/g)) {
-    const resolved = toPosix(path.normalize(path.join(path.dirname(rel), match[1])));
+  for (const spec of importSpecifiers(root, rel)) {
+    const resolved = toPosix(path.normalize(path.join(path.dirname(rel), spec)));
     if (fs.existsSync(path.join(root, resolved))) found.add(resolved);
   }
   return [...found].sort();
 }
 
-/** Every problem a manifest has: a duplicate source, a duplicate target, or an import it does not carry. */
+/**
+ * Where each import lands after a pull. A pulled file keeps its specifiers but moves to its target, so an import that
+ * resolves here can point at nothing there. Each imported file's target must be reached by some literal specifier in
+ * the importing file, read from that file's target folder. A file may carry two literal specifiers, one for each layout.
+ */
+export function targetProblems(root, manifest) {
+  const problems = [];
+  const bySource = new Map((manifest.files || []).filter((f) => f && f.source && f.target).map((f) => [f.source, f]));
+  for (const file of bySource.values()) {
+    if (!file.source.endsWith(".mjs") || !fs.existsSync(path.join(root, file.source))) continue;
+    const reached = new Set(importSpecifiers(root, file.source).map((spec) => path.posix.normalize(path.posix.join(path.posix.dirname(file.target), spec))));
+    for (const imported of localImports(root, file.source)) {
+      const row = bySource.get(imported);
+      if (row && !reached.has(row.target)) problems.push(`${file.source} imports ${imported}, but after a pull ${file.target} cannot reach ${row.target}. Fix: give the import a specifier that resolves from ${path.posix.dirname(file.target)}, or move the target.`);
+    }
+  }
+  return problems;
+}
+
+/** Every problem a manifest has: a duplicate source, a duplicate target, an import it does not carry, or an import that breaks after a pull. */
 export function closureProblems(root, manifest) {
   const problems = [];
   const sources = new Map();
@@ -61,6 +90,7 @@ export function closureProblems(root, manifest) {
       if (!sources.has(imported)) problems.push(`${file.source} imports ${imported}, which the manifest does not pin. Fix: add a row for ${imported}, then --pull.`);
     }
   }
+  problems.push(...targetProblems(root, manifest));
   return problems;
 }
 
@@ -80,7 +110,7 @@ function main() {
     for (const problem of problems) console.error(`check-pin-closure: ${problem}`);
     process.exit(1);
   }
-  console.log(`check-pin-closure: pass (${(manifest.files || []).length} rows, every local import is pinned once)`);
+  console.log(`check-pin-closure: pass (${(manifest.files || []).length} rows, every local import is pinned once and resolves after a pull)`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

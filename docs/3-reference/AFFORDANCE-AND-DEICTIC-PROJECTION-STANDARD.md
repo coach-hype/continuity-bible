@@ -50,7 +50,7 @@ Your scene may have a hand-held item. It may have an open page. Run these two te
 ```text
 CORRECT CHEATED-OUT PHONE GEOMETRY (Side View):
 
-        Milo's Face [Eyes]
+   Character's Face [Eyes]
               \  (Gaze Vector)
                \
                 v  [Top Notch]
@@ -59,7 +59,7 @@ CORRECT CHEATED-OUT PHONE GEOMETRY (Side View):
               /  |
              /   |
    [Keyboard]    v
-   [Milo's Thumbs]
+   [Character's Thumbs]
          ^
          |  (Camera Sightline at 45 degrees)
        Camera
@@ -77,11 +77,11 @@ CORRECT CHEATED-OUT PHONE GEOMETRY (Side View):
 ```text
 CORRECT TABLETOP NOTEBOOK GEOMETRY (Top-Down Desk View):
 
-                 [ Milo Sitting Here ]
+                [ Writer Sitting Here ]
          ====================================== (Far Edge of Desk)
          [ Top Margin / Page Headers / Head ]
-         |  1. First Line of Milo's Notes   |
-         |  2. Second Line                  |  <-- Text right-side-up to Milo
+         |  1. First Line of the Notes      |
+         |  2. Second Line                  |  <-- Text right-side-up to Writer
          |  3. Third Line                   |  <-- Text upside-down to Viewer
          [ Bottom of Page / Tail / Foot     ]
          ====================================== (Near Edge of Desk)

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "verify": "node scripts/check.mjs && node --test && node scripts/check-art-ledger.mjs --test && node scripts/story.mjs check examples/story && node scripts/check-story-retired.mjs && node scripts/check-affordance.mjs && node scripts/check-private.mjs && node scripts/check-self-explaining.mjs",
+    "verify": "node scripts/check.mjs && node --test && node scripts/check-art-ledger.mjs --test && node scripts/check-art-ledger.mjs data/art-ledger.json && node scripts/story.mjs check examples/story && node scripts/check-story-retired.mjs && node scripts/check-affordance.mjs && node scripts/check-private.mjs && node scripts/check-self-explaining.mjs",
     "test": "node --test"
   },
   "files": [

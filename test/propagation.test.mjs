@@ -1,4 +1,4 @@
-// What this is: propagation and identity proofs. Closure, double pins, missing sources, and CLI versus module hashes.
+// What this is: propagation and identity proofs. Closure, double pins, missing sources, imports after a pull, and CLI versus module hashes.
 // Why it exists: a pin proves bytes match; it does not prove the manifest is complete or that two readers agree.
 // How to use it: node --test test/propagation.test.mjs (also part of npm run verify).
 // Next step: when the manifest gains a rule, add the case that breaks it first.
@@ -34,6 +34,44 @@ test("a missing source and an unpinned import are both refused", () => {
   ]));
   assert.match(problems.join("\n"), /is pinned but is not in this repo/);
   assert.match(problems.join("\n"), /imports .* which the manifest does not pin/);
+});
+
+test("a bare import and a literal dynamic import must be pinned too, not only import-from", () => {
+  const dir = fs.realpathSync(fs.mkdtempSync(path.join(TMP, "pin-dyn-")));
+  try {
+    fs.mkdirSync(path.join(dir, "lib"));
+    for (const name of ["a", "b", "c"]) fs.writeFileSync(path.join(dir, "lib", `${name}.mjs`), "export const x = 1;\n");
+    fs.writeFileSync(path.join(dir, "main.mjs"), 'import "./lib/a.mjs";\nconst m = await import("./lib/b.mjs");\nimport { x } from "./lib/c.mjs";\n');
+    const rows = [{ source: "main.mjs", target: "t/main.mjs" }, { source: "lib/c.mjs", target: "t/lib/c.mjs" }];
+    const text = closureProblems(dir, manifest(rows)).join("\n");
+    assert.match(text, /imports lib\/a\.mjs/);
+    assert.match(text, /imports lib\/b\.mjs/);
+    assert.doesNotMatch(text, /imports lib\/c\.mjs/);
+    rows.push({ source: "lib/a.mjs", target: "t/lib/a.mjs" }, { source: "lib/b.mjs", target: "t/lib/b.mjs" });
+    assert.deepEqual(closureProblems(dir, manifest(rows)), []);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("an import that resolves here but not after a pull is refused, and a second literal specifier for the pulled layout clears it", () => {
+  const dir = fs.realpathSync(fs.mkdtempSync(path.join(TMP, "pin-layout-")));
+  try {
+    fs.mkdirSync(path.join(dir, "core"));
+    fs.mkdirSync(path.join(dir, "scripts"));
+    fs.writeFileSync(path.join(dir, "core", "g.mjs"), "export const g = 1;\n");
+    fs.writeFileSync(path.join(dir, "scripts", "s.mjs"), 'import { g } from "../core/g.mjs";\n');
+    // The same mixed layout the shipped template uses: a flat script, a nested core folder.
+    const rows = [{ source: "scripts/s.mjs", target: "out/s.mjs" }, { source: "core/g.mjs", target: "out/core/g.mjs" }];
+    assert.match(closureProblems(dir, manifest(rows)).join("\n"), /after a pull out\/s\.mjs cannot reach out\/core\/g\.mjs/);
+    fs.writeFileSync(path.join(dir, "scripts", "s.mjs"), 'import fs from "node:fs";\nconst { g } = await (fs.existsSync(new URL("./core/g.mjs", import.meta.url)) ? import("./core/g.mjs") : import("../core/g.mjs"));\n');
+    assert.deepEqual(closureProblems(dir, manifest(rows)), []);
+    // A target moved to the matching nested folder also clears it, with the plain import.
+    fs.writeFileSync(path.join(dir, "scripts", "s.mjs"), 'import { g } from "../core/g.mjs";\n');
+    assert.deepEqual(closureProblems(dir, manifest([{ source: "scripts/s.mjs", target: "out/scripts/s.mjs" }, { source: "core/g.mjs", target: "out/core/g.mjs" }])), []);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test("the shipped manifest is closed and has no double pin", () => {

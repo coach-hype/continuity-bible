@@ -25,12 +25,24 @@ export function loadGaps(root) {
   return ledger;
 }
 
+/** True while a dated allowance still stands on today: a real YYYY-MM-DD day that is today or later. Every dated gap uses this. */
+export function gapOpen(until, today) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(String(until || "")) && until >= today;
+}
+
+/** The [EXPIRED] failure for a gap past its date, or null while it stands. One wording for every caller. */
+export function gapExpired({ gap, today, label }) {
+  if (gapOpen(gap.until, today)) return null;
+  return `[EXPIRED] ${label}: the gap was open until ${gap.until}, and today is ${today}. Fix: fill the misses until the count is 0, then delete the gap.`;
+}
+
 /**
  * The one gap verdict. Both the story rule checker and the framework gap gate call this, so there is one rule and one wording.
  * Returns {fail} for a broken gap, or {line} for a gap that still stands.
  */
 export function gapVerdict({ gap, found, today, label }) {
-  if (gap.until < today) return { fail: `[EXPIRED] ${label}: the gap was open until ${gap.until}, and today is ${today}. Fix: fill the misses until the count is 0, then delete the gap.` };
+  const expired = gapExpired({ gap, today, label });
+  if (expired) return { fail: expired };
   if (found > gap.count) return { fail: `[ROSE] ${label}: ${found} misses, up from ${gap.count}. A gap can only shrink. Fix: fill the ${found - gap.count} new misses the engine listed.` };
   if (found === 0) return { fail: `[CLOSED] ${label}: no misses are left. Fix: delete this gap.` };
   if (found < gap.count) return { fail: `[SHRANK] ${label}: ${found} misses, down from ${gap.count}. Fix: set its count to ${found}, so it cannot grow back.` };

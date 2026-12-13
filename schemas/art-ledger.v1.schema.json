@@ -163,7 +163,7 @@
     "attempt": {
       "type": "object",
       "additionalProperties": false,
-      "description": "One try: the prompt, the file, the hash, the grade, and the fail reason.",
+      "description": "One try: the prompt, the file, the hash, the grade, the fail reason, and who made and judged it.",
       "required": ["attempt", "prompt", "candidate_path", "sha256", "grade", "failure_reason"],
       "properties": {
         "attempt": {
@@ -192,6 +192,16 @@
         "failure_reason": {
           "type": "string",
           "description": "The physical miss when the grade is fail. Empty when the grade is pending or pass."
+        },
+        "maker": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{1,48}$",
+          "description": "Optional. The adapter id of the tool that made this try. The field name is the role. When it is missing, the row model is the maker."
+        },
+        "judge": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{1,48}$",
+          "description": "The adapter id of the tool that graded this try. A pass or fail needs it, and it must not be the maker. Never a company or model name."
         }
       }
     }

@@ -11,6 +11,9 @@ import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { projectLaterality } from "./check-prop-continuity.mjs";
 import { sha256File, validateInspection } from "./inspector-port.mjs";
+// In this repo the gap engine is core/gaps.mjs, one folder up. In a pulled story repo it lands in ./core beside this file.
+// Both imports are literal so the pin check sees them; the one that exists is loaded.
+const { gapOpen } = await (fs.existsSync(new URL("./core/gaps.mjs", import.meta.url)) ? import("./core/gaps.mjs") : import("../core/gaps.mjs"));
 
 /** The question this check asks. Bump the version when its text changes; old readings then stop counting. */
 export const PROP_SIDE_QUESTION = {
@@ -56,7 +59,8 @@ function expectedWrist(registry, characterId, propId) {
  *   registry: { characters: { id: { props: [{ item_id, intrinsic_laterality }] } } }
  *   panels: [{ slug, file, character_id, prop_id }]. This list is the coverage floor: every one needs readings.
  *   readings: inspection records (see inspector-port.mjs).
- *   exemptions: [{ slug, reason, expires: "YYYY-MM-DD" }]. One panel, a reason, an end date. Expired ones do nothing.
+ *   exemptions: [{ slug, reason, expires: "YYYY-MM-DD" }]. One panel, a reason, an end date. The date test is gapOpen in
+ *   core/gaps.mjs, the same one every dated gap uses. An expired or undated one does nothing, so the panel is checked.
  *   minReaders: how many different models must agree (default 2).
  *   today: "YYYY-MM-DD" (default: the current UTC date).
  * Returns { ok, summary, results, floor }. A run over zero panels is never ok.
@@ -70,7 +74,7 @@ export function checkPixelReadings({ registry, panels, readings, exemptions = []
   for (const panel of panels) {
     const row = { slug: panel.slug, file: panel.file, status: "fail", problems: [], readers: [] };
     results.push(row);
-    const ex = exemptions.find((e) => e.slug === panel.slug && e.reason && e.expires && e.expires >= today);
+    const ex = exemptions.find((e) => e.slug === panel.slug && e.reason && gapOpen(e.expires, today));
     if (ex) { row.status = "exempt"; row.problems.push(`exempt until ${ex.expires}: ${ex.reason}`); continue; }
     const want = expectedWrist(registry || {}, panel.character_id, panel.prop_id);
     if (want.error) { row.problems.push(want.error); continue; }
@@ -104,6 +108,34 @@ export function checkPixelReadings({ registry, panels, readings, exemptions = []
 }
 
 function cli(argv) {
+  if (argv.includes("--test")) {
+    const os = fs.realpathSync(process.env.TMPDIR || "/tmp");
+    const dir = fs.mkdtempSync(`${os}/pixel-readings-test-`);
+    try {
+      const pic = `${dir}/panel-1.png`;
+      fs.writeFileSync(pic, "panel-bytes");
+      const sha = sha256File(pic);
+      const registry = { characters: { alex: { props: [{ item_id: "watch", intrinsic_laterality: "ANATOMICAL_LEFT_WRIST" }] } } };
+      const panels = [{ slug: "p1", file: pic, character_id: "alex", prop_id: "watch" }];
+      const mkReadings = (screenSide) => ["m1", "m2"].map((model_id) => ({
+        question_id: PROP_SIDE_QUESTION.id,
+        question_version: PROP_SIDE_QUESTION.version,
+        image_sha256: sha,
+        model_id,
+        answer: { presence: "worn", frame: "screen", facing: "facing_camera", screen_side: screenSide },
+      }));
+      const ok = checkPixelReadings({ registry, panels, readings: mkReadings("SCREEN_RIGHT") });
+      const bad = checkPixelReadings({ registry, panels, readings: mkReadings("SCREEN_LEFT") });
+      if (!ok.ok || bad.ok) {
+        console.error("check-pixel-readings --test: failed to pass valid / reject wrong wrist");
+        return 1;
+      }
+      console.log("pixel check --test: pass (valid reading accepted, wrong wrist rejected)");
+      return 0;
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }
   const get = (k) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : undefined; };
   const need = ["--registry", "--panels", "--readings"].filter((k) => !get(k));
   if (need.length) { console.error(`missing ${need.join(", ")}. Fix: node scripts/check-pixel-readings.mjs --registry <props.json> --panels <panels.json> --readings <inspections.json>`); return 2; }

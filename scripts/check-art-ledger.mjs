@@ -5,6 +5,11 @@
  * How to use it: Run node scripts/check-art-ledger.mjs path/to/ledger.json, or pass --test to run the built-in fixtures.
  *   Append-only mode: --base <old ledger> --head <new ledger> fails when a past try is changed or a plate is removed,
  *   or when a new try reuses an earlier try's sha256 (the same picture logged as a new try).
+ *   Judge rule: a try graded pass or fail names its judge, and the judge is not its maker (the try's maker,
+ *   else the row model). A try graded before judges were recorded is UNVERIFIED. It passes only while it sits on
+ *   the shrink-only list art-ledger.unjudged.json beside the ledger (or --unjudged <file>). The check never fills
+ *   in an old judge. An optional art-ledger.config.json beside the ledger (or --config <file>) lists adapter ids
+ *   with a role and a family, so two ids for the same underlying tool cannot make and judge the same try.
  * Next step: Fix the line it prints, then run the check again.
  *
  * Terms, each with its concept page in the continuity bible:
@@ -36,7 +41,60 @@ function banList(schema) {
   return { list, problem: "" };
 }
 
-function rowProblems(key, row, banned) {
+const graded = (item) => item.grade === "pass" || item.grade === "fail";
+const tryKey = (key, attempt) => `${key}#${attempt}`;
+
+/** The judge problems for one try. unjudged is the set of grandfathered try keys, adapters the config map. */
+function judgeProblems(key, row, item, { unjudged, adapters }) {
+  const problems = [];
+  const at = `art ledger: row ${key}: try ${item.attempt}`;
+  const judge = String(item.judge || "").trim();
+  const maker = String(item.maker || row.model || "").trim();
+  const listed = unjudged.has(tryKey(key, item.attempt));
+  if (!graded(item)) return problems;
+  if (!judge) {
+    if (!listed) problems.push(`${at}: graded ${item.grade} but names no judge. Why: the maker does not grade its own work, so the record must say who did. Fix: set judge to the adapter id of the tool that graded it. Never guess an old one.`);
+    return problems;
+  }
+  if (listed) problems.push(`${at}: names a judge but still sits on the unjudged list. Why: the list only shrinks. Fix: take ${tryKey(key, item.attempt)} off the unjudged list.`);
+  if (judge.toLowerCase() === maker.toLowerCase()) {
+    problems.push(`${at}: "${maker}" made and judged this try. Why: a tool that grades its own work passes everything. Fix: a different tool must judge it.`);
+    return problems;
+  }
+  if (adapters) {
+    const j = adapters[judge];
+    const m = adapters[maker];
+    if (!j) problems.push(`${at}: judge "${judge}" is not an adapter id in the config. Why: adapter ids live in one place. Fix: add it to adapters in art-ledger.config.json, or use a listed id.`);
+    else if (j.role !== "judge") problems.push(`${at}: adapter "${judge}" has role "${j.role}" in the config, not judge. Fix: use an adapter whose role is judge.`);
+    if (j && m && j.family && j.family === m.family) problems.push(`${at}: judge "${judge}" and maker "${maker}" share family "${j.family}" in the config. Why: two names for one tool are still one tool. Fix: pick a judge from another family.`);
+  }
+  return problems;
+}
+
+/** Grandfathered entries on the unjudged list that no longer match an unjudged graded try. */
+function staleUnjudged(data, unjudged) {
+  const open = new Set();
+  for (const [key, row] of Object.entries(data)) {
+    if (key === "_about" || key === "schema_version" || !Array.isArray(row?.history)) continue;
+    for (const item of row.history) if (graded(item) && !String(item.judge || "").trim()) open.add(tryKey(key, item.attempt));
+  }
+  return [...unjudged].filter((entry) => !open.has(entry)).map((entry) => `art ledger: unjudged list names ${entry}, but no graded try without a judge has that key. Why: the list only shrinks and must match the ledger. Fix: take ${entry} off the unjudged list.`);
+}
+
+/** The tries graded before judges were recorded, as plate#attempt keys. These are UNVERIFIED. */
+export function unverifiedTries(data, options = {}) {
+  const unjudged = new Set(options.unjudged || []);
+  const out = [];
+  for (const [key, row] of Object.entries(data || {})) {
+    if (key === "_about" || key === "schema_version" || !Array.isArray(row?.history)) continue;
+    for (const item of row.history) {
+      if (graded(item) && !String(item.judge || "").trim() && unjudged.has(tryKey(key, item.attempt))) out.push(tryKey(key, item.attempt));
+    }
+  }
+  return out;
+}
+
+function rowProblems(key, row, banned, judging) {
   const problems = [];
   const at = `art ledger: row ${key}`;
   if (row.plate_id !== key) {
@@ -81,6 +139,7 @@ function rowProblems(key, row, banned) {
     if (item.grade === "pass" && i !== row.history.length - 1) {
       problems.push(`${tryAt}: only the last try may pass. Why: an older pass means a later try patched the old file. Fix: keep the old file, and let only the newest try pass.`);
     }
+    problems.push(...judgeProblems(key, row, item, judging));
   });
 
   const last = row.history[row.history.length - 1];
@@ -119,20 +178,53 @@ function rowProblems(key, row, banned) {
   return problems;
 }
 
-/** Check one ledger object. Returns a list of plain errors. An empty list means it passed. */
-export function checkLedger(data, schema = loadSchema()) {
+/**
+ * Check one ledger object. Returns a list of plain errors. An empty list means it passed.
+ * options.unjudged: try keys (plate#attempt) graded before judges were recorded. options.adapters: the config map.
+ */
+export function checkLedger(data, schema = loadSchema(), options = {}) {
   const shape = validate(schema, data);
   if (shape.length) {
     return shape.map((line) => `art ledger: ${line}. Why: the file must match the art ledger schema. Fix: change the field the line names.`);
   }
   const ban = banList(schema);
   if (ban.problem) return [ban.problem];
+  const judging = { unjudged: new Set(options.unjudged || []), adapters: options.adapters || null };
   const problems = [];
   for (const [key, row] of Object.entries(data)) {
     if (key === "_about" || key === "schema_version") continue;
-    problems.push(...rowProblems(key, row, ban.list));
+    problems.push(...rowProblems(key, row, ban.list, judging));
   }
+  problems.push(...staleUnjudged(data, judging.unjudged));
   return problems;
+}
+
+/** Read the shrink-only unjudged list. A missing file is an empty list. */
+export function readUnjudged(file) {
+  if (!file || !fs.existsSync(file)) return { tries: [], problem: "" };
+  let data;
+  try { data = JSON.parse(fs.readFileSync(file, "utf8")); } catch (error) {
+    return { tries: [], problem: `art ledger: could not read the unjudged list ${file} (${error.message}). Fix: save it as JSON with a tries array.` };
+  }
+  const tries = data?.tries;
+  if (!Array.isArray(tries) || tries.some((t) => typeof t !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*#[1-9][0-9]*$/.test(t))) {
+    return { tries: [], problem: `art ledger: the unjudged list ${file} needs a tries array of plate#attempt keys, such as plate-one#1. Fix: write it in that shape.` };
+  }
+  return { tries, problem: "" };
+}
+
+/** Read the adapter config. A missing file means no adapter list, so only maker against judge is compared. */
+export function readAdapters(file) {
+  if (!file || !fs.existsSync(file)) return { adapters: null, problem: "" };
+  let data;
+  try { data = JSON.parse(fs.readFileSync(file, "utf8")); } catch (error) {
+    return { adapters: null, problem: `art ledger: could not read the adapter config ${file} (${error.message}). Fix: save it as JSON with an adapters map.` };
+  }
+  const adapters = data?.adapters;
+  const bad = !adapters || typeof adapters !== "object" || Array.isArray(adapters)
+    || Object.entries(adapters).some(([id, v]) => !/^[a-z][a-z0-9-]{1,48}$/.test(id) || !v || !["maker", "judge"].includes(v.role) || (v.family !== undefined && typeof v.family !== "string"));
+  if (bad) return { adapters: null, problem: `art ledger: the adapter config ${file} needs adapters: { "<id>": { "role": "maker" or "judge", "family": "<token>" } }. Fix: write it in that shape.` };
+  return { adapters, problem: "" };
 }
 
 const ABOUT = {
@@ -199,7 +291,8 @@ export function fixtures(schema = loadSchema()) {
         candidate_path: "art/plate-01-try-1.png",
         sha256: HASH,
         grade: "fail",
-        failure_reason: "Harsh black edge lines on the wool coat."
+        failure_reason: "Harsh black edge lines on the wool coat.",
+        judge: "picture-judge"
       })]
     }
   };
@@ -214,14 +307,16 @@ export function fixtures(schema = loadSchema()) {
           candidate_path: "art/plate-01-try-1.png",
           sha256: HASH,
           grade: "fail",
-          failure_reason: "Harsh black edge lines on the wool coat."
+          failure_reason: "Harsh black edge lines on the wool coat.",
+          judge: "picture-judge"
         }),
         attempt({
           attempt: 2,
           prompt: "A close two-shot, soft lost edges, tactile wool weave, warm window light.",
           candidate_path: "art/plate-01-try-2.png",
           sha256: "cd".repeat(32),
-          grade: "pass"
+          grade: "pass",
+          judge: "picture-judge"
         })
       ]
     }
@@ -247,6 +342,10 @@ export function fixtures(schema = loadSchema()) {
   const badHash = structuredClone(candidate);
   badHash["plate-01"].history[0].sha256 = "not-a-hash";
   const missingVersion = { _about: ABOUT };
+  const noJudge = structuredClone(candidate);
+  delete noJudge["plate-01"].history[0].judge;
+  const selfJudged = structuredClone(verified);
+  selfJudged["plate-01"].history[1].judge = "picture-maker";
   return [
     { name: "empty ledger", data: empty, ok: true },
     { name: "pending row", data: pending, ok: true },
@@ -262,7 +361,9 @@ export function fixtures(schema = loadSchema()) {
     { name: "pass with a fail reason", data: passReason, ok: false, match: "failure_reason" },
     { name: "plate id mismatch", data: keyMismatch, ok: false, match: "plate_id" },
     { name: "bad sha256", data: badHash, ok: false, match: "sha256" },
-    { name: "missing schema version", data: missingVersion, ok: false, match: "schema_version" }
+    { name: "missing schema version", data: missingVersion, ok: false, match: "schema_version" },
+    { name: "graded try with no judge", data: noJudge, ok: false, match: "names no judge" },
+    { name: "maker judged its own try", data: selfJudged, ok: false, match: "made and judged" }
   ];
 }
 
@@ -292,6 +393,13 @@ export function appendProblems(base, head) {
     if (!now[key]) { problems.push(`art ledger: plate ${key} was removed. Why: the ledger only grows. Fix: put the plate back.`); continue; }
     row.history.forEach((item, i) => {
       if (JSON.stringify(item) !== JSON.stringify(now[key].history[i])) problems.push(`art ledger: plate ${key}, try ${i + 1} was changed. Why: a past try is a record, not a draft. Fix: restore it and log a new try instead.`);
+    });
+  }
+  const before = Object.fromEntries(plateRows(base));
+  for (const [key, row] of plateRows(head)) {
+    const old = before[key] ? before[key].history.length : 0;
+    row.history.slice(old).forEach((item) => {
+      if (graded(item) && !String(item.judge || "").trim()) problems.push(`art ledger: plate ${key}, try ${item.attempt} is new and graded ${item.grade}, but names no judge. Why: only tries logged before judges were recorded may stay unjudged. Fix: set judge to the tool that graded it.`);
     });
   }
   for (const [key, row] of plateRows(head)) {
@@ -325,7 +433,8 @@ function main() {
     console.log(`art ledger self-test: pass (${result.lines.length} fixtures)`);
     return;
   }
-  const file = args.find((arg) => !arg.startsWith("--"));
+  const valued = new Set(["--unjudged", "--config"].map((name) => args.indexOf(name) + 1).filter((i) => i > 0));
+  const file = args.find((arg, i) => !arg.startsWith("--") && !valued.has(i));
   if (!file) {
     console.error("art ledger: give a ledger file, or pass --test. Fix: node scripts/check-art-ledger.mjs <ledger.json>");
     process.exit(2);
@@ -337,14 +446,22 @@ function main() {
     console.error(`art ledger: could not read ${file} as JSON (${error.message}). Fix: save the ledger as JSON.`);
     process.exit(1);
   }
-  const problems = checkLedger(data);
+  const dir = path.dirname(path.resolve(file));
+  const unjudgedFile = flag("--unjudged") || path.join(dir, "art-ledger.unjudged.json");
+  const configFile = flag("--config") || path.join(dir, "art-ledger.config.json");
+  const list = readUnjudged(unjudgedFile);
+  const config = readAdapters(configFile);
+  const setup = [list.problem, config.problem].filter(Boolean);
+  const problems = setup.length ? setup : checkLedger(data, loadSchema(), { unjudged: list.tries, adapters: config.adapters });
   if (problems.length) {
     for (const line of problems) console.error(line);
     console.error(`art ledger: fail (${problems.length})`);
     process.exit(1);
   }
   const rows = Object.keys(data).filter((key) => key !== "_about" && key !== "schema_version").length;
-  console.log(`art ledger: pass (${rows} row${rows === 1 ? "" : "s"})`);
+  const unverified = unverifiedTries(data, { unjudged: list.tries });
+  const note = unverified.length ? `; ${unverified.length} UNVERIFIED tr${unverified.length === 1 ? "y" : "ies"} graded before judges were recorded, on ${path.relative(process.cwd(), unjudgedFile)}` : "";
+  console.log(`art ledger: pass (${rows} row${rows === 1 ? "" : "s"}${note})`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

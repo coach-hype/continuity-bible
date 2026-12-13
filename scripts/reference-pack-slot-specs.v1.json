@@ -36,7 +36,7 @@
         "packaging_or_scenic_background"
       ],
       "example_character_binding": {
-        "character_id": "milo",
+        "character_id": "example-character",
         "base_layer_summary": "plain matte charcoal swim shorts (#3a3a3f), bare feet flat on groundline, pierced right earlobe with no jewelry",
         "height_cm": 170
       }

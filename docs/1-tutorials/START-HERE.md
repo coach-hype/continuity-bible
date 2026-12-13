@@ -7,6 +7,10 @@ canonical_path: docs/1-tutorials/START-HERE.md
 status: active
 last_reviewed: 2026-10-18
 canonical: true
+what: "A first walk-through: one scene, two characters and a chatbot that draws."
+why: "It shows the whole loop once, so the other pages make sense."
+how: "Follow the steps in order, and copy each command as it is."
+next: "When your first scene works, read the how-to pages for the next task."
 ---
 
 # Start here: one scene, two characters, a browser chatbot

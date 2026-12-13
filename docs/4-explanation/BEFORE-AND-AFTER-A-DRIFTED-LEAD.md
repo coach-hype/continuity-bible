@@ -7,6 +7,10 @@ canonical_path: docs/4-explanation/BEFORE-AND-AFTER-A-DRIFTED-LEAD.md
 status: active
 last_reviewed: 2026-10-17
 canonical: true
+what: "A worked case of a lead character whose look drifted, and how it was fixed."
+why: "It shows the method on real pictures, so you can trust it on your own."
+how: "Read it after the how-to page on drift. It explains, it does not instruct."
+next: "To fix drift in your own story, follow the how-to page linked below."
 ---
 
 # Before and after: a drifted lead

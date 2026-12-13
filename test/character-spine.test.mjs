@@ -78,6 +78,8 @@ test("an approved picture needs a real file, its sha256, and a judge that is not
   const withSlot = (slot) => { const e = sample(); e.spine.reference_pack.turnarounds.base.front = slot; return run(e, undefined, dir).failures.filter((f) => f.includes("turnarounds.base.front")); };
   assert.deepEqual(withSlot({ status: "approved", image: "front.png", sha256: sha, made_by: "maker-a", checked_by: "judge-b" }), []);
   assert.match(withSlot({ status: "approved", image: "front.png", sha256: sha, made_by: "maker-a", checked_by: "maker-a" })[0], /maker does not grade its own work/);
+  assert.match(withSlot({ status: "approved", image: "front.png", sha256: sha, made_by: "maker-a", checked_by: "Maker-A " })[0], /maker does not grade its own work/, "case and spaces do not make a second judge");
+  for (const judge of ["unrecorded", "unknown", "n/a", "TBD", "pending", "?"]) assert.match(withSlot({ status: "approved", image: "front.png", sha256: sha, made_by: "maker-a", checked_by: judge })[0], /missing or a placeholder/, `"${judge}" is not a judge`);
   assert.match(withSlot({ status: "approved", image: "front.png", made_by: "a", checked_by: "b" })[0], /approved without a sha256/);
   assert.match(withSlot({ status: "approved", image: "front.png", sha256: "0".repeat(64), made_by: "a", checked_by: "b" })[0], /sha256 differs/);
   assert.match(withSlot({ status: "draft", image: "gone.png" })[0], /gone.png does not exist/);

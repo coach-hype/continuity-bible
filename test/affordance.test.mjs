@@ -172,14 +172,14 @@ test("batchCheckAffordance fails a picture whose text is turned to the camera, e
 });
 
 test("checkPromptAffordanceGuards asks for text orientation on a front-facing notebook prompt, and accepts the grounded wording", () => {
-  const unguarded = checkPromptAffordanceGuards("Front medium shot of Milo writing in a notebook at the kitchen table.");
+  const unguarded = checkPromptAffordanceGuards("Front medium shot of Sam writing in a notebook at the kitchen table.");
   assert.equal(unguarded.relevant, true);
   assert.equal(unguarded.pass, false);
   assert.match(unguarded.warning, /right-side-up to the character/);
 
-  const guarded = checkPromptAffordanceGuards("Front medium shot of Milo writing in a notebook; the handwriting reads right-side-up to him, top edge faces him.");
+  const guarded = checkPromptAffordanceGuards("Front medium shot of Sam writing in a notebook; the handwriting reads right-side-up to them, top edge faces them.");
   assert.equal(guarded.pass, true);
 
-  const sideOn = checkPromptAffordanceGuards("Profile shot of Milo's notebook lying on the bench.");
+  const sideOn = checkPromptAffordanceGuards("Profile shot of Sam's notebook lying on the bench.");
   assert.equal(sideOn.pass, true, "no front view, no text rule to check");
 });

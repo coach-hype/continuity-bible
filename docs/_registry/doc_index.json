@@ -874,6 +874,30 @@
       "diataxis_mode": "understand",
       "canonical_path": "docs/4-explanation/decisions/ADR-017-analog-synthesis-and-temporal-spine.md",
       "status": "active"
+    },
+    {
+      "doc_id": "reference-block-d-preservation",
+      "title": "Block D: what the rebuild kept from the baseline",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "lookup",
+      "canonical_path": "docs/3-reference/BLOCK-D-PRESERVATION.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "reference-block-e-architecture",
+      "title": "Block E: how the engine keeps its promises",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "lookup",
+      "canonical_path": "docs/3-reference/BLOCK-E-ARCHITECTURE.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "reference-block-f-folio",
+      "title": "Block F: the folio, and the proof behind each part",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "lookup",
+      "canonical_path": "docs/3-reference/BLOCK-F-FOLIO.md",
+      "status": "active"
     }
   ]
 }

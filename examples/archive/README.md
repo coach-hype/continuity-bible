@@ -5,4 +5,4 @@
 **How to use it:** read for history only. Do not point a gate or the spine at a file here.
 **Next step:** when a file here is needed again, copy the mechanism, never the story nouns.
 
-- `climax-plates.product-artifact.json`: four climax plates from a product repo. Their cast is not this repo's cast, so they are archived, not linked.
+- Four climax plates from a product repo are retired, not copied here. Their cast is not in this repo's character registry, and their cutout pictures were never in this repo. The file stays in git history: `git show bdb76ea:registry/climax-plates.json` (blob `c3cde8e5f74343089c990598979b6621bc5b20ad`). The retirement row in `docs/3-reference/BASELINE-TREE.json` records the reason, owner and date, and `check-inventory.mjs` fails if that pointer stops matching. The schema `schemas/climax-index.schema.json` and the neutral fixture `test/fixtures/climax-plates/neutral.json` keep the capability.

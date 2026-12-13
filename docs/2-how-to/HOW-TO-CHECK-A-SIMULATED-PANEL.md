@@ -7,6 +7,10 @@ canonical_path: docs/2-how-to/HOW-TO-CHECK-A-SIMULATED-PANEL.md
 status: active
 last_reviewed: 2026-10-19
 canonical: true
+what: "Steps to check answer files from a simulated reader panel."
+why: "A quote must be in the text the reader got, or the score means nothing."
+how: "Run the commands below on your answer files and read what fails."
+next: "Fix the first answer file it names, then run it again."
 ---
 
 # How to check a simulated reader panel

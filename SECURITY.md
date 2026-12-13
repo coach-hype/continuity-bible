@@ -1,5 +1,10 @@
 # Security
 
+**What this is:** How to report a security problem, and what this project keeps out.
+**Why it exists:** A flaw should reach a maintainer in private, before anyone can use it.
+**How to use it:** Report through the private path below. Do not post exploit details.
+**Next step:** Read the scope and secrets parts to know what the project does.
+
 ## Reporting
 
 Use GitHub's private vulnerability reporting on this repository (Security tab, "Report a vulnerability"). If that is unavailable, open an issue titled `security` with no exploit details and a maintainer will move the conversation to a private channel. Expect an acknowledgement within seven days.
