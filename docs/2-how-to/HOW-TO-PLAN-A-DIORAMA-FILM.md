@@ -20,7 +20,7 @@ Next step: copy `examples/film/origin-film/` to your own folder and replace its 
 
 ## 1. Give the film its own registry
 
-A film is a story with its own cast. So it keeps its own `character-registry.json` inside its folder (the example: `examples/film/origin-film/character-registry.json`). Each doll is a `person` with a `look` and a [facial DNA](../3-reference/FACIAL-DNA-AND-CHARACTER-CONTINUITY-SSOT.md) card. Each tracked object (a phone, a pad, a toy) is a `prop`. A figure that speaks only in balloons never stands on the set. A coach avatar is one. It is `prose_only: true`, so the gate does not look for it in a shot.
+A film is a story with its own cast. So it keeps its own `character-registry.json` inside its folder (the example: `examples/film/origin-film/character-registry.json`). Each doll is a `person` with a `look` and a facial DNA card. Each tracked object (a phone, a pad, a toy) is a `prop`. A figure that speaks only in balloons never stands on the set. A coach avatar is one. It is `prose_only: true`, so the gate does not look for it in a shot.
 
 The registry also declares one render surface for the film. It sets `medium: video` and `no_text: true`. No text means the words are never drawn into the picture. The balloon page carries them instead.
 

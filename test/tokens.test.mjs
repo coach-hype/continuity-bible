@@ -26,9 +26,9 @@ test("tokenize never rewrites inside an existing token", () => {
 });
 
 test("one entry owning a label twice is not shared, and the bare token wins", () => {
-  const { list, shared } = atomicLabels({ sam: { name: "Alex", forms: { short: "Alex" } } });
+  const { list, shared } = atomicLabels({ alex: { name: "Alex", forms: { short: "Alex" } } });
   assert.deepEqual(shared, []);
-  assert.deepEqual(list, [["Alex", "{{sam}}"]]);
+  assert.deepEqual(list, [["Alex", "{{alex}}"]]);
 });
 
 test("a label two entries share is skipped and reported", () => {
@@ -38,7 +38,7 @@ test("a label two entries share is skipped and reported", () => {
 });
 
 test("an unknown id fails the build instead of printing a name", () => {
-  assert.throws(() => names.resolveTokens("He texted {{theo-vanse}} back."), /unknown token \{\{theo-vanse\}\}/);
+  assert.throws(() => names.resolveTokens("He texted {{morgan-chn}} back."), /unknown token \{\{morgan-chn\}\}/);
 });
 
 test("check passes on the examples and fails on a written-out name, with the token to write", async () => {

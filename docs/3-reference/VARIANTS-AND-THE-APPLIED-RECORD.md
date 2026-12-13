@@ -30,7 +30,7 @@ Keys starting with `_` are notes anywhere. The tools never check them and never 
     },
     "the-hallway": {
       "about": "a spread between the porch and the kitchen; a slot if it wins",
-      "steps": [{ "add": "new-the-hallway", "after": "the-porch", "draft": { "title": "The hallway", "picture": "...", "time": "...", "paragraphs": ["..."], "dialogue": [{ "speaker": "{{chloe-jenkins}}", "text": "..." }] } }]
+      "steps": [{ "add": "new-the-hallway", "after": "the-porch", "draft": { "title": "The hallway", "picture": "...", "time": "...", "paragraphs": ["..."], "dialogue": [{ "speaker": "{{jordan-lee}}", "text": "..." }] } }]
     }
   }
 }
@@ -46,7 +46,7 @@ Keys starting with `_` are notes anywhere. The tools never check them and never 
 
 ## The four step shapes
 
-Every phrase is resolved through the registry before it is used (`{{sam-hayes}}` becomes Sam). So a phrase matches the rendered text. Matching is exact: capital letters, punctuation and spaces count. A step must do what it says. If it does not, the render fails and names the variant, the step number and the fix. Nothing renders in that case.
+Every phrase is resolved through the registry before it is used (`{{alex-rivera}}` becomes Alex). So a phrase matches the rendered text. Matching is exact: capital letters, punctuation and spaces count. A step must do what it says. If it does not, the render fails and names the variant, the step number and the fix. Nothing renders in that case.
 
 | Step | Shape | Does | Fails when |
 |---|---|---|---|
@@ -94,17 +94,17 @@ A slug that starts with `new-` is a slot. It is a spread the story has a place f
 "new-the-hallway": {
   "_slot": {
     "from_variant": "the-hallway+rest-the-workshop",
-    "tested_in": "sam-first",
+    "tested_in": "alex-first",
     "applied": "2026-10-19T13:02:11-04:00",
     "after": "the-porch",
-    "positions": { "sam-first": 2, "theo-first": 3 }
+    "positions": { "alex-first": 2, "morgan-first": 3 }
   },
   "_draft": {
     "title": "The hallway",
-    "picture": "A narrow hallway at night, {{sam-hayes}} with one shoe off ...",
+    "picture": "A narrow hallway at night, {{alex-rivera}} with one shoe off ...",
     "time": "Thursday night, 11:54 PM",
-    "paragraphs": ["In the hallway {{sam-hayes}} took her shoes off one-handed. ..."],
-    "dialogue": [{ "speaker": "{{chloe-jenkins}}", "text": "Kitchen. Tea. Then the phone." }],
+    "paragraphs": ["In the hallway {{alex-rivera}} took her shoes off one-handed. ..."],
+    "dialogue": [{ "speaker": "{{jordan-lee}}", "text": "Kitchen. Tea. Then the phone." }],
     "part": "Part one: six hours"
   }
 }
@@ -134,14 +134,14 @@ An optional `banner` field on an edition (`schemas/edition.v1.schema.json`). It 
   "applied": [
     {
       "variant": "the-hallway+rest-the-workshop",
-      "about": ["a spread between the porch and the kitchen ...", "the reader meets {{theo-vance}} for the first time in the morning ..."],
-      "edition": "sam-first",
+      "about": ["a spread between the porch and the kitchen ...", "the reader meets {{morgan-chen}} for the first time in the morning ..."],
+      "edition": "alex-first",
       "applied": "2026-10-19T13:02:11-04:00",
       "changed": [],
       "retired": ["across-town"],
       "parked": ["main_across-town.png"],
-      "left": [{ "slot": "new-the-hallway", "after": "the-porch", "positions": { "sam-first": 2, "theo-first": 3 }, "draft": { "...": "..." }, "why": "the words of a new spread are the author's: ..." }],
-      "verified": "sam-first renders equal to the tested text: 5 spreads compared, 0 differences; 1 slot compared by position only (the words are the author's)"
+      "left": [{ "slot": "new-the-hallway", "after": "the-porch", "positions": { "alex-first": 2, "morgan-first": 3 }, "draft": { "...": "..." }, "why": "the words of a new spread are the author's: ..." }],
+      "verified": "alex-first renders equal to the tested text: 5 spreads compared, 0 differences; 1 slot compared by position only (the words are the author's)"
     }
   ]
 }

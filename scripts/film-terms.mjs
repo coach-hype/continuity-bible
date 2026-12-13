@@ -629,7 +629,7 @@ export function describeShot(shot, schema, film = loadFilm()) {
   return lines;
 }
 
-/** Names typed in a line become tokens ("Sam waits" -> "{{sam-hayes}} waits"), so the line passes the names gate. */
+/** Names typed in a line become tokens ("Alex waits" -> "{{alex-rivera}} waits"), so the line passes the names gate. */
 export function tokenizeNames(text, registry) {
   let out = String(text);
   const changes = [];

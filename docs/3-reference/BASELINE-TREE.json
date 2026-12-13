@@ -1112,6 +1112,130 @@
    "date": "2026-12-11",
    "reason": "four climax plates copied from a product repo: their cast is not in this repo's character registry and their cutout pictures were never in this repo, so linking them would put story content in the framework. The schema and a neutral fixture test keep the capability.",
    "evidence": "git:bdb76ea1ab63335f3e4adef446464aa7851f6ba9:registry/climax-plates.json"
+  },
+  "REPORT.md": {
+   "kind": "retired",
+   "reason": "one real story's content; moved to that story's own repo",
+   "role": "owner",
+   "date": "2026-12-12",
+   "evidence": "git:bdb76ea1ab63335f3e4adef446464aa7851f6ba9:REPORT.md"
+  },
+  "TASK_SPEC.md": {
+   "kind": "retired",
+   "reason": "one real story's content; moved to that story's own repo",
+   "role": "owner",
+   "date": "2026-12-12",
+   "evidence": "git:bdb76ea1ab63335f3e4adef446464aa7851f6ba9:TASK_SPEC.md"
+  },
+  "docs/3-reference/FACIAL-DNA-AND-CHARACTER-CONTINUITY-SSOT.md": {
+   "kind": "retired",
+   "reason": "one real story's content; moved to that story's own repo",
+   "role": "owner",
+   "date": "2026-12-12",
+   "evidence": "git:bdb76ea1ab63335f3e4adef446464aa7851f6ba9:docs/3-reference/FACIAL-DNA-AND-CHARACTER-CONTINUITY-SSOT.md"
+  },
+  "docs/4-explanation/BEFORE-AND-AFTER-A-DRIFTED-LEAD.md": {
+   "kind": "retired",
+   "reason": "one real story's content; moved to that story's own repo",
+   "role": "owner",
+   "date": "2026-12-12",
+   "evidence": "git:bdb76ea1ab63335f3e4adef446464aa7851f6ba9:docs/4-explanation/BEFORE-AND-AFTER-A-DRIFTED-LEAD.md"
+  },
+  "docs/4-explanation/assets/before-after/anchor-report.txt": {
+   "kind": "retired",
+   "reason": "one real story's content; moved to that story's own repo",
+   "role": "owner",
+   "date": "2026-12-12",
+   "evidence": "git:bdb76ea1ab63335f3e4adef446464aa7851f6ba9:docs/4-explanation/assets/before-after/anchor-report.txt"
+  },
+  "docs/4-explanation/assets/before-after/sam-face-review.jpg": {
+   "kind": "retired",
+   "reason": "one real story's content; moved to that story's own repo",
+   "role": "owner",
+   "date": "2026-12-12",
+   "evidence": "git:bdb76ea1ab63335f3e4adef446464aa7851f6ba9:docs/4-explanation/assets/before-after/sam-face-review.jpg"
+  },
+  "docs/4-explanation/assets/before-after/sam-faces-in-generation-order.jpg": {
+   "kind": "retired",
+   "reason": "one real story's content; moved to that story's own repo",
+   "role": "owner",
+   "date": "2026-12-12",
+   "evidence": "git:bdb76ea1ab63335f3e4adef446464aa7851f6ba9:docs/4-explanation/assets/before-after/sam-faces-in-generation-order.jpg"
+  },
+  "docs/4-explanation/assets/before-after/sam-panels-in-reading-order.jpg": {
+   "kind": "retired",
+   "reason": "one real story's content; moved to that story's own repo",
+   "role": "owner",
+   "date": "2026-12-12",
+   "evidence": "git:bdb76ea1ab63335f3e4adef446464aa7851f6ba9:docs/4-explanation/assets/before-after/sam-panels-in-reading-order.jpg"
+  },
+  "docs/4-explanation/assets/before-after/the-prosecutors-finger-after.jpg": {
+   "kind": "retired",
+   "reason": "one real story's content; moved to that story's own repo",
+   "role": "owner",
+   "date": "2026-12-12",
+   "evidence": "git:bdb76ea1ab63335f3e4adef446464aa7851f6ba9:docs/4-explanation/assets/before-after/the-prosecutors-finger-after.jpg"
+  },
+  "docs/4-explanation/assets/before-after/the-prosecutors-finger-before.jpg": {
+   "kind": "retired",
+   "reason": "one real story's content; moved to that story's own repo",
+   "role": "owner",
+   "date": "2026-12-12",
+   "evidence": "git:bdb76ea1ab63335f3e4adef446464aa7851f6ba9:docs/4-explanation/assets/before-after/the-prosecutors-finger-before.jpg"
+  },
+  "docs/4-explanation/relator-continuity-unification-plan.md": {
+   "kind": "retired",
+   "reason": "one real story's content; moved to that story's own repo",
+   "role": "owner",
+   "date": "2026-12-12",
+   "evidence": "git:bdb76ea1ab63335f3e4adef446464aa7851f6ba9:docs/4-explanation/relator-continuity-unification-plan.md"
+  },
+  "proposals/gates-phase-3/fixtures/repo-clean/relator-app/.gitlab-ci.yml": {
+   "kind": "moved",
+   "to": "proposals/gates-phase-3/fixtures/repo-clean/story-repo/.gitlab-ci.yml",
+   "note": "fixture folder renamed to a neutral repo name"
+  },
+  "ratification/RATIFICATION-REPORT.md": {
+   "kind": "retired",
+   "reason": "one real story's content; moved to that story's own repo",
+   "role": "owner",
+   "date": "2026-12-12",
+   "evidence": "git:bdb76ea1ab63335f3e4adef446464aa7851f6ba9:ratification/RATIFICATION-REPORT.md"
+  },
+  "ratification/gate-run-close.log": {
+   "kind": "retired",
+   "reason": "one real story's content; moved to that story's own repo",
+   "role": "owner",
+   "date": "2026-12-12",
+   "evidence": "git:bdb76ea1ab63335f3e4adef446464aa7851f6ba9:ratification/gate-run-close.log"
+  },
+  "ratification/gate-run.log": {
+   "kind": "retired",
+   "reason": "one real story's content; moved to that story's own repo",
+   "role": "owner",
+   "date": "2026-12-12",
+   "evidence": "git:bdb76ea1ab63335f3e4adef446464aa7851f6ba9:ratification/gate-run.log"
+  },
+  "showcase/cases/the-prosecutors-finger/after.jpg": {
+   "kind": "retired",
+   "reason": "one real story's content; moved to that story's own repo",
+   "role": "owner",
+   "date": "2026-12-12",
+   "evidence": "git:bdb76ea1ab63335f3e4adef446464aa7851f6ba9:showcase/cases/the-prosecutors-finger/after.jpg"
+  },
+  "showcase/cases/the-prosecutors-finger/before.jpg": {
+   "kind": "retired",
+   "reason": "one real story's content; moved to that story's own repo",
+   "role": "owner",
+   "date": "2026-12-12",
+   "evidence": "git:bdb76ea1ab63335f3e4adef446464aa7851f6ba9:showcase/cases/the-prosecutors-finger/before.jpg"
+  },
+  "showcase/cases/the-prosecutors-finger/case.json": {
+   "kind": "retired",
+   "reason": "one real story's content; moved to that story's own repo",
+   "role": "owner",
+   "date": "2026-12-12",
+   "evidence": "git:bdb76ea1ab63335f3e4adef446464aa7851f6ba9:showcase/cases/the-prosecutors-finger/case.json"
   }
  }
 }

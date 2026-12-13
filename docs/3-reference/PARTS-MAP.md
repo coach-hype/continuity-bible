@@ -25,7 +25,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 
 **Next step:** Run node scripts/parts-map.mjs after you add a part. The check fails if this page is out of date.
 
-468 parts. 436 explain themselves. The rest are in the baseline and get their header when next changed.
+463 parts. 433 explain themselves. The rest are in the baseline and get their header when next changed.
 
 ## (top folder)
 
@@ -40,9 +40,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [package.json](../../package.json) | The package file. It names this project and lists the commands you can run with npm. |
 | [PRODUCT.md](../../PRODUCT.md) | the list of what this repo ships, who it is for, and when each piece is done. |
 | [README.md](../../README.md) | a free tool that keeps the people in an AI story the same from the first picture to the last. One file says who they are; a checker catches the slip. |
-| [REPORT.md](../../REPORT.md) | the closing report for Phase 4. It says what was run, what the runs found, and what a human should apply. |
 | [SECURITY.md](../../SECURITY.md) | How to report a security problem, and what this project keeps out. |
-| [TASK_SPEC.md](../../TASK_SPEC.md) | A task sheet for writing the story rules canon. > |
 
 ## docs/
 
@@ -92,7 +90,6 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [docs/3-reference/CUSTOMER-SIMULATION-AND-TESTING-FRAMEWORK.md](CUSTOMER-SIMULATION-AND-TESTING-FRAMEWORK.md) | A fast tool that checks story text and lines against customer mindsets. It runs in half a second. |
 | [docs/3-reference/CUSTOMER-SIMULATION-FRAMEWORK.md](CUSTOMER-SIMULATION-FRAMEWORK.md) | The one standard for a simulated reader run. It joins the full dry-run method with this repo's checks and the Jev System One gates. |
 | [docs/3-reference/FACE-EMBEDDING-CONTRACT.md](FACE-EMBEDDING-CONTRACT.md) | rules for face identity checks. |
-| [docs/3-reference/FACIAL-DNA-AND-CHARACTER-CONTINUITY-SSOT.md](FACIAL-DNA-AND-CHARACTER-CONTINUITY-SSOT.md) | The facial DNA rule. Each person in the registry has five written face facts. No two people share them. |
 | [docs/3-reference/FILM-TERMS-GLOSSARY.md](FILM-TERMS-GLOSSARY.md) | Every film word the shot sheet uses, in plain words, with a safe answer and a small sketch for each. |
 | [docs/3-reference/HUMAN-AUDIO-REVIEW-PROTOCOL-SSOT.md](HUMAN-AUDIO-REVIEW-PROTOCOL-SSOT.md) | A guide to sound review. > |
 | [docs/3-reference/INTEGRITY-REPLAY-SSOT.md](INTEGRITY-REPLAY-SSOT.md) | A saved picture receipt is real only if measuring the picture again gives the same numbers. |
@@ -121,7 +118,6 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [docs/3-reference/VARIANTS-AND-THE-APPLIED-RECORD.md](VARIANTS-AND-THE-APPLIED-RECORD.md) | Every field of a variants file and the applied record that a win leaves. |
 | [docs/3-reference/VISION-CALIBRATION-SSOT.md](VISION-CALIBRATION-SSOT.md) | The rulebook for how the portrait vision gate finds a face, where it measures, and where its limits come from. |
 | [docs/3-reference/WARDROBE-EXCLUSIVITY-INVARIANT.md](WARDROBE-EXCLUSIVITY-INVARIANT.md) | The wardrobe rule. Each signature item has one owner. No one else may wear it. |
-| [docs/4-explanation/BEFORE-AND-AFTER-A-DRIFTED-LEAD.md](../4-explanation/BEFORE-AND-AFTER-A-DRIFTED-LEAD.md) | "A worked case of a lead character whose look drifted, and how it was fixed." |
 | [docs/4-explanation/concepts/APPROVAL-STEPS.md](../4-explanation/concepts/APPROVAL-STEPS.md) | The steps a picture moves through. They are draft, approved and rejected. Each step has a rule. Meet the rule to move on. |
 | [docs/4-explanation/concepts/ASSET-LIBRARY.md](../4-explanation/concepts/ASSET-LIBRARY.md) | The one place that keeps finished pictures and other files. Each file has a name. It has a version. It has details you can search. |
 | [docs/4-explanation/concepts/BACKSLIDE.md](../4-explanation/concepts/BACKSLIDE.md) | A thing that used to work. It broke again after a change. |
@@ -175,10 +171,9 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [docs/4-explanation/decisions/ADR-026-every-graded-try-names-its-judge.md](../4-explanation/decisions/ADR-026-every-graded-try-names-its-judge.md) | the decision that each picture try graded pass or fail records the tool that judged it, and that the judge is never the maker. |
 | [docs/4-explanation/decisions/ADR-027-loading-is-not-a-call-and-a-test-is-never-wiring.md](../4-explanation/decisions/ADR-027-loading-is-not-a-call-and-a-test-is-never-wiring.md) | the decision on how gates G09 and G35 tell a real run from a fake one. It covers two holes that an audit of the Block C fix found. |
 | [docs/4-explanation/OPERATING-CONSTITUTION.md](../4-explanation/OPERATING-CONSTITUTION.md) | The binding rules for code tools in this project. |
-| [docs/4-explanation/relator-continuity-unification-plan.md](../4-explanation/relator-continuity-unification-plan.md) | A four-step plan to merge `relator-app` and `continuity-bible` files. |
 | [docs/4-explanation/REPOSITORY-NORMS.md](../4-explanation/REPOSITORY-NORMS.md) | The principles and rules that govern this public repository. |
 | [docs/4-explanation/SEO-AND-DISCOVERY.md](../4-explanation/SEO-AND-DISCOVERY.md) | The SEO plan for this repo. It names one search term and the pages that must show it. |
-| [docs/continuity-canon/CONTINUITY-CANON.md](../continuity-canon/CONTINUITY-CANON.md) | the list of rules (invariants) that must stay true in continuity-bible and relator-app. |
+| [docs/continuity-canon/CONTINUITY-CANON.md](../continuity-canon/CONTINUITY-CANON.md) | the list of rules (invariants) that must stay true in continuity-bible and story-repo. |
 | [docs/continuity-canon/OWNERSHIP-MATRIX.md](../continuity-canon/OWNERSHIP-MATRIX.md) | the ownership matrix. For each invariant it names the owner repo, the file that enforces it, and a backup owner. |
 | [docs/continuity-canon/PARITY-RULES.md](../continuity-canon/PARITY-RULES.md) | the parity rules. For each row of the Phase 1 parity matrix, this page gives the rule that closes the gap, the gate that checks it, and how serious a break is. |
 | [docs/CONTRIBUTING.md](../CONTRIBUTING.md) | a pointer for contributing docs, so the docs folder still leads to its placement rules. |
@@ -246,7 +241,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/asset-catalog.mjs](../../scripts/asset-catalog.mjs) | A tool that checks, searches, and logs files in an asset catalog. |
 | [scripts/build-derived-fields.mjs](../../scripts/build-derived-fields.mjs) | a builder that derives summary fields from each character's spine. |
 | [scripts/build-story-audit.mjs](../../scripts/build-story-audit.mjs) | the tool that builds one HTML page to review story art and text. |
-| [scripts/build.mjs](../../scripts/build.mjs) | *no header yet (in the baseline)* |
+| [scripts/build.mjs](../../scripts/build.mjs) | the script that runs the name build for one story. |
 | [scripts/character-sheet.mjs](../../scripts/character-sheet.mjs) | the command that builds one character's HTML look sheet from the spine in the character registry. |
 | [scripts/character-spine.config.json](../../scripts/character-spine.config.json) | Settings for the character spine: the plain labels on the look sheet, which body parts each base layer hides, and where each body part sits on the body map. |
 | [scripts/character-spine.mjs](../../scripts/character-spine.mjs) | the character spine tools. They check a character's full reference, list what is still missing, write the prompt for each reference picture, and build the HTML look sheet. |
@@ -261,7 +256,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/check-plan.mjs](../../scripts/check-plan.mjs) | a gate that runs each phase check of a plan, holds a shrink-only list of open items, and enforces done. |
 | [scripts/check-private.config.json](../../scripts/check-private.config.json) | the config for check-private.mjs, listing regex patterns for private data. |
 | [scripts/check-private.mjs](../../scripts/check-private.mjs) | A check that makes sure no private words or names appear in public files. |
-| [scripts/check-prop-continuity.mjs](../../scripts/check-prop-continuity.mjs) | *no header yet (in the baseline)* |
+| [scripts/check-prop-continuity.mjs](../../scripts/check-prop-continuity.mjs) | the check that a prop stays on the correct side of a character's body. |
 | [scripts/check-rules-on.mjs](../../scripts/check-rules-on.mjs) | the check that keeps every story rule on. A story may add rules, but it may never turn one off. |
 | [scripts/check-self-explaining.mjs](../../scripts/check-self-explaining.mjs) | a check that every part of the repo explains itself. A part is a script, schema, data file or doc. |
 | [scripts/check-signature-lock.mjs](../../scripts/check-signature-lock.mjs) | A signature lock check that keeps each lead's item off other cast. |
@@ -368,7 +363,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/model-sheet.config.json](../../scripts/model-sheet.config.json) | Configuration for the model sheet check including forbidden mood words. |
 | [scripts/mutate.mjs](../../scripts/mutate.mjs) | the gate that makes every change (a mutate) to a story: its scenes, its reading orders and its parked art. |
 | [scripts/mutation-matrix.mjs](../../scripts/mutation-matrix.mjs) | the mutation matrix. For every firing gate, a valid pass, a targeted invalid fail, and a restored pass. |
-| [scripts/names.mjs](../../scripts/names.mjs) | the code that turns name tokens like {{sam-hayes}} into the names in the registry. |
+| [scripts/names.mjs](../../scripts/names.mjs) | the code that turns name tokens like {{alex-rivera}} into the names in the registry. |
 | [scripts/new-character.mjs](../../scripts/new-character.mjs) | *no header yet (in the baseline)* |
 | [scripts/panel-spec-rules.config.json](../../scripts/panel-spec-rules.config.json) | The word lists the panel spec check (check-panel-spec.mjs) reads: text words, clothing layers, shown and hidden phrases, and negation sentences. |
 | [scripts/panel.mjs](../../scripts/panel.mjs) | *no header yet (in the baseline)* |
@@ -462,7 +457,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [test/fixtures/regression/bearded-desmond.json](../../test/fixtures/regression/bearded-desmond.json) | A test receipt for bearded Desmond. |
 | [test/fixtures/regression/hardcoded-story-title.json](../../test/fixtures/regression/hardcoded-story-title.json) | A test file with a hardcoded story title. |
 | [test/fixtures/regression/hash-only-gate-verified.json](../../test/fixtures/regression/hash-only-gate-verified.json) | A test receipt with hash checks only. |
-| [test/fixtures/regression/honey-toned-chloe.json](../../test/fixtures/regression/honey-toned-chloe.json) | A test receipt for honey-toned Chloe. |
+| [test/fixtures/regression/honey-toned-chloe.json](../../test/fixtures/regression/honey-toned-chloe.json) | A test receipt for honey-toned Jordan. |
 | [test/fixtures/regression/pale-skin-tyler.json](../../test/fixtures/regression/pale-skin-tyler.json) | A test receipt for pale skin Tyler. |
 | [test/fixtures/vision/png.mjs](../../test/fixtures/vision/png.mjs) | Builds real PNG files for the vision gate tests, pixel by pixel. |
 | [test/fixtures/vision/thresholds.test.json](../../test/fixtures/vision/thresholds.test.json) | The vision gate thresholds data file. |

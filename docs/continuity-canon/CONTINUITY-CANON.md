@@ -1,6 +1,6 @@
 # Continuity canon: the invariants
 
-**What this is:** the list of rules (invariants) that must stay true in continuity-bible and relator-app.
+**What this is:** the list of rules (invariants) that must stay true in continuity-bible and story-repo.
 **Why it exists:** Phase 1 found rules that no script checks. Each rule here has a number, proof, an owner and a check.
 **How to use it:** find an INV id. Read its owner and enforcement. Use `PARITY-RULES.md` for severity and `OWNERSHIP-MATRIX.md` before fixing.
 **Next step:** Phase 3 builds every check marked "missing" or "proposed".
@@ -23,15 +23,15 @@ Nothing here edits an existing file. Where a rule needs one changed, the entry h
 ### INV-001: Names and pronouns are tokens everywhere
 - **Statement:** No surface that holds scene or prompt text may contain a bare character name or pronoun. It uses `{{id}}` or `{{id:pronoun}}` tokens. This includes the art ledger.
 - **Evidence:** PM:14 (row 1). Relator ledger has 66 bare-pronoun lines (Grep count in Phase 1).
-- **Owner:** bible. Relator-app holds the data that breaks it.
+- **Owner:** bible. Story-repo holds the data that breaks it.
 - **Enforcement:** existing for registered surfaces (`scripts/check.mjs`). Missing for ledger prompts.
 - **Directive:** add a token and pronoun test to `scripts/check-art-ledger.mjs`.
 
 ### INV-002: A recorded hash matches the picture file
 - **Statement:** For every try with a path and a `sha256`, the hash of the file on disk equals the recorded hash.
 - **Evidence:** PM:15 (row 2); OW:16.
-- **Owner:** bible states it. Relator-app holds the data and the pictures.
-- **Enforcement:** missing. The bible check only tests the hash format. The relator-app script `verify-art-provenance.mjs` was not found (UNVERIFIED).
+- **Owner:** bible states it. Story-repo holds the data and the pictures.
+- **Enforcement:** missing. The bible check only tests the hash format. The story-repo script `verify-art-provenance.mjs` was not found (UNVERIFIED).
 - **Directive:** the ledger check reads the file and recomputes the hash.
 
 ### INV-003: The ledger check runs on the real ledger
@@ -39,7 +39,7 @@ Nothing here edits an existing file. Where a rule needs one changed, the entry h
 - **Evidence:** PM:16 (row 3); OW:15.
 - **Owner:** bible.
 - **Enforcement:** existing, partial. `npm run verify` runs `--test` only (`package.json:41`).
-- **Directive:** call the check with a real ledger path in the gate that relator-app runs.
+- **Directive:** call the check with a real ledger path in the gate that story-repo runs.
 
 ### INV-004: The maker does not grade its own work
 - **Statement:** Every graded try names who made it and who judged it. They are not the same.
@@ -51,7 +51,7 @@ Nothing here edits an existing file. Where a rule needs one changed, the entry h
 ### INV-005: A try holds a prompt that can be repeated
 - **Statement:** A try's prompt is real text. A placeholder does not count.
 - **Evidence:** PM:18 (row 5). 99 prompts begin "No studio prompt file was saved" (Phase 1 count).
-- **Owner:** bible rule. Relator-app data.
+- **Owner:** bible rule. Story-repo data.
 - **Enforcement:** existing, partial. The check accepts any non-empty string.
 - **Directive:** reject known placeholder text. Allow it only on tries marked `legacy` with a reason.
 
@@ -65,7 +65,7 @@ Nothing here edits an existing file. Where a rule needs one changed, the entry h
 - **Statement:** The banned word list has one home, the ledger schema. No prompt holds a word from it. No second list exists in another repo.
 - **Evidence:** PM:20 (row 7); OW:17.
 - **Owner:** bible.
-- **Enforcement:** existing in bible (`check-art-ledger.mjs:56-60`). Any relator-app copy is UNVERIFIED (see Deferred).
+- **Enforcement:** existing in bible (`check-art-ledger.mjs:56-60`). Any story-repo copy is UNVERIFIED (see Deferred).
 
 ### INV-008: One picture, one place
 - **Statement:** A scene or character picture is placed in one spot only. Icons may repeat.
@@ -161,10 +161,10 @@ Nothing here edits an existing file. Where a rule needs one changed, the entry h
 - **Directive:** one source for the repo name. A test compares `package.json` and every `$id`.
 
 ### INV-020: Each product repo runs the sync check in CI
-- **Statement:** relator-app pins one engine version and runs `sync-continuity-ssot.mjs` in CI. Forks and stale pins fail.
+- **Statement:** story-repo pins one engine version and runs `sync-continuity-ssot.mjs` in CI. Forks and stale pins fail.
 - **Evidence:** PM:33 (row 20); OW:27.
-- **Owner:** bible owns the check. relator-app owns its manifest and its CI.
-- **Enforcement:** existing in bible. relator-app use UNVERIFIED.
+- **Owner:** bible owns the check. story-repo owns its manifest and its CI.
+- **Enforcement:** existing in bible. story-repo use UNVERIFIED.
 
 ### INV-021: Story checks cover every story
 - **Statement:** `story.mjs check` runs on every story in the repo, not only the example.
@@ -186,7 +186,7 @@ These fail the quality test (testable, cited, owned), so they are not rules yet.
 
 | Item | Reason |
 | :--- | :--- |
-| relator-app gate list (`continuity.gates.json`) | Absent at the allowlisted path (OW:28). Cannot test what was not read. Needs a Phase 1 re-read with the worktree copy allowed. |
-| A second banned word list in relator-app `lint-prompt-style.mjs` | File not found (PM:20). INV-007 covers the bible home. |
+| story-repo gate list (`continuity.gates.json`) | Absent at the allowlisted path (OW:28). Cannot test what was not read. Needs a Phase 1 re-read with the worktree copy allowed. |
+| A second banned word list in story-repo `lint-prompt-style.mjs` | File not found (PM:20). INV-007 covers the bible home. |
 | `verify-art-provenance.mjs` as a second hash checker | File not found (PM:15, OW:37). INV-002 states the rule. |
-| Whether relator-app runs the sync check | Unverified (PM:33). INV-020 states the rule. |
+| Whether story-repo runs the sync check | Unverified (PM:33). INV-020 states the rule. |

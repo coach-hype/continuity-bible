@@ -38,7 +38,7 @@ This page is the lookup for objects and clothes in the public example. The comma
 
 The scene file, the shot sheet, and the wardrobe are scene-first or character-first. `scripts/compile-prop-index.mjs` writes the prop-first file `examples/continuity/prop-index.json`. Rebuild it. Do not edit it by hand. `--check` fails when the saved file is not a fresh compile, or when the compile breaks the schema or the chirality rules.
 
-Spread numbers come from `examples/story/editions/sam-first.json` (the reading order that opens on the porch). The other edition renumbers the same scenes. A retired scene is not a page in that order, so it is not a row.
+Spread numbers come from `examples/story/editions/alex-first.json` (the reading order that opens on the porch). The other edition renumbers the same scenes. A retired scene is not a page in that order, so it is not a row.
 
 A row is written only when the object is on that page:
 

@@ -112,7 +112,7 @@ One exception: `set-prop` may replace an earlier blocking of the same prop in th
 
 ### 2. Names are tokens
 
-- Every string in a payload or patch, and in the reason when it is written into `parked-art.json`, is checked for a character's or a prop's name written out. A match fails with the token to write instead: `writes the name "Sam". Fix: write the token {{sam-hayes}}`. The check uses the same list of names as the names gate (`atomicLabels` in `scripts/names.mjs`). Keys starting with `_` are notes and are not checked.
+- Every string in a payload or patch, and in the reason when it is written into `parked-art.json`, is checked for a character's or a prop's name written out. A match fails with the token to write instead: `writes the name "Alex". Fix: write the token {{alex-rivera}}`. The check uses the same list of names as the names gate (`atomicLabels` in `scripts/names.mjs`). Keys starting with `_` are notes and are not checked.
 - `characters`, `narrator` and each `dialogue[].speaker` must each be one token of a person or companion in the registry, allowed in the story. `margin_author` must hold a token.
 - `props` and `--prop` must be registry ids of kind `prop`. A prop's name in their place fails with the id to write. A `{{token}}` there fails too, because a prop is listed by its bare id.
 - An id that is not in the registry fails with the nearest ids. An id is never guessed.
@@ -135,7 +135,7 @@ The checks, each a refusal:
 - `profile` without `--toward` is refused with exit 2. Whether the wrist is on the near side or the far side depends on which way the character faces. `--toward` with any other facing is refused too.
 - A stored `screen_side` that differs from the computed one fails. The screen side is never typed by hand.
 - A blocked prop that is not in the scene's `props` fails.
-- When `<story-folder>/wardrobe-and-props.json` declares the prop (`item_id`, with `worn_on: LEFT_WRIST_ONLY` or `RIGHT_WRIST_ONLY`), the blocking's wrist must match it. This catches the watch drawn on the wrong wrist: `sam-tonneau-watch is worn on the left wrist in wardrobe-and-props.json (sam-hayes), but this scene blocks it on the right. Fix: --intrinsic-wrist left`. The wardrobe file itself must also pass `validatePropLateralityRegistry`.
+- When `<story-folder>/wardrobe-and-props.json` declares the prop (`item_id`, with `worn_on: LEFT_WRIST_ONLY` or `RIGHT_WRIST_ONLY`), the blocking's wrist must match it. This catches the watch drawn on the wrong wrist: `alex-tonneau-watch is worn on the left wrist in wardrobe-and-props.json (alex-rivera), but this scene blocks it on the right. Fix: --intrinsic-wrist left`. The wardrobe file itself must also pass `validatePropLateralityRegistry`.
 - The picture line must not mix screen sides and body sides (`Left: ... her left wrist`) without saying which is which (`lintPromptLaterality`).
 
 The field it writes, on a scene:
@@ -183,7 +183,7 @@ The entry: `scope` is `story-mutation`, `tags` are `mutate,<command>`, and `summ
   "reason": "the workshop opening tested slower",
   "authorization": { "kind": "market-test", "id": "mt-01", "decision": "...", "authorized_by": "the author" },
   "art": ["parked main_across-town.png: no placed spread loads it now"],
-  "diff": { "editions/sam-first.json": [{ "path": "order", "op": "replace", "before": ["..."], "after": ["..."] }] }
+  "diff": { "editions/alex-first.json": [{ "path": "order", "op": "replace", "before": ["..."], "after": ["..."] }] }
 }
 ```
 
@@ -198,10 +198,10 @@ cp -R examples/story /tmp/story-copy
 cat > /tmp/first-try.json <<'EOF'
 {
   "title": "The first try",
-  "narrator": "{{chloe-jenkins}}",
-  "characters": ["{{sam-hayes}}", "{{chloe-jenkins}}"],
+  "narrator": "{{jordan-lee}}",
+  "characters": ["{{alex-rivera}}", "{{jordan-lee}}"],
   "props": ["cracked-phone"],
-  "paragraphs": ["{{chloe-jenkins}} turned the lamp toward the table, and {{sam-hayes}} watched the screen."],
+  "paragraphs": ["{{jordan-lee}} turned the lamp toward the table, and {{alex-rivera}} watched the screen."],
   "picture": "A kitchen table under a lamp set in the wrong place, a phone face up.",
   "time": "Thursday, 11:55 PM",
   "layout": "single",

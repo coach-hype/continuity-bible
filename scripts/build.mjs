@@ -1,6 +1,10 @@
 #!/usr/bin/env node
+// What this is: the script that runs the name build for one story.
+// Why it exists: built pages must show the names held in the registry.
+// How to use it: node scripts/build.mjs.
+// Next step: read the built output, then run npm run verify.
 // build.mjs: prints a source file as written (tokens), then resolved (names). Default: examples/sample-scene.md
-// By Coach Hype (https://coachhype.com). Runs the name build of https://rel8r.me
+// By Coach Hype (https://coachhype.com). Runs the name build of a published story
 
 import fs from "node:fs";
 import path from "node:path";

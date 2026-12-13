@@ -67,10 +67,10 @@ The phrase travels only where a narrative artifact is genuinely involved. Anythi
 | Related surface | What to plant | Why it is legitimate | State |
 |---|---|---|---|
 | `enclave402/agent-skills` (public) — the `visual-continuity-ssot` skill description | one clause: "…the continuity bible for a sequential story" | the skill maintains exactly this artifact | planned |
-| `outreach-engine` campaign copy for rel8r | the phrase as a content angle, once per campaign, in prose | the audience is writers fighting drift | planned |
+| `outreach-engine` campaign copy for the story product | the phrase as a content angle, once per campaign, in prose | the audience is writers fighting drift | planned |
 | `adhdworks-max-headroom` comic framework docs | name the framework's [SSOT](concepts/ONE-HOME-FOR-EACH-FACT.md) layer "the continuity bible" in operator docs | the comic renderer *is* one | planned |
 | The GitHub Pages showcase | definition sentence and the term in the page title | direct intent match | done 2026-10-23 |
-| `rel8r`, `Coach-Hype`, `sloppyxbaby` product pages | **nothing** | different category; inserting it dilutes the term's meaning | excluded |
+| the story product, `Coach-Hype`, `sloppyxbaby` product pages | **nothing** | different category; inserting it dilutes the term's meaning | excluded |
 
 **Rule for the sweep:** the phrase appears on a related surface only if that surface already concerns story continuity. If a reader would not be helped by the definition, the phrase does not belong there.
 

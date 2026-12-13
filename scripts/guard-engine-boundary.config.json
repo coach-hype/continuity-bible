@@ -10,10 +10,14 @@
     "anxious-preoccupied",
     "dismissive-avoidant",
     "fearful-avoidant",
-    "milo sterling",
     "soren",
     "vesper",
-    "aleksandr"
+    "aleksandr",
+    "milo",
+    "rel8r",
+    "sam-hayes",
+    "theo-vance",
+    "chloe-jenkins"
   ],
   "skip": [
     "scripts/guard-engine-boundary.config.json"

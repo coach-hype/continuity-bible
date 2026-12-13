@@ -1,4 +1,4 @@
-// What this is: the code that turns name tokens like {{sam-hayes}} into the names in the registry.
+// What this is: the code that turns name tokens like {{alex-rivera}} into the names in the registry.
 // Why it exists: a file holds tokens, never names, so a name lives in one place and every page prints it the same way.
 // How to use it: import loadNames, call it with the folder that holds the registry, then call resolveTokens on a string.
 // Next step: if a token stops the build, add that id (or its pronouns) to the registry.
@@ -7,13 +7,13 @@
 // builders resolve them.
 //
 // Source files never carry a character's name. They carry a token, resolved here at build or compile time:
-//   {{id}}         the display name: a registry id (sam-hayes -> "Sam"; the registry wins even when a card carries the same
-//                  key) or a card-only key of the story (young-sam -> "Young Sam")
+//   {{id}}         the display name: a registry id (alex-rivera -> "Alex"; the registry wins even when a card carries the same
+//                  key) or a card-only key of the story (young-alex -> "Young Alex")
 //   {{id:first}}   the first word of that name (a registry name "Rowan Thorne" -> "Rowan")
 //   {{id:short}}   the card's stage label when the id is a card key, else the registry name
-//   {{id:full}}    the registry entry's full_name when it has one (chloe-jenkins:full -> "Chloe Jenkins"), else the name
+//   {{id:full}}    the registry entry's full_name when it has one (jordan-lee:full -> "Jordan Lee"), else the name
 //   {{id:initial}} the first letter of the first name
-//   {{id:<form>}}  any key of the entry's `forms` map (sam-hayes:formal -> "Samantha"); a form in the map overrides a built-in.
+//   {{id:<form>}}  any key of the entry's `forms` map (alex-rivera:formal -> "Alexandra"); a form in the map overrides a built-in.
 //                  A contextual form ({ "by": "stage", "values": { "childhood": "...", "default": "..." } }) renders the variant
 //                  the resolved unit's field picks (a scene with stage: "childhood"); no match and no default throws.
 //   {{id:subject}} {{id:object}} {{id:possessive}} {{id:independent}} {{id:reflexive}}   a pronoun slot: the word the
@@ -24,10 +24,10 @@
 //
 //   import { loadNames } from "./names.mjs"
 //   const names = loadNames(root)
-//   names.resolveTokens("{{sam-hayes}} and {{theo-vance:full}}")  -> "Sam and Theodore Vance"
+//   names.resolveTokens("{{alex-rivera}} and {{morgan-chen:full}}")  -> "Alex and Morgan Chen"
 //   names.resolveDeep(scene, "main-story")   -> the scene with every string resolved and every structured ref kept as is
-//   names.nameOf("chloe-jenkins")            -> "Chloe"  (a registry id; any other string comes back unchanged)
-//   names.castName(story, "young-sam")       -> "Young Sam"  (a card-only key)
+//   names.nameOf("jordan-lee")            -> "Jordan"  (a registry id; any other string comes back unchanged)
+//   names.castName(story, "young-alex")       -> "Young Alex"  (a card-only key)
 //   names.castOf(story, scene)                      -> the scene's cast as names
 import fs from "node:fs";
 import path from "node:path";
@@ -45,14 +45,14 @@ export const TOKEN = /\{\{([a-z0-9][a-z0-9-]*)(?::([a-z]+))?\}\}/g;
 export const PRONOUN_SLOTS = { subject: "subject", object: "object", possessive: "possessive", independent: "possessive_pronoun", reflexive: "reflexive" };
 
 const escapeRe = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-/** A whole-word match of a written-out label, never inside a token: {{sam-hayes}} holds no "Sam". */
+/** A whole-word match of a written-out label, never inside a token: {{alex-rivera}} holds no "Alex". */
 export const labelRegExp = (label, flags = "g") => new RegExp(`(^|[^A-Za-z{])${escapeRe(label)}(?![A-Za-z}])`, flags);
 
 /**
  * The atomic labels a source file may not write out, each with the token it becomes: [label, token], longest first.
  * Registry names, `forms` and `full_name` ({{id}}, {{id:<form>}}, {{id:full}}) and the scene_name of every card key that is
- * not a registry id ({{young-sam}}). A label two entries share is left out and reported in `shared`. A composite
- * label naming two or more other entries ("Sam & Theo") is left out: the labels inside it are the tokens. A label with
+ * not a registry id ({{young-alex}}). A label two entries share is left out and reported in `shared`. A composite
+ * label naming two or more other entries ("Alex & Morgan") is left out: the labels inside it are the tokens. A label with
  * fewer than two letters is ignored.
  */
 /**
@@ -106,7 +106,7 @@ export function atomicLabels(characters, cards = []) {
   for (const card of cards) for (const [key, c] of Object.entries(card?.characters || {})) {
     if (typeof c?.scene_name === "string" && !characters?.[key] && !owners.has(c.scene_name)) add(c.scene_name, key, `{{${key}}}`);
   }
-  // Shared means two entries, not two tokens: one entry owning a label twice (name "Sam", forms.short "Sam") is that entry's,
+  // Shared means two entries, not two tokens: one entry owning a label twice (name "Alex", forms.short "Alex") is that entry's,
   // and the bare {{id}} wins over a form.
   const tokenOf = (id, tokens) => (tokens.includes(`{{${id}}}`) ? `{{${id}}}` : tokens[0]);
   const composite = (label, id) => new Set([...owners].filter(([o]) => o !== label && labelRegExp(o, "").test(label)).flatMap(([, ids]) => [...ids.keys()]).filter((other) => other !== id)).size >= 2;
@@ -202,7 +202,7 @@ export function loadNames(root) {
     const m = member(story, id);
     const entry = characters[id];
     if (!m && !entry) return null;
-    const name = entry ? entry.name : m.scene_name; // the registry wins for an id; a card-only key (young-sam) renders its scene_name
+    const name = entry ? entry.name : m.scene_name; // the registry wins for an id; a card-only key (young-alex) renders its scene_name
     if (!form) return name;
     const declared = entry?.forms?.[form] ?? entry?.derived?.forms?.[form];
     if (typeof declared === "string") return declared;

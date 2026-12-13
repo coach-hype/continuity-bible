@@ -296,7 +296,7 @@ export async function guidedSession({ ask, say, sheet: given, scene: slug, shotI
     // who is in the shot and what happens: not film words, but a scene is not planned without them
     if (!Array.isArray(shot.characters) || !shot.characters.length) {
       say("");
-      say("Who is in this shot? Type their names or tokens, with commas between them, like {{sam-hayes}}, {{chloe-jenkins}}. Press Enter for nobody.");
+      say("Who is in this shot? Type their names or tokens, with commas between them, like {{alex-rivera}}, {{jordan-lee}}. Press Enter for nobody.");
       const people = Object.entries(registry?.characters || {}).filter(([, e]) => e.kind !== "prop").map(([k, e]) => `${e.name} {{${k}}}`);
       if (people.length) say(`  The registry has: ${people.join(", ")}`);
       for (let tries = 1; ; tries++) {
@@ -311,7 +311,7 @@ export async function guidedSession({ ask, say, sheet: given, scene: slug, shotI
     }
     if (shot.action === undefined) {
       say("");
-      say("What happens in this shot, in one line? Use tokens for names, like {{sam-hayes}} opens the door. Press Enter to leave it out.");
+      say("What happens in this shot, in one line? Use tokens for names, like {{alex-rivera}} opens the door. Press Enter to leave it out.");
       const a = await read("> ");
       if (a !== null && a.trim()) {
         const named = tokenizeNames(a.trim(), registry);
@@ -388,7 +388,7 @@ export async function guidedSession({ ask, say, sheet: given, scene: slug, shotI
               // a beginner often types the words first: keep them for the next question, and ask for the speaker again
               ov._typed = said;
               say("  That looks like the words, not who says them. They are kept for the next question.");
-              say(`  Who says them? ${cast.length ? `In this shot: ${cast.join(", ")}` : "Type a name or a token, like {{sam-hayes}}."}`);
+              say(`  Who says them? ${cast.length ? `In this shot: ${cast.join(", ")}` : "Type a name or a token, like {{alex-rivera}}."}`);
               tries -= 1;
               continue;
             }
@@ -461,15 +461,15 @@ export async function guidedSession({ ask, say, sheet: given, scene: slug, shotI
 
 /** A speaker typed as a token, an id or a name, read against the registry when there is one. */
 export function resolveSpeaker(said, registry) {
-  if (!said) return { problem: "a bubble or thought needs a speaker. Type their token, like {{sam-hayes}}" };
+  if (!said) return { problem: "a bubble or thought needs a speaker. Type their token, like {{alex-rivera}}" };
   const m = said.match(/^\{\{\s*([a-z0-9-]+)(?::[a-z0-9-]+)?\s*\}\}$/i);
   const chars = registry?.characters || {};
   const id = m ? m[1].toLowerCase() : said.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   if (chars[id]) return { value: `{{${id}}}`, note: m ? undefined : `${said} is the token {{${id}}}` };
   const byName = Object.entries(chars).filter(([, e]) => [e.name, ...(e.aliases || [])].some((n) => normalize(n) === normalize(said)));
   if (byName.length === 1) return { value: `{{${byName[0][0]}}}`, note: `${said} is the token {{${byName[0][0]}}}; names are always written as tokens` };
-  if (!registry) return m ? { value: `{{${id}}}`, note: "no registry here, so the checker will test the token later" } : { problem: `"${said}" is not a token. Type it like {{sam-hayes}}` };
-  return { problem: `"${said}" is not a character in ${path.basename(registry._file || "the registry")}. Type a token like {{${Object.keys(chars).find((k) => chars[k].kind === "person") || "sam-hayes"}}}` };
+  if (!registry) return m ? { value: `{{${id}}}`, note: "no registry here, so the checker will test the token later" } : { problem: `"${said}" is not a token. Type it like {{alex-rivera}}` };
+  return { problem: `"${said}" is not a character in ${path.basename(registry._file || "the registry")}. Type a token like {{${Object.keys(chars).find((k) => chars[k].kind === "person") || "alex-rivera"}}}` };
 }
 
 // ---- the command ----

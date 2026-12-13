@@ -19,8 +19,8 @@ import { parseSpread, splitSpreads, compareTexts, checkParser, tokensFor, tokenT
 const SKIP = new Set([".git", "node_modules", ".worktrees", ".context", "research"]);
 const STORY = "examples/story";
 const SCENES = `${STORY}/scenes.json`;
-const SAM = `${STORY}/editions/alex-first.json`;
-const THEO = `${STORY}/editions/morgan-first.json`;
+const ALEX = `${STORY}/editions/alex-first.json`;
+const MORGAN = `${STORY}/editions/morgan-first.json`;
 const VARIANTS = `${STORY}/variants.json`;
 const APPLIED = `${STORY}/variants-applied.json`;
 const ALL = "night-in-the-time-line+shorter-porch+a-bill-not-invoices+rest-the-workshop+a-note-first+the-hallway";
@@ -60,7 +60,7 @@ function gitRepo() {
 /** A slot planted in the example by hand: the record holds notes only, and both editions retire it. */
 const plantSlot = (dir, slug = "new-x", record = { _draft: { title: "X" } }) => {
   editJson(dir, SCENES, (j) => { j.scenes[slug] = record; });
-  for (const ed of [SAM, THEO]) editJson(dir, ed, (j) => { j.retired.push(slug); });
+  for (const ed of [ALEX, MORGAN]) editJson(dir, ed, (j) => { j.retired.push(slug); });
 };
 
 test("base renders exactly the built output; list names every variant with its steps; a composed name joins steps", () => {
@@ -104,7 +104,7 @@ test("every step does what it says, or the render fails naming the variant, the 
   addVariant(dir, "bad-missing", [{ replace: "a napkin", with: "a serviette", in: "the-porch" }]);
   addVariant(dir, "bad-anchor", [{ add: "new-a", after: "the-proch", draft: { title: "A", picture: "p", time: "t", paragraphs: ["x"] } }]);
   addVariant(dir, "bad-twice", [{ add: "new-a", after: "the-porch", draft: { title: "A", picture: "p", time: "t", paragraphs: ["x"] } }, { add: "new-a", before: "the-porch", draft: { title: "A", picture: "p", time: "t", paragraphs: ["x"] } }]);
-  addVariant(dir, "bad-token", [{ replace: "{{alex-rivera}}", with: "{{sam-hays}}", in: "every spread" }]);
+  addVariant(dir, "bad-token", [{ replace: "{{alex-rivera}}", with: "{{alex-hays}}", in: "every spread" }]);
   addVariant(dir, "bad-draft-token", [{ add: "new-a", after: "the-porch", draft: { title: "A", picture: "p", time: "t", paragraphs: ["{{nobody}} waits"] } }]);
   addVariant(dir, "bad-drop", [{ drop: ["across-twn"] }]);
   addVariant(dir, "bad-dropped-then-named", [{ drop: ["across-town"] }, { replace: "plane", with: "chisel", in: "across-town" }]);
@@ -116,7 +116,7 @@ test("every step does what it says, or the render fails naming the variant, the 
   fail("bad-missing", /variant "bad-missing", step 1: the-porch does not hold "a napkin"/);
   fail("bad-anchor", /variant "bad-anchor", step 1: after names "the-proch", which is not a scene of the story \(did you mean "the-porch"\?\)\. Fix: name the spread it goes after/);
   fail("bad-twice", /variant "bad-twice", step 2: "new-a" is added twice/);
-  fail("bad-token", /variant "bad-token", step 1: unknown token \{\{sam-hays\}\}/);
+  fail("bad-token", /variant "bad-token", step 1: unknown token \{\{alex-hays\}\}/);
   fail("bad-draft-token", /variant "bad-draft-token", step 1: draft: unknown token \{\{nobody\}\}/);
   fail("bad-drop", /variant "bad-drop", step 1: drop names "across-twn", which is not a scene of the story \(did you mean "across-town"\?\)\. Fix: correct the slug/);
   fail("bad-dropped-then-named", /variant "bad-dropped-then-named", step 2: across-town is read in no spread of alex-first \(this variant drops it\)/);
@@ -124,7 +124,7 @@ test("every step does what it says, or the render fails naming the variant, the 
   plantSlot(dir);
   addVariant(dir, "bad-in-slot", [{ replace: "X", with: "Y", in: "new-x" }]);
   const r = fail("bad-in-slot", /variant "bad-in-slot", step 1: new-x is read in no spread of alex-first \(it is retired here\)/);
-  editJson(dir, SAM, (j) => { j.retired = j.retired.filter((s) => s !== "new-x"); j.order.push("new-x"); });
+  editJson(dir, ALEX, (j) => { j.retired = j.retired.filter((s) => s !== "new-x"); j.order.push("new-x"); });
   fail("bad-in-slot", /variant "bad-in-slot", step 1: new-x is a slot: it has no words to change\. Fix: write the spread and claim the slot \(rename it\) first/);
   assert.ok(r);
 }));
@@ -202,15 +202,15 @@ test("the round trip: apply writes the winner back as tokens, retires the droppe
     assert.deepEqual(slot._draft.dialogue, [{ speaker: "{{jordan-lee}}", text: "Kitchen. Tea. Then the phone." }]);
     assert.doesNotMatch(JSON.stringify(slot), /\b(Alex|Jordan|Morgan)\b/, "no name is written out anywhere on the slot");
     // editions: the slot placed after its neighbour, the dropped spread retired, the banner on the tested edition only
-    const sam = readJson(dir, SAM), theo = readJson(dir, THEO);
-    assert.deepEqual(sam.order, ["the-porch", "new-the-hallway", "read-at-1152", "morning-at-the-workbench", "the-text-sent"]);
-    assert.deepEqual(sam.retired, ["the-napkin-timeline", "across-town"]);
-    assert.equal(sam.banner, "Read it in one sitting if you can: the whole story is six hours and the morning after.");
-    assert.equal(Object.keys(sam).indexOf("banner"), Object.keys(sam).indexOf("title") + 1, "banner sits under title");
-    assert.deepEqual(theo.order, ["morning-at-the-workbench", "the-porch", "new-the-hallway", "read-at-1152", "the-text-sent"]);
-    assert.deepEqual(theo.retired, ["the-napkin-timeline", "across-town"]);
-    assert.equal(theo.banner, undefined);
-    assert.ok(sam._about_retired, "notes on the edition are kept");
+    const alex = readJson(dir, ALEX), morgan = readJson(dir, MORGAN);
+    assert.deepEqual(alex.order, ["the-porch", "new-the-hallway", "read-at-1152", "morning-at-the-workbench", "the-text-sent"]);
+    assert.deepEqual(alex.retired, ["the-napkin-timeline", "across-town"]);
+    assert.equal(alex.banner, "Read it in one sitting if you can: the whole story is six hours and the morning after.");
+    assert.equal(Object.keys(alex).indexOf("banner"), Object.keys(alex).indexOf("title") + 1, "banner sits under title");
+    assert.deepEqual(morgan.order, ["morning-at-the-workbench", "the-porch", "new-the-hallway", "read-at-1152", "the-text-sent"]);
+    assert.deepEqual(morgan.retired, ["the-napkin-timeline", "across-town"]);
+    assert.equal(morgan.banner, undefined);
+    assert.ok(alex._about_retired, "notes on the edition are kept");
     // the parked picture, the built text, the record of what was done and left
     const parked = readJson(dir, `${STORY}/parked-art.json`);
     assert.match(parked.parked.find((e) => e.file === "main_across-town.png").reason, /^retired on \d{4}-\d{2}-\d{2} by variant night-in-the-time-line\+/);
@@ -250,7 +250,7 @@ test("the round trip: apply writes the winner back as tokens, retires the droppe
     const r2 = variants(dir, "apply", STORY, "morgan-first", "a-note-first");
     assert.equal(r2.status, 0, r2.stderr);
     assert.equal(readJson(dir, APPLIED).applied.length, 2);
-    assert.equal(readJson(dir, THEO).banner, "Read it in one sitting if you can: the whole story is six hours and the morning after.");
+    assert.equal(readJson(dir, MORGAN).banner, "Read it in one sitting if you can: the whole story is six hours and the morning after.");
     assert.equal(variants(dir, "render", STORY, "morgan-first", "base").stdout, fs.readFileSync(path.join(dir, STORY, "built/morgan-first.txt"), "utf8"));
   } finally { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 50 }); }
 });
@@ -352,7 +352,7 @@ test("the author claims a slot by renaming it: the record gets its fields and pi
       j.scenes["the-hallway"] = { title: d.title, part: d.part, narrator: "{{jordan-lee}}", characters: ["{{alex-rivera}}", "{{jordan-lee}}"], props: ["cracked-phone"], paragraphs: d.paragraphs, dialogue: d.dialogue, picture: d.picture, time: d.time, layout: "single", art: ["main_the-hallway.png"] };
       delete j.scenes["new-the-hallway"];
     });
-    for (const ed of [SAM, THEO]) editJson(dir, ed, (j) => { j.order = j.order.map((s) => (s === "new-the-hallway" ? "the-hallway" : s)); });
+    for (const ed of [ALEX, MORGAN]) editJson(dir, ed, (j) => { j.order = j.order.map((s) => (s === "new-the-hallway" ? "the-hallway" : s)); });
     fs.copyFileSync(path.join(dir, STORY, "art/main_the-porch.png"), path.join(dir, STORY, "art/main_the-hallway.png"));
     assert.equal(git(dir, "add", `${STORY}/art/main_the-hallway.png`).status, 0);
     assert.equal(story(dir, "build", STORY).status, 0);

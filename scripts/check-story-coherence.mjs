@@ -105,9 +105,9 @@ export function checkWardrobe(scenes, edition) {
 
   // Known garments to track (declared in character-registry wardrobe props)
   const GARMENTS = [
-    { name: 'coat', ownerPattern: /theo|{{morgan-chen}}/i, pattern: /\b(coat|overcoat|charcoal wool)\b/i },
-    { name: 'sweater', ownerPattern: /sam|{{alex-rivera}}/i, pattern: /\b(sweater|knit)\b/i },
-    { name: 'headphones', ownerPattern: /theo|{{morgan-chen}}/i, pattern: /\b(headphones?)\b/i },
+    { name: 'coat', ownerPattern: /morgan|{{morgan-chen}}/i, pattern: /\b(coat|overcoat|charcoal wool)\b/i },
+    { name: 'sweater', ownerPattern: /alex|{{alex-rivera}}/i, pattern: /\b(sweater|knit)\b/i },
+    { name: 'headphones', ownerPattern: /morgan|{{morgan-chen}}/i, pattern: /\b(headphones?)\b/i },
   ];
 
   for (const g of GARMENTS) garmentState[g.name] = 'owner';
@@ -123,7 +123,7 @@ export function checkWardrobe(scenes, edition) {
 
     for (const g of GARMENTS) {
       if (!g.pattern.test(text)) continue;
-      // Simple check: is coat on Sam?
+      // Simple check: is coat on Alex?
       const onSam = /(her|{{alex-rivera}}[^.]{0,40}(coat|overcoat|sweater))|((coat|overcoat|sweater)[^.]{0,30}(her|{{alex-rivera}}))/i;
       const onOwner = /\b(his|{{morgan-chen}}[^.]{0,40}(coat|overcoat|headphones))|((coat|overcoat|headphones)[^.]{0,30}(his|{{morgan-chen}}))\b/i;
 

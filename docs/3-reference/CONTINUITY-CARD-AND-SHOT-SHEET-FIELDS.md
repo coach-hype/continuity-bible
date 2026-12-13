@@ -39,7 +39,7 @@ One continuity-cards surface and one shot-sheet surface per story, under `surfac
 {
   "story_days": { "day-1": { "label": "The night of the text", "weather": "clear and cold" } },
   "cards": {
-    "sam-hayes": {
+    "alex-rivera": {
       "day-1": {
         "wardrobe": { "outer": "camel wool coat", "top": "wine silk blouse", "bottom": "black wide-leg trousers", "shoes": "black ankle boots" },
         "hair": "pinned up, loose strands at the temples",
@@ -74,10 +74,10 @@ One continuity-cards surface and one shot-sheet surface per story, under `surfac
       "shots": [
         {
           "id": "14a", "size": "medium two-shot",
-          "changes": [{ "who": "{{sam-hayes}}", "wardrobe": { "outer": "none" }, "reason": "indoors now; the coat went over the back of her chair between scenes" }],
+          "changes": [{ "who": "{{alex-rivera}}", "wardrobe": { "outer": "none" }, "reason": "indoors now; the coat went over the back of her chair between scenes" }],
           "characters": [
-            { "who": "{{sam-hayes}}", "action": "sits at the table with the phone face up", "eyeline": "at the phone", "position": "seated, left", "holding": ["cracked-phone"] },
-            { "who": "{{chloe-jenkins}}", "action": "fills the kettle at the sink", "eyeline": "half turned toward the table", "position": "standing, right, behind" }
+            { "who": "{{alex-rivera}}", "action": "sits at the table with the phone face up", "eyeline": "at the phone", "position": "seated, left", "holding": ["cracked-phone"] },
+            { "who": "{{jordan-lee}}", "action": "fills the kettle at the sink", "eyeline": "half turned toward the table", "position": "standing, right, behind" }
           ]
         }
       ]
@@ -99,7 +99,7 @@ One continuity-cards surface and one shot-sheet surface per story, under `surfac
 | `shots[].id` | short and unique within the scene (`14a`); defaults to the position |
 | `shots[].surface` | where this shot will be used, when it differs from the scene's |
 | `shots[].size` | shot size in the usual words: wide, medium, close-up, two-shot, insert |
-| `shots[].characters[]` | who is in the shot, in the order the block lists them (CHARACTER 1, 2, ...). A token (`{{sam-hayes}}`) or `{ who, action, eyeline, position, holding }`, all but `who` optional. `holding` lists prop ids visibly in hand in this shot |
+| `shots[].characters[]` | who is in the shot, in the order the block lists them (CHARACTER 1, 2, ...). A token (`{{alex-rivera}}`) or `{ who, action, eyeline, position, holding }`, all but `who` optional. `holding` lists prop ids visibly in hand in this shot |
 | `shots[].action` | the staging of the whole shot, when one line for everyone is clearer than a line per person |
 | `shots[].props[]` | prop ids in frame but in nobody's hand (on the table) |
 | `shots[].changes[]` | the decisions in this shot, each `{ who, reason, ... }` with one or more of: `wardrobe` (layers to set, `none` removes; or one line that replaces the whole), `hair`, `accessories: { add, remove }`, `marks: { add, remove }`, `carries: { add, remove }`, `hands: "<prop id>", to: "{{id}}"`. A change is in force for the whole shot. `reason` is required: a change without one fails |
@@ -156,16 +156,16 @@ One continuity-cards surface and one shot-sheet surface per story, under `surfac
 
 | Problem | Message (shortened) |
 |---|---|
-| a character in a shot with no card for the scene's story day | `Sam is in this shot but has no continuity card for day-1. Fix: add cards.sam-hayes.day-1 ...` |
-| a card missing a required field | `cards.theo-vance.day-1: missing hair. Fix: write Theo's hair at the start of day-1` |
-| a change without a reason | `shot 14a: changes[0]: the change for Sam has no reason. Fix: add "reason" ...` |
+| a character in a shot with no card for the scene's story day | `Alex is in this shot but has no continuity card for day-1. Fix: add cards.alex-rivera.day-1 ...` |
+| a card missing a required field | `cards.morgan-chen.day-1: missing hair. Fix: write Morgan's hair at the start of day-1` |
+| a change without a reason | `shot 14a: changes[0]: the change for Alex has no reason. Fix: add "reason" ...` |
 | a change that sets nothing | `changes nothing. Fix: set one of wardrobe, hair, accessories, marks, carries, hands` |
-| a prop in a hand the card does not give and no change handed over | `Chloe holds "cracked-phone", which the card for day-1 does not give Chloe and no earlier change handed over` |
-| handing over a prop one does not carry | `Sam hands over "brass-key" but does not carry it here (carries: cracked-phone)` |
-| a non-prop id under `carries`, `holding`, `props` or `hands` | `carries "theo-vance" is Theo (kind person), not a prop` |
+| a prop in a hand the card does not give and no change handed over | `Jordan holds "cracked-phone", which the card for day-1 does not give Jordan and no earlier change handed over` |
+| handing over a prop one does not carry | `Alex hands over "brass-key" but does not carry it here (carries: cracked-phone)` |
+| a non-prop id under `carries`, `holding`, `props` or `hands` | `carries "morgan-chen" is Morgan (kind person), not a prop` |
 | a scene header missing a required field, or naming an unknown day or place | `missing time_of_day`; `story_day "day-9" is not a key of story_days`; `location "garage" is not a key of locations (porch, kitchen, workshop)` |
 | text using another value's words | `says "sawdust" (location workshop) but location is "kitchen"` |
-| a typed name or look | `names "Sam" in a token source. Fix: write {{sam-hayes}}` |
+| a typed name or look | `names "Alex" in a token source. Fix: write {{alex-rivera}}` |
 | the sheet and the story's scene file disagree on `time_of_day`, `story_day` or `stage` | `time_of_day "evening" but examples/scenes.json says "morning"` |
 | a sheet with no cards surface for its story | `the shot-sheet surface ... has no continuity-cards surface for the same story` |
 | a cast reference that is no id, token or known name, or a character of another story | `characters[0] "..." is no registry id, token or known name of main-story` |
@@ -174,7 +174,7 @@ One continuity-cards surface and one shot-sheet surface per story, under `surfac
 | a surface the registry does not declare, or a surface named when none is declared | `surface "poster" is not in render_surfaces (story-scene, product-card)`; `names surface "story-scene" but character-registry.json declares no render_surfaces` |
 | a template, token source or structured surface that retypes a rule phrase | `examples/templates/redo-prompt.md: line 9: retypes the render surface phrase "every hand shows all five fingers, none extra, none merged" (render_surfaces.story-scene.hands_rule). Fix: read it from the surface ...` |
 | a `render_templates` glob with no tracked file | `render_templates "templates/nowhere/**" matches no tracked file` |
-| gap: a mark that ends a day and is missing from the next card | `gap: ... Theo ended day-1 with marks [...] that this card does not list` |
+| gap: a mark that ends a day and is missing from the next card | `gap: ... Morgan ended day-1 with marks [...] that this card does not list` |
 | gap: a sheet scene the story's scene file does not have | `gap: ... no scene "16-next-morning" in the story's scene file` |
 | gap: a scene with no shots | `gap: ... has no shots yet` |
 
@@ -314,7 +314,7 @@ Speech bubbles, captions and lower-thirds are records on a text track. They are 
 |---|---|
 | `overlays[].id` | short and unique within the shot; required |
 | `overlays[].type` | `bubble`, `thought`, `caption`, `lower-third` or `title`; required |
-| `overlays[].speaker` | who says it, as a token (`{{sam-hayes}}`); left out for a caption with no speaker |
+| `overlays[].speaker` | who says it, as a token (`{{alex-rivera}}`); left out for a caption with no speaker |
 | `overlays[].anchor` | `{ who, offset }`: the token the bubble points at, and where in screen words (`above-left`, `lower-third`) |
 | `overlays[].in_s`, `overlays[].out_s` | when it appears and leaves, in seconds from the start of the shot; required |
 | `overlays[].text_ref` | where the words live: `<copy file>#<line id>`, the path from the registry's folder (`examples/motion/copy/film.json#s14-bubble-1`); required |
@@ -336,7 +336,7 @@ A render surface may add these fields in `character-registry.json`:
 The words on screen live in a copy file, one line per caption or bubble. So a typo is fixed once (COA-68). An overlay points at a line with `text_ref`. The example: `examples/motion/copy/film.json`.
 
 ```json
-{ "lines": { "s14-bubble-1": { "kind": "bubble", "speaker": "{{sam-hayes}}", "text": "{{chloe-jenkins:nickname}}, is this a red flag?" } } }
+{ "lines": { "s14-bubble-1": { "kind": "bubble", "speaker": "{{alex-rivera}}", "text": "{{jordan-lee:nickname}}, is this a red flag?" } } }
 ```
 
 Declare the copy file as a token source in the registry. Then a name typed in a line fails like anywhere else. The gate counts a line's words by the spaces between them. A name token counts as one word.

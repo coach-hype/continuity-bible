@@ -235,7 +235,7 @@ export function castProblems(registry, scene, storyId, where) {
   (scene.characters || []).forEach((c, i) => person(c, `characters[${i}]`));
   if (scene.narrator !== undefined) person(scene.narrator, "narrator");
   (scene.dialogue || []).forEach((d, i) => person(d?.speaker, `dialogue[${i}].speaker`));
-  if (typeof scene.margin_author === "string" && !new RegExp(TOKEN.source).test(scene.margin_author)) out.push(`${where}: margin_author "${scene.margin_author}" holds no token. Fix: write who it is as a token, such as {{sam-hayes}} (looking back)`);
+  if (typeof scene.margin_author === "string" && !new RegExp(TOKEN.source).test(scene.margin_author)) out.push(`${where}: margin_author "${scene.margin_author}" holds no token. Fix: write who it is as a token, such as {{alex-rivera}} (looking back)`);
   (scene.props || []).forEach((p, i) => out.push(...propIdProblems(registry, p, storyId, `${where}: props[${i}]`)));
   return out;
 }

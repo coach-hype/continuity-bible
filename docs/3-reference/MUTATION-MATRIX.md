@@ -28,7 +28,7 @@ Generated: 2026-12-12T14:29:00.675Z. Firing gates with a probe: 34 of 34. Failed
 | G17-no-dependencies | firing | defined | pass → fail → pass | an npm dependency is added, then removed |
 | G18-files-cover-reads | firing | defined | pass → fail → pass | package files drops scripts/, then is restored |
 | G19-package-identity | firing | defined | pass → fail → pass | package name is changed to wrong-repo, then restored |
-| G20-relator-sync-ci | retired | disposition | retired(reason, owner, date) | relator-app will never sit beside the bible. Its sync runs in its own CI against a pinned bible commit. |
+| G20-relator-sync-ci | retired | disposition | retired(reason, owner, date) | story-repo will never sit beside the bible. Its sync runs in its own CI against a pinned bible commit. |
 | G21-stories-covered | firing | defined | pass → fail → pass | an unchecked story example is added, then removed |
 | G22-retired-guard | firing | defined | pass → fail → pass | story.mjs stops calling check-story-retired, then is restored |
 | G23-knowledge | firing | defined | pass → fail → pass | knowledge record is learned before fact is established, then restored |

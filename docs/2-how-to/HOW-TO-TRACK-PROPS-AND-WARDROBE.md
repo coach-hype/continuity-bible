@@ -51,7 +51,7 @@ Open `examples/continuity/wardrobe-and-props.json`. Each outfit is layers, not o
 - `fabric_spec` is the cloth
 - `negative_tokens` are the mistakes to forbid, such as a bare leg or a hood that fell off
 
-Give each person at least two outfits when the story has more than one day. The example does this for `chloe-jenkins`, `sam-hayes`, and `theo-vance`.
+Give each person at least two outfits when the story has more than one day. The example does this for `jordan-lee`, `alex-rivera`, and `morgan-chen`.
 
 ## 3. A turnaround sheet
 

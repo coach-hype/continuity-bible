@@ -1918,7 +1918,7 @@ A preset fills the camera, timing, scale and size values a shot does not set its
 
 ![A figure with a bubble whose tail points at its mouth, and a tag on the figure that reads {{id}}: the name, written as a token.](assets/film-terms/speaker.svg)
 
-- **Plain words** The character who says the words, written as a name token like {{sam-hayes}}.
+- **Plain words** The character who says the words, written as a name token like {{alex-rivera}}.
 - **On the picture** The bubble points at them, and the tool checks they are in this story.
 - **Pick it when** Every bubble or thought. Leave it out for a caption.
 - **Not sure?** The token of the character whose mouth moves.

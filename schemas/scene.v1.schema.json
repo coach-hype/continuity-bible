@@ -43,7 +43,7 @@
           "properties": {
             "title": { "type": "string", "minLength": 1, "description": "The spread's title as the reader sees it." },
             "part": { "type": "string", "description": "The part, act or chapter the spread belongs to, printed above the title when present." },
-            "narrator": { "type": "string", "description": "Whose voice tells this spread: a token such as {{chloe-jenkins}}. Must resolve to a character of the story." },
+            "narrator": { "type": "string", "description": "Whose voice tells this spread: a token such as {{jordan-lee}}. Must resolve to a character of the story." },
             "characters": { "type": "array", "items": { "type": "string", "minLength": 1 }, "description": "Who is in the spread, as tokens. Each must resolve to one character allowed in the story." },
             "props": { "type": "array", "items": { "type": "string", "minLength": 1 }, "description": "Registry ids of props (kind prop) in the spread; never a prop's name." },
             "paragraphs": { "type": "array", "items": { "type": "string", "minLength": 1 }, "description": "The narration, one paragraph per item, tokens inside. A spread needs paragraphs or dialogue, or both." },
@@ -55,7 +55,7 @@
                 "required": ["speaker", "text"],
                 "additionalProperties": false,
                 "properties": {
-                  "speaker": { "type": "string", "minLength": 1, "description": "A token such as {{sam-hayes}}; must resolve to one character of the story." },
+                  "speaker": { "type": "string", "minLength": 1, "description": "A token such as {{alex-rivera}}; must resolve to one character of the story." },
                   "text": { "type": "string", "minLength": 1 },
                   "intent": { "type": "string", "description": "How the line is sent: the speaker's emotional state, goal, or defensive tactic." },
                   "landing": { "type": "string", "description": "How the line lands: how the recipient perceives and absorbs it." },

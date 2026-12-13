@@ -38,9 +38,9 @@ Open `character-registry.json` and add a rule under `"invariants"`:
 {
   "invariants": [
     {
-      "pattern": "approved of (Theo|\\{\\{theo-vance\\}\\})",
-      "name": "Bob Barker approved of Theo",
-      "why": "Bob Barker was not alive when Sam met Theo; Bob Barker never met Theo on their date."
+      "pattern": "approved of (Morgan|\\{\\{morgan-chen\\}\\})",
+      "name": "Bob Barker approved of Morgan",
+      "why": "Bob Barker was not alive when Alex met Morgan; Bob Barker never met Morgan on their date."
     }
   ]
 }
@@ -57,9 +57,9 @@ If a file holds that banned line, the test stops at once. It shows the file and 
 ```text
 ❌ Story Invariant Violated! Found banished assertion:
   File: examples/story/scenes.json (line 84)
-  Matched: "Bob Barker approved of Theo."
-  Rule: Bob Barker approved of Theo
-  Why: Bob Barker was not alive when Sam met Theo; Bob Barker never met Theo on their date.
+  Matched: "Bob Barker approved of Morgan."
+  Rule: Bob Barker approved of Morgan
+  Why: Bob Barker was not alive when Alex met Morgan; Bob Barker never met Morgan on their date.
 
 FIX: Edit the file to remove or fix the sentence, or update your rule in character-registry.json.
 ```
@@ -81,7 +81,7 @@ You may ask an AI to draw a person looking at a handheld device. Use a front or 
 You can test your prompt with the affordance tool:
 
 ```bash
-node scripts/check-affordance.mjs --check-prompt "Front medium shot of Sam looking down at her phone, back chassis facing camera, screen angled inward toward face."
+node scripts/check-affordance.mjs --check-prompt "Front medium shot of Alex looking down at her phone, back chassis facing camera, screen angled inward toward face."
 ```
 
 If the prompt lacks those safety words, the tool warns you. You save tokens and credits.
@@ -157,13 +157,13 @@ A single front anchor picture only shows the front. The AI will invent details w
 In `character-registry.json`, declare a `turnaround` for key characters:
 
 ```json
-"sam-hayes": {
-  "name": "Sam",
+"alex-rivera": {
+  "name": "Alex",
   "turnaround": {
-    "front": "site/assets/comp-sam-front.png",
-    "back": "site/assets/comp-sam-rear-cowl.png",
-    "profile_left": "site/assets/comp-sam-profile.png",
-    "sheet": "site/assets/comp-sam-2061-turnaround-sheet.png",
+    "front": "site/assets/comp-alex-front.png",
+    "back": "site/assets/comp-alex-rear-cowl.png",
+    "profile_left": "site/assets/comp-alex-profile.png",
+    "sheet": "site/assets/comp-alex-2061-turnaround-sheet.png",
     "notes": "Cowl hood attaches to outer coat collar only; palazzo trousers drape fully to kitten heel shoe line with zero exposed calf."
   }
 }
@@ -174,7 +174,7 @@ Before you render costly final panels, make and check your [turnaround](../4-exp
 Once the entry has a `turnaround`, build the character's picture sheet to see it. The page opens with **Turnaround Model Sheet (360° Continuity Ground Truth)**, above the picture cards. Each view has its angle badge. Any view you have not made gets a "not drawn yet" card. Your notes show in full.
 
 ```bash
-node scripts/sheet.mjs examples/anchor/embeddings.jsonl --character sam-hayes --out sheet.html
+node scripts/sheet.mjs examples/anchor/embeddings.jsonl --character alex-rivera --out sheet.html
 ```
 
 To try a turnaround before you record it, pass it with `--turnaround` (a JSON file, or the object itself in quotes). It wins over the registry entry. Paths in the registry are relative to the registry file. Paths in a `--turnaround` file are relative to that file.
@@ -200,7 +200,7 @@ It checks four canonical issue classes (see `docs/3-reference/operator/CONTINUIT
 3. **Wardrobe Ownership** — garment on wrong character without transfer verb (WARN)
 4. **Screen Affordance** — phone/screen without guard declaration (WARN)
 
-The linter exits 0 for zero hard fails. Downstream projects (like relator-app) inherit these four classes in their own code.
+The linter exits 0 for zero hard fails. Downstream projects (like story-repo) inherit these four classes in their own code.
 
 ---
 

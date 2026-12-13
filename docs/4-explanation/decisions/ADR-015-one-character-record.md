@@ -63,7 +63,7 @@ ADR-014 added the spine. Until the old homes move into it, the spine is one more
 
 - The B1/B2 migration command moves the identity block and the old birth, height and [turnaround](../concepts/CHARACTER-CARD.md) fields. It never invents a value. Fields not yet covered stay in a named `legacy` quarantine with a destination and a TODO; entries without a spine go on `spine_policy.pending`.
 - Version-1 fields warn for one minor release and fail in 2.0 (semantic versioning).
-- relator-app migrates after it pins 2.0. Its 63 person entries start on `spine_policy.pending` and leave that list one character at a time, each with an approved reference pack.
+- story-repo migrates after it pins 2.0. Its 63 person entries start on `spine_policy.pending` and leave that list one character at a time, each with an approved reference pack.
 
 ## What it does for each master
 

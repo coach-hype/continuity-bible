@@ -184,5 +184,5 @@ test("the repository's own cases pass and its gallery files are up to date", () 
   const r = spawnSync(process.execPath, [SCRIPT, "--check"], { encoding: "utf8", cwd: REPO });
   assert.equal(r.status, 0, r.stderr);
   const slugs = discoverCases(REPO).map((c) => c.slug);
-  for (const s of ["the-prosecutors-finger", "phantom-hoodie", "backwards-phone"]) assert.ok(slugs.includes(s), s);
+  for (const s of ["phantom-hoodie", "backwards-phone"]) assert.ok(slugs.includes(s), s);
 });

@@ -19,7 +19,7 @@ The **Cinematic Narrative Engine** is a reusable web engine. It turns still pict
 
 ### The Two Masters Rule
 1. **The framework repo (this repo):** Owns the math, layout rules, state machines, audio mixing rules, and data shapes (JSON schemas). It has no story data.
-2. **The story repo (for example `relator-app`):** Owns the living characters, plot, dialogue, original music files, and website branding. It imports this framework and fills in the story.
+2. **The story repo (for example `story-repo`):** Owns the living characters, plot, dialogue, original music files, and website branding. It imports this framework and fills in the story.
 
 The [two masters](../4-explanation/concepts/TWO-MASTERS.md) have no rank.
 

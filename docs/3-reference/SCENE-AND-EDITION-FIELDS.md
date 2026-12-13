@@ -45,13 +45,13 @@ Keys starting with `_` are notes anywhere. They are never validated. They are ne
     "the-porch": {
       "title": "The porch",
       "part": "Part one: six hours",
-      "narrator": "{{chloe-jenkins}}",
-      "characters": ["{{sam-hayes}}", "{{chloe-jenkins}}"],
+      "narrator": "{{jordan-lee}}",
+      "characters": ["{{alex-rivera}}", "{{jordan-lee}}"],
       "props": ["cracked-phone"],
-      "paragraphs": ["{{chloe-jenkins}} dug through her bag for her keys while {{sam-hayes}} read the message again under the porch bulb."],
-      "dialogue": [{ "speaker": "{{sam-hayes}}", "text": "He read it. Look, it says read." }],
+      "paragraphs": ["{{jordan-lee}} dug through her bag for her keys while {{alex-rivera}} read the message again under the porch bulb."],
+      "dialogue": [{ "speaker": "{{alex-rivera}}", "text": "He read it. Look, it says read." }],
       "margin_note": "I counted the hours like they were evidence.",
-      "margin_author": "{{sam-hayes}} (looking back)",
+      "margin_author": "{{alex-rivera}} (looking back)",
       "footnote": "A read receipt says a screen was open. It does not say a person was ready.",
       "picture": "Two women on a narrow front porch at night, one bent over a glowing phone.",
       "time": "Thursday, 11:50 PM",
@@ -85,7 +85,7 @@ Each scene record:
 | `paragraphs[]` | one of these two | the narration, one paragraph per item | each paragraph, a blank line after it |
 | `dialogue[]` | one of these two | `{ speaker, text }` in order; the speaker is a token | `DIALOGUE:` then one line per item, `  Name: text` |
 | `margin_note` | no | a short note in the margin | `MARGIN NOTE: ...` |
-| `margin_author` | no | who the note is by, as a token (a qualifier in parentheses is allowed: `{{sam-hayes}} (looking back)`) | after the note, ` — Name` |
+| `margin_author` | no | who the note is by, as a token (a qualifier in parentheses is allowed: `{{alex-rivera}} (looking back)`) | after the note, ` — Name` |
 | `footnote` | no | a note under the spread | `FOOTNOTE: ...` |
 | `picture` | yes | what the picture shows, in one sentence, tokens inside; the words of the spread may not contradict it | `PICTURE:` |
 | `time` | yes | when in the story this spread happens, in the story's own words | `TIME:` |
@@ -99,7 +99,7 @@ The loader refuses some things in a scene record, beyond the schema. It refuses 
 
 ```json
 {
-  "title": "Six Hours, {{sam-hayes}} first",
+  "title": "Six Hours, {{alex-rivera}} first",
   "order": ["the-porch", "read-at-1152", "across-town", "morning-at-the-workbench", "the-text-sent"],
   "retired": ["the-napkin-timeline"]
 }
@@ -139,7 +139,7 @@ File names are relative to the art folder. A reason or note that names a charact
 `node scripts/story.mjs build <story-folder>` writes `built/<id>.txt` for every edition and removes a built file whose edition no longer exists. `render <story-folder> <id>` prints the same text. The format, which the built-output gate diffs:
 
 ```text
-SIX HOURS (Six Hours, Sam first): 5 spreads, read in order.
+SIX HOURS (Six Hours, Alex first): 5 spreads, read in order.
 Each spread has a picture; the PICTURE line says what it shows.
 
 === SPREAD 1 OF 5 ===
@@ -148,13 +148,13 @@ TITLE: The porch
 PICTURE: Two women on a narrow front porch at night, one bent over a glowing phone, one at the door with her keys out.
 TIME: Thursday, 11:50 PM
 
-Chloe dug through her bag for her keys while Sam read the message again under the porch bulb. It was the fourth time since the cab.
+Jordan dug through her bag for her keys while Alex read the message again under the porch bulb. It was the fourth time since the cab.
 
 DIALOGUE:
-  Sam: He read it. Look, it says read.
-  Chloe: I see it. Come inside.
+  Alex: He read it. Look, it says read.
+  Jordan: I see it. Come inside.
 
-MARGIN NOTE: I counted the hours like they were evidence. They were not evidence. They were hours. — Sam (looking back)
+MARGIN NOTE: I counted the hours like they were evidence. They were not evidence. They were hours. — Alex (looking back)
 
 ```
 

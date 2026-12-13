@@ -27,7 +27,7 @@ test("the clean fixture passes the data gates with a hook's GIT_DIR set", () => 
   assert.doesNotMatch(r.stdout, /^FAIL /m, r.stdout);
 });
 
-test("no firing gate reads another repo through git: the relator-app gate is retired", () => {
+test("no firing gate reads another repo through git: the story-repo gate is retired", () => {
   const config = JSON.parse(fs.readFileSync(path.join(ROOT, "gates", "continuity.gates.json"), "utf8"));
   const gate = config.gates.find((row) => row.id === "G20-relator-sync-ci");
   assert.equal(gate.state, "retired");

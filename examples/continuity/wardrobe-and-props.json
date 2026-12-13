@@ -92,7 +92,7 @@
             "profile_facing_screen_right": "FAR_SIDE_OCCLUDED"
           },
           "geometry": "tonneau-rectangular with curved flanks and cream vellum dial",
-          "reference_image": "examples/anchor/sam_watch_iso.png",
+          "reference_image": "examples/anchor/alex_watch_iso.png",
           "prompt_tokens": "vintage tonneau-shaped gold watch on cognac leather strap, worn on left wrist only",
           "negative_tokens": [
             "round watch",
@@ -186,7 +186,7 @@
             "profile_facing_screen_right": "FAR_SIDE_OCCLUDED"
           },
           "geometry": "stepped Art Deco tank rectangular case with black dial and leather strap",
-          "reference_image": "examples/anchor/theo_watch_iso.png",
+          "reference_image": "examples/anchor/morgan_watch_iso.png",
           "prompt_tokens": "matte-black stepped tank rectangular watch on black leather strap, worn on left wrist only",
           "negative_tokens": [
             "round watch",

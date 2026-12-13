@@ -138,14 +138,6 @@
       "status": "active"
     },
     {
-      "doc_id": "ref-launch-readiness-2026-10-20",
-      "title": "Launch readiness, 2026-10-20",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "lookup",
-      "canonical_path": "docs/3-reference/LAUNCH-READINESS-2026-10-20.md",
-      "status": "active"
-    },
-    {
       "doc_id": "explain-operating-constitution",
       "title": "Operating constitution",
       "triadic_leg": "diataxis",
@@ -274,14 +266,6 @@
       "status": "active"
     },
     {
-      "doc_id": "explain-before-and-after-a-drifted-lead",
-      "title": "Before and after: a drifted lead",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "understand",
-      "canonical_path": "docs/4-explanation/BEFORE-AND-AFTER-A-DRIFTED-LEAD.md",
-      "status": "active"
-    },
-    {
       "doc_id": "lessons",
       "title": "Lessons",
       "triadic_leg": "diataxis",
@@ -353,14 +337,6 @@
       "triadic_leg": "diataxis",
       "diataxis_mode": "reference",
       "canonical_path": "docs/3-reference/WARDROBE-EXCLUSIVITY-INVARIANT.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "ref-facial-dna-continuity",
-      "title": "Universal facial DNA and character continuity",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "reference",
-      "canonical_path": "docs/3-reference/FACIAL-DNA-AND-CHARACTER-CONTINUITY-SSOT.md",
       "status": "active"
     },
     {
@@ -897,6 +873,14 @@
       "triadic_leg": "diataxis",
       "diataxis_mode": "lookup",
       "canonical_path": "docs/3-reference/BLOCK-F-FOLIO.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "ref-launch-readiness-2026-10-20",
+      "title": "Launch readiness, 2026-10-20",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "lookup",
+      "canonical_path": "docs/3-reference/LAUNCH-READINESS-2026-10-20.md",
       "status": "active"
     }
   ]

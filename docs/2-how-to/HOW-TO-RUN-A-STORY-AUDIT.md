@@ -36,7 +36,7 @@ node scripts/build-story-audit.mjs --story examples/story --output examples/stor
 You can name an edition or a registry file:
 
 ```bash
-node scripts/build-story-audit.mjs --story examples/story --edition sam-first --registry character-registry.json
+node scripts/build-story-audit.mjs --story examples/story --edition alex-first --registry character-registry.json
 ```
 
 The script reads the scene list. It fills in character names. It writes out examples/story-audit/index.html.
