@@ -11,7 +11,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
-import { M1, M2, NONE, MIN, problemsWith, problemsFor, baseline, grandfathered, defaultRange } from "../scripts/check-two-masters.mjs";
+import { M1, M2, NONE, MIN, problemsWith, problemsFor, baseline, grandfathered, defaultRange, mainRefs } from "../scripts/check-two-masters.mjs";
 
 const SCRIPT = path.resolve("scripts/check-two-masters.mjs");
 const ENV = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith("GIT_")));
@@ -102,6 +102,17 @@ test("a branch that adds no commit to main has no unit to read, and passes", () 
   const result = spawnSync("node", [SCRIPT, "--root", dir, "--blocking"], { encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, /no commit in .*so there is no unit to read/);
+});
+
+test("the pipeline base commit names the main line when the checkout has no origin/main ref", () => {
+  // GitLab checks a merge request out detached, with no origin/main and no local main. The base
+  // commit arrives in an environment variable instead. Reading only the ref judges merged work as new.
+  const { dir, shas } = repo(["merged before the gate", "new unit naming no master"]);
+  assert.deepEqual(mainRefs({ root: dir, env: {} }), [], "a bare checkout names no main line");
+  const env = { CI_MERGE_REQUEST_DIFF_BASE_SHA: shas[0] };
+  assert.deepEqual(mainRefs({ root: dir, env }), [shas[0]], "the base commit is the main line");
+  assert.equal(grandfathered({ root: dir, sha: shas[0], cutoff: null, env }), true);
+  assert.equal(grandfathered({ root: dir, sha: shas[1], cutoff: null, env }), false, "work above the base is still judged");
 });
 
 test("the command warns by default and blocks with --blocking", () => {

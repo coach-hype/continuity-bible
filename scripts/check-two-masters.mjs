@@ -73,15 +73,43 @@ export function baseline({ root = ROOT, file = BASELINE_REL } = {}) {
 
 export const MERGED = "origin/main";
 
-/** Is this commit at or before the cutoff? A commit the cutoff does not cover is the only kind that can fail. */
-export function grandfathered({ root = ROOT, sha, cutoff }) {
-  // A commit already on the shared main line predates every branch that reads it, so it is never a unit to judge.
-  const onto = (ref) => execFileSync("git", ["merge-base", "--is-ancestor", sha, ref], { cwd: root, env: GIT_ENV, stdio: "ignore" });
-  try {
-    onto(MERGED);
-    return true;
-  } catch {
-    // no shared main line here, so the cutoff in the baseline is the only record of what predates the gate
+/**
+ * Every place the shared main line can be named. A laptop has the tracking ref; a pipeline checkout
+ * often has neither that nor a local main, and carries the base commit in an environment variable
+ * instead. Reading one name only makes the gate pass on a laptop and fail in CI, which is no gate.
+ */
+export function mainRefs({ root = ROOT, env = process.env } = {}) {
+  // Only names that mean "the shared line": a tracking ref, or the commit the pipeline says it is.
+  // A local branch called main is not included on purpose — inside a fixture or a story copy it can be
+  // the branch being read, and then everything would look merged.
+  const names = [MERGED, "refs/remotes/origin/main"];
+  const target = env.CI_MERGE_REQUEST_TARGET_BRANCH_NAME;
+  if (target) names.push(`refs/remotes/origin/${target}`);
+  const base = env.CI_MERGE_REQUEST_DIFF_BASE_SHA;
+  if (base) names.push(base);
+  const found = [];
+  for (const name of names) {
+    try {
+      const sha = git(root, "rev-parse", "--verify", "--quiet", `${name}^{commit}`);
+      if (sha && !found.includes(sha)) found.push(sha);
+    } catch {
+      // this name is not in this checkout, so try the next one
+    }
+  }
+  return found;
+}
+
+/** Is this commit already on the shared main line, or at or before the cutoff? Those predate the gate. */
+export function grandfathered({ root = ROOT, sha, cutoff, env = process.env }) {
+  const onto = (ref) => git(root, "merge-base", "--is-ancestor", sha, ref);
+  // A commit already on main predates every branch that reads it, so it is never a unit to judge.
+  for (const ref of mainRefs({ root, env })) {
+    try {
+      onto(ref);
+      return true;
+    } catch {
+      // not an ancestor of that name, so try the next one
+    }
   }
   if (!cutoff) return false;
   try {
@@ -102,12 +130,8 @@ export function problemsFor({ root = ROOT, range, file = BASELINE_REL } = {}) {
 
 /** The default range: what this branch adds on top of the shared main line. Empty is a real answer, not a fallback. */
 export function defaultRange(root = ROOT) {
-  try {
-    const base = git(root, "rev-parse", "--verify", MERGED);
-    if (base) return `${base.trim()}..HEAD`;
-  } catch {
-    // no shared main line here, so the whole of HEAD is the branch
-  }
+  const [base] = mainRefs({ root });
+  if (base) return `${base}..HEAD`;
   return "HEAD";
 }
 
