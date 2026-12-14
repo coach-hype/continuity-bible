@@ -3,6 +3,13 @@
 # Why it exists: a check that only runs on one machine is a promise, not a gate.
 # How to use it: push a branch and open a merge request; GitLab runs this job.
 # Next step: read the job log when it is red. It prints the same lines the local run prints.
+#
+# This job is pinned to the owner's Mac runner by tag. Shared cloud runners do not carry
+# `mac-local`, so even if shared runners are switched on by mistake, this job cannot run
+# on GitLab's cloud and cannot spend CI minutes.
+default:
+  tags:
+    - mac-local
 verify:
   image: node:22-bookworm
   # This repo has no dependencies, so nothing is installed. An install would write a
