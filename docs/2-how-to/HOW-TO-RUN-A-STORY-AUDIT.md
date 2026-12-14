@@ -70,7 +70,9 @@ Use keyboard shortcuts to review spreads fast:
 3. **Flag character drift:** Click a character chip to tag that person for face drift.
 4. **Add notes:** Type quick fix instructions in the notes box.
 5. **Move across spreads:** Press the right arrow or D for next. Press the left arrow or A for back.
-6. **Switch views:** Press G to open the gallery grid view.
+6. **Switch views:** Press G for Gallery Grid view. Press S for **Focused Sequence** view to compare a shot with up to 4 prior shots in reading order.
+7. **Check continuity details:** Read the [SSOT](../4-explanation/concepts/ONE-HOME-FOR-EACH-FACT.md) metadata box (time, wardrobe, footwear, lighting, props, and art path). Missing facts show `Not recorded`.
+8. **Share a deep link:** Click **Copy Sequence Link** to save a URL with `edition`, `shot`, `view`, and `predecessors`.
 
 The tool saves your picks in local storage as you work.
 

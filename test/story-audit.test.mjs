@@ -7,7 +7,15 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { compileAuditData, renderAuditHtml, DEFECT_CATEGORIES } from "../scripts/build-story-audit.mjs";
+import {
+  compileAuditData,
+  renderAuditHtml,
+  DEFECT_CATEGORIES,
+  buildSequenceWindow,
+  parseDeepLinkParams,
+  extractSpreadContinuityMeta,
+  NOT_RECORDED
+} from "../scripts/build-story-audit.mjs";
 
 const schema = JSON.parse(fs.readFileSync("schemas/story-audit.v1.schema.json", "utf8"));
 const sampleReceipt = JSON.parse(fs.readFileSync("examples/story-audit/sample-audit-receipt.json", "utf8"));
@@ -170,3 +178,74 @@ test("invalid audit receipt payloads are correctly rejected by the validator", (
   const extraProp = { ...sampleReceipt, unapproved_extra_field: 42 };
   assert.ok(validateSchema(extraProp, schema, schema).some((p) => p.includes("unknown field unapproved_extra_field")));
 });
+
+test("buildSequenceWindow preserves canonical edition order and handles positions 1-4 with fewer than 4 predecessors", () => {
+  const data = compileAuditData("examples/story", {}, "examples/story-audit/index.html");
+  const pos1 = buildSequenceWindow(data.spreads, 0, 4);
+  assert.equal(pos1.window.length, 1);
+  assert.deepEqual(pos1.window.map((s) => s.spread_num), [1]);
+
+  const pos3 = buildSequenceWindow(data.spreads, 2, 4);
+  assert.equal(pos3.window.length, 3);
+  assert.deepEqual(pos3.window.map((s) => s.spread_num), [1, 2, 3]);
+
+  const pos5 = buildSequenceWindow(data.spreads, 4, 4);
+  assert.equal(pos5.window.length, 5);
+  assert.deepEqual(pos5.window.map((s) => s.spread_num), [1, 2, 3, 4, 5]);
+});
+
+test("missing art and absent footwear, wardrobe, or lighting metadata render as Not recorded", () => {
+  const meta = extractSpreadContinuityMeta({ number: 1, props: [] }, {}, null, []);
+  assert.equal(meta.time, NOT_RECORDED);
+  assert.equal(meta.wardrobe, NOT_RECORDED);
+  assert.equal(meta.footwear, NOT_RECORDED);
+  assert.equal(meta.lighting, NOT_RECORDED);
+  assert.equal(meta.source_art_path, NOT_RECORDED);
+
+  const data = compileAuditData("examples/story", {}, "examples/story-audit/index.html");
+  assert.equal(data.spreads[0].footwear, NOT_RECORDED);
+  assert.equal(data.spreads[0].wardrobe, NOT_RECORDED);
+  const html = renderAuditHtml(data);
+  assert.ok(html.includes('id="sequence-view"'));
+  assert.ok(html.includes("Not recorded"));
+});
+
+test("parseDeepLinkParams restores edition, shot, view, and predecessors cleanly", () => {
+  const data = compileAuditData("examples/story", {}, "examples/story-audit/index.html");
+  const parsed = parseDeepLinkParams(`?edition=${data.edition_id}&shot=across-town&view=sequence&predecessors=3`, data);
+  assert.equal(parsed.edition, data.edition_id);
+  assert.equal(parsed.view, "sequence");
+  assert.equal(parsed.predecessors, 3);
+  assert.equal(data.spreads[parsed.spreadIndex].scene_slug, "across-town");
+
+  const clamped = parseDeepLinkParams("?shot=2&view=focused_sequence&predecessors=99", data);
+  assert.equal(clamped.view, "sequence");
+  assert.equal(clamped.predecessors, 4);
+  assert.equal(clamped.spreadIndex, 1);
+});
+
+test("Focused Sequence JSON receipt validates against story-audit.v1.schema.json", () => {
+  const focusedReceipt = {
+    ...sampleReceipt,
+    edition_id: "canonical",
+    view_mode: "sequence",
+    focused_sequence: {
+      selected_spread_num: 2,
+      selected_scene_slug: "read-at-1152",
+      predecessors: 1,
+      window_spread_nums: [1, 2],
+      window_scene_slugs: ["the-porch", "read-at-1152"]
+    },
+    spreads: sampleReceipt.spreads.map((s) => ({
+      ...s,
+      time: "Thursday, 11:58 PM",
+      wardrobe: NOT_RECORDED,
+      footwear: NOT_RECORDED,
+      lighting: NOT_RECORDED,
+      props: ["cracked-phone"]
+    }))
+  };
+  const problems = validateSchema(focusedReceipt, schema, schema);
+  assert.deepEqual(problems, [], `Focused Sequence receipt validation errors: ${problems.join(", ")}`);
+});
+

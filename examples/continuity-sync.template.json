@@ -479,6 +479,16 @@
       "source": "schemas/continuity/world-entry.v1.schema.json",
       "target": "scripts/continuity-bible/world-entry.v1.schema.json",
       "kind": "schema"
+    },
+    {
+      "source": "scripts/build-story-audit.mjs",
+      "target": "scripts/continuity-bible/build-story-audit.mjs",
+      "kind": "check"
+    },
+    {
+      "source": "schemas/story-audit.v1.schema.json",
+      "target": "scripts/continuity-bible/story-audit.v1.schema.json",
+      "kind": "schema"
     }
   ]
 }

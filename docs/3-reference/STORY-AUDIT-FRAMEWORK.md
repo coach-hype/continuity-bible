@@ -49,11 +49,17 @@ Run `scripts/build-story-audit.mjs` to build the console. It writes out `example
 ### Zero-Dependency Standalone Runtime
 The tool builds into one HTML file with styles and script included. It opens in any browser with file paths. You do not need a server. The tool saves your work in browser local storage.
 
-### Dual-View UX Contract
-The tool gives you two ways to look at your book. Split view shows a big picture on the left. The right side shows scene text, character tags, and defect check boxes. Gallery grid view shows thumbnail cards for all pages. You can filter by flagged or clean pages. Click any card to jump back to split view.
+### Three-View UX Contract
+The tool gives you three ways to look at your book:
+- **Split View:** Large picture on the left. Scene text, SSOT continuity metadata (`Not recorded` when absent), character tags, and defect check boxes on the right.
+- **Gallery Grid View:** Thumbnail cards for all pages with clean or flagged filters. Click any card to jump back to Split View.
+- **Focused Sequence View** (*also called:* sequential continuity strip): Shows the selected shot plus up to 4 prior shots in canonical edition order. Click any numbered thumbnail to inspect it without losing your place.
+
+### URL Deep-Link Restoration (*also called:* permalink state restoration)
+The console reads and updates `?edition=<id>&shot=<slug|num>&view=<split|gallery|sequence>&predecessors=<0..4>` in the browser address bar.
 
 ### Keyboard Shortcuts
-Use the left and right arrows to move between pages. Press keys 1 through 8 to flip defect boxes. Press G to switch views. Press E to export a receipt. Press P to copy a fix prompt.
+Use the left and right arrows to move between pages. Press keys 1 through 8 to flip defect boxes. Press G for Gallery Grid. Press S for Focused Sequence. Press E to export a receipt. Press P to copy a fix prompt.
 
 ---
 

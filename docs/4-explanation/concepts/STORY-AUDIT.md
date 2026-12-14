@@ -47,11 +47,12 @@ Every story slip falls into one of eight bins:
 
 ---
 
-## The dual-view setup
+## The three-view setup
 
-The review console gives you two views:
+The review console gives you three views:
 - **Split View:** Large image on the left. Text, character tags, and defect check boxes on the right.
 - **Gallery Grid View:** Thumbnail cards for all pages with clean or flagged tags.
+- **Focused Sequence View** (*also called:* sequential continuity strip): Numbered strip of the selected shot plus up to 4 prior shots in reading order, with [SSOT](ONE-HOME-FOR-EACH-FACT.md) time, wardrobe, footwear, and lighting fields (`Not recorded` when absent).
 
 ---
 
