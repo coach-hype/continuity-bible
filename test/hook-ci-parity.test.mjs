@@ -26,6 +26,14 @@ const git = (dir, ...args) => spawnSync("git", ["-c", `core.hooksPath=${NO_HOOKS
 
 /** The scripts that verify starts as `node <script>` steps. G35 in verify proves each step really ran. */
 const verifyScripts = new Set(VERIFY.split("&&").map((step) => step.trim().match(/^node\s+(scripts\/\S+\.mjs)/)?.[1]).filter(Boolean));
+// A check may start the build that writes a generated part: check-generated.mjs runs each command in
+// scripts/generated.config.json, so CI runs those scripts through that verify step. They count as covered.
+if (verifyScripts.has("scripts/check-generated.mjs")) {
+  const config = JSON.parse(fs.readFileSync(path.join(ROOT, "scripts", "generated.config.json"), "utf8"));
+  for (const row of config.entries || []) {
+    for (const name of String(row?.command || row?.build || "").matchAll(/(scripts\/[^\s"]+\.mjs)/g)) verifyScripts.add(name[1]);
+  }
+}
 
 function tempRepo() {
   const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "parity-")));
