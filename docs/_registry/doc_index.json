@@ -26,6 +26,46 @@
       "status": "active"
     },
     {
+      "doc_id": "how-to-check-a-simulated-panel",
+      "title": "How to check a simulated reader panel",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "solve",
+      "canonical_path": "docs/2-how-to/HOW-TO-CHECK-A-SIMULATED-PANEL.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "how-to-emulate-art-styles-across-models",
+      "title": "How to emulate art styles across models",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "solve",
+      "canonical_path": "docs/2-how-to/HOW-TO-EMULATE-ART-STYLES-ACROSS-MODELS.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "how-to-enforce-story-invariants-and-affordances",
+      "title": "How to enforce story invariants and affordances",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "solve",
+      "canonical_path": "docs/2-how-to/HOW-TO-ENFORCE-STORY-INVARIANTS-AND-AFFORDANCES.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "how-to-gate-a-plan",
+      "title": "How to gate a plan",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "solve",
+      "canonical_path": "docs/2-how-to/HOW-TO-GATE-A-PLAN.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "how-to-ingest-analog-repo",
+      "title": "How to ingest an analog repo",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "solve",
+      "canonical_path": "docs/2-how-to/HOW-TO-INGEST-AN-ANALOG-REPO.md",
+      "status": "active"
+    },
+    {
       "doc_id": "how-to-ingest-research",
       "title": "How to ingest research",
       "triadic_leg": "diataxis",
@@ -42,27 +82,43 @@
       "status": "active"
     },
     {
+      "doc_id": "how-to-lock-signature-wardrobes",
+      "title": "How to lock each lead's signature wardrobe",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "solve",
+      "canonical_path": "docs/2-how-to/HOW-TO-LOCK-SIGNATURE-WARDROBES.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "how-to-migrate-registry-v2",
+      "title": "Migrate a character registry to version 2",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "solve",
+      "canonical_path": "docs/2-how-to/HOW-TO-MIGRATE-REGISTRY-V2.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "how-to-plan-a-diorama-film",
+      "title": "How to plan a diorama film with speech balloons",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "solve",
+      "canonical_path": "docs/2-how-to/HOW-TO-PLAN-A-DIORAMA-FILM.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "how-to-plan-a-short-film",
+      "title": "How to plan a short film in the shot sheet",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "solve",
+      "canonical_path": "docs/2-how-to/HOW-TO-PLAN-A-SHORT-FILM.md",
+      "status": "active"
+    },
+    {
       "doc_id": "how-to-reorder-and-retire-spreads",
       "title": "How to retire a spread without losing it, and tell the same story in two orders",
       "triadic_leg": "diataxis",
       "diataxis_mode": "solve",
       "canonical_path": "docs/2-how-to/HOW-TO-REORDER-AND-RETIRE-SPREADS.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "how-to-test-a-change-before-you-make-it",
-      "title": "How to test a change to the words before you make it, and let the machine write the winner back",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "solve",
-      "canonical_path": "docs/2-how-to/HOW-TO-TEST-A-CHANGE-BEFORE-YOU-MAKE-IT.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "how-to-check-a-simulated-panel",
-      "title": "How to check a simulated reader panel",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "solve",
-      "canonical_path": "docs/2-how-to/HOW-TO-CHECK-A-SIMULATED-PANEL.md",
       "status": "active"
     },
     {
@@ -74,6 +130,62 @@
       "status": "active"
     },
     {
+      "doc_id": "how-to-restage-an-approved-panel",
+      "title": "How to restage an approved panel",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "solve",
+      "canonical_path": "docs/2-how-to/HOW-TO-RESTAGE-AN-APPROVED-PANEL.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "how-to-retire-a-character",
+      "title": "How to retire a character",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "solve",
+      "canonical_path": "docs/2-how-to/HOW-TO-RETIRE-A-CHARACTER.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "how-to-run-a-story-audit",
+      "title": "How to run a story audit",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "solve",
+      "canonical_path": "docs/2-how-to/HOW-TO-RUN-A-STORY-AUDIT.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "how-to-run-an-art-ledger",
+      "title": "How to run an art ledger",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "solve",
+      "canonical_path": "docs/2-how-to/HOW-TO-RUN-AN-ART-LEDGER.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "how-to-sync-a-product-repo",
+      "title": "How to keep a product repo in sync with the bible",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "solve",
+      "canonical_path": "docs/2-how-to/HOW-TO-SYNC-A-PRODUCT-REPO.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "how-to-test-a-change-before-you-make-it",
+      "title": "How to test a change to the words before you make it, and let the machine write the winner back",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "solve",
+      "canonical_path": "docs/2-how-to/HOW-TO-TEST-A-CHANGE-BEFORE-YOU-MAKE-IT.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "how-to-track-props-and-wardrobe",
+      "title": "How to track props and wardrobe",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "solve",
+      "canonical_path": "docs/2-how-to/HOW-TO-TRACK-PROPS-AND-WARDROBE.md",
+      "status": "active"
+    },
+    {
       "doc_id": "how-to-work-from-a-browser-chatbot",
       "title": "How to work from a browser chatbot",
       "triadic_leg": "diataxis",
@@ -82,27 +194,67 @@
       "status": "active"
     },
     {
-      "doc_id": "how-to-enforce-story-invariants-and-affordances",
-      "title": "How to enforce story invariants and affordances",
+      "doc_id": "ref-who-is-using-it-prop-orientation",
+      "title": "The Who-Is-Using-It Rule: Prop and Screen Orientation Standard",
       "triadic_leg": "diataxis",
-      "diataxis_mode": "solve",
-      "canonical_path": "docs/2-how-to/HOW-TO-ENFORCE-STORY-INVARIANTS-AND-AFFORDANCES.md",
+      "diataxis_mode": "reference",
+      "canonical_path": "docs/3-reference/AFFORDANCE-AND-DEICTIC-PROJECTION-STANDARD.md",
       "status": "active"
     },
     {
-      "doc_id": "ref-registry-fields",
-      "title": "Registry fields",
+      "doc_id": "ref-art-run-ledger-and-prompt-audit",
+      "title": "Art run ledger and prompt audit",
       "triadic_leg": "diataxis",
-      "diataxis_mode": "lookup",
-      "canonical_path": "docs/3-reference/REGISTRY-FIELDS.md",
+      "diataxis_mode": "reference",
+      "canonical_path": "docs/3-reference/ART-RUN-LEDGER-AND-PROMPT-AUDIT-SSOT.md",
       "status": "active"
     },
     {
-      "doc_id": "ref-continuity-issue-classes",
-      "title": "Continuity issue classes",
+      "doc_id": "reference-block-d-preservation",
+      "title": "Block D: what the rebuild kept from the baseline",
       "triadic_leg": "diataxis",
       "diataxis_mode": "lookup",
-      "canonical_path": "docs/3-reference/CONTINUITY-ISSUE-CLASSES.md",
+      "canonical_path": "docs/3-reference/BLOCK-D-PRESERVATION.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "reference-block-e-architecture",
+      "title": "Block E: how the engine keeps its promises",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "lookup",
+      "canonical_path": "docs/3-reference/BLOCK-E-ARCHITECTURE.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "reference-block-f-folio",
+      "title": "Block F: the folio, and the proof behind each part",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "lookup",
+      "canonical_path": "docs/3-reference/BLOCK-F-FOLIO.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "ref-camera-and-look-explainers-a-d",
+      "title": "Camera and look explainers, groups A to D",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "lookup",
+      "canonical_path": "docs/3-reference/CAMERA-AND-LOOK-EXPLAINERS-A-D.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "ref-character-spine-fields",
+      "title": "Character spine fields",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "lookup",
+      "canonical_path": "docs/3-reference/CHARACTER-SPINE-FIELDS.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "ref-concept-index",
+      "title": "Concept index",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "lookup",
+      "canonical_path": "docs/3-reference/CONCEPT-INDEX.md",
       "status": "active"
     },
     {
@@ -114,19 +266,148 @@
       "status": "active"
     },
     {
-      "doc_id": "ref-scene-and-edition-fields",
-      "title": "Scene and edition fields",
+      "doc_id": "ref-continuity-issue-classes",
+      "title": "Continuity issue classes",
       "triadic_leg": "diataxis",
       "diataxis_mode": "lookup",
-      "canonical_path": "docs/3-reference/SCENE-AND-EDITION-FIELDS.md",
+      "canonical_path": "docs/3-reference/CONTINUITY-ISSUE-CLASSES.md",
       "status": "active"
     },
     {
-      "doc_id": "ref-variants-and-the-applied-record",
-      "title": "Variant names and the applied record",
+      "doc_id": "ref-cross-modal-semantic-concordance",
+      "title": "Cross-modal semantic concordance",
       "triadic_leg": "diataxis",
       "diataxis_mode": "lookup",
-      "canonical_path": "docs/3-reference/VARIANTS-AND-THE-APPLIED-RECORD.md",
+      "canonical_path": "docs/3-reference/CROSS-MODAL-SEMANTIC-CONCORDANCE.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "ref-customer-simulation-framework",
+      "title": "Customer Simulation and Rapid Testing Framework",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "reference",
+      "canonical_path": "docs/3-reference/CUSTOMER-SIMULATION-AND-TESTING-FRAMEWORK.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "ref-customer-simulation-ssot",
+      "title": "Customer Simulation Framework (the one standard)",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "reference",
+      "canonical_path": "docs/3-reference/CUSTOMER-SIMULATION-FRAMEWORK.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "ref-film-terms-glossary",
+      "title": "Film terms glossary",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "lookup",
+      "canonical_path": "docs/3-reference/FILM-TERMS-GLOSSARY.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "ref-integrity-replay",
+      "title": "Receipt replay and anti-fraud integrity",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "reference",
+      "canonical_path": "docs/3-reference/INTEGRITY-REPLAY-SSOT.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "ref-intrinsic-vs-screen-space-laterality",
+      "title": "Self-Announcing Architecture: Intrinsic Anatomical Laterality and Camera-Space Projection Matrix",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "reference",
+      "canonical_path": "docs/3-reference/INTRINSIC-VS-SCREEN-SPACE-LATERALITY.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "ref-launch-readiness-2026-10-20",
+      "title": "Launch readiness, 2026-10-20",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "lookup",
+      "canonical_path": "docs/3-reference/LAUNCH-READINESS-2026-10-20.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "ref-light-color-captions-delivery-explainers-h-k",
+      "title": "Light, color, captions and delivery explainers, groups H to K",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "lookup",
+      "canonical_path": "docs/3-reference/LIGHT-COLOR-CAPTIONS-AND-DELIVERY-EXPLAINERS-H-K.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "ref-model-agnostic-art-style-transfer-ssot",
+      "title": "Model-Agnostic Art Style Transfer SSOT: 3-Slot Reference Architecture, Materiality Vocabulary Lock, and Spatial Calibration",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "reference",
+      "canonical_path": "docs/3-reference/MODEL-AGNOSTIC-ART-STYLE-TRANSFER-SSOT.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "ref-naming",
+      "title": "Naming, availability and the parked domain decision",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "lookup",
+      "canonical_path": "docs/3-reference/NAMING.md",
+      "status": "active",
+      "canonical": true
+    },
+    {
+      "doc_id": "ref-normative-base-front-template",
+      "title": "Normative base-front template",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "lookup",
+      "canonical_path": "docs/3-reference/NORMATIVE-BASE-FRONT-TEMPLATE-SSOT.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "ref-on-model-check-layers",
+      "title": "On-model check layers",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "lookup",
+      "canonical_path": "docs/3-reference/ON-MODEL-CHECK-LAYERS.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "continuity-issue-classes",
+      "title": "Continuity Issue Classes",
+      "triadic_leg": "reference",
+      "diataxis_mode": "reference",
+      "canonical_path": "docs/3-reference/operator/CONTINUITY-ISSUE-CLASSES.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "ref-ticket-burn-down-2026-11-24",
+      "title": "Ticket burn-down plan, 2026-11-24",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "reference",
+      "canonical_path": "docs/3-reference/operator/TICKET-BURN-DOWN-2026-11-24.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "ref-parts-map",
+      "title": "Parts map",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "lookup",
+      "canonical_path": "docs/3-reference/PARTS-MAP.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "ref-prop-disposition-and-visual-continuity",
+      "title": "Prop disposition and visual continuity",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "lookup",
+      "canonical_path": "docs/3-reference/PROP-DISPOSITION-AND-VISUAL-CONTINUITY-STANDARDS.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "ref-registry-fields",
+      "title": "Registry fields",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "lookup",
+      "canonical_path": "docs/3-reference/REGISTRY-FIELDS.md",
       "status": "active"
     },
     {
@@ -138,19 +419,299 @@
       "status": "active"
     },
     {
-      "doc_id": "explain-operating-constitution",
-      "title": "Operating constitution",
+      "doc_id": "ref-scene-and-edition-fields",
+      "title": "Scene and edition fields",
       "triadic_leg": "diataxis",
-      "diataxis_mode": "understand",
-      "canonical_path": "docs/4-explanation/OPERATING-CONSTITUTION.md",
+      "diataxis_mode": "lookup",
+      "canonical_path": "docs/3-reference/SCENE-AND-EDITION-FIELDS.md",
       "status": "active"
     },
     {
-      "doc_id": "explain-repository-norms",
-      "title": "Repository norms",
+      "doc_id": "ref-single-mutation-gate-architecture",
+      "title": "The single mutation gate (mutate.mjs)",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "lookup",
+      "canonical_path": "docs/3-reference/SINGLE-MUTATION-GATE-ARCHITECTURE.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "ref-story-audit-framework",
+      "title": "Universal Story Audit Framework: Console Architecture, Defect Taxonomy, and Receipt Specification",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "reference",
+      "canonical_path": "docs/3-reference/STORY-AUDIT-FRAMEWORK.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "ref-time-editing-scale-explainers-e-g",
+      "title": "Time, editing and scale explainers, groups E to G",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "lookup",
+      "canonical_path": "docs/3-reference/TIME-EDITING-AND-SCALE-EXPLAINERS-E-G.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "ref-variants-and-the-applied-record",
+      "title": "Variant names and the applied record",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "lookup",
+      "canonical_path": "docs/3-reference/VARIANTS-AND-THE-APPLIED-RECORD.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "ref-vision-calibration",
+      "title": "Vision calibration: how the gate learns its numbers",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "lookup",
+      "canonical_path": "docs/3-reference/VISION-CALIBRATION-SSOT.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "ref-wardrobe-exclusivity-invariant",
+      "title": "Wardrobe exclusivity invariant",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "reference",
+      "canonical_path": "docs/3-reference/WARDROBE-EXCLUSIVITY-INVARIANT.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "concept-approval-steps",
+      "title": "Approval steps",
       "triadic_leg": "diataxis",
       "diataxis_mode": "understand",
-      "canonical_path": "docs/4-explanation/REPOSITORY-NORMS.md",
+      "canonical_path": "docs/4-explanation/concepts/APPROVAL-STEPS.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "concept-asset-library",
+      "title": "Asset library",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/concepts/ASSET-LIBRARY.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "concept-backslide",
+      "title": "Backslide",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/concepts/BACKSLIDE.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "concept-brief",
+      "title": "Brief",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/concepts/BRIEF.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "concept-character-art-log",
+      "title": "Character art log",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/concepts/CHARACTER-ART-LOG.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "concept-character-card",
+      "title": "Character card",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/concepts/CHARACTER-CARD.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "concept-design-canon",
+      "title": "Design canon",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/concepts/DESIGN-CANON.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "concept-done-when-list",
+      "title": "Done-when list",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/concepts/DONE-WHEN-LIST.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "concept-face-fingerprint",
+      "title": "Face fingerprint",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/concepts/FACE-FINGERPRINT.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "concept-fresh-render-not-a-patch",
+      "title": "Fresh render, not a patch",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/concepts/FRESH-RENDER-NOT-A-PATCH.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "concept-gate",
+      "title": "Gate",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/concepts/GATE.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "concept-golden-set",
+      "title": "Golden set",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/concepts/GOLDEN-SET.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "concept-made-by-record",
+      "title": "Made-by record",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/concepts/MADE-BY-RECORD.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "concept-mistake-proofing",
+      "title": "Mistake-proofing",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/concepts/MISTAKE-PROOFING.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "concept-model-agnostic-art-style",
+      "title": "Model-agnostic art style",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/concepts/MODEL-AGNOSTIC-ART-STYLE.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "concept-on-model-check",
+      "title": "On-model check",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/concepts/ON-MODEL-CHECK.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "concept-one-home-for-each-fact",
+      "title": "One home for each fact",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/concepts/ONE-HOME-FOR-EACH-FACT.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "concept-panel-contract",
+      "title": "Panel contract",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/concepts/PANEL-CONTRACT.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "concept-reading-grade",
+      "title": "Reading grade",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/concepts/READING-GRADE.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "concept-required-reviewers",
+      "title": "Required reviewers",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/concepts/REQUIRED-REVIEWERS.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "concept-root-cause-and-lasting-fix",
+      "title": "Root cause and lasting fix",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/concepts/ROOT-CAUSE-AND-LASTING-FIX.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "concept-rules-the-computer-checks",
+      "title": "Rules the computer checks",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/concepts/RULES-THE-COMPUTER-CHECKS.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "concept-second-checker",
+      "title": "Second checker",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/concepts/SECOND-CHECKER.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "concept-self-explaining-part",
+      "title": "Self-explaining part",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/concepts/SELF-EXPLAINING-PART.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "concept-shrink-only-list",
+      "title": "Shrink-only list",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/concepts/SHRINK-ONLY-LIST.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "concept-stale-docs",
+      "title": "Stale docs",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/concepts/STALE-DOCS.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "concept-story-audit",
+      "title": "Story audit",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/concepts/STORY-AUDIT.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "concept-two-masters",
+      "title": "Two masters",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/concepts/TWO-MASTERS.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "concept-voice-card",
+      "title": "Voice card",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/concepts/VOICE-CARD.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "explain-decimal-structure-evaluation",
+      "title": "Folder map for the six number bands",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/decimal-structure-evaluation.md",
       "status": "active"
     },
     {
@@ -258,560 +819,6 @@
       "status": "active"
     },
     {
-      "doc_id": "explain-decimal-structure-evaluation",
-      "title": "Folder map for the six number bands",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "understand",
-      "canonical_path": "docs/4-explanation/decimal-structure-evaluation.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "lessons",
-      "title": "Lessons",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "understand",
-      "canonical_path": "docs/LESSONS.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "ref-single-mutation-gate-architecture",
-      "title": "The single mutation gate (mutate.mjs)",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "lookup",
-      "canonical_path": "docs/3-reference/SINGLE-MUTATION-GATE-ARCHITECTURE.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "ref-intrinsic-vs-screen-space-laterality",
-      "title": "Self-Announcing Architecture: Intrinsic Anatomical Laterality and Camera-Space Projection Matrix",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "reference",
-      "canonical_path": "docs/3-reference/INTRINSIC-VS-SCREEN-SPACE-LATERALITY.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "ref-naming",
-      "title": "Naming, availability and the parked domain decision",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "lookup",
-      "canonical_path": "docs/3-reference/NAMING.md",
-      "status": "active",
-      "canonical": true
-    },
-    {
-      "doc_id": "exp-seo",
-      "title": "SEO and discovery — one primary term, and where it is planted",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "understand",
-      "canonical_path": "docs/4-explanation/SEO-AND-DISCOVERY.md",
-      "status": "active",
-      "canonical": true
-    },
-    {
-      "doc_id": "how-to-lock-signature-wardrobes",
-      "title": "How to lock each lead's signature wardrobe",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "solve",
-      "canonical_path": "docs/2-how-to/HOW-TO-LOCK-SIGNATURE-WARDROBES.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "how-to-sync-a-product-repo",
-      "title": "How to keep a product repo in sync with the bible",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "solve",
-      "canonical_path": "docs/2-how-to/HOW-TO-SYNC-A-PRODUCT-REPO.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "how-to-migrate-registry-v2",
-      "title": "Migrate a character registry to version 2",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "solve",
-      "canonical_path": "docs/2-how-to/HOW-TO-MIGRATE-REGISTRY-V2.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "ref-wardrobe-exclusivity-invariant",
-      "title": "Wardrobe exclusivity invariant",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "reference",
-      "canonical_path": "docs/3-reference/WARDROBE-EXCLUSIVITY-INVARIANT.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "continuity-issue-classes",
-      "title": "Continuity Issue Classes",
-      "triadic_leg": "reference",
-      "diataxis_mode": "reference",
-      "canonical_path": "docs/3-reference/operator/CONTINUITY-ISSUE-CLASSES.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "ref-ticket-burn-down-2026-11-24",
-      "title": "Ticket burn-down plan, 2026-11-24",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "reference",
-      "canonical_path": "docs/3-reference/operator/TICKET-BURN-DOWN-2026-11-24.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "how-to-track-props-and-wardrobe",
-      "title": "How to track props and wardrobe",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "solve",
-      "canonical_path": "docs/2-how-to/HOW-TO-TRACK-PROPS-AND-WARDROBE.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "ref-prop-disposition-and-visual-continuity",
-      "title": "Prop disposition and visual continuity",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "lookup",
-      "canonical_path": "docs/3-reference/PROP-DISPOSITION-AND-VISUAL-CONTINUITY-STANDARDS.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "ref-camera-and-look-explainers-a-d",
-      "title": "Camera and look explainers, groups A to D",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "lookup",
-      "canonical_path": "docs/3-reference/CAMERA-AND-LOOK-EXPLAINERS-A-D.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "ref-time-editing-scale-explainers-e-g",
-      "title": "Time, editing and scale explainers, groups E to G",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "lookup",
-      "canonical_path": "docs/3-reference/TIME-EDITING-AND-SCALE-EXPLAINERS-E-G.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "ref-light-color-captions-delivery-explainers-h-k",
-      "title": "Light, color, captions and delivery explainers, groups H to K",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "lookup",
-      "canonical_path": "docs/3-reference/LIGHT-COLOR-CAPTIONS-AND-DELIVERY-EXPLAINERS-H-K.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "ref-film-terms-glossary",
-      "title": "Film terms glossary",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "lookup",
-      "canonical_path": "docs/3-reference/FILM-TERMS-GLOSSARY.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "ref-concept-index",
-      "title": "Concept index",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "lookup",
-      "canonical_path": "docs/3-reference/CONCEPT-INDEX.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "ref-parts-map",
-      "title": "Parts map",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "lookup",
-      "canonical_path": "docs/3-reference/PARTS-MAP.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "concept-character-card",
-      "title": "Character card",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "understand",
-      "canonical_path": "docs/4-explanation/concepts/CHARACTER-CARD.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "concept-brief",
-      "title": "Brief",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "understand",
-      "canonical_path": "docs/4-explanation/concepts/BRIEF.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "concept-one-home-for-each-fact",
-      "title": "One home for each fact",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "understand",
-      "canonical_path": "docs/4-explanation/concepts/ONE-HOME-FOR-EACH-FACT.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "concept-asset-library",
-      "title": "Asset library",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "understand",
-      "canonical_path": "docs/4-explanation/concepts/ASSET-LIBRARY.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "concept-approval-steps",
-      "title": "Approval steps",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "understand",
-      "canonical_path": "docs/4-explanation/concepts/APPROVAL-STEPS.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "concept-made-by-record",
-      "title": "Made-by record",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "understand",
-      "canonical_path": "docs/4-explanation/concepts/MADE-BY-RECORD.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "concept-second-checker",
-      "title": "Second checker",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "understand",
-      "canonical_path": "docs/4-explanation/concepts/SECOND-CHECKER.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "concept-done-when-list",
-      "title": "Done-when list",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "understand",
-      "canonical_path": "docs/4-explanation/concepts/DONE-WHEN-LIST.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "concept-backslide",
-      "title": "Backslide",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "understand",
-      "canonical_path": "docs/4-explanation/concepts/BACKSLIDE.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "concept-rules-the-computer-checks",
-      "title": "Rules the computer checks",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "understand",
-      "canonical_path": "docs/4-explanation/concepts/RULES-THE-COMPUTER-CHECKS.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "concept-gate",
-      "title": "Gate",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "understand",
-      "canonical_path": "docs/4-explanation/concepts/GATE.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "concept-mistake-proofing",
-      "title": "Mistake-proofing",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "understand",
-      "canonical_path": "docs/4-explanation/concepts/MISTAKE-PROOFING.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "concept-required-reviewers",
-      "title": "Required reviewers",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "understand",
-      "canonical_path": "docs/4-explanation/concepts/REQUIRED-REVIEWERS.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "concept-stale-docs",
-      "title": "Stale docs",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "understand",
-      "canonical_path": "docs/4-explanation/concepts/STALE-DOCS.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "concept-root-cause-and-lasting-fix",
-      "title": "Root cause and lasting fix",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "understand",
-      "canonical_path": "docs/4-explanation/concepts/ROOT-CAUSE-AND-LASTING-FIX.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "concept-fresh-render-not-a-patch",
-      "title": "Fresh render, not a patch",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "understand",
-      "canonical_path": "docs/4-explanation/concepts/FRESH-RENDER-NOT-A-PATCH.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "concept-self-explaining-part",
-      "title": "Self-explaining part",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "understand",
-      "canonical_path": "docs/4-explanation/concepts/SELF-EXPLAINING-PART.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "concept-two-masters",
-      "title": "Two masters",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "understand",
-      "canonical_path": "docs/4-explanation/concepts/TWO-MASTERS.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "concept-reading-grade",
-      "title": "Reading grade",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "understand",
-      "canonical_path": "docs/4-explanation/concepts/READING-GRADE.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "concept-shrink-only-list",
-      "title": "Shrink-only list",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "understand",
-      "canonical_path": "docs/4-explanation/concepts/SHRINK-ONLY-LIST.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "ref-who-is-using-it-prop-orientation",
-      "title": "The Who-Is-Using-It Rule: Prop and Screen Orientation Standard",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "reference",
-      "canonical_path": "docs/3-reference/AFFORDANCE-AND-DEICTIC-PROJECTION-STANDARD.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "ref-customer-simulation-framework",
-      "title": "Customer Simulation and Rapid Testing Framework",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "reference",
-      "canonical_path": "docs/3-reference/CUSTOMER-SIMULATION-AND-TESTING-FRAMEWORK.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "ref-customer-simulation-ssot",
-      "title": "Customer Simulation Framework (the one standard)",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "reference",
-      "canonical_path": "docs/3-reference/CUSTOMER-SIMULATION-FRAMEWORK.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "how-to-plan-a-short-film",
-      "title": "How to plan a short film in the shot sheet",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "solve",
-      "canonical_path": "docs/2-how-to/HOW-TO-PLAN-A-SHORT-FILM.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "how-to-plan-a-diorama-film",
-      "title": "How to plan a diorama film with speech balloons",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "solve",
-      "canonical_path": "docs/2-how-to/HOW-TO-PLAN-A-DIORAMA-FILM.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "concept-on-model-check",
-      "title": "On-model check",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "understand",
-      "canonical_path": "docs/4-explanation/concepts/ON-MODEL-CHECK.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "concept-golden-set",
-      "title": "Golden set",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "understand",
-      "canonical_path": "docs/4-explanation/concepts/GOLDEN-SET.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "ref-on-model-check-layers",
-      "title": "On-model check layers",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "lookup",
-      "canonical_path": "docs/3-reference/ON-MODEL-CHECK-LAYERS.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "ref-cross-modal-semantic-concordance",
-      "title": "Cross-modal semantic concordance",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "lookup",
-      "canonical_path": "docs/3-reference/CROSS-MODAL-SEMANTIC-CONCORDANCE.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "concept-model-agnostic-art-style",
-      "title": "Model-agnostic art style",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "understand",
-      "canonical_path": "docs/4-explanation/concepts/MODEL-AGNOSTIC-ART-STYLE.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "ref-model-agnostic-art-style-transfer-ssot",
-      "title": "Model-Agnostic Art Style Transfer SSOT: 3-Slot Reference Architecture, Materiality Vocabulary Lock, and Spatial Calibration",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "reference",
-      "canonical_path": "docs/3-reference/MODEL-AGNOSTIC-ART-STYLE-TRANSFER-SSOT.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "how-to-emulate-art-styles-across-models",
-      "title": "How to emulate art styles across models",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "solve",
-      "canonical_path": "docs/2-how-to/HOW-TO-EMULATE-ART-STYLES-ACROSS-MODELS.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "how-to-run-an-art-ledger",
-      "title": "How to run an art ledger",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "solve",
-      "canonical_path": "docs/2-how-to/HOW-TO-RUN-AN-ART-LEDGER.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "how-to-gate-a-plan",
-      "title": "How to gate a plan",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "solve",
-      "canonical_path": "docs/2-how-to/HOW-TO-GATE-A-PLAN.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "ref-art-run-ledger-and-prompt-audit",
-      "title": "Art run ledger and prompt audit",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "reference",
-      "canonical_path": "docs/3-reference/ART-RUN-LEDGER-AND-PROMPT-AUDIT-SSOT.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "concept-voice-card",
-      "title": "Voice card",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "understand",
-      "canonical_path": "docs/4-explanation/concepts/VOICE-CARD.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "concept-character-art-log",
-      "title": "Character art log",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "understand",
-      "canonical_path": "docs/4-explanation/concepts/CHARACTER-ART-LOG.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "concept-design-canon",
-      "title": "Design canon",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "understand",
-      "canonical_path": "docs/4-explanation/concepts/DESIGN-CANON.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "concept-panel-contract",
-      "title": "Panel contract",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "understand",
-      "canonical_path": "docs/4-explanation/concepts/PANEL-CONTRACT.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "ref-story-audit-framework",
-      "title": "Universal Story Audit Framework: Console Architecture, Defect Taxonomy, and Receipt Specification",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "reference",
-      "canonical_path": "docs/3-reference/STORY-AUDIT-FRAMEWORK.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "how-to-run-a-story-audit",
-      "title": "How to run a story audit",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "solve",
-      "canonical_path": "docs/2-how-to/HOW-TO-RUN-A-STORY-AUDIT.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "concept-story-audit",
-      "title": "Story audit",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "understand",
-      "canonical_path": "docs/4-explanation/concepts/STORY-AUDIT.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "ref-integrity-replay",
-      "title": "Receipt replay and anti-fraud integrity",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "reference",
-      "canonical_path": "docs/3-reference/INTEGRITY-REPLAY-SSOT.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "ref-vision-calibration",
-      "title": "Vision calibration: how the gate learns its numbers",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "lookup",
-      "canonical_path": "docs/3-reference/VISION-CALIBRATION-SSOT.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "ref-normative-base-front-template",
-      "title": "Normative base-front template",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "lookup",
-      "canonical_path": "docs/3-reference/NORMATIVE-BASE-FRONT-TEMPLATE-SSOT.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "how-to-restage-an-approved-panel",
-      "title": "How to restage an approved panel",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "solve",
-      "canonical_path": "docs/2-how-to/HOW-TO-RESTAGE-AN-APPROVED-PANEL.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "how-to-retire-a-character",
-      "title": "How to retire a character",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "solve",
-      "canonical_path": "docs/2-how-to/HOW-TO-RETIRE-A-CHARACTER.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "concept-face-fingerprint",
-      "title": "Face fingerprint",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "understand",
-      "canonical_path": "docs/4-explanation/concepts/FACE-FINGERPRINT.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "ref-character-spine-fields",
-      "title": "Character spine fields",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "lookup",
-      "canonical_path": "docs/3-reference/CHARACTER-SPINE-FIELDS.md",
-      "status": "active"
-    },
-    {
       "doc_id": "adr-014-character-spine",
       "title": "ADR-014 The character spine",
       "triadic_leg": "diataxis",
@@ -825,14 +832,6 @@
       "triadic_leg": "diataxis",
       "diataxis_mode": "understand",
       "canonical_path": "docs/4-explanation/decisions/ADR-015-one-character-record.md",
-      "status": "active"
-    },
-    {
-      "doc_id": "how-to-ingest-analog-repo",
-      "title": "How to ingest an analog repo",
-      "triadic_leg": "diataxis",
-      "diataxis_mode": "solve",
-      "canonical_path": "docs/2-how-to/HOW-TO-INGEST-AN-ANALOG-REPO.md",
       "status": "active"
     },
     {
@@ -852,35 +851,68 @@
       "status": "active"
     },
     {
-      "doc_id": "reference-block-d-preservation",
-      "title": "Block D: what the rebuild kept from the baseline",
+      "doc_id": "adr-018-the-spine-opens-every-source-once",
+      "title": "ADR-018 The spine opens every source once",
       "triadic_leg": "diataxis",
-      "diataxis_mode": "lookup",
-      "canonical_path": "docs/3-reference/BLOCK-D-PRESERVATION.md",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/decisions/ADR-018-the-spine-opens-every-source-once.md",
       "status": "active"
     },
     {
-      "doc_id": "reference-block-e-architecture",
-      "title": "Block E: how the engine keeps its promises",
+      "doc_id": "adr-019-the-index-is-derived-and-proves-itself-stale",
+      "title": "ADR-019 The index is derived and proves itself stale",
       "triadic_leg": "diataxis",
-      "diataxis_mode": "lookup",
-      "canonical_path": "docs/3-reference/BLOCK-E-ARCHITECTURE.md",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/decisions/ADR-019-the-index-is-derived-and-proves-itself-stale.md",
       "status": "active"
     },
     {
-      "doc_id": "reference-block-f-folio",
-      "title": "Block F: the folio, and the proof behind each part",
+      "doc_id": "adr-020-the-composer-hash-is-stable",
+      "title": "ADR-020 The composer hash is stable",
       "triadic_leg": "diataxis",
-      "diataxis_mode": "lookup",
-      "canonical_path": "docs/3-reference/BLOCK-F-FOLIO.md",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/decisions/ADR-020-the-composer-hash-is-stable.md",
       "status": "active"
     },
     {
-      "doc_id": "ref-launch-readiness-2026-10-20",
-      "title": "Launch readiness, 2026-10-20",
+      "doc_id": "adr-022-every-record-read-names-its-point",
+      "title": "ADR-022 Every record read names its point",
       "triadic_leg": "diataxis",
-      "diataxis_mode": "lookup",
-      "canonical_path": "docs/3-reference/LAUNCH-READINESS-2026-10-20.md",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/decisions/ADR-022-every-record-read-names-its-point.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "explain-operating-constitution",
+      "title": "Operating constitution",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/OPERATING-CONSTITUTION.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "explain-repository-norms",
+      "title": "Repository norms",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/REPOSITORY-NORMS.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "exp-seo",
+      "title": "SEO and discovery — one primary term, and where it is planted",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/SEO-AND-DISCOVERY.md",
+      "status": "active",
+      "canonical": true
+    },
+    {
+      "doc_id": "lessons",
+      "title": "Lessons",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/LESSONS.md",
       "status": "active"
     }
   ]

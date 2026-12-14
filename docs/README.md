@@ -120,6 +120,10 @@ computed from real pictures instead of guessed.
   - [ADR-015 One character record](4-explanation/decisions/ADR-015-one-character-record.md). The map of where every character fact goes, with a [click-through explainer](4-explanation/CHARACTER-RECORD.html).
   - [ADR-016 Analog repo teardown and amnesiac UX](4-explanation/decisions/ADR-016-analog-repo-teardown-and-amnesiac-ux.md). How we borrow patterns from open-source analogs without scope creep.
   - [ADR-017 Analog synthesis and temporal spine](4-explanation/decisions/ADR-017-analog-synthesis-and-temporal-spine.md). Which ideas from Wolfden, OnlyWorlds, Kitsu, and deep research we adopt, adapt, defer, or reject.
+  - [ADR-018 The spine opens every source once](4-explanation/decisions/ADR-018-the-spine-opens-every-source-once.md). One reader opens each record, so two halves cannot disagree about it.
+  - [ADR-019 The index is derived and proves itself stale](4-explanation/decisions/ADR-019-the-index-is-derived-and-proves-itself-stale.md). The index is rebuilt, never hand-edited, and it says when it is old.
+  - [ADR-020 The composer hash is stable](4-explanation/decisions/ADR-020-the-composer-hash-is-stable.md). The same inputs give the same hash, so a picture can be tied to the build that made it.
+  - [ADR-022 Every record read names its point](4-explanation/decisions/ADR-022-every-record-read-names-its-point.md). A read says where the fact came from, so a later reader can check it.
 
 ## Not here
 
