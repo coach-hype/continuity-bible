@@ -1,0 +1,50 @@
+{
+  "_about": {
+    "what": "The words that count as an invented approval gate, the files an agent reads before acting, and the files left out.",
+    "why": "An agent that is told to wait for a person will stop and hand the work back. These words are how an approval gate gets invented in a script, a prompt or a rule file.",
+    "how": "Read by node scripts/check-approval-gates.mjs. Add a phrase when a new way of writing the same gate shows up. Add a path to skip with the reason it is allowed.",
+    "next": "Run npm run check:approval-gates. A hit means rewrite the line as an action, or delete it.",
+    "terms": {
+      "invented gate": "docs/4-explanation/concepts/GATE.md"
+    }
+  },
+  "schema": "continuity/approval-phrases@1",
+  "phrases": [
+    "ask the owner before",
+    "ask before you",
+    "await approval",
+    "wait for approval",
+    "waiting for approval",
+    "requires approval",
+    "requires owner approval",
+    "requires sign-off",
+    "owner sign-off",
+    "get sign-off",
+    "manual approval",
+    "manual gate",
+    "pending owner review",
+    "do not run until",
+    "dry_run_only",
+    "dry-run only"
+  ],
+  "scope": ["AGENTS.md", "core", "scripts"],
+  "extensions": [".mjs", ".md", ".sh", ".json"],
+  "skip": [
+    {
+      "path": "scripts/approval-phrases.json",
+      "why": "It is the list of phrases itself."
+    },
+    {
+      "path": "scripts/check-approval-gates.mjs",
+      "why": "It is the scanner, and it quotes the phrases to say what it looks for."
+    },
+    {
+      "path": "scripts/approval-baseline.json",
+      "why": "It is the record of old hits, so it holds the words it records."
+    },
+    {
+      "path": "test/approval-gates.test.mjs",
+      "why": "The test writes the phrases on purpose to prove the scanner finds them."
+    }
+  ]
+}

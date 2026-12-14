@@ -1,0 +1,34 @@
+{
+  "_about": {
+    "what": "The one list of shrink-only baselines in this repo, and what kind of value each one holds.",
+    "why": "A baseline is a list of known defects, so a gate fails only on new ones. If a script could raise one, the gate would go quiet. One list means one gate watches all of them.",
+    "how": "Read by node scripts/check-baselines.mjs, which refuses a commit that raises a count. Add a row when a new shrink-only file arrives. A row needs a reason.",
+    "next": "Run node scripts/check-baselines.mjs after you edit a baseline file. A raise needs the owner to type approval at a terminal.",
+    "terms": {
+      "shrink-only list (baseline)": "docs/4-explanation/concepts/SHRINK-ONLY-LIST.md"
+    }
+  },
+  "schema": "continuity/baselines@1",
+  "baselines": [
+    {
+      "path": "scripts/guard-engine-boundary-baseline.json",
+      "kind": "counts",
+      "why": "It counts the old lines that name a story word in this framework repo. The count may fall and never rise."
+    },
+    {
+      "path": "scripts/self-explaining-baseline.json",
+      "kind": "entries",
+      "why": "It lists the parts that had no full header when the check began. A part leaves the list when it is fixed, and none may be added."
+    },
+    {
+      "path": "docs/3-reference/BASELINE-TREE.json",
+      "kind": "entries",
+      "why": "It lists every path git held at the freeze, so a lost file shows up. A path may be retired with a note and none may be invented."
+    },
+    {
+      "path": "examples/image-provenance/unknown-baseline.json",
+      "kind": "counts",
+      "why": "It counts the facts each slot still leaves unknown. A slot gains no new unknown fact, and the count only falls as facts are recorded."
+    }
+  ]
+}

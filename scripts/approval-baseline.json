@@ -1,0 +1,9 @@
+{
+  "_about": {
+    "what": "The old lines that read as an invented approval gate, one count per file, written by --write-baseline.",
+    "why": "Old lines wait so the gate can start today. The same file may hold no more than this, and a clean file leaves the list.",
+    "how": "Do not edit it by hand. Run node scripts/check-approval-gates.mjs --write-baseline after you clear a hit.",
+    "next": "Pick a file from this list, rewrite its lines, and run the write again."
+  },
+  "files": {}
+}

@@ -206,7 +206,7 @@ ${styleSheet()}
   <ul class="legend" aria-label="what each label means">
     <li><span class="state" data-state="${STATES.canon}">${STATES.canon}</span> the story's settled record</li>
     <li><span class="state" data-state="${STATES.derived}">${STATES.derived}</span> computed from canon, never edited by hand</li>
-    <li><span class="state" data-state="${STATES.proposed}">${STATES.proposed}</span> waiting for approval</li>
+    <li><span class="state" data-state="${STATES.proposed}">${STATES.proposed}</span> awaiting a decision</li>
     <li><span class="state" data-state="${STATES.evidence}">${STATES.evidence}</span> a file that backs a claim</li>
   </ul>
 </header>
