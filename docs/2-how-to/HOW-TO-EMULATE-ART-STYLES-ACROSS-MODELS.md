@@ -15,34 +15,32 @@ canonical: true
 
 **Why it exists:** New picture tools come out each month. This guide keeps your book's look the same when you move.
 
-**How to use it:** Pick three anchors. Cut cartoon words. Pull the pair close. Run the check. Dial the cloth.
+**How to use it:** Choose one style frame and up to two identity frames. Describe the look with physical facts. Name forbidden drift. Run the check. Save the result.
 
 **Next step:** Read the rules in `docs/3-reference/MODEL-AGNOSTIC-ART-STYLE-TRANSFER-SSOT.md`.
 
 ---
 
-## Step 1: Select the Three Golden Reference Anchors
+## Step 1: Select the Style and Identity Anchors
 
-Do not feed a pile of random photos to a new tool. Pick three clean pictures.
+Do not feed a pile of random pictures to a new tool. Pick clean, approved pictures and give each one a job.
 
-1. **Slot 1 (Atmosphere Anchor):** one picture with the light, the warmth and the colours of the scene you want.
-2. **Slot 2 (Lead A Biometric Anchor):** one head-and-shoulders crop. It shows Lead A's face shape, hair and skin tone in flat light.
-3. **Slot 3 (Lead B Biometric Anchor):** the same crop of Lead B. It shows the face shape, the hair and the checked skin tone.
+1. **Style frame:** the one picture that sets medium, finish, light, texture and depth. This is the story-wide lock.
+2. **Identity frame A:** one face-and-hair reference for Lead A.
+3. **Identity frame B:** one face-and-hair reference for Lead B.
+4. **Scene frame, when needed:** a location or wardrobe reference. It may change from scene to scene and must not replace the style frame.
 
-*Rule:* never use a wide street scene as the anchor for a quiet talk indoors.
+*Rule:* never let a scene frame silently become a style frame.
 
 ---
 
-## Step 2: Strip Banned Styling Words (Apply the Vocabulary Lock)
+## Step 2: Write the Vocabulary Lock
 
-Picture tools read comic words as hard ink lines. Before you run a new tool:
+Write the chosen look and its nearby failure modes before you run a new tool:
 
-1. Scan the prompt and delete every case of:
-   - `comic book`, `graphic novel`, `manga illustration`.
-   - `ink line art`, `ink contours`, `black line art`.
-   - `cel-shaded`, `flat colors`, `halftone screen tone`.
-2. Add words that name real paint and film:
-   - `"cinematic 35mm film still, fine-art digital painting, soft lost-and-found edges, painterly brushwork"`.
+1. Name the medium and finish in plain physical terms: camera realism, surface texture, edge behavior, depth of field and color grade.
+2. Add the drift words to the negative list. For a photographic lock this may include `painterly`, `watercolor`, `oil painting`, `brush strokes`, `cel shading`, `flat illustration` and `plastic skin`.
+3. Do not add a generic style name that conflicts with the chosen frame. The lock is the record, not the taste of the adapter.
 
 ---
 

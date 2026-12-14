@@ -115,7 +115,7 @@ It runs the names gate, tests, story gates, publish gate, research index and doc
 
 - **Public repo.** No personal data, local paths, keys or private project names. `scripts/check-private.mjs` is the gate. Keep your own words in a gitignored `.private-terms`.
 - **No new packages.** Node's own library only.
-- **Add, never replace.** When art is missing or wanted, add it. Never delete or overwrite a picture, panel, slot or prompt. A new version gets a new file name. The old one stays.
+- **Additive visual coverage.** Each story sets its minimum panel count in the panel contract. Its maximum is a user choice; the default is unlimited. Keep every approved picture and panel. Add a separate panel for each distinct action, transition or reaction that adds story information; do not compress those beats or remove art to meet a picture-economy target. Give every added panel its own slot, source and continuity references. Never delete or overwrite a picture, panel, slot or prompt. A new version gets a new file name; the old one stays.
 - Never edit a test to pass it. Never make up story data or names.
 - Docs go under `docs/` by what the reader wants to do. The rules are in `CONTRIBUTING.md`. Decisions go in `docs/4-explanation/decisions/`.
 - Scratch goes only in `.context/scratch/` (never the repo root, never another temp folder); it is never committed, the pre-commit scratch guard refuses it, and a daily cleanup deletes files there older than 48 hours.

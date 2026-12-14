@@ -93,8 +93,8 @@ test("how-to guide contains 5 calibration steps and reads at grade <= 8.0", () =
   assert.match(content, /diataxis_mode:\s*solve/);
 
   // Step headings
-  assert.match(content, /Step 1:\s*Select the Three Golden Reference Anchors/i);
-  assert.match(content, /Step 2:\s*Strip Banned Styling Words/i);
+  assert.match(content, /Step 1:\s*Select the Style and Identity Anchors/i);
+  assert.match(content, /Step 2:\s*Write the Vocabulary Lock/i);
   assert.match(content, /Step 3:\s*Enforce the Spatial Magnet and Laterality Constraints/i);
   assert.match(content, /Step 4:\s*Run the Jev 5-Point Quality Gate/i);
   assert.match(content, /Step 5:\s*Dial Physical Materiality Tokens/i);
