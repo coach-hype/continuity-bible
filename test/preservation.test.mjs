@@ -35,7 +35,7 @@ let copy;
 before(() => {
   // A copy of the working tree that shares the real object store read-only, so git pointers still resolve.
   copy = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "preserve-")));
-  fs.cpSync(ROOT, copy, { recursive: true, filter: (src) => !/[/\\](\.git|node_modules)$/.test(src) });
+  fs.cpSync(ROOT, copy, { recursive: true, filter: (src) => !/[/\\](\.git|node_modules|\.worktrees)$/.test(src) });
   fs.writeFileSync(path.join(copy, ".git"), `gitdir: ${path.resolve(ROOT, git("rev-parse", "--git-dir").trim())}\n`);
 });
 after(() => fs.rmSync(copy, { recursive: true, force: true }));
