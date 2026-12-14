@@ -63,7 +63,16 @@ function runHook(dir, hook, { args = [], input = "", pathPrefix } = {}) {
 
 test("CI runs exactly npm run verify, the command pre-push runs", () => {
   const ci = fs.readFileSync(path.join(ROOT, ".gitlab-ci.yml"), "utf8");
-  const steps = [...ci.matchAll(/^\s+-\s+(.+)$/gm)].map((m) => m[1].trim());
+  // Read only the command lines under `script:`. Tags, images and other keys are not commands.
+  const steps = [];
+  let inScript = false;
+  for (const line of ci.split("\n")) {
+    if (/^\s*script:\s*$/.test(line)) { inScript = true; continue; }
+    if (!inScript) continue;
+    if (/^\s+-\s+/.test(line)) { steps.push(line.replace(/^\s*-\s+/, "").trim()); continue; }
+    if (line.trim() === "" || /^\s*#/.test(line)) continue;
+    if (!/^\s/.test(line)) inScript = false;
+  }
   assert.deepEqual(steps, ["node --version", "npm run verify"]);
 });
 
