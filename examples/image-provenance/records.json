@@ -1,0 +1,36 @@
+{
+  "_about": {
+    "what": "The image provenance records: one per live slot, saying what made the picture that slot shows now.",
+    "why": "It is written by a script, never by hand, so the hash and the size are facts about the bytes on disk.",
+    "how": "Run node scripts/check-image-provenance.mjs --write, then fill the facts you know. Unknown stays unknown.",
+    "next": "Run node scripts/check-image-provenance.mjs --check before you commit."
+  },
+  "records": {
+    "film-term-aerial": {
+      "slot": "film-term-aerial",
+      "file": "docs/3-reference/assets/film-terms/aerial.svg",
+      "sha256": "02feda24489a4ed1d94b954f08079429303a9c67756c7f30f82285c8f49f93fe",
+      "bytes": 3220,
+      "prompt": "unknown",
+      "model": "unknown",
+      "tool": "unknown",
+      "date": "2026-11-04",
+      "date_source": "git-first-commit",
+      "source": "unknown",
+      "evidence": []
+    },
+    "film-term-aperture": {
+      "slot": "film-term-aperture",
+      "file": "docs/3-reference/assets/film-terms/aperture.svg",
+      "sha256": "a9db9f7c311c34361c713c6c9ac2391cd06adb102818887a4684bc1420fc3f37",
+      "bytes": 4605,
+      "prompt": "unknown",
+      "model": "unknown",
+      "tool": "unknown",
+      "date": "2026-11-04",
+      "date_source": "git-first-commit",
+      "source": "unknown",
+      "evidence": []
+    }
+  }
+}

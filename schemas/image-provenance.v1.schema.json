@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/image-provenance.v1.schema.json",
+  "title": "Image provenance, version 1",
+  "description": "What this is: the shape of the per-slot image provenance record. Why it exists: a picture that cannot say what made it cannot be re-made or audited, and a file that changed behind its slot goes unseen. How to use it: write each live slot to this shape with node scripts/check-image-provenance.mjs --write, and check it with --check. Next step: add a field here before you add it to a record.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["records"],
+  "properties": {
+    "_about": {
+      "type": "object",
+      "description": "Four plain lines so a new reader knows what this file is."
+    },
+    "records": {
+      "type": "object",
+      "description": "Slot id -> the record for the file that slot shows now.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["slot", "file", "sha256"],
+        "properties": {
+          "slot": { "type": "string", "minLength": 1, "description": "the slot id this record belongs to" },
+          "file": { "type": "string", "minLength": 1, "description": "the file the slot shows now, as a path from the project root" },
+          "sha256": { "type": "string", "minLength": 16, "description": "the hash of the bytes on disk; a changed file no longer matches" },
+          "bytes": { "type": "number", "description": "the size of the file when the record was written" },
+          "prompt": { "type": "string", "minLength": 1, "description": "what was asked for: a file pointer (file:<path>#prompt) or unknown" },
+          "model": { "type": "string", "minLength": 1, "description": "the model that made the picture, or unknown" },
+          "tool": { "type": "string", "minLength": 1, "description": "the tool that made the picture, or unknown" },
+          "date": { "type": "string", "description": "the day the file first entered git, or 1970-01-01 when that is unknown" },
+          "date_source": { "type": "string", "enum": ["git-first-commit", "record", "unknown"], "description": "where the date came from" },
+          "source": { "type": "string", "minLength": 1, "description": "the approval state of the picture: approved, held or unknown" },
+          "evidence": { "type": "array", "description": "the real records the known values were read from, one line each", "items": { "type": "string", "minLength": 1 } }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "_about": {
+    "what": "Where the image provenance records for this project live: the slots, the records, the baseline and the schema.",
+    "why": "The image provenance check takes its paths from here, so a project moves its records without editing code.",
+    "how": "Read by scripts/check-image-provenance.mjs. Every path is from the project root.",
+    "next": "Run node scripts/check-image-provenance.mjs --write after a picture lands, then --write-baseline if a new slot is still unknown."
+  },
+  "schema": "continuity/image-provenance@1",
+  "slots": "examples/image-provenance/slots.json",
+  "records": "examples/image-provenance/records.json",
+  "baseline": "examples/image-provenance/unknown-baseline.json",
+  "schemaFile": "schemas/image-provenance.v1.schema.json"
+}
