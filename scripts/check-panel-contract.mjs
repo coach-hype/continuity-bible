@@ -16,7 +16,7 @@
  *   names are tokens: each {{id}} is in the registry, and no registry name is typed out;
  *   art_notes are never copied: no run of copy_run_words words is shared by art_notes and a balloon or caption;
  *   a ready row has a balloon or a caption and no open items;
- *   a chapter holds chapter_min_panels to chapter_max_panels panels;
+ *   a chapter meets its configured chapter_min_panels and, only when configured, chapter_max_panels;
  *   a chapter whose panels are all ready ends in a call_it or a stamp. While a panel is draft, that rule is a WAIT, not a pass.
  * Exit code: 0 when nothing FAILs, 1 when something does, 2 when a file cannot be read.
  */
@@ -133,8 +133,18 @@ export function checkChapter(chapter, { schema, registry }) {
   });
 
   const n = panels.length;
-  if (n < limits.chapter_min_panels || n > limits.chapter_max_panels) {
-    fails.push(`chapter: it has ${n} panels; a chapter has ${limits.chapter_min_panels} to ${limits.chapter_max_panels}. Fix: split or join chapters.`);
+  const minPanels = limits.chapter_min_panels;
+  const rawMax = limits.chapter_max_panels;
+  const noMax = rawMax === null || (typeof rawMax === "string" && ["unlimited", "n/a", "na"].includes(rawMax.toLowerCase()));
+  if (!Number.isInteger(minPanels) || minPanels < 0) {
+    fails.push("panel contract: x-limits.chapter_min_panels must be a non-negative integer chosen for this story.");
+  } else if (n < minPanels) {
+    fails.push(`chapter: it has ${n} panels, below this story's minimum of ${minPanels}. Fix: add the missing story beats as separate panels; do not compress or remove an approved panel.`);
+  }
+  if (!noMax && (!Number.isInteger(rawMax) || rawMax < 0 || rawMax < minPanels)) {
+    fails.push("panel contract: x-limits.chapter_max_panels must be unlimited, N/A, or a non-negative integer at least as large as chapter_min_panels.");
+  } else if (!noMax && n > rawMax) {
+    fails.push(`chapter: it has ${n} panels, above this story's chosen maximum of ${rawMax}. Fix: follow the story owner's configured bound.`);
   }
   const last = panels[n - 1];
   if (n && draft === 0) {

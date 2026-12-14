@@ -79,9 +79,23 @@ test("a ready chapter may end in a call_it instead", () => {
   assert.deepEqual(check(c).fails, []);
 });
 
-test("a chapter of 5 or of 9 panels is refused", () => {
+test("the configured minimum is enforced; unlimited is the default maximum", () => {
   assert.ok(check(readyChapter(5)).fails.some((f) => f.includes("it has 5 panels")));
-  assert.ok(check(readyChapter(9)).fails.some((f) => f.includes("it has 9 panels")));
+  assert.deepEqual(check(readyChapter(9)).fails, []);
+  assert.deepEqual(check(readyChapter(30)).fails, []);
+  const c = readyChapter(11);
+  const s = structuredClone(schema);
+  s["x-limits"].chapter_max_panels = 10;
+  assert.ok(check(c, s).fails.some((f) => f.includes("chosen maximum of 10")));
+});
+
+test("a story can choose no images with zero minimum and maximum", () => {
+  const c = { _about: { what: "w", why: "y", how: "h", next: "n" }, schema_version: "panel-contract.v1", chapter: { id: "empty", story: "main-story", title: "No images" }, panels: [] };
+  const s = structuredClone(schema);
+  s["x-limits"].chapter_min_panels = 0;
+  s["x-limits"].chapter_max_panels = 0;
+  assert.deepEqual(validate(s, c), []);
+  assert.deepEqual(check(c, s).fails, []);
 });
 
 test("a caption with no finding id is refused", () => {

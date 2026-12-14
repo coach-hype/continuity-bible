@@ -5,7 +5,7 @@ triadic_leg: diataxis
 diataxis_mode: understand
 canonical_path: docs/4-explanation/concepts/PANEL-CONTRACT.md
 status: active
-last_reviewed: 2026-11-10
+last_reviewed: 2026-12-09
 canonical: true
 ---
 
@@ -47,10 +47,10 @@ A filled field must be right in either status. A balloon of 13 words fails in a 
 
 ## The rules the check adds
 
-The schema checks the shape: a caption with no finding id fails there. The check reads the numbers from the schema's `x-limits` block and adds what a schema cannot say:
+The schema checks the shape: a caption with no finding id fails there. The check reads the story's coverage bounds and word limits from the schema's `x-limits` block and adds what a schema cannot say:
 
 1. A balloon holds 12 words or fewer. A caption holds 25 words or fewer.
-2. A chapter holds 6 to 8 panels.
+2. Each story sets `chapter_min_panels` in the schema's `x-limits` block. It may set `chapter_max_panels` to an integer, or choose `unlimited` (the default). `N/A` and `na` also mean no maximum. Set both bounds to `0` for a story that chooses no images. Keep every approved panel. Add a separate panel for each distinct action, transition or reaction that adds story information. Never compress those beats or remove a panel to meet a count target. Each added panel gets its own art slot, source and continuity references. Check a new image against the character card and both adjacent story frames when they exist.
 3. A chapter whose panels are all ready ends in a `call_it` or a `stamp`. While any panel is a draft, this rule prints WAIT. It never passes quietly.
 4. Names are tokens. Each `{{id}}` must be in `character-registry.json`, and no registry name may be typed out.
 5. The art notes are never copied. If a balloon or caption shares a run of 4 words with the art notes, it fails.
@@ -64,7 +64,7 @@ This repo also holds [`narrative-semantic-contract.v1`](../../../schemas/narrati
 
 | | Narrative semantic contract | Panel contract |
 |---|---|---|
-| Unit | One scene or spread | One panel, in a chapter of 6 to 8 |
+| Unit | One scene or spread | One panel, in a chapter with story-configured bounds |
 | Holds | The inner model behind the scene: body state, the threat it predicts, the move it expects, banned picture nouns | The words and picture the reader meets, one field per job |
 | Shown to the reader | No. It is planning data. | Yes, except `art_notes` |
 | Stops copying | By a list of banned nouns | By keeping `art_notes` in its own field, and the 4-word copy rule |

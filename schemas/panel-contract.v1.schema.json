@@ -7,11 +7,11 @@
   "additionalProperties": false,
   "required": ["_about", "schema_version", "chapter", "panels"],
   "x-limits": {
-    "description": "The numbers the check reads. They live here once, so the check and the page never disagree.",
+    "description": "The story-owner settings the check reads. Set the minimum for this story; set the maximum to an integer or unlimited. They live here once, so the check and the page never disagree.",
     "balloon_max_words": 12,
     "caption_max_words": 25,
     "chapter_min_panels": 6,
-    "chapter_max_panels": 8,
+    "chapter_max_panels": "unlimited",
     "copy_run_words": 4
   },
   "properties": {
@@ -50,8 +50,8 @@
     },
     "panels": {
       "type": "array",
-      "description": "The panels in reading order. The check wants 6 to 8 of them.",
-      "minItems": 1,
+      "description": "The panels in reading order. The story sets its minimum in x-limits. Its maximum is a user choice; unlimited is the default. Retain and add panels when distinct story beats need them.",
+      "minItems": 0,
       "items": { "$ref": "#/$defs/panel" }
     }
   },
