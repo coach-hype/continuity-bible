@@ -10,6 +10,7 @@ import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { PROP_SIDE_QUESTION } from "../scripts/check-pixel-readings.mjs";
+import { uniqueTargets } from "../scripts/sync-continuity-ssot.mjs";
 
 const SCRIPT = path.resolve("scripts/sync-continuity-ssot.mjs");
 // Git hooks export GIT_DIR, GIT_INDEX_FILE and friends. A throwaway repo must never inherit them, or its
@@ -449,6 +450,30 @@ test("after the adoption guide's step 1, the guide's own gate and the picture ch
   const wrong = pixels();
   assert.equal(wrong.status, 1, wrong.stderr + wrong.stdout);
   assert.match(wrong.stdout + wrong.stderr, /read the RIGHT wrist; the registry says LEFT/);
+});
+
+test("one target, two manifests: agreeing entries pass, and a second source or a second hash fails (P6 uniqueness)", () => {
+  const a = { files: [{ source: "scripts/check-thing.mjs", target: "scripts/check-thing.mjs", sha256: "a".repeat(64) }] };
+  const agree = { files: [{ source: "scripts/check-thing.mjs", target: "scripts/check-thing.mjs", sha256: "a".repeat(64) }] };
+  const otherSource = { files: [{ source: "scripts/thing.v1.schema.json", target: "scripts/check-thing.mjs", sha256: "a".repeat(64) }] };
+  const otherHash = { files: [{ source: "scripts/check-thing.mjs", target: "scripts/check-thing.mjs", sha256: "b".repeat(64) }] };
+  assert.deepEqual(uniqueTargets([a, agree]), [], "the same source and the same hash is one copy, not two masters");
+  assert.deepEqual(uniqueTargets([a, otherSource]).map((c) => c.kind), ["two-sources"]);
+  assert.deepEqual(uniqueTargets([a, otherHash]).map((c) => c.kind), ["two-hashes"]);
+  assert.deepEqual(uniqueTargets([a, a, otherHash]).length, 1, "the first entry is the master; every later one is compared with it");
+});
+
+test("check fails on two manifests that pin one target to two different files", () => {
+  const bible = makeBible();
+  const product = makeProduct();
+  assert.equal(run(product, ["--pull", "sync.json"], bible.dir).status, 0);
+  const first = JSON.parse(fs.readFileSync(path.join(product, "sync.json"), "utf8"));
+  const second = JSON.parse(JSON.stringify(first));
+  second.files = [{ source: first.files[0].source, target: first.files[1].target, kind: "check", sha256: first.files[0].sha256 }];
+  fs.writeFileSync(path.join(product, "sync-two.json"), JSON.stringify(second, null, 2));
+  const r = run(product, ["--check", "sync.json", "sync-two.json"]);
+  assert.equal(r.status, 1, r.stderr + r.stdout);
+  assert.match(r.stdout, /\[DUPLICATE_TARGET\] scripts\/check-thing\.mjs: two manifests give it scripts\/check-thing\.mjs and scripts\/thing\.v1\.schema\.json \(two-sources\)/);
 });
 
 test("no case changed the real repository's shared git config", { skip: REAL_BEFORE === null && "not run inside a git checkout" }, () => {
