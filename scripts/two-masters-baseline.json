@@ -1,0 +1,11 @@
+{
+  "_about": {
+    "what": "The cutoff for the two masters gate: the last commit written before the gate existed.",
+    "why": "Every commit at or before it is read and not failed, so the gate can be blocking from day one without failing history.",
+    "how": "Read by node scripts/check-two-masters.mjs. Any commit after the cutoff must name both masters.",
+    "next": "Leave this alone. Moving the cutoff forward grandfathers new commits, which is a raise, and the tests refuse it."
+  },
+  "schema": "continuity/two-masters-baseline@1",
+  "cutoff": "3ebc41937ad25b0f8bf31646d86af612d53003f5",
+  "why": "Every commit up to and including this one predates the gate; none of them carries the two master lines."
+}

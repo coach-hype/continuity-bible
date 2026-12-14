@@ -1,0 +1,26 @@
+{
+  "_about": {
+    "what": "An example slot list for the image provenance check: two slots, each showing a real picture in this project.",
+    "why": "The check needs slots whose files are on disk, or it proves nothing. These two point at the project's own film term icons.",
+    "how": "Shape: schemas/art-manifest-slot.v1.schema.json. Run node scripts/check-image-provenance.mjs --write to record them.",
+    "next": "Open examples/image-provenance/records.json and read what each slot still leaves unknown."
+  },
+  "schema": "continuity/art-manifest@1",
+  "slots": {
+    "_about": "Slot id -> what the slot shows. Only a slot with a src is live.",
+    "film-term-aerial": {
+      "src": "docs/3-reference/assets/film-terms/aerial.svg",
+      "alt": "A view from a helicopter, looking down at the ground.",
+      "purpose": "the icon that heads the aerial term page",
+      "section": "docs/3-reference/film-terms",
+      "source": "made in this project as drawn vector art"
+    },
+    "film-term-aperture": {
+      "src": "docs/3-reference/assets/film-terms/aperture.svg",
+      "alt": "The opening that lets light into a lens.",
+      "purpose": "the icon that heads the aperture term page",
+      "section": "docs/3-reference/film-terms",
+      "source": "made in this project as drawn vector art"
+    }
+  }
+}

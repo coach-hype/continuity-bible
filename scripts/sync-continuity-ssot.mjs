@@ -248,6 +248,25 @@ export function check({ manifestPath, root, bible }) {
 }
 
 /**
+ * One source, one hash, for each target, across every manifest in the run.
+ * Two manifests that pin the same target must agree, or the copy has two masters and one of them is wrong.
+ */
+export function uniqueTargets(manifests) {
+  const byTarget = new Map();
+  const conflicts = [];
+  for (const m of manifests) {
+    for (const f of m.files || []) {
+      const target = path.posix.normalize(toPosix(f.target));
+      const seen = byTarget.get(target);
+      if (!seen) { byTarget.set(target, { source: f.source, sha256: f.sha256 || null }); continue; }
+      if (seen.source !== f.source) conflicts.push({ target, kind: "two-sources", detail: `${seen.source} and ${f.source}` });
+      else if ((seen.sha256 || null) !== (f.sha256 || null)) conflicts.push({ target, kind: "two-hashes", detail: `${String(seen.sha256).slice(0, 12)} and ${String(f.sha256).slice(0, 12)}` });
+    }
+  }
+  return conflicts;
+}
+
+/**
  * Check one or more manifests, then look for forks across the whole product repo.
  * Every target any of the manifests pins counts as a pinned copy. Returns { ok, lines }.
  */
@@ -261,6 +280,10 @@ export function checkAll({ manifestPaths, root, bible, config = loadConfig() }) 
     ok = ok && r.ok;
     lines.push(...r.lines);
     manifests.push(loadManifest(manifestPath));
+  }
+  for (const c of uniqueTargets(manifests)) {
+    ok = false;
+    lines.push(`[DUPLICATE_TARGET] ${c.target}: two manifests give it ${c.detail} (${c.kind}). Fix: keep one entry, because one copy with two masters cannot be checked against both.`);
   }
 
   const kinds = config.fork.kinds;

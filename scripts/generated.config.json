@@ -1,0 +1,38 @@
+{
+  "_about": {
+    "what": "The list of files this repo generates, the command that writes each one, and the files left out with the reason why.",
+    "why": "A page a script writes can be edited by hand and then go out of date in silence. One list lets one gate compare every generated file with a fresh build.",
+    "how": "Read it with node scripts/check-generated.mjs. Add an entry when a new file is written by a script. Add an excluded row when a file cannot be byte-compared, with the reason.",
+    "next": "Run node scripts/check-generated.mjs after you change a generator, and commit the rebuilt page."
+  },
+  "schema": "continuity/generated@1",
+  "entries": [
+    {
+      "path": "docs/3-reference/PARTS-MAP.md",
+      "command": "node scripts/parts-map.mjs",
+      "volatile": []
+    },
+    {
+      "path": "docs/SHOWCASE.md",
+      "command": "node scripts/showcase.mjs",
+      "volatile": []
+    },
+    {
+      "path": "showcase.html",
+      "command": "node scripts/showcase.mjs",
+      "volatile": []
+    }
+  ],
+  "excluded": [
+    {
+      "path": "docs/3-reference/MUTATION-MATRIX.md",
+      "command": "node scripts/mutation-matrix.mjs",
+      "reason": "The page writes the time it was built, so two builds of the same repo differ. It also takes about seven minutes, which is too long for a commit gate. Its own probes fail the run when a gate stops firing."
+    },
+    {
+      "path": "docs/LESSONS.md",
+      "command": "node scripts/lessons-feed.mjs <RESEARCH-LOG.md>",
+      "reason": "The writer needs a research log as input and this repo has none, so the page cannot be rebuilt here. It is written in the story repo, where the log lives."
+    }
+  ]
+}

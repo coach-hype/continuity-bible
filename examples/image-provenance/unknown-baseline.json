@@ -1,0 +1,13 @@
+{
+  "_about": {
+    "what": "The image provenance baseline: how many facts each slot may leave unknown.",
+    "why": "The count may fall and never rise, so a new picture cannot quietly arrive with no record.",
+    "how": "Written by node scripts/check-image-provenance.mjs --write-baseline.",
+    "next": "Fill a fact, then lower the number here by hand in the same commit."
+  },
+  "total": 8,
+  "unknown": {
+    "film-term-aerial": 4,
+    "film-term-aperture": 4
+  }
+}

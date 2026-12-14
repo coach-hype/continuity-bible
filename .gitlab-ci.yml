@@ -10,8 +10,17 @@
 default:
   tags:
     - mac-local
+variables:
+  # What: keep every commit in the checkout.
+  # Why: the two-masters gate reads history, and a shallow clone judges merged work as if it were new.
+  GIT_DEPTH: "0"
 verify:
   image: node:22-bookworm
+  # What: name the shared main line inside the checkout before any gate runs.
+  # Why: a pipeline checkout can carry no origin/main ref, and then every commit already on main
+  #      would be judged as new. This is not a check, so it does not go in `script:`.
+  before_script:
+    - git fetch --no-tags --quiet origin "+refs/heads/${CI_DEFAULT_BRANCH:-main}:refs/remotes/origin/${CI_DEFAULT_BRANCH:-main}" || true
   # This repo has no dependencies, so nothing is installed. An install would write a
   # package-lock.json the repo does not track, and the self-explaining gate would then fail
   # the very job that created it.

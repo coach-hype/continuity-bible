@@ -25,7 +25,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 
 **Next step:** Run node scripts/parts-map.mjs after you add a part. The check fails if this page is out of date.
 
-463 parts. 433 explain themselves. The rest are in the baseline and get their header when next changed.
+487 parts. 457 explain themselves. The rest are in the baseline and get their header when next changed.
 
 ## (top folder)
 
@@ -165,6 +165,10 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [docs/4-explanation/decisions/ADR-015-one-character-record.md](../4-explanation/decisions/ADR-015-one-character-record.md) | Each character's registry entry becomes the one record for that character. Every other home of a character fact moves in, is built from it, or points to it by id. |
 | [docs/4-explanation/decisions/ADR-016-analog-repo-teardown-and-amnesiac-ux.md](../4-explanation/decisions/ADR-016-analog-repo-teardown-and-amnesiac-ux.md) | Why we study analog repos in small steps and turn their best ideas into clear screens. |
 | [docs/4-explanation/decisions/ADR-017-analog-synthesis-and-temporal-spine.md](../4-explanation/decisions/ADR-017-analog-synthesis-and-temporal-spine.md) | Which ideas from outside tools and research we keep or drop. |
+| [docs/4-explanation/decisions/ADR-018-the-spine-opens-every-source-once.md](../4-explanation/decisions/ADR-018-the-spine-opens-every-source-once.md) | One loader, core/spine.mjs, opens canon, the registry and the plates for every reader. |
+| [docs/4-explanation/decisions/ADR-019-the-index-is-derived-and-proves-itself-stale.md](../4-explanation/decisions/ADR-019-the-index-is-derived-and-proves-itself-stale.md) | The index file is a cache built from canon, the registry and the plates, and it can say when it is out of date. |
+| [docs/4-explanation/decisions/ADR-020-the-composer-hash-is-stable.md](../4-explanation/decisions/ADR-020-the-composer-hash-is-stable.md) | One hash rule drops run-only fields, sorts object keys and keeps list order, so the same inputs give the same hash. |
+| [docs/4-explanation/decisions/ADR-022-every-record-read-names-its-point.md](../4-explanation/decisions/ADR-022-every-record-read-names-its-point.md) | A read of facts, events, props, knowledge or world versions must name a chapter and scene, and it never sees a later fact. |
 | [docs/4-explanation/decisions/ADR-023-the-spine-is-the-only-reader.md](../4-explanation/decisions/ADR-023-the-spine-is-the-only-reader.md) | the decision that one module turns the authority files into objects, and every other file asks it. |
 | [docs/4-explanation/decisions/ADR-024-a-gate-that-cannot-fire-fails.md](../4-explanation/decisions/ADR-024-a-gate-that-cannot-fire-fails.md) | the decision that a gate is either firing or retired in writing, with a reason, an owner and a date. |
 | [docs/4-explanation/decisions/ADR-025-the-pin-proves-a-copy-did-not-move-not-that-it-is-current.md](../4-explanation/decisions/ADR-025-the-pin-proves-a-copy-did-not-move-not-that-it-is-current.md) | the decision that a pinned manifest proves bytes match a commit, and a second check proves the commit is current. |
@@ -214,6 +218,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [schemas/human-audio-review.v1.schema.json](../../schemas/human-audio-review.v1.schema.json) | A form for a sound review. |
 | [schemas/image-asset-catalog.v1.schema.json](../../schemas/image-asset-catalog.v1.schema.json) | The schema for the image asset catalog in a story repo. |
 | [schemas/image-check-contract.v1.schema.json](../../schemas/image-check-contract.v1.schema.json) | Shared shapes for image checks. |
+| [schemas/image-provenance.v1.schema.json](../../schemas/image-provenance.v1.schema.json) | the shape of the per-slot image provenance record. |
 | [schemas/jev-system-one.v1.schema.json](../../schemas/jev-system-one.v1.schema.json) | JEV System One Decision Primitives and Narrative Questions Schema, Version 1. |
 | [schemas/judge-rubric.schema.json](../../schemas/judge-rubric.schema.json) | the judge rubric schema for single questions. |
 | [schemas/narrative-semantic-contract.v1.schema.json](../../schemas/narrative-semantic-contract.v1.schema.json) | The narrative semantic contract schema for story scenes. |
@@ -237,8 +242,11 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | Part | What this is |
 |---|---|
 | [scripts/anchor.mjs](../../scripts/anchor.mjs) | *no header yet (in the baseline)* |
+| [scripts/approval-baseline.json](../../scripts/approval-baseline.json) | The old lines that read as an invented approval gate, one count per file, written by --write-baseline. |
+| [scripts/approval-phrases.json](../../scripts/approval-phrases.json) | The words that count as an invented approval gate, the files an agent reads before acting, and the files left out. |
 | [scripts/art-manifest.mjs](../../scripts/art-manifest.mjs) | the art list builder. It reads an art manifest (one slot per picture) and writes the list people read. |
 | [scripts/asset-catalog.mjs](../../scripts/asset-catalog.mjs) | A tool that checks, searches, and logs files in an asset catalog. |
+| [scripts/baselines.json](../../scripts/baselines.json) | The one list of shrink-only baselines in this repo, and what kind of value each one holds. |
 | [scripts/build-derived-fields.mjs](../../scripts/build-derived-fields.mjs) | a builder that derives summary fields from each character's spine. |
 | [scripts/build-story-audit.mjs](../../scripts/build-story-audit.mjs) | the tool that builds one HTML page to review story art and text. |
 | [scripts/build.mjs](../../scripts/build.mjs) | the script that runs the name build for one story. |
@@ -246,8 +254,12 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/character-spine.config.json](../../scripts/character-spine.config.json) | Settings for the character spine: the plain labels on the look sheet, which body parts each base layer hides, and where each body part sits on the body map. |
 | [scripts/character-spine.mjs](../../scripts/character-spine.mjs) | the character spine tools. They check a character's full reference, list what is still missing, write the prompt for each reference picture, and build the HTML look sheet. |
 | [scripts/check-affordance.mjs](../../scripts/check-affordance.mjs) | an affordance checker (an "affordance" is what a tool lets a person do, such as reading a screen) that stops phones, screens and writing from facing the camera instead of the character. |
+| [scripts/check-approval-gates.mjs](../../scripts/check-approval-gates.mjs) | a scan of the files an agent reads before acting, for words that tell it to stop and wait for a person. |
 | [scripts/check-art-ledger.mjs](../../scripts/check-art-ledger.mjs) | The art ledger check. It reads a ledger file and says if each plate row is valid. |
+| [scripts/check-baselines.mjs](../../scripts/check-baselines.mjs) | the check that reads scripts/baselines.json and refuses a baseline that grew. |
 | [scripts/check-docs.mjs](../../scripts/check-docs.mjs) | the docs registry gate. Every canonical document is registered, every registered path exists, front matter is present and consistent, and docs/README.md links each one. |
+| [scripts/check-generated.mjs](../../scripts/check-generated.mjs) | the gate that checks every generated file still equals the build that generated it now. |
+| [scripts/check-image-provenance.mjs](../../scripts/check-image-provenance.mjs) | the command that keeps one image provenance record per slot, and fails when a file changed behind a slot or a fact went back to unknown. |
 | [scripts/check-inventory.mjs](../../scripts/check-inventory.mjs) | a set comparison between the legacy baseline and this working tree. It reads two lists: the frozen 202-row docs/3-reference/PRE-SPINE-INVENTORY.md, and docs/3-reference/BASELINE-TREE.json, which is every path git holds at the baseline commit, with a disposition for each file that left its old path. |
 | [scripts/check-panel-contract.mjs](../../scripts/check-panel-contract.mjs) | The panel contract check. It reads one chapter file and says which panels pass the rules. |
 | [scripts/check-panel-spec.mjs](../../scripts/check-panel-spec.mjs) | a check for one panel spec: the prompt, the cast, and the pictures sent with it. |
@@ -266,7 +278,10 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/check-story-coherence.mjs](../../scripts/check-story-coherence.mjs) | check scene coherence and wardrobe ownership across story panels. |
 | [scripts/check-story-invariants.mjs](../../scripts/check-story-invariants.mjs) | a gate that checks story files for banned lore and scene contracts. |
 | [scripts/check-story-retired.mjs](../../scripts/check-story-retired.mjs) | *no header yet (in the baseline)* |
+| [scripts/check-two-masters.mjs](../../scripts/check-two-masters.mjs) | the check that each unit of work names the framework change and the example story change it makes. |
 | [scripts/check.mjs](../../scripts/check.mjs) | the main check script for character names and surfaces. |
+| [scripts/ci.config.json](../../scripts/ci.config.json) | The short list of steps that npm run verify also holds, run first by node scripts/ci.mjs --fast. |
+| [scripts/ci.mjs](../../scripts/ci.mjs) | the pipeline entry point. It proves the index is current, then runs the steps of `npm run verify`, or only the fast ones when you pass --fast. |
 | [scripts/cleanup_scratch.sh](../../scripts/cleanup_scratch.sh) | *no header yet (in the baseline)* |
 | [scripts/cleanup-context-scratch.mjs](../../scripts/cleanup-context-scratch.mjs) | *no header yet (in the baseline)* |
 | [scripts/compile-panel.mjs](../../scripts/compile-panel.mjs) | the tool that turns one story panel into a clear prompt for an art tool. |
@@ -343,6 +358,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/gates/thresholds.v1.json](../../scripts/gates/thresholds.v1.json) | The vision gate thresholds data file. |
 | [scripts/gates/verify-receipt.mjs](../../scripts/gates/verify-receipt.mjs) | The receipt replay checker. It measures a picture again. |
 | [scripts/gates/vision-measure.mjs](../../scripts/gates/vision-measure.mjs) | The image measuring engine the portrait gate uses. It reads real pixels. |
+| [scripts/generated.config.json](../../scripts/generated.config.json) | The list of files this repo generates, the command that writes each one, and the files left out with the reason why. |
 | [scripts/git-hooks/commit-msg](../../scripts/git-hooks/commit-msg) | the hook git runs on each commit message. It hands the message to the machine's own guard, when there is one. |
 | [scripts/git-hooks/pre-commit](../../scripts/git-hooks/pre-commit) | the checks git runs on your machine before each commit. |
 | [scripts/git-hooks/pre-merge-commit](../../scripts/git-hooks/pre-merge-commit) | the hook git runs before it records a merge commit. It refuses a merge into main or master on this machine. |
@@ -353,6 +369,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/guard-publish-target.mjs](../../scripts/guard-publish-target.mjs) | the check git runs before a push to GitHub. It reads the remote name and the refs being pushed. |
 | [scripts/guard-registry-readers.config.json](../../scripts/guard-registry-readers.config.json) | The settings for the registry reader guard: the file it watches, the one loader allowed to open it, the calls that count as a read, the folders it reads, and the files it skips. |
 | [scripts/guard-registry-readers.mjs](../../scripts/guard-registry-readers.mjs) | the registry reader guard. It finds scripts that open character-registry.json themselves, counts the reads per file, and compares each count to a list that may only get shorter. |
+| [scripts/image-provenance.config.json](../../scripts/image-provenance.config.json) | Where the image provenance records for this project live: the slots, the records, the baseline and the schema. |
 | [scripts/inspector-port.mjs](../../scripts/inspector-port.mjs) | the Inspector port. One small contract for "look at a picture and answer a question". |
 | [scripts/install-git-hooks.sh](../../scripts/install-git-hooks.sh) | the installer that points git at the hooks kept in scripts/git-hooks. |
 | [scripts/jev-art-eval.mjs](../../scripts/jev-art-eval.mjs) | A maintainer-only legacy tool to run five visual quality questions through Jev System One. |
@@ -400,6 +417,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/sync-manifest.json](../../scripts/sync-manifest.json) | The framework surface sync manifest file. |
 | [scripts/tag.mjs](../../scripts/tag.mjs) | *no header yet (in the baseline)* |
 | [scripts/tokenize.mjs](../../scripts/tokenize.mjs) | the tool that turns typed names in a file into {{id}} tokens, once, so the file holds no names. |
+| [scripts/two-masters-baseline.json](../../scripts/two-masters-baseline.json) | The cutoff for the two masters gate: the last commit written before the gate existed. |
 | [scripts/verify-continuity.mjs](../../scripts/verify-continuity.mjs) | the continuity gate runner. It reads one gate list and runs every check, then prints one line per gate. |
 
 ## test/
@@ -410,12 +428,14 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [test/affordance.test.mjs](../../test/affordance.test.mjs) | tests for the affordance gate, which checks that phones, screens and writing face the character. |
 | [test/age-lines.test.mjs](../../test/age-lines.test.mjs) | tests that age lines fit the character registry and that a scene may name a story year. |
 | [test/anchor.test.mjs](../../test/anchor.test.mjs) | *no header yet (in the baseline)* |
+| [test/approval-gates.test.mjs](../../test/approval-gates.test.mjs) | the tests for the scanner that finds an invented approval gate. |
 | [test/art-ledger-append.test.mjs](../../test/art-ledger-append.test.mjs) | the tests for the art ledger's append-only mode (check-art-ledger.mjs --base --head). |
 | [test/art-ledger-judge.test.mjs](../../test/art-ledger-judge.test.mjs) | the tests for the art ledger's judge rule (check-art-ledger.mjs). |
 | [test/art-ledger.test.mjs](../../test/art-ledger.test.mjs) | Tests that a valid art ledger passes and a bad art ledger fails with a clear error. |
 | [test/art-manifest.test.mjs](../../test/art-manifest.test.mjs) | tests for scripts/art-manifest.mjs, the builder that writes an art list from an art manifest. |
 | [test/asset-catalog.test.mjs](../../test/asset-catalog.test.mjs) | Unit tests for scripts/asset-catalog.mjs. |
 | [test/balloons.test.mjs](../../test/balloons.test.mjs) | the proof that the balloon rule page cites real findings, and that the reference check fails each broken case by name. |
+| [test/baselines.test.mjs](../../test/baselines.test.mjs) | the tests for the baseline ratchet and the owner approval pair. |
 | [test/character-art-log.test.mjs](../../test/character-art-log.test.mjs) | tests for the character art log schema and its sample log. |
 | [test/character-record-page.test.mjs](../../test/character-record-page.test.mjs) | a test that the character record explainer page and ADR-015 show the same map. |
 | [test/character-registry-migration.test.mjs](../../test/character-registry-migration.test.mjs) | proof for the version 1 to version 2 character registry migration. |
@@ -427,6 +447,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [test/check-portrait-vision.test.mjs](../../test/check-portrait-vision.test.mjs) | Tests for the portrait vision gate. Every test feeds the gate real PNG pixels. |
 | [test/check-private.test.mjs](../../test/check-private.test.mjs) | Tests for the private terms check and its linked worktree loader. |
 | [test/check-rules-on.test.mjs](../../test/check-rules-on.test.mjs) | the tests for scripts/check-rules-on.mjs, the check that keeps every story rule on. |
+| [test/ci.test.mjs](../../test/ci.test.mjs) | the tests for the pipeline entry point, scripts/ci.mjs. |
 | [test/cli-and-starter.test.mjs](../../test/cli-and-starter.test.mjs) | tests for the CLI tool and starter story files. |
 | [test/climax-index.test.mjs](../../test/climax-index.test.mjs) | tests for the climax index schema and plates. |
 | [test/coa-1105-proof.test.mjs](../../test/coa-1105-proof.test.mjs) | proof tests for cross-medium, cross-story, and cross-LLM portability. |
@@ -465,9 +486,11 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [test/gaps.test.mjs](../../test/gaps.test.mjs) | the gaps test. It proves the four ways a dated gap fails: a rise, a fall left uncounted, an expired date, and an empty miss. |
 | [test/garment-topology.test.mjs](../../test/garment-topology.test.mjs) | Tests for the garment topology rules in schemas, prompts, and checks. |
 | [test/gate.test.mjs](../../test/gate.test.mjs) | tests for the gate script that guards narrative tokens and schemas. |
+| [test/generated.test.mjs](../../test/generated.test.mjs) | the tests for the generated-file gate. It builds a tiny repo, edits its generated page, and shows the gate catch it. |
 | [test/guard-engine-boundary.test.mjs](../../test/guard-engine-boundary.test.mjs) | tests for the boundary check. Each case uses a tiny git repo. |
 | [test/hook-ci-parity.test.mjs](../../test/hook-ci-parity.test.mjs) | hook-to-CI parity tests. They run the real pre-commit and pre-push hooks in a temp repo, record what each one actually starts, and compare that with what CI runs. |
 | [test/image-check-contract.test.mjs](../../test/image-check-contract.test.mjs) | Tests for the image check rules. |
+| [test/image-provenance.test.mjs](../../test/image-provenance.test.mjs) | the tests for image provenance, core/image-provenance.mjs and scripts/check-image-provenance.mjs. |
 | [test/invariants.test.mjs](../../test/invariants.test.mjs) | tests for the story invariants gate and semantic contract validator. |
 | [test/jev-narrative-linter.test.mjs](../../test/jev-narrative-linter.test.mjs) | *no header yet (in the baseline)* |
 | [test/judge-rubric.test.mjs](../../test/judge-rubric.test.mjs) | tests for the judge rubric and foreign item questions builder. |
@@ -512,5 +535,6 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [test/test_garment_topology.py](../../test/test_garment_topology.py) | Unit tests for the garment topology module. |
 | [test/tokenize-root.test.mjs](../../test/tokenize-root.test.mjs) | tests for how tokenize.mjs finds the registry: --registry, CHARACTER_REGISTRY, this folder, a folder above. |
 | [test/tokens.test.mjs](../../test/tokens.test.mjs) | tests for tokenizing names into registry tokens. |
+| [test/two-masters.test.mjs](../../test/two-masters.test.mjs) | the tests for the two masters gate, scripts/check-two-masters.mjs. |
 | [test/vision-integrity.test.mjs](../../test/vision-integrity.test.mjs) | The vision integrity tests. Each one fakes a receipt in a new way. |
 | [test/voice-card.test.mjs](../../test/voice-card.test.mjs) | tests that a voice card sample fits the character registry schema. |
