@@ -60,7 +60,7 @@ export function contaminated(root, nouns) {
 
 function copyRepo() {
   const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "nouns-")));
-  fs.cpSync(ROOT, dir, { recursive: true, filter: (src) => !/[/\\](\.git|node_modules)$/.test(src) });
+  fs.cpSync(ROOT, dir, { recursive: true, filter: (src) => !/[/\\](\.git|node_modules|\.worktrees)$/.test(src) });
   return dir;
 }
 

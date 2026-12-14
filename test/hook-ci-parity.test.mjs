@@ -29,7 +29,7 @@ const verifyScripts = new Set(VERIFY.split("&&").map((step) => step.trim().match
 
 function tempRepo() {
   const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "parity-")));
-  fs.cpSync(ROOT, dir, { recursive: true, filter: (src) => !/[/\\](\.git|node_modules)$/.test(src) });
+  fs.cpSync(ROOT, dir, { recursive: true, filter: (src) => !/[/\\](\.git|node_modules|\.worktrees)$/.test(src) });
   // The parts map lists every file. Rebuild it in the copy so an unrelated new file in the working tree cannot fail the hook.
   spawnSync(process.execPath, ["scripts/parts-map.mjs"], { cwd: dir, encoding: "utf8" });
   assert.equal(git(dir, "init", "-q", "-b", "feature").status, 0);

@@ -23,7 +23,7 @@ const git = (...args) => execFileSync("git", args, { cwd: ROOT, encoding: "utf8"
 /** A full copy of the repo in a temp folder that shares the real git history, so the inventory gate still reads it. */
 function repoCopy(prefix) {
   const copy = fs.realpathSync(fs.mkdtempSync(path.join(TMP, prefix)));
-  fs.cpSync(ROOT, copy, { recursive: true, filter: (src) => !/[/\\](\.git|node_modules|folio)$/.test(src) });
+  fs.cpSync(ROOT, copy, { recursive: true, filter: (src) => !/[/\\](\.git|node_modules|\.worktrees|folio)$/.test(src) });
   fs.writeFileSync(path.join(copy, ".git"), `gitdir: ${path.resolve(ROOT, git("rev-parse", "--git-dir").trim())}\n`);
   return copy;
 }
