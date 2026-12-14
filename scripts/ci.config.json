@@ -1,0 +1,23 @@
+{
+  "_about": {
+    "what": "The short list of steps that npm run verify also holds, run first by node scripts/ci.mjs --fast.",
+    "why": "A fast lane that is a second copy of the checks drifts from the real one. This list may only name steps that are already in verify, and the script refuses any step that is not there.",
+    "how": "Read by scripts/ci.mjs. Each step must appear word for word in the verify step of package.json. Add a step here only after it is in verify.",
+    "next": "Run node scripts/ci.mjs --fast. It prints each step with its time and stops at the first failure.",
+    "terms": {
+      "gate": "docs/4-explanation/concepts/GATE.md"
+    }
+  },
+  "schema": "continuity/ci@1",
+  "fast": [
+    "node scripts/guard-engine-boundary.mjs",
+    "node scripts/check.mjs",
+    "node scripts/check-slot-specs.mjs",
+    "node --test --test-concurrency=1",
+    "node scripts/check-art-ledger.mjs --test",
+    "node scripts/check-private.mjs",
+    "node scripts/check-docs.mjs",
+    "node scripts/check-self-explaining.mjs",
+    "node scripts/check-inventory.mjs"
+  ]
+}
