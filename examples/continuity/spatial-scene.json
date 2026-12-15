@@ -1,0 +1,261 @@
+{
+  "schema_version": "shot-spatial.v1",
+  "entities": {
+    "a": {
+      "position": [
+        -1,
+        0
+      ],
+      "mobility": "movable",
+      "gaze_target": "b",
+      "seat": "chair-a"
+    },
+    "b": {
+      "position": [
+        1.4,
+        0
+      ],
+      "mobility": "movable",
+      "gaze_target": "a",
+      "eye_offset": [
+        0,
+        0.1
+      ]
+    },
+    "chair-a": {
+      "position": [
+        -1,
+        0
+      ],
+      "mobility": "fixed"
+    },
+    "chair-b": {
+      "position": [
+        1,
+        0
+      ],
+      "mobility": "fixed"
+    },
+    "table": {
+      "position": [
+        0,
+        0
+      ],
+      "mobility": "fixed"
+    },
+    "phone": {
+      "position": [
+        0.5,
+        0
+      ],
+      "mobility": "movable"
+    }
+  },
+  "axis": {
+    "start": [
+      -1,
+      0
+    ],
+    "end": [
+      1,
+      0
+    ],
+    "home_side": "negative",
+    "participants": [
+      "a",
+      "b"
+    ]
+  },
+  "shots": [
+    {
+      "id": "stand",
+      "camera": {
+        "position": [
+          0,
+          -3
+        ],
+        "target": [
+          0,
+          0
+        ]
+      },
+      "action": {
+        "kind": "place-coat",
+        "actor": "b",
+        "target": "a",
+        "requires": [
+          {
+            "entity": "a",
+            "field": "seat",
+            "equals": "chair-a"
+          }
+        ],
+        "effects": [
+          {
+            "entity": "b",
+            "field": "seat",
+            "value": "chair-b",
+            "reason": "The action changes the state for this view or the next shot."
+          },
+          {
+            "entity": "b",
+            "field": "position",
+            "value": [
+              1,
+              0
+            ],
+            "reason": "The action changes the state for this view or the next shot.",
+            "path": [
+              [
+                1,
+                0
+              ]
+            ]
+          }
+        ],
+        "visible": "b placing the coat on a"
+      },
+      "evidence": [
+        {
+          "id": "a-gaze",
+          "relation": {
+            "subject": "a",
+            "predicate": "gazes-at",
+            "object": "b"
+          },
+          "visibility": "visible",
+          "required": true
+        },
+        {
+          "id": "b-seat",
+          "relation": {
+            "subject": "a",
+            "predicate": "seated-on",
+            "object": "chair-a"
+          },
+          "visibility": "occluded",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "share",
+      "camera": {
+        "position": [
+          0,
+          -2
+        ],
+        "target": [
+          0,
+          0
+        ]
+      },
+      "action": {
+        "kind": "show-phone",
+        "actor": "b",
+        "target": "a",
+        "during": [
+          {
+            "entity": "a",
+            "field": "gaze_target",
+            "value": "phone",
+            "reason": "The action changes the state for this view or the next shot."
+          },
+          {
+            "entity": "b",
+            "field": "gaze_target",
+            "value": "phone",
+            "reason": "The action changes the state for this view or the next shot."
+          }
+        ],
+        "visible": "b showing the phone to a"
+      },
+      "evidence": [
+        {
+          "id": "a-gaze",
+          "relation": {
+            "subject": "a",
+            "predicate": "gazes-at",
+            "object": "phone"
+          },
+          "visibility": "visible",
+          "required": true
+        },
+        {
+          "id": "b-gaze",
+          "relation": {
+            "subject": "b",
+            "predicate": "gazes-at",
+            "object": "phone"
+          },
+          "visibility": "visible",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "pov",
+      "camera": {
+        "position": [
+          1,
+          0.1
+        ],
+        "target": [
+          -1,
+          0
+        ]
+      },
+      "pov_of": "b",
+      "crossing_reason": "See the object from the seated viewer's position.",
+      "action": {
+        "kind": "look",
+        "actor": "b",
+        "target": "phone",
+        "visible": "the phone from b’s viewpoint"
+      },
+      "evidence": [
+        {
+          "id": "b-gaze",
+          "relation": {
+            "subject": "a",
+            "predicate": "gazes-at",
+            "object": "phone"
+          },
+          "visibility": "visible",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "camera": {
+        "position": [
+          0,
+          -3
+        ],
+        "target": [
+          0,
+          0
+        ]
+      },
+      "action": {
+        "kind": "look",
+        "actor": "a",
+        "target": "phone",
+        "visible": "the phone in the restored view"
+      },
+      "evidence": [
+        {
+          "id": "a-gaze",
+          "relation": {
+            "subject": "a",
+            "predicate": "gazes-at",
+            "object": "phone"
+          },
+          "visibility": "visible",
+          "required": true
+        }
+      ]
+    }
+  ]
+}

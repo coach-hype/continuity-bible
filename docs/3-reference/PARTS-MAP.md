@@ -25,7 +25,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 
 **Next step:** Run node scripts/parts-map.mjs after you add a part. The check fails if this page is out of date.
 
-487 parts. 457 explain themselves. The rest are in the baseline and get their header when next changed.
+494 parts. 464 explain themselves. The rest are in the baseline and get their header when next changed.
 
 ## (top folder)
 
@@ -53,6 +53,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [docs/2-how-to/authoring-rules.md](../2-how-to/authoring-rules.md) | the steps for authoring rules: how a writer adds or changes an invariant (a rule that must stay true) in `canon/CANON.md`. |
 | [docs/2-how-to/HOW-TO-ADOPT-THE-REGISTRY.md](../2-how-to/HOW-TO-ADOPT-THE-REGISTRY.md) | The steps to set up the bible's engine and character list in your own story repo. |
 | [docs/2-how-to/HOW-TO-CHECK-A-SIMULATED-PANEL.md](../2-how-to/HOW-TO-CHECK-A-SIMULATED-PANEL.md) | "Steps to check answer files from a simulated reader panel." |
+| [docs/2-how-to/HOW-TO-CHECK-SPATIAL-SHOTS.md](../2-how-to/HOW-TO-CHECK-SPATIAL-SHOTS.md) | Check where people and things are in each shot. |
 | [docs/2-how-to/HOW-TO-EMULATE-ART-STYLES-ACROSS-MODELS.md](../2-how-to/HOW-TO-EMULATE-ART-STYLES-ACROSS-MODELS.md) | A five-step guide to match an art style on any new picture tool. |
 | [docs/2-how-to/HOW-TO-ENFORCE-STORY-INVARIANTS-AND-AFFORDANCES.md](../2-how-to/HOW-TO-ENFORCE-STORY-INVARIANTS-AND-AFFORDANCES.md) | A guide to stopping four common AI story and art mistakes with rules. |
 | [docs/2-how-to/HOW-TO-GATE-A-PLAN.md](../2-how-to/HOW-TO-GATE-A-PLAN.md) | A short guide to turn a written plan into checks that fail until the work is real. |
@@ -174,6 +175,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [docs/4-explanation/decisions/ADR-025-the-pin-proves-a-copy-did-not-move-not-that-it-is-current.md](../4-explanation/decisions/ADR-025-the-pin-proves-a-copy-did-not-move-not-that-it-is-current.md) | the decision that a pinned manifest proves bytes match a commit, and a second check proves the commit is current. |
 | [docs/4-explanation/decisions/ADR-026-every-graded-try-names-its-judge.md](../4-explanation/decisions/ADR-026-every-graded-try-names-its-judge.md) | the decision that each picture try graded pass or fail records the tool that judged it, and that the judge is never the maker. |
 | [docs/4-explanation/decisions/ADR-027-loading-is-not-a-call-and-a-test-is-never-wiring.md](../4-explanation/decisions/ADR-027-loading-is-not-a-call-and-a-test-is-never-wiring.md) | the decision on how gates G09 and G35 tell a real run from a fake one. It covers two holes that an audit of the Block C fix found. |
+| [docs/4-explanation/decisions/ADR-028-correct-failed-work-before-acceptance.md](../4-explanation/decisions/ADR-028-correct-failed-work-before-acceptance.md) | This decision sets the steps for correcting failed work. |
 | [docs/4-explanation/OPERATING-CONSTITUTION.md](../4-explanation/OPERATING-CONSTITUTION.md) | The binding rules for code tools in this project. |
 | [docs/4-explanation/REPOSITORY-NORMS.md](../4-explanation/REPOSITORY-NORMS.md) | The principles and rules that govern this public repository. |
 | [docs/4-explanation/SEO-AND-DISCOVERY.md](../4-explanation/SEO-AND-DISCOVERY.md) | The SEO plan for this repo. It names one search term and the pages that must show it. |
@@ -229,6 +231,8 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [schemas/scene-context.v1.schema.json](../../schemas/scene-context.v1.schema.json) | the schema for one resolved scene context. |
 | [schemas/scene.v1.schema.json](../../schemas/scene.v1.schema.json) | the shape of one scene file. |
 | [schemas/shot-sheet.v1.schema.json](../../schemas/shot-sheet.v1.schema.json) | the shape of a shot sheet. It lists a story's scenes and shots in order. |
+| [schemas/shot-sheet.v2.schema.json](../../schemas/shot-sheet.v2.schema.json) | the shape of a shot sheet. It lists a story's scenes and shots in order. |
+| [schemas/shot-spatial.v1.schema.json](../../schemas/shot-spatial.v1.schema.json) | A scene with places, actions and views. |
 | [schemas/signature-lock.v1.schema.json](../../schemas/signature-lock.v1.schema.json) | Signature lock and face lock, version 1 (SIG-LOCK-001). *(header not finished; in the baseline)* |
 | [schemas/speaker-anchors.v1.schema.json](../../schemas/speaker-anchors.v1.schema.json) | the shape of site-src/speaker-anchors.json. |
 | [schemas/story-audit.v1.schema.json](../../schemas/story-audit.v1.schema.json) | A story review receipt with checkbox checks for each spread. |
@@ -338,6 +342,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/gates/check-portrait-vision.mjs](../../scripts/gates/check-portrait-vision.mjs) | The portrait vision gate checks a picture by reading its pixels. |
 | [scripts/gates/check-scene-context.mjs](../../scripts/gates/check-scene-context.mjs) | a gate that checks scene context outputs across media. |
 | [scripts/gates/check-scene-faces.mjs](../../scripts/gates/check-scene-faces.mjs) | The face check for a whole scene. It says, for each character in the scene, if their face is on-model. |
+| [scripts/gates/check-shot-spatial.mjs](../../scripts/gates/check-shot-spatial.mjs) | The picture check for a spatial shot. |
 | [scripts/gates/face-box.py](../../scripts/gates/face-box.py) | A small face finder. It reads a picture and prints where the biggest face is. |
 | [scripts/gates/face-embed.mjs](../../scripts/gates/face-embed.mjs) | Runs the face-embedding tool the settings name, and matches faces to characters. |
 | [scripts/gates/face-locate.mjs](../../scripts/gates/face-locate.mjs) | Finds the face box by running the detector the settings name. |
@@ -459,6 +464,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [test/continuity-gate.test.mjs](../../test/continuity-gate.test.mjs) | the test for the continuity gate. It runs the real command on a clean folder and a broken folder, then checks the gate list itself. |
 | [test/continuity-gates.port.test.mjs](../../test/continuity-gates.port.test.mjs) | tests for the five record gates G23 to G27, run as a child process the same way a person runs them. |
 | [test/continuity.test.mjs](../../test/continuity.test.mjs) | tests for visual continuity between shots and scene cards. |
+| [test/correction-contract.test.mjs](../../test/correction-contract.test.mjs) | Tests for the shared correction rule. |
 | [test/customer-simulation-schema.test.mjs](../../test/customer-simulation-schema.test.mjs) | tests for schemas/customer-simulation.v1.schema.json, the shape of one simulated reader run. |
 | [test/derived-fields.test.mjs](../../test/derived-fields.test.mjs) | tests for scripts/build-derived-fields.mjs (B3 derived fields). |
 | [test/design-canon.test.mjs](../../test/design-canon.test.mjs) | tests for the design canon schema and its sample file. |
@@ -519,6 +525,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [test/regression-fixtures.test.mjs](../../test/regression-fixtures.test.mjs) | The tests for the regression fixtures. It runs our past mistakes against the checks. |
 | [test/scene-context.test.mjs](../../test/scene-context.test.mjs) | tests for the scene context resolver and gate. |
 | [test/self-explaining.test.mjs](../../test/self-explaining.test.mjs) | tests for the self-explaining parts check. Each case builds a tiny repo in a temp folder and runs it. |
+| [test/shot-spatial.test.mjs](../../test/shot-spatial.test.mjs) | Tests for the spatial shot check. |
 | [test/showcase.test.mjs](../../test/showcase.test.mjs) | the showcase test. |
 | [test/signature-lock.test.mjs](../../test/signature-lock.test.mjs) | *no header yet (in the baseline)* |
 | [test/skills-manifest.test.mjs](../../test/skills-manifest.test.mjs) | Tests for the continuity-bible essential skills and manifest. |

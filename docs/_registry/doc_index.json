@@ -10,6 +10,22 @@
   "updated_at": "2026-12-03",
   "docs": [
     {
+      "doc_id": "how-to-check-spatial-shots",
+      "title": "How to check spatial shots",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "solve",
+      "canonical_path": "docs/2-how-to/HOW-TO-CHECK-SPATIAL-SHOTS.md",
+      "status": "active"
+    },
+    {
+      "doc_id": "adr-028-correct-failed-work",
+      "title": "ADR-028 Correct failed work before acceptance",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/decisions/ADR-028-correct-failed-work-before-acceptance.md",
+      "status": "active"
+    },
+    {
       "doc_id": "tutorial-start-here",
       "title": "Start here: one scene, two characters, a browser chatbot",
       "triadic_leg": "diataxis",

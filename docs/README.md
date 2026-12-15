@@ -128,3 +128,8 @@ computed from real pictures instead of guessed.
 ## Not here
 
 `c4/` and `arc42/` stay empty until a doc earns them. The research corpus lives in [`../research/`](../research/README.md), not under docs.
+
+## Spatial shots and correction
+
+- [How to check spatial shots](2-how-to/HOW-TO-CHECK-SPATIAL-SHOTS.md)
+- [ADR-028 Correct failed work](4-explanation/decisions/ADR-028-correct-failed-work-before-acceptance.md)

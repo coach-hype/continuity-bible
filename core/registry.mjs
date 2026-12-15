@@ -7,6 +7,7 @@
  * Next step: run npm test after any change here.
  */
 import { execFileSync } from "node:child_process";
+import { compileSpatialScene } from "./shot-spatial.mjs";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -1251,6 +1252,17 @@ export function carryContinuity({ cards, sheet, characters = {}, index, story, c
     const clash = lightingClash(scene);
     if (clash) gaps.push(`gap: ${at}: ${clash}`);
     const shots = Array.isArray(scene?.shots) ? scene.shots : [];
+    let spatial = null;
+    if (scene?.spatial) {
+      const shape = readJson(resolveSchema("shot-spatial.v1.schema.json"));
+      failures.push(...validate(shape, scene.spatial).map(e => `${at}: ${e}`));
+      spatial = compileSpatialScene(scene.spatial);
+    }
+    if (spatial) {
+      failures.push(...spatial.errors.map(e => `${at}: ${e}`));
+      if (spatial.shots.length !== shots.length || spatial.shots.some((s, i) => s.id !== String(shots[i]?.id ?? i + 1)))
+        failures.push(`${at}: spatial shots must match shot-sheet ids and order`);
+    }
     const surfaceOf = (shot) => (filled(shot?.surface) ? String(shot.surface).trim() : filled(scene?.surface) ? String(scene.surface).trim() : undefined);
     // a scene whose every shot renders for a surface without story continuity (a product card, a cover) needs no story day, place or time
     const storyScene = sceneCarriesContinuity(scene, renderSurfaces);
@@ -1375,7 +1387,7 @@ export function carryContinuity({ cards, sheet, characters = {}, index, story, c
       const props = listOf(shot?.props).filter((p) => propOk(p, where, "props"));
       const film = filmOf(shot, where, inShot);
       cutShots.push({ key: `${slug}/${shotId}`, where, ...film.entry });
-      compiled.shots.push({ id: shotId, index: i, ...scalarsOf(Object.fromEntries(Object.entries(shot || {}).filter(([k]) => k !== "id"))), surface: sid, continuity: surfaceCarriesContinuity(sid, renderSurfaces), characters: people, props, changes: applied, in_shot: inShot, first_of_day: dayOk && i === 0 && compiled.shots.length === 0 && Object.values(scenes).every((sc) => sc.story_day !== day), ...film.out });
+      compiled.shots.push({ id: shotId, index: i, ...(spatial?.shots[i] ? { spatial: spatial.shots[i] } : {}), ...scalarsOf(Object.fromEntries(Object.entries(shot || {}).filter(([k]) => k !== "id"))), surface: sid, continuity: surfaceCarriesContinuity(sid, renderSurfaces), characters: people, props, changes: applied, in_shot: inShot, first_of_day: dayOk && i === 0 && compiled.shots.length === 0 && Object.values(scenes).every((sc) => sc.story_day !== day), ...film.out });
     });
     scenes[slug] = compiled;
   }
@@ -1738,7 +1750,8 @@ export function checkRegistry(registry) {
     try { cards = cardsAbs ? readJson(cardsAbs) : null; sheet = sheetAbs ? readJson(sheetAbs) : null; } catch (e) { failures.push(`${pair.story}: ${e.message}`); continue; }
     if (cards) for (const p of validate(readJson(CARDS_SCHEMA_PATH), withoutNotes(cards))) failures.push(`${pair.cards.file}: ${p}`);
     if (sheet) {
-      const sheetSchema = readJson(SHOT_SHEET_SCHEMA_PATH), bareSheet = withoutNotes(sheet);
+      const hasSpatial = Object.values(sheet.scenes || {}).some(scene => scene?.spatial);
+      const sheetSchema = readJson(hasSpatial ? resolveSchema("shot-sheet.v2.schema.json") : SHOT_SHEET_SCHEMA_PATH), bareSheet = withoutNotes(sheet);
       for (const p of validate(sheetSchema, bareSheet)) failures.push(`${pair.sheet.file}: ${explainSchemaProblem(p, { schema: sheetSchema, data: bareSheet })}`);
     }
     let outfits = {};

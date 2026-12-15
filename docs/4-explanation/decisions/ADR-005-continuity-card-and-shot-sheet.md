@@ -75,3 +75,13 @@ Each is also a line in `docs/_registry/open_loops.md`. The answer to the carded 
 6. The AVOID line built from exclusive markers: whether negative prompting of the other time or place words helps or hurts on today's hosted tools (`accp-13` warns that re-describing fixed features hurts; the AVOID words describe what is not in the shot).
 7. Labelling people CHARACTER 1, 2 in the block instead of by name.
 8. The render surface fields (`style_lock`, `must_keep`, `exclude`, `size`, `no_text`, `hands_rule`) against the fields of a style guide, a model sheet and a colour script; and the two-word rule for what counts as a retyped phrase.
+
+## Spatial shots
+
+A scene may add a `spatial` record to its shot sheet. The carry check
+matches its shot ids and order to the sheet. It checks fixed places, action
+changes, camera side and the links that must be visible. See
+`docs/2-how-to/HOW-TO-CHECK-SPATIAL-SHOTS.md` for the fields and an example.
+
+The same record supplies the maker's shot notes and the Inspector's questions.
+The Inspector must check the image. A valid plan alone cannot pass a picture.
