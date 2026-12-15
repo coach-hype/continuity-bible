@@ -48,7 +48,8 @@ One verdict function lives in `core/gaps.mjs`: `gapVerdict`. Both `check-rules-o
 
 `test/store-lifecycle.test.mjs` proves the whole road. A read without a cursor is refused. Compose is stable. A pending proposal is refused. A stale proposal is refused with both hashes. A proposal aimed at canon is refused. A valid one writes, passes G24, chains the journal, replays and mints a receipt. A duplicate key applies once. A hand edit is named. A failed check restores bytes. A crash is recovered. A path outside the repo is refused.
 
-Journal: 5 chained entries. They are genesis, two governed changes, and two recorded re-baselines. `journal-verify` is ok. Both governed changes were authorized. They tokenized record prose and scoped the records. The re-baselines record the artifact archive, the gate-policy move and the canon refresh.
+Journal: 6 chained entries. They are the verified starting checkpoint, two governed changes, two recorded
+re-baselines, and a later reconciliation entry. `journal-verify` is ok. Both governed changes were authorized. They tokenized record prose and scoped the records. The re-baselines record the artifact archive, the gate-policy move and the canon refresh.
 
 ## Propagation and CI
 
@@ -62,14 +63,19 @@ deleting its folder changes no gate verdict.
 ## Commands rerun at this state
 
 ```
-node --test --test-concurrency=1   → 790 pass, 0 fail
+node --test --test-concurrency=1   → 933 pass, 0 fail
 npm run verify                     → exit 0
 node scripts/mutation-matrix.mjs   → 34/34, 0 failed
 node scripts/check-inventory.mjs   → 202 files, 15 moved, 45 commands
-node scripts/check-pin-closure.mjs → 87 rows, closed
+node scripts/check-pin-closure.mjs → 95 rows, closed
 node scripts/guard-registry-readers.mjs → pass
-node scripts/spine.mjs journal-verify  → 4 entries, no hand edits
+node scripts/spine.mjs journal-verify  → 6 entries, no hand edits
 ```
+
+Re-measured on 2026-12-14 at `7049e9d`: tests 933 pass, pins 95 rows, journal 6 entries, 47 checks and
+gate modules executed or retired (G35). The gate disposition above is unchanged at this commit: 35 gates,
+34 firing, 1 retired. `mutation-matrix` was last run on 2026-12-11 (34 of 34) and was not rerun for this
+refresh. `node --test --test-concurrency=1` was last run in full on 2026-12-14 20:12 on this commit.
 
 ## Limits (not exemptions)
 
