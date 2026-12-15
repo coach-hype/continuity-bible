@@ -36,6 +36,9 @@
  * runs first: nothing is compiled from a sheet the gate fails, so a block never carries a contradiction. Exit 1 on a named
  * problem, 2 on usage. --json prints the same shots as data; --out writes built output (never edit it; edit the sheet).
  */
+// The same module sits in core/ in both the source and the pinned layout.
+const { spatialPrompt } = await (fs.existsSync(new URL("./core/shot-spatial.mjs", import.meta.url))
+  ? import("./core/shot-spatial.mjs") : import("../core/shot-spatial.mjs"));
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -232,6 +235,7 @@ export function formatShot(scene, shot, { names, story, surface, characters, lea
     lightLine(scene.lighting || shot.lighting, propText),
     shot.props.length ? `ALSO IN FRAME: ${shot.props.map(propText).join("; ")}.` : "",
     filled(shot.action) ? `STAGING: ${r(shot.action)}.` : "",
+    shot.spatial ? spatialPrompt(shot.spatial) : "",
     changes.length ? `CHANGED SINCE THE LAST SHOT: ${changes.join("; ")}.` : shot.first_of_day || !continuity ? "" : "CHANGED SINCE THE LAST SHOT: nothing.",
     keep.length ? `KEEP${rules.label ? ` (${rules.label})` : ""}: ${keep.join("; ")}.` : "",
     avoid.length ? `AVOID: ${avoid.join(", ")}.` : "",
@@ -240,7 +244,7 @@ export function formatShot(scene, shot, { names, story, surface, characters, lea
     scene: scene.slug, shot: shot.id, size: shot.size ?? "", story_day: scene.story_day ?? "", story_day_label: filled(scene.day?.label) ? r(scene.day.label) : "",
     time_of_day: scene.time_of_day ?? "", location: scene.location ?? "", setting, weather,
     characters: people.map(({ line, ...rest }) => rest), also_in_frame: shot.props.map((p) => ({ id: p, text: propText(p) })),
-    staging: filled(shot.action) ? r(shot.action) : "", changes,
+    staging: filled(shot.action) ? r(shot.action) : "", changes, ...(shot.spatial ? { spatial: shot.spatial } : {}),
     surface: shot.surface ? { id: shot.surface, name: renderSurface?.name ?? "", label: rules.label, keep, avoid: rules.avoid.map((a) => r(a)), continuity } : null,
     avoid,
     // the film blocks, only when the shot has them, so a still shot's data is exactly as before
@@ -290,6 +294,7 @@ export function compileContinuity(registry, { story, scene: slug, shot: shotId }
   const compiled = carried.scenes[slug];
   const shots = shotId !== undefined ? compiled.shots.filter((s) => s.id === String(shotId)) : compiled.shots;
   if (shotId !== undefined && !shots.length) throw problem(`no shot "${shotId}" in ${slug}. Shots: ${compiled.shots.map((s) => s.id).join(", ")}`);
+  if (carried.failures.length) throw problem(carried.failures.join("\n"));
   const names = loadNames(root);
   return {
     story: pair.story, scene: slug, failures: carried.failures, gaps: carried.gaps,

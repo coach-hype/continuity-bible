@@ -489,6 +489,26 @@
       "source": "schemas/story-audit.v1.schema.json",
       "target": "scripts/continuity-bible/story-audit.v1.schema.json",
       "kind": "schema"
+    },
+    {
+      "source": "core/shot-spatial.mjs",
+      "target": "scripts/continuity-bible/core/shot-spatial.mjs",
+      "kind": "check"
+    },
+    {
+      "source": "core/correction-contract.mjs",
+      "target": "scripts/continuity-bible/core/correction-contract.mjs",
+      "kind": "check"
+    },
+    {
+      "source": "schemas/shot-spatial.v1.schema.json",
+      "target": "scripts/continuity-bible/shot-spatial.v1.schema.json",
+      "kind": "schema"
+    },
+    {
+      "source": "schemas/shot-sheet.v2.schema.json",
+      "target": "scripts/continuity-bible/shot-sheet.v2.schema.json",
+      "kind": "schema"
     }
   ]
 }

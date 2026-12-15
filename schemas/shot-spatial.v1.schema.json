@@ -1,0 +1,354 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Spatial shot scene",
+  "description": "What this is: A scene with places, actions and views. Why it exists: Each shot must fit the scene. How to use it: Fill in the scene and run the carry check. Next step: Read the spatial shot guide.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "entities",
+    "axis",
+    "shots"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "shot-spatial.v1",
+      "description": "The version of this record."
+    },
+    "entities": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "position",
+          "mobility"
+        ],
+        "properties": {
+          "position": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number"
+            },
+            "description": "A point on the floor, in metres."
+          },
+          "mobility": {
+            "enum": [
+              "fixed",
+              "movable"
+            ],
+            "description": "Whether this thing can move."
+          },
+          "eye_offset": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number"
+            },
+            "description": "The eye point measured from the person."
+          }
+        }
+      },
+      "description": "People and things in the scene."
+    },
+    "axis": {
+      "type": "object",
+      "required": [
+        "start",
+        "end",
+        "home_side",
+        "participants"
+      ],
+      "properties": {
+        "start": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number"
+          },
+          "description": "The first point on the line."
+        },
+        "end": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number"
+          },
+          "description": "The last point on the line."
+        },
+        "home_side": {
+          "enum": [
+            "positive",
+            "negative"
+          ],
+          "description": "The side used for the usual view."
+        },
+        "participants": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "description": "The two people on the line."
+        }
+      },
+      "description": "The line between the two people."
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "camera",
+          "action",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$",
+            "description": "The short name for this item."
+          },
+          "camera": {
+            "type": "object",
+            "required": [
+              "position",
+              "target"
+            ],
+            "properties": {
+              "position": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number"
+                },
+                "description": "A point on the floor, in metres."
+              },
+              "target": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number"
+                },
+                "description": "The thing or person this points to."
+              }
+            },
+            "description": "Where the camera stands and looks."
+          },
+          "action": {
+            "type": "object",
+            "required": [
+              "kind",
+              "actor",
+              "target",
+              "visible"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$",
+                "description": "The name of the action."
+              },
+              "actor": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$",
+                "description": "Who does the action."
+              },
+              "target": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$",
+                "description": "The thing or person this points to."
+              },
+              "visible": {
+                "type": "string",
+                "minLength": 1,
+                "description": "What the viewer should see."
+              },
+              "during": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "entity",
+                    "field",
+                    "value",
+                    "reason"
+                  ],
+                  "properties": {
+                    "entity": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]*$",
+                      "description": "The person or thing to change."
+                    },
+                    "field": {
+                      "type": "string",
+                      "description": "The fact to read or change."
+                    },
+                    "value": {
+                      "description": "The new value of the fact."
+                    },
+                    "reason": {
+                      "type": "string",
+                      "description": "Why this fact changes."
+                    },
+                    "path": {
+                      "type": "array",
+                      "items": {
+                        "type": "array",
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "description": "The points on a move to the new place."
+                    }
+                  }
+                },
+                "description": "Changes made before the view is checked."
+              },
+              "effects": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "entity",
+                    "field",
+                    "value"
+                  ],
+                  "properties": {
+                    "entity": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]*$",
+                      "description": "The person or thing to change."
+                    },
+                    "field": {
+                      "type": "string",
+                      "description": "The fact to read or change."
+                    },
+                    "value": {
+                      "description": "The new value of the fact."
+                    }
+                  }
+                },
+                "description": "Changes left for the next shot."
+              },
+              "requires": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "entity",
+                    "field",
+                    "equals"
+                  ],
+                  "properties": {
+                    "entity": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]*$",
+                      "description": "The person or thing to change."
+                    },
+                    "field": {
+                      "type": "string",
+                      "description": "The fact to read or change."
+                    },
+                    "equals": {
+                      "description": "The value needed before the action."
+                    }
+                  }
+                },
+                "description": "Facts that must be true first."
+              }
+            },
+            "description": "What happens in this shot."
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "relation",
+                "visibility",
+                "required"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]*$",
+                  "description": "The short name for this item."
+                },
+                "relation": {
+                  "type": "object",
+                  "required": [
+                    "subject",
+                    "predicate",
+                    "object"
+                  ],
+                  "properties": {
+                    "subject": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]*$",
+                      "description": "The person or thing the link starts from."
+                    },
+                    "predicate": {
+                      "enum": [
+                        "gazes-at",
+                        "holds",
+                        "seated-on",
+                        "touches",
+                        "beside"
+                      ],
+                      "description": "The kind of link."
+                    },
+                    "object": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]*$",
+                      "description": "The thing the link points to."
+                    }
+                  },
+                  "description": "The link between two things."
+                },
+                "visibility": {
+                  "enum": [
+                    "visible",
+                    "occluded",
+                    "out-of-frame",
+                    "unknown"
+                  ],
+                  "description": "Whether the link can be seen."
+                },
+                "required": {
+                  "type": "boolean",
+                  "description": "Whether this fact must be seen."
+                }
+              }
+            },
+            "description": "Facts the viewer must be able to see."
+          },
+          "pov_of": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$",
+            "description": "The person whose view we see."
+          },
+          "crossing_reason": {
+            "type": "string",
+            "description": "Why the camera crosses the line."
+          }
+        }
+      },
+      "description": "The shots in story order."
+    }
+  }
+}
