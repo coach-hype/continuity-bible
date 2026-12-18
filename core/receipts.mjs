@@ -22,6 +22,7 @@ const FIXED_INPUTS = [
   path.join("registry", "props.json"),
   path.join("registry", "facts.json"),
   path.join("registry", "timeline.json"),
+  path.join("registry", "production-state.json"),
 ];
 const INPUT_DIRS = [path.join("registry", "knowledge"), path.join("registry", "world")];
 

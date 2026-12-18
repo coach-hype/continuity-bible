@@ -25,7 +25,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 
 **Next step:** Run node scripts/parts-map.mjs after you add a part. The check fails if this page is out of date.
 
-494 parts. 464 explain themselves. The rest are in the baseline and get their header when next changed.
+508 parts. 478 explain themselves. The rest are in the baseline and get their header when next changed.
 
 ## (top folder)
 
@@ -64,6 +64,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [docs/2-how-to/HOW-TO-MIGRATE-REGISTRY-V2.md](../2-how-to/HOW-TO-MIGRATE-REGISTRY-V2.md) | Safe way to move a version 1 registry to version 2. |
 | [docs/2-how-to/HOW-TO-PLAN-A-DIORAMA-FILM.md](../2-how-to/HOW-TO-PLAN-A-DIORAMA-FILM.md) | the method for a tilt-shift doll film. Real places are built as miniatures, with doll figures and no spoken voice. It uses the film fields of the [shot sheet](../3-reference/CONTINUITY-CARD-AND-SHOT-SHEET-FIELDS.md). The worked example is `examples/film/origin-film/`, a film of 88.5 seconds in fifteen cuts. |
 | [docs/2-how-to/HOW-TO-PLAN-A-SHORT-FILM.md](../2-how-to/HOW-TO-PLAN-A-SHORT-FILM.md) | How to plan a short film or an animatic in the shot sheet, so the gate checks the camera, the clock and the words on screen. |
+| [docs/2-how-to/HOW-TO-RECORD-A-SHOT.md](../2-how-to/HOW-TO-RECORD-A-SHOT.md) | How to move a shot through the production state record. |
 | [docs/2-how-to/HOW-TO-REORDER-AND-RETIRE-SPREADS.md](../2-how-to/HOW-TO-REORDER-AND-RETIRE-SPREADS.md) | A guide to moving, reordering and retiring spreads without losing words or pictures. |
 | [docs/2-how-to/HOW-TO-RESOLVE-CHARACTER-DRIFT.md](../2-how-to/HOW-TO-RESOLVE-CHARACTER-DRIFT.md) | A guide to fixing a character whose look changed, using the pictures you already have. |
 | [docs/2-how-to/HOW-TO-RESTAGE-AN-APPROVED-PANEL.md](../2-how-to/HOW-TO-RESTAGE-AN-APPROVED-PANEL.md) | A guide to changing who is in an approved picture, or where they stand, without losing the picture. |
@@ -137,6 +138,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [docs/4-explanation/concepts/ON-MODEL-CHECK.md](../4-explanation/concepts/ON-MODEL-CHECK.md) | A check on a new picture. It shows each character the way their card says. It tests one fact at a time. It runs before the picture is used. |
 | [docs/4-explanation/concepts/ONE-HOME-FOR-EACH-FACT.md](../4-explanation/concepts/ONE-HOME-FOR-EACH-FACT.md) | Each fact is written down in exactly one place. Everything else reads it from there. |
 | [docs/4-explanation/concepts/PANEL-CONTRACT.md](../4-explanation/concepts/PANEL-CONTRACT.md) | One row per story panel, with one field for each job the panel does: the picture, the note about the picture, the speech, the research line, the thing to try, the guess and the time stamp. |
+| [docs/4-explanation/concepts/PRODUCTION-STATE.md](../4-explanation/concepts/PRODUCTION-STATE.md) | One record that says what each shot is allowed to use now. It names the exact file, its hash, its references, the checker receipt, and the decision. |
 | [docs/4-explanation/concepts/READING-GRADE.md](../4-explanation/concepts/READING-GRADE.md) | A school grade that says how hard a piece of text is to read. Grade 8 means a typical 13-year-old can read it. |
 | [docs/4-explanation/concepts/REQUIRED-REVIEWERS.md](../4-explanation/concepts/REQUIRED-REVIEWERS.md) | A rule in the code host. It names the owners. They must approve a change to certain files. The change cannot merge until they approve. |
 | [docs/4-explanation/concepts/ROOT-CAUSE-AND-LASTING-FIX.md](../4-explanation/concepts/ROOT-CAUSE-AND-LASTING-FIX.md) | Finding the real reason a mistake happened. Then changing the process. The change stops it from happening again. |
@@ -176,6 +178,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [docs/4-explanation/decisions/ADR-026-every-graded-try-names-its-judge.md](../4-explanation/decisions/ADR-026-every-graded-try-names-its-judge.md) | the decision that each picture try graded pass or fail records the tool that judged it, and that the judge is never the maker. |
 | [docs/4-explanation/decisions/ADR-027-loading-is-not-a-call-and-a-test-is-never-wiring.md](../4-explanation/decisions/ADR-027-loading-is-not-a-call-and-a-test-is-never-wiring.md) | the decision on how gates G09 and G35 tell a real run from a fake one. It covers two holes that an audit of the Block C fix found. |
 | [docs/4-explanation/decisions/ADR-028-correct-failed-work-before-acceptance.md](../4-explanation/decisions/ADR-028-correct-failed-work-before-acceptance.md) | This decision sets the steps for correcting failed work. |
+| [docs/4-explanation/decisions/ADR-029-production-state-record.md](../4-explanation/decisions/ADR-029-production-state-record.md) | This decision adds one spine record for shot and picture production state. |
 | [docs/4-explanation/OPERATING-CONSTITUTION.md](../4-explanation/OPERATING-CONSTITUTION.md) | The binding rules for code tools in this project. |
 | [docs/4-explanation/REPOSITORY-NORMS.md](../4-explanation/REPOSITORY-NORMS.md) | The principles and rules that govern this public repository. |
 | [docs/4-explanation/SEO-AND-DISCOVERY.md](../4-explanation/SEO-AND-DISCOVERY.md) | The SEO plan for this repo. It names one search term and the pages that must show it. |
@@ -207,6 +210,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [schemas/continuity/base.v1.schema.json](../../schemas/continuity/base.v1.schema.json) | The base shape every continuity record must match. |
 | [schemas/continuity/facts.v1.schema.json](../../schemas/continuity/facts.v1.schema.json) | The shape for the story facts file. |
 | [schemas/continuity/knowledge.v1.schema.json](../../schemas/continuity/knowledge.v1.schema.json) | The shape for a character knowledge file. |
+| [schemas/continuity/production-state.v1.schema.json](../../schemas/continuity/production-state.v1.schema.json) | the production state record shape for shots and pictures. |
 | [schemas/continuity/proposal.v1.schema.json](../../schemas/continuity/proposal.v1.schema.json) | The shape for a change proposal file. |
 | [schemas/continuity/props.v1.schema.json](../../schemas/continuity/props.v1.schema.json) | The shape for the props record file. |
 | [schemas/continuity/timeline.v1.schema.json](../../schemas/continuity/timeline.v1.schema.json) | The shape for the timeline events file. |
@@ -332,6 +336,12 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/fixtures/gates/g27-facts/invalid/registry/facts.json](../../scripts/fixtures/gates/g27-facts/invalid/registry/facts.json) | An invalid facts fixture for the g27 facts gate. |
 | [scripts/fixtures/gates/g27-facts/valid/evidence.md](../../scripts/fixtures/gates/g27-facts/valid/evidence.md) | the proof file a facts fixture points at. |
 | [scripts/fixtures/gates/g27-facts/valid/registry/facts.json](../../scripts/fixtures/gates/g27-facts/valid/registry/facts.json) | A valid facts fixture for the g27 facts gate. |
+| [scripts/fixtures/gates/g36-production-state/invalid/checks/shot-01-v1.json](../../scripts/fixtures/gates/g36-production-state/invalid/checks/shot-01-v1.json) | A tiny checker receipt for the shot example. |
+| [scripts/fixtures/gates/g36-production-state/invalid/registry/production-state.json](../../scripts/fixtures/gates/g36-production-state/invalid/registry/production-state.json) | The production state record for one example scene. |
+| [scripts/fixtures/gates/g36-production-state/invalid/scene-plan.json](../../scripts/fixtures/gates/g36-production-state/invalid/scene-plan.json) | A tiny scene plan for the production state example. |
+| [scripts/fixtures/gates/g36-production-state/valid/checks/shot-01-v1.json](../../scripts/fixtures/gates/g36-production-state/valid/checks/shot-01-v1.json) | A tiny checker receipt for the shot example. |
+| [scripts/fixtures/gates/g36-production-state/valid/registry/production-state.json](../../scripts/fixtures/gates/g36-production-state/valid/registry/production-state.json) | The production state record for one example scene. |
+| [scripts/fixtures/gates/g36-production-state/valid/scene-plan.json](../../scripts/fixtures/gates/g36-production-state/valid/scene-plan.json) | A tiny scene plan for the production state example. |
 | [scripts/folio-entry.mjs](../../scripts/folio-entry.mjs) | entryFor() gives {sourcePath, sha256, generatedAt} for one spine source. checkReceipt() says if a receipt still holds. The folio page and the folio server both use these two, so they agree. |
 | [scripts/folio-server.mjs](../../scripts/folio-server.mjs) | GET /api/entry?path=<repo path>[&expect=sha256:<hex>] answers {sourcePath, sha256, generatedAt}. GET / builds the folio page fresh from the spine on every request. Nothing else is served. |
 | [scripts/folio.mjs](../../scripts/folio.mjs) | the read-only folio. One plain page that browses a story's scenes and shots from checked spine records, and shows canon, what is derived, what is only proposed, and the evidence, each with a receipt. |
@@ -353,6 +363,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/gates/g26-world.mjs](../../scripts/gates/g26-world.mjs) | a warn gate over registry/world/<entry>/v<N>.json, which is append-only. |
 | [scripts/gates/g27-facts.mjs](../../scripts/gates/g27-facts.mjs) | a blocker gate over registry/facts.json. |
 | [scripts/gates/g28-receipts.mjs](../../scripts/gates/g28-receipts.mjs) | a gate over receipts/. It mints one receipt per run and checks the last one by hash. |
+| [scripts/gates/g36-production-state.mjs](../../scripts/gates/g36-production-state.mjs) | a gate over registry/production-state.json, the one state record for a scene. |
 | [scripts/gates/garment_topology.py](../../scripts/gates/garment_topology.py) | Garment topology rules for continuity prompts and image gates. |
 | [scripts/gates/image-check-contract.mjs](../../scripts/gates/image-check-contract.mjs) | Shared shapes for image checks. |
 | [scripts/gates/integrity-rules.json](../../scripts/gates/integrity-rules.json) | What this is: the rules file for picture receipt checks. |
@@ -372,7 +383,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/guard-engine-boundary.config.json](../../scripts/guard-engine-boundary.config.json) | The word list for the engine boundary guard, and the one file that guard skips. |
 | [scripts/guard-engine-boundary.mjs](../../scripts/guard-engine-boundary.mjs) | the engine boundary guard. It counts bad lines in each tracked file and compares the count to a list. |
 | [scripts/guard-publish-target.mjs](../../scripts/guard-publish-target.mjs) | the check git runs before a push to GitHub. It reads the remote name and the refs being pushed. |
-| [scripts/guard-registry-readers.config.json](../../scripts/guard-registry-readers.config.json) | The settings for the registry reader guard: the file it watches, the one loader allowed to open it, the calls that count as a read, the folders it reads, and the files it skips. |
+| [scripts/guard-registry-readers.config.json](../../scripts/guard-registry-readers.config.json) | The settings for the authority reader guard: the files it watches, the one loader allowed to open them, and the scope. |
 | [scripts/guard-registry-readers.mjs](../../scripts/guard-registry-readers.mjs) | the registry reader guard. It finds scripts that open character-registry.json themselves, counts the reads per file, and compares each count to a list that may only get shorter. |
 | [scripts/image-provenance.config.json](../../scripts/image-provenance.config.json) | Where the image provenance records for this project live: the slots, the records, the baseline and the schema. |
 | [scripts/inspector-port.mjs](../../scripts/inspector-port.mjs) | the Inspector port. One small contract for "look at a picture and answer a question". |
@@ -392,6 +403,8 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/parts-map.mjs](../../scripts/parts-map.mjs) | the tool that writes the parts map. The map lists every script, schema, data file and doc, each with its own "What this is" line. |
 | [scripts/plan-film.mjs](../../scripts/plan-film.mjs) | the guided way to fill the film fields of a shot sheet. Before each question it shows what the word means and a safe answer. |
 | [scripts/private-terms.mjs](../../scripts/private-terms.mjs) | A loader that finds the list of private terms from git or a local file. |
+| [scripts/production-state.config.json](../../scripts/production-state.config.json) | The settings for the production state record: its states, allowed moves and limits. |
+| [scripts/production-state.mjs](../../scripts/production-state.mjs) | the command-line face of the production state record in registry/production-state.json. |
 | [scripts/publish-to-github.sh](../../scripts/publish-to-github.sh) | the one script that sends finished main to GitHub. Nothing else pushes there. |
 | [scripts/reading-grade.mjs](../../scripts/reading-grade.mjs) | the shared reading grade tool. It gives a school grade for a piece of text. |
 | [scripts/receipts/chain-lint.mjs](../../scripts/receipts/chain-lint.mjs) | The chain lint check. It reads the receipt chain and says if every link is sound. |
@@ -514,6 +527,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [test/panel.test.mjs](../../test/panel.test.mjs) | tests for panel.mjs, checking simulated reader panels and quotes. |
 | [test/pixel-readings.test.mjs](../../test/pixel-readings.test.mjs) | tests for the Inspector port and the pixel check of worn props. |
 | [test/preservation.test.mjs](../../test/preservation.test.mjs) | preservation tests, which prove the baseline survived: they cover the baseline file list, the 15 schema moves, the eight character-spine functions and the retired climax plates. Each proof has a negative control that breaks a temp copy and shows the check fails. |
+| [test/production-state.test.mjs](../../test/production-state.test.mjs) | tests for the production state core, gate and command. |
 | [test/projection-invariant.test.mjs](../../test/projection-invariant.test.mjs) | tests for the spread projection invariant and shot checks. |
 | [test/pronoun-tokens.test.mjs](../../test/pronoun-tokens.test.mjs) | tests for pronoun tokens such as {{alex-rivera:subject}}, which names.mjs fills from the registry. |
 | [test/prop-continuity.test.mjs](../../test/prop-continuity.test.mjs) | tests for prop side checks and prompt continuity. |

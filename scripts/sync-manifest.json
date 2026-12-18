@@ -18,7 +18,8 @@
       "schemas/judge-rubric.schema.json",
       "schemas/character-registry.v2.schema.json",
       "schemas/verification-receipt.schema.json",
-      "schemas/image-check-contract.v1.schema.json"
+      "schemas/image-check-contract.v1.schema.json",
+      "schemas/continuity/production-state.v1.schema.json"
     ],
     "gates": [
       "scripts/gates/check-portrait-vision.mjs",
@@ -27,7 +28,8 @@
       "scripts/gates/face-embed.mjs",
       "scripts/gates/check-scene-faces.mjs",
       "scripts/gates/calibrate-thresholds.mjs",
-      "scripts/gates/image-check-contract.mjs"
+      "scripts/gates/image-check-contract.mjs",
+      "scripts/gates/g36-production-state.mjs"
     ],
     "thresholds": [
       "scripts/gates/thresholds.v1.json",
@@ -77,6 +79,11 @@
     "test/fixtures/regression/hardcoded-story-title.json",
     "test/fixtures/regression/hash-only-gate-verified.json",
     "test/image-check-contract.test.mjs",
-    "test/fixtures/image-check-contract/valid-records.json"
+    "test/fixtures/image-check-contract/valid-records.json",
+    "schemas/continuity/production-state.v1.schema.json",
+    "scripts/gates/g36-production-state.mjs",
+    "core/production-state.mjs",
+    "scripts/production-state.config.json",
+    "scripts/production-state.mjs"
   ]
 }

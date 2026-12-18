@@ -61,6 +61,7 @@ function status(spine) {
     timeline: records.timeline.length,
     knowledge: records.knowledge.length,
     world: records.world.length,
+    production_shots: Object.keys(spine.snapshots.production?.shots || {}).length,
   };
   if (json) return print({
     counts: { ...counts, records: recordCounts },
@@ -74,7 +75,7 @@ function status(spine) {
   print(`characters ${counts.characters} (${counts.persons} people, ${counts.props} props), ${counts.aliases} names`);
   print(`plates     ${counts.plates}`);
   print(`rules      ${counts.textInvariants} text invariants`);
-  print(`records    ${recordCounts.props} props, ${recordCounts.facts} facts, ${recordCounts.timeline} events, ${recordCounts.knowledge} knowledge files, ${recordCounts.world} world versions`);
+  print(`records    ${recordCounts.props} props, ${recordCounts.facts} facts, ${recordCounts.timeline} events, ${recordCounts.knowledge} knowledge files, ${recordCounts.world} world versions, ${recordCounts.production_shots} production shots`);
   print(`index      ${spine.staleness.stale ? "STALE — " + spine.staleness.why : "current"}`);
   const orphans = Object.entries(spine.index.platesByToken).filter(([token]) => !spine.index.byId[token]);
   if (orphans.length) print(`unlinked   ${orphans.length} plates name a character this registry does not hold: ${orphans.map(([t]) => t).join(", ")}`);

@@ -473,6 +473,21 @@
       "requires": [],
       "message": "Every check executes in verify or is retired in writing, and no retired check still runs.",
       "fix": "Make a verify step run the check, or retire it with a reason, owner and date. Drop a retirement for a file verify runs."
+    },
+    {
+      "id": "G36-production-state",
+      "inv": "INV-037",
+      "severity": "blocker",
+      "check": "production-state",
+      "targets": [
+        "registry/production-state.json"
+      ],
+      "message": "The production state has a missing or illegal step, input, hash or decision.",
+      "fix": "fix the named shot or reference, then run node scripts/production-state.mjs check.",
+      "state": "firing",
+      "requires": [
+        "registry/production-state.json"
+      ]
     }
   ],
   "retired_checks": [

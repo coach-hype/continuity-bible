@@ -490,6 +490,14 @@ const PROBES = {
     "a second schema home appears under scripts/, then is removed"
   ),
   "G35-silent-checks": wiringProbe("G35-silent-checks", /check-false-wiring-probe\.mjs runs in no check and is not retired/),
+  "G36-production-state": fileProbe(
+    "G36-production-state",
+    "blocker",
+    "registry/production-state.json",
+    (dir) => editJson(dir, "registry/production-state.json", (record) => { record.shots["01"].decision.sha256 = "0".repeat(64); }),
+    /decision\.sha256 does not match/i,
+    "the production state decision hash is changed, then restored"
+  ),
 };
 
 async function main() {

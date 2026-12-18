@@ -501,6 +501,21 @@
       "match": [
         "face fingerprint"
       ]
+    },
+    {
+      "id": "production-state",
+      "term": "Production state",
+      "page": "docs/4-explanation/concepts/PRODUCTION-STATE.md",
+      "also_called": [
+        "production ledger",
+        "asset lifecycle record",
+        "shot state",
+        "approval state"
+      ],
+      "match": [
+        "production state",
+        "production ledger"
+      ]
     }
   ]
 }

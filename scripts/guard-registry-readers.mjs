@@ -61,8 +61,13 @@ function loadConfig(root) {
       fail(`registry-readers: ${key} in ${CONFIG_REL} must be a list of names. Fix: give each entry as a string.`);
     }
   }
+  const extra = data.extra_watched_files || [];
+  if (!Array.isArray(extra) || extra.some((value) => typeof value !== "string" || !value)) {
+    fail(`registry-readers: extra_watched_files in ${CONFIG_REL} must be a list of names. Fix: give each entry as a string.`);
+  }
   return {
     registryFile: data.registry_file,
+    watchedFiles: [data.registry_file, ...extra],
     loader: new Set(data.loader),
     readCalls: data.read_calls,
     scope: data.scope,
@@ -144,9 +149,9 @@ function lineAt(text, index) {
   return line;
 }
 
-/** Every read of the registry file in one script, as line numbers. */
-export function readsIn(text, config) {
-  const names = namesFor(text, config.registryFile);
+/** Every read of a watched authority file in one script, as line numbers. */
+export function readsIn(text, config, file = config.registryFile) {
+  const names = namesFor(text, file);
   const escaped = [...names].map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   const nameRe = new RegExp(`(^|[^\\w$])(${escaped.join("|")})([^\\w$]|$)`);
   const lines = new Set();
@@ -168,8 +173,9 @@ export function scan(root, config) {
     const buf = fs.readFileSync(abs);
     if (buf.includes(0)) continue;
     const text = buf.toString("utf8");
-    if (!text.includes(config.registryFile)) continue;
-    const lines = readsIn(text, config);
+    const watched = config.watchedFiles || [config.registryFile];
+    if (!watched.some((file) => text.includes(file))) continue;
+    const lines = [...new Set(watched.flatMap((file) => readsIn(text, config, file)))].sort((a, b) => a - b);
     if (!lines.length) continue;
     counts.set(rel, lines.length);
     hits.set(rel, lines);

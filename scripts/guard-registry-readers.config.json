@@ -1,6 +1,6 @@
 {
   "_about": {
-    "what": "The settings for the registry reader guard: the file it watches, the one loader allowed to open it, the calls that count as a read, the folders it reads, and the files it skips.",
+    "what": "The settings for the authority reader guard: the files it watches, the one loader allowed to open them, and the scope.",
     "why": "A list inside the script would be one more copy to keep current. Here each value has one home, and the guard reads it.",
     "how": "Edit a value, then run node scripts/guard-registry-readers.mjs. Add a reason when you add a name to loader or skip.",
     "next": "Run npm run check:registry-readers. A hit means the script must use open() from core/spine.mjs instead.",
@@ -38,5 +38,9 @@
     "scripts/guard-registry-readers.config.json",
     "scripts/guard-registry-readers-baseline.json"
   ],
-  "skip_why": "The guard's own two data files name the file by design. They are settings, not readers."
+  "skip_why": "The guard's own two data files name the file by design. They are settings, not readers.",
+  "extra_watched_files": [
+    "registry/production-state.json"
+  ],
+  "extra_watched_files_why": "The production state is an authority record. Only core/spine.mjs opens it, and every gate and command reads it through the opened spine."
 }

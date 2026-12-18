@@ -1,0 +1,63 @@
+{
+  "_about": {
+    "what": "The settings for the production state record: its states, allowed moves and limits.",
+    "why": "One home for the state machine keeps every tool and gate reading the same rules.",
+    "how": "Read it with the production state gate and command; edit a value here, then run npm run verify.",
+    "next": "Run node scripts/gates/g36-production-state.mjs --test after a change."
+  },
+  "schema_version": "production-state.config.v1",
+  "schema_file": "schemas/continuity/production-state.v1.schema.json",
+  "initial_state": "planned",
+  "states": [
+    "planned",
+    "prompt_ready",
+    "rendered",
+    "accepted",
+    "held",
+    "rejected",
+    "retired"
+  ],
+  "transitions": {
+    "planned": {
+      "compile": "prompt_ready"
+    },
+    "prompt_ready": {
+      "render": "rendered"
+    },
+    "rendered": {
+      "accept": "accepted",
+      "hold": "held",
+      "reject": "rejected"
+    },
+    "held": {
+      "compile": "prompt_ready",
+      "reject": "rejected"
+    },
+    "accepted": {
+      "retire": "retired"
+    },
+    "rejected": {},
+    "retired": {}
+  },
+  "reference_states": [
+    "approved",
+    "rejected",
+    "retired"
+  ],
+  "states_requiring_current": [
+    "rendered",
+    "accepted",
+    "held",
+    "rejected",
+    "retired"
+  ],
+  "reason_events": [
+    "hold",
+    "reject",
+    "retire"
+  ],
+  "file_events": [
+    "render"
+  ],
+  "max_attempts": 3
+}

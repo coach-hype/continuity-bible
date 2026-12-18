@@ -573,6 +573,7 @@ async function buildChecks(root, ledgers, config) {
     "proposals": () => recordGate(root, "g25-proposals"),
     "world": () => recordGate(root, "g26-world"),
     "facts": () => recordGate(root, "g27-facts"),
+    "production-state": () => recordGate(root, "g36-production-state"),
     "receipts": () => {
       const latest = latestReceipt(root);
       if (!latest) return { status: "ok", note: "no receipt yet; this run writes the first one." };

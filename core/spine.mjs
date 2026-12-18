@@ -17,6 +17,7 @@ export const RECORD_PATHS = {
   props: path.join("registry", "props.json"),
   facts: path.join("registry", "facts.json"),
   timeline: path.join("registry", "timeline.json"),
+  production: path.join("registry", "production-state.json"),
   knowledge: path.join("registry", "knowledge"),
   world: path.join("registry", "world"),
 };
@@ -65,6 +66,7 @@ function loadSnapshots(root) {
     facts: tryReadJson(path.join(root, RECORD_PATHS.facts)),
     props: tryReadJson(path.join(root, RECORD_PATHS.props)),
     timeline: tryReadJson(path.join(root, RECORD_PATHS.timeline)),
+    production: tryReadJson(path.join(root, RECORD_PATHS.production)),
     knowledge,
     world,
     proposals,
@@ -139,6 +141,11 @@ export function readProps(root, options = {}) {
   const file = path.join(root, RECORD_PATHS.props);
   const record = readRecord(file, "props");
   return { asOf, sourcePath: RECORD_PATHS.props, props: record.props || [] };
+}
+
+/** The current production state record, or null when this repo has not adopted it yet. */
+export function readProduction(root) {
+  return tryReadJson(path.join(root, RECORD_PATHS.production));
 }
 
 export function readKnowledge(root, options = {}) {

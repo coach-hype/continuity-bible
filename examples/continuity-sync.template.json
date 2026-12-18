@@ -509,6 +509,31 @@
       "source": "schemas/shot-sheet.v2.schema.json",
       "target": "scripts/continuity-bible/shot-sheet.v2.schema.json",
       "kind": "schema"
+    },
+    {
+      "source": "core/production-state.mjs",
+      "target": "scripts/continuity-bible/core/production-state.mjs",
+      "kind": "check"
+    },
+    {
+      "source": "schemas/continuity/production-state.v1.schema.json",
+      "target": "scripts/continuity-bible/production-state.v1.schema.json",
+      "kind": "schema"
+    },
+    {
+      "source": "scripts/production-state.config.json",
+      "target": "scripts/continuity-bible/scripts/production-state.config.json",
+      "kind": "check"
+    },
+    {
+      "source": "scripts/gates/g36-production-state.mjs",
+      "target": "scripts/continuity-bible/scripts/gates/g36-production-state.mjs",
+      "kind": "check"
+    },
+    {
+      "source": "scripts/production-state.mjs",
+      "target": "scripts/continuity-bible/scripts/production-state.mjs",
+      "kind": "check"
     }
   ]
 }

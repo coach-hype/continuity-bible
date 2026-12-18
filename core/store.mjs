@@ -26,6 +26,7 @@ import { run as propsGate } from "../scripts/gates/g24-props.mjs";
 import { run as proposalsGate } from "../scripts/gates/g25-proposals.mjs";
 import { run as worldGate } from "../scripts/gates/g26-world.mjs";
 import { run as factsGate } from "../scripts/gates/g27-facts.mjs";
+import { run as productionGate } from "../scripts/gates/g36-production-state.mjs";
 import { schemaProblems } from "../scripts/gates/record-gate-lib.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -142,6 +143,7 @@ async function mandatoryProblems(root, plan, story) {
         [proposalsGate, true],
         [worldGate, has("registry/world")],
         [factsGate, has("registry/facts.json")],
+        [productionGate, has("registry/production-state.json")],
       ];
       for (const [gate, ready] of gates) {
         if (ready) for (const problem of gate(spine).problems) problems.push(problem);
@@ -237,7 +239,7 @@ export async function applyMutation({ root, op, author, reason, changes, verify 
       return { path: rel, kind, full, bytes: exists ? fs.readFileSync(full) : null, before: exists ? fileHash(full, fs) : null, after };
     });
 
-    const tracked = [...new Set([...authorityFiles(root, { logRel }), ...(story?.files || [])])].sort();
+    const tracked = [...new Set([...authorityFiles(root, { logRel }), ...plan.map((row) => row.path), ...(story?.files || [])])].sort();
     // Full-state freshness: every tracked file on disk must equal the state the journal rebuilds. A file this
     // change names is written on top of its accepted bytes; any other difference is a hand edit and stops the change.
     const folded = replay(root, { logRel });
@@ -245,8 +247,10 @@ export async function applyMutation({ root, op, author, reason, changes, verify 
       if (!folded.ok) throw new StoreError([...folded.problems, "the journal cannot be rebuilt, so no change can be accepted on top of it"].join("\n"));
       const accepted = new Map(Object.entries(folded.state));
       for (const row of stateHashes(root, tracked)) {
-        if (accepted.get(row.path) === row.sha256) continue;
-        throw new StoreError(`${row.path} changed outside the gate (accepted ${short(accepted.get(row.path))}, now ${short(row.sha256)}). Fix: restore it from git, then run the change you want through this store so it is recorded.`);
+        const recorded = accepted.has(row.path) ? accepted.get(row.path) : undefined;
+        if (row.sha256 === null && recorded === undefined) continue;
+        if (recorded === row.sha256) continue;
+        throw new StoreError(`${row.path} changed outside the gate (accepted ${short(recorded)}, now ${short(row.sha256)}). Fix: restore it from git, then run the change you want through this store so it is recorded.`);
       }
     }
 
