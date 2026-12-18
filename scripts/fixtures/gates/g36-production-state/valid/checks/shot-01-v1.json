@@ -1,0 +1,12 @@
+{
+  "_about": {
+    "what": "A tiny checker receipt for the shot example.",
+    "why": "It proves an independent checker passed the exact shot file.",
+    "how": "Point a shot current.receipt at it.",
+    "next": "Run the checker and save a new receipt."
+  },
+  "id": "receipt-01",
+  "artifact_sha256": "431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460",
+  "verdict": "pass",
+  "checker": "independent-checker"
+}

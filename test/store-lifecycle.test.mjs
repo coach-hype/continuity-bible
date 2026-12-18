@@ -16,7 +16,7 @@ import { latestReceipt } from "../core/receipts.mjs";
 import { run as propsGate } from "../scripts/gates/g24-props.mjs";
 
 const TMP = fs.realpathSync(os.tmpdir());
-const COPY = ["canon", "registry", "schemas", "core", "scripts", "examples/story", "gaps", "character-registry.json", "package.json"];
+const COPY = ["canon", "registry", "schemas", "core", "scripts", "examples/story", "examples/production", "gaps", "character-registry.json", "package.json"];
 
 function freshRepo() {
   const dir = fs.realpathSync(fs.mkdtempSync(path.join(TMP, "spine-life-")));

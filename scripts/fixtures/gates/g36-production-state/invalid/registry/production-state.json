@@ -1,0 +1,109 @@
+{
+  "_about": {
+    "what": "The production state record for one example scene.",
+    "why": "It keeps each shot and its exact allowed picture in one spine record.",
+    "how": "Read it with node scripts/production-state.mjs status, then check.",
+    "next": "Run node scripts/gates/g36-production-state.mjs --test."
+  },
+  "schema_version": "production-state.v1",
+  "scene_id": "example-room",
+  "plan": {
+    "path": "scene-plan.json",
+    "sha256": "97a145c699928021e3507872141c4c157578cc559e521625837f0f5d9a83b1af"
+  },
+  "claim": null,
+  "references": {
+    "ref-identity": {
+      "role": "identity",
+      "state": "approved",
+      "path": "assets/reference-a.png",
+      "sha256": "b44635d0e74a361a6e70cf4687a3db36a12abfb1c41c30305df4a7705ff4f07e",
+      "reason": ""
+    }
+  },
+  "shots": {
+    "01": {
+      "state": "accepted",
+      "attempts": 1,
+      "aspect_ratio": "1:1",
+      "required_ref_ids": [
+        "ref-identity"
+      ],
+      "current": {
+        "file": "assets/shot-01-v1.png",
+        "sha256": "431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460",
+        "width": 1,
+        "height": 1,
+        "aspect_ratio": "1:1",
+        "prompt_sha256": "11406efa0179aea03ef0e3fdfbb193f37d03250ec529ebd42464bb470b15dad3",
+        "maker": "image-tool",
+        "receipt": {
+          "path": "checks/shot-01-v1.json",
+          "sha256": "32b4fa7238c29a3c4648ad63fd8ef3c33b7c67ba7ef0bc0f9ca5281e39458936"
+        },
+        "refs": [
+          {
+            "ref_id": "ref-identity",
+            "role": "identity",
+            "sha256": "b44635d0e74a361a6e70cf4687a3db36a12abfb1c41c30305df4a7705ff4f07e"
+          }
+        ]
+      },
+      "decision": {
+        "by": "human:owner",
+        "at": "2026-12-18T01:00:00.000Z",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "reason": "meets the brief"
+      },
+      "history": [
+        {
+          "at": "2026-12-18T00:00:00.000Z",
+          "event": "compile",
+          "from": "planned",
+          "to": "prompt_ready",
+          "reason": "compiled prompt job",
+          "file": "",
+          "sha256": "",
+          "by": "agent:compiler"
+        },
+        {
+          "at": "2026-12-18T00:10:00.000Z",
+          "event": "render",
+          "from": "prompt_ready",
+          "to": "rendered",
+          "reason": "first render",
+          "file": "assets/shot-01-v1.png",
+          "sha256": "431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460",
+          "by": "agent:maker"
+        },
+        {
+          "at": "2026-12-18T01:00:00.000Z",
+          "event": "accept",
+          "from": "rendered",
+          "to": "accepted",
+          "reason": "meets the brief",
+          "file": "assets/shot-01-v1.png",
+          "sha256": "431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460",
+          "by": "human:owner"
+        }
+      ]
+    },
+    "02": {
+      "state": "planned",
+      "attempts": 0,
+      "aspect_ratio": "1:1",
+      "required_ref_ids": [
+        "shot:01"
+      ],
+      "current": null,
+      "decision": null,
+      "history": []
+    }
+  },
+  "derived": [
+    {
+      "path": "review.html",
+      "sha256": "3a5e1700bf841f9543579cd0d02b4d698ae01d28c08059dc96abd4b696dbcc9e"
+    }
+  ]
+}

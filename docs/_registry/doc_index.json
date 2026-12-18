@@ -916,7 +916,7 @@
     },
     {
       "doc_id": "exp-seo",
-      "title": "SEO and discovery — one primary term, and where it is planted",
+      "title": "SEO and discovery \u2014 one primary term, and where it is planted",
       "triadic_leg": "diataxis",
       "diataxis_mode": "understand",
       "canonical_path": "docs/4-explanation/SEO-AND-DISCOVERY.md",
@@ -930,6 +930,33 @@
       "diataxis_mode": "understand",
       "canonical_path": "docs/LESSONS.md",
       "status": "active"
+    },
+    {
+      "doc_id": "concept-production-state",
+      "title": "Production state",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/concepts/PRODUCTION-STATE.md",
+      "status": "active",
+      "canonical": true
+    },
+    {
+      "doc_id": "how-to-record-a-shot",
+      "title": "Record a shot in production state",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "solve",
+      "canonical_path": "docs/2-how-to/HOW-TO-RECORD-A-SHOT.md",
+      "status": "active",
+      "canonical": true
+    },
+    {
+      "doc_id": "adr-029-production-state",
+      "title": "ADR-029 Production state record",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/decisions/ADR-029-production-state-record.md",
+      "status": "active",
+      "canonical": true
     }
   ]
 }

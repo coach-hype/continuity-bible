@@ -1,0 +1,423 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/continuity/production-state.v1.schema.json",
+  "title": "Production state, version 1",
+  "description": "What this is: the production state record shape for shots and pictures. Why it exists: it keeps each allowed picture and its exact inputs in one spine record. How to use it: run node scripts/check-production-state.mjs or node scripts/production-state.mjs check. Next step: add the record under registry/production-state.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "_about",
+    "schema_version",
+    "scene_id",
+    "plan",
+    "claim",
+    "references",
+    "shots",
+    "derived"
+  ],
+  "properties": {
+    "_about": {
+      "type": "object",
+      "description": "The four self-explaining lines for this data file.",
+      "additionalProperties": false,
+      "properties": {
+        "what": {
+          "type": "string",
+          "description": "What this file is."
+        },
+        "why": {
+          "type": "string",
+          "description": "Why this file exists."
+        },
+        "how": {
+          "type": "string",
+          "description": "How to use this file."
+        },
+        "next": {
+          "type": "string",
+          "description": "The one next step for this file."
+        }
+      },
+      "required": [
+        "what",
+        "why",
+        "how",
+        "next"
+      ]
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "production-state.v1",
+      "description": "The shape version of this record."
+    },
+    "scene_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "The story scene id."
+    },
+    "plan": {
+      "type": "object",
+      "description": "The scene plan this production state was built on.",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "The repo-relative path of the scene plan file."
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "A sha256 hash as 64 lower-case hex characters."
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ]
+    },
+    "claim": {
+      "anyOf": [
+        {
+          "type": "null",
+          "description": "No active writer."
+        },
+        {
+          "type": "object",
+          "description": "The one active writer for this scene, or null when no one holds it.",
+          "additionalProperties": false,
+          "properties": {
+            "ticket": {
+              "type": "string",
+              "description": "The ticket or task id that holds this scene."
+            },
+            "branch": {
+              "type": "string",
+              "description": "The git branch of the one active writer."
+            },
+            "worktree": {
+              "type": "string",
+              "description": "The folder of the one active writer."
+            },
+            "actor": {
+              "type": "string",
+              "description": "The agent or person who holds the scene."
+            },
+            "started_at": {
+              "type": "string",
+              "description": "When the claim started, as an ISO date-time."
+            }
+          },
+          "required": [
+            "ticket",
+            "branch",
+            "worktree",
+            "actor",
+            "started_at"
+          ]
+        }
+      ],
+      "description": "The one active writer, or null."
+    },
+    "references": {
+      "type": "object",
+      "description": "Authority references that shots may use, by stable id.",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z0-9]+(?:-[a-z0-9]+)*$": {
+          "type": "object",
+          "description": "One authority picture or prop that shots may use.",
+          "additionalProperties": false,
+          "properties": {
+            "role": {
+              "type": "string",
+              "description": "What job this reference does, such as identity, geometry_plate or style."
+            },
+            "state": {
+              "type": "string",
+              "description": "One of the reference states in production-state.config.json, such as approved, rejected or retired."
+            },
+            "path": {
+              "type": "string",
+              "description": "The repo-relative path of the reference, or empty for a rejected reference."
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^$|^[a-f0-9]{64}$",
+              "description": "A sha256 hash, or an empty string when the field does not apply."
+            },
+            "reason": {
+              "type": "string",
+              "description": "Why this reference is in this state; empty when it needs no note."
+            }
+          },
+          "required": [
+            "role",
+            "state",
+            "path",
+            "sha256",
+            "reason"
+          ]
+        }
+      }
+    },
+    "shots": {
+      "type": "object",
+      "description": "One record per shot, by shot id.",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[A-Za-z0-9][A-Za-z0-9-]*$": {
+          "type": "object",
+          "description": "One shot and its exact allowed picture state.",
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "type": "string",
+              "description": "One of the states in production-state.config.json."
+            },
+            "attempts": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "How many render steps this shot has used."
+            },
+            "aspect_ratio": {
+              "type": "string",
+              "pattern": "^[0-9]+:[0-9]+$",
+              "description": "The target frame shape for this shot, as width:height."
+            },
+            "required_ref_ids": {
+              "type": "array",
+              "description": "The reference ids the shot must use, in order.",
+              "items": {
+                "type": "string",
+                "description": "A reference id from references, or shot:<id>."
+              }
+            },
+            "current": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "description": "The exact rendered picture and inputs, or null before a render.",
+              "additionalProperties": false,
+              "required": [
+                "file",
+                "sha256",
+                "width",
+                "height",
+                "aspect_ratio",
+                "prompt_sha256",
+                "maker",
+                "receipt",
+                "refs"
+              ],
+              "properties": {
+                "file": {
+                  "type": "string",
+                  "description": "The repo-relative path of the rendered picture."
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$",
+                  "description": "A sha256 hash as 64 lower-case hex characters."
+                },
+                "width": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "The picture width in pixels."
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "The picture height in pixels."
+                },
+                "aspect_ratio": {
+                  "type": "string",
+                  "pattern": "^[0-9]+:[0-9]+$",
+                  "description": "The frame shape as width:height."
+                },
+                "prompt_sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$",
+                  "description": "A sha256 hash as 64 lower-case hex characters."
+                },
+                "maker": {
+                  "type": "string",
+                  "description": "The tool or person that made the picture."
+                },
+                "receipt": {
+                  "type": "object",
+                  "description": "The checker receipt file and its exact hash.",
+                  "additionalProperties": false,
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "description": "The repo-relative path of the checker receipt file."
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$",
+                      "description": "A sha256 hash as 64 lower-case hex characters."
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "sha256"
+                  ]
+                },
+                "refs": {
+                  "type": "array",
+                  "description": "The exact references used by this render.",
+                  "items": {
+                    "type": "object",
+                    "description": "One reference locked to the exact bytes used by the shot.",
+                    "additionalProperties": false,
+                    "properties": {
+                      "ref_id": {
+                        "type": "string",
+                        "description": "The id of the reference in references, or shot:<id> for another accepted shot."
+                      },
+                      "role": {
+                        "type": "string",
+                        "description": "What job this input did for the shot."
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$",
+                        "description": "A sha256 hash as 64 lower-case hex characters."
+                      }
+                    },
+                    "required": [
+                      "ref_id",
+                      "role",
+                      "sha256"
+                    ]
+                  }
+                }
+              }
+            },
+            "decision": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "description": "The acceptance decision, or null before a picture is accepted.",
+              "additionalProperties": false,
+              "required": [
+                "by",
+                "at",
+                "sha256",
+                "reason"
+              ],
+              "properties": {
+                "by": {
+                  "type": "string",
+                  "description": "The person or role that made the decision."
+                },
+                "at": {
+                  "type": "string",
+                  "description": "When the decision was made, as an ISO date-time."
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$",
+                  "description": "A sha256 hash as 64 lower-case hex characters."
+                },
+                "reason": {
+                  "type": "string",
+                  "description": "A short plain reason for the decision."
+                }
+              }
+            },
+            "history": {
+              "type": "array",
+              "description": "Every state step for this shot, oldest first.",
+              "items": {
+                "type": "object",
+                "description": "One append-only step in the shot's life.",
+                "additionalProperties": false,
+                "properties": {
+                  "at": {
+                    "type": "string",
+                    "description": "When this step happened, as an ISO date-time."
+                  },
+                  "event": {
+                    "type": "string",
+                    "description": "The transition event, such as compile, render, accept, hold, reject or retire."
+                  },
+                  "from": {
+                    "type": "string",
+                    "description": "The state before this step."
+                  },
+                  "to": {
+                    "type": "string",
+                    "description": "The state after this step."
+                  },
+                  "reason": {
+                    "type": "string",
+                    "description": "Why this step happened; empty when no reason is needed."
+                  },
+                  "file": {
+                    "type": "string",
+                    "description": "The repo-relative picture path for a render step, or empty."
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^$|^[a-f0-9]{64}$",
+                    "description": "A sha256 hash, or an empty string when the field does not apply."
+                  },
+                  "by": {
+                    "type": "string",
+                    "description": "The person or role that made this step happen."
+                  }
+                },
+                "required": [
+                  "at",
+                  "event",
+                  "from",
+                  "to",
+                  "reason",
+                  "file",
+                  "sha256",
+                  "by"
+                ]
+              }
+            }
+          },
+          "required": [
+            "state",
+            "attempts",
+            "aspect_ratio",
+            "required_ref_ids",
+            "current",
+            "decision",
+            "history"
+          ]
+        }
+      }
+    },
+    "derived": {
+      "type": "array",
+      "description": "Files built from this record. Each one must match its hash.",
+      "items": {
+        "type": "object",
+        "description": "A derived file and its exact hash.",
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "The repo-relative path of a page or file built from this record."
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "description": "A sha256 hash as 64 lower-case hex characters."
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ]
+      }
+    }
+  }
+}

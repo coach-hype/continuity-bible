@@ -50,6 +50,8 @@ canonical: true
 | [Story audit](../4-explanation/concepts/STORY-AUDIT.md) | story review, spread audit, continuity review, panel audit | A fast check of story art against continuity rules. |
 | [Voice card](../4-explanation/concepts/VOICE-CARD.md) | vocal profile, character voice sheet, speech profile, voice bible | One block on a character entry that says how that person sounds. |
 | [Face fingerprint](../4-explanation/concepts/FACE-FINGERPRINT.md) | 512-dimensional ArcFace embedding, Buffalo_L pack, cosine similarity, centroid anchor, ONNX model directory, face embedding | A list of 512 numbers read by a cached face model from a character's pictures to pick one anchor and catch face drift. |
+| [Production state](../4-explanation/concepts/PRODUCTION-STATE.md) | production ledger, asset lifecycle record, shot state, approval state | One record that says what each shot may use now. |
+
 ## How the list is kept
 
 The terms live in one data file, `docs/_registry/concept_index.json`. The concept link lint, `scripts/concept-links.mjs`, reads it. `node scripts/check-docs.mjs` runs the lint inside `npm run verify`. It fails when:

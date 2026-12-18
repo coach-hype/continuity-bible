@@ -199,7 +199,7 @@ test("consumer mode requires real data/art-ledger.json, rejects missing or inval
 test("explain mode lists all mandatory gates and exits nonzero when a mandatory gate fails", () => {
   const ok = node(GATE, ["--root", ROOT, "--explain"]);
   assert.equal(ok.code, 0, `explain mode exits 0 when all mandatory gates pass: ${ok.stderr}`);
-  assert.match(ok.stdout, /explain: 35 gates, 34 firing, 1 retired/);
+  assert.match(ok.stdout, /explain: 36 gates, 35 firing, 1 retired/);
   assert.match(ok.stdout, /continuity gate: pass/, "explain prints the same verdict line as a normal run");
 });
 

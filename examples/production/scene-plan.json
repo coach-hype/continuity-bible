@@ -1,0 +1,19 @@
+{
+  "_about": {
+    "what": "A tiny scene plan for the production state example.",
+    "why": "The production state binds to a plan by its exact hash.",
+    "how": "Use it as the plan path in a record.",
+    "next": "Change the plan and update the record hash."
+  },
+  "scene_id": "example-room",
+  "shots": [
+    {
+      "shot_id": "01",
+      "action": "A generic example picture is checked."
+    },
+    {
+      "shot_id": "02",
+      "action": "A second planned shot uses the first as a reference."
+    }
+  ]
+}
