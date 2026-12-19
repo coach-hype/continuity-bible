@@ -25,7 +25,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 
 **Next step:** Run node scripts/parts-map.mjs after you add a part. The check fails if this page is out of date.
 
-508 parts. 478 explain themselves. The rest are in the baseline and get their header when next changed.
+511 parts. 481 explain themselves. The rest are in the baseline and get their header when next changed.
 
 ## (top folder)
 
@@ -179,6 +179,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [docs/4-explanation/decisions/ADR-027-loading-is-not-a-call-and-a-test-is-never-wiring.md](../4-explanation/decisions/ADR-027-loading-is-not-a-call-and-a-test-is-never-wiring.md) | the decision on how gates G09 and G35 tell a real run from a fake one. It covers two holes that an audit of the Block C fix found. |
 | [docs/4-explanation/decisions/ADR-028-correct-failed-work-before-acceptance.md](../4-explanation/decisions/ADR-028-correct-failed-work-before-acceptance.md) | This decision sets the steps for correcting failed work. |
 | [docs/4-explanation/decisions/ADR-029-production-state-record.md](../4-explanation/decisions/ADR-029-production-state-record.md) | This decision adds one spine record for shot and picture production state. |
+| [docs/4-explanation/decisions/ADR-030-the-bible-owns-rules-and-a-story-repo-pulls-them.md](../4-explanation/decisions/ADR-030-the-bible-owns-rules-and-a-story-repo-pulls-them.md) | This decision says who owns a rule, who owns a fact, and how a rule reaches a story. |
 | [docs/4-explanation/OPERATING-CONSTITUTION.md](../4-explanation/OPERATING-CONSTITUTION.md) | The binding rules for code tools in this project. |
 | [docs/4-explanation/REPOSITORY-NORMS.md](../4-explanation/REPOSITORY-NORMS.md) | The principles and rules that govern this public repository. |
 | [docs/4-explanation/SEO-AND-DISCOVERY.md](../4-explanation/SEO-AND-DISCOVERY.md) | The SEO plan for this repo. It names one search term and the pages that must show it. |
@@ -353,6 +354,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/gates/check-scene-context.mjs](../../scripts/gates/check-scene-context.mjs) | a gate that checks scene context outputs across media. |
 | [scripts/gates/check-scene-faces.mjs](../../scripts/gates/check-scene-faces.mjs) | The face check for a whole scene. It says, for each character in the scene, if their face is on-model. |
 | [scripts/gates/check-shot-spatial.mjs](../../scripts/gates/check-shot-spatial.mjs) | The picture check for a spatial shot. |
+| [scripts/gates/check-wardrobe-continuity.mjs](../../scripts/gates/check-wardrobe-continuity.mjs) | the wardrobe continuity gate. It compares each person's clothes with the last time a reader saw them that day. |
 | [scripts/gates/face-box.py](../../scripts/gates/face-box.py) | A small face finder. It reads a picture and prints where the biggest face is. |
 | [scripts/gates/face-embed.mjs](../../scripts/gates/face-embed.mjs) | Runs the face-embedding tool the settings name, and matches faces to characters. |
 | [scripts/gates/face-locate.mjs](../../scripts/gates/face-locate.mjs) | Finds the face box by running the detector the settings name. |
@@ -559,3 +561,4 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [test/two-masters.test.mjs](../../test/two-masters.test.mjs) | the tests for the two masters gate, scripts/check-two-masters.mjs. |
 | [test/vision-integrity.test.mjs](../../test/vision-integrity.test.mjs) | The vision integrity tests. Each one fakes a receipt in a new way. |
 | [test/voice-card.test.mjs](../../test/voice-card.test.mjs) | tests that a voice card sample fits the character registry schema. |
+| [test/wardrobe-continuity.test.mjs](../../test/wardrobe-continuity.test.mjs) | tests for the wardrobe continuity gate, the clothes check. |
