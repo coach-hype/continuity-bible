@@ -1,0 +1,19 @@
+{
+  "_about": {
+    "what": "The two master lines for published commits whose messages can no longer be changed.",
+    "why": "Two commits went straight to the public GitHub copy on 2026-12-10 without the lines. Editing their messages would rewrite public history, so what they changed is stated here instead.",
+    "how": "Read by node scripts/check-two-masters.mjs. Each entry is held to the same rule as a commit body: both lines, each saying something.",
+    "next": "Leave this alone. New commits carry the lines in their own message; the tests refuse a third entry."
+  },
+  "schema": "continuity/two-masters-statements@1",
+  "statements": {
+    "0b38fb186151e248baf14f8e162e02715318d36a": {
+      "master_1": "adds the AI Studio web server (server.js), the facts, knowledge, proposal, props, timeline and world-entry schemas, their fixtures and validate-schemas.mjs. Set aside when joined: the GitLab record's files were kept.",
+      "master_2": "none — no example story change"
+    },
+    "933aa5ea65bee1e40dd6de5fb9a475e7bbed311e": {
+      "master_1": "adds core/ (spine, canon, compose, hash, index, registry) and points lib.mjs, the gates and the receipts at it. Set aside when joined: the GitLab record's files were kept.",
+      "master_2": "none — no example story change"
+    }
+  }
+}

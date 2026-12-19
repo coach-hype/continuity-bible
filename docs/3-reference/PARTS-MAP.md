@@ -25,7 +25,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 
 **Next step:** Run node scripts/parts-map.mjs after you add a part. The check fails if this page is out of date.
 
-511 parts. 481 explain themselves. The rest are in the baseline and get their header when next changed.
+512 parts. 482 explain themselves. The rest are in the baseline and get their header when next changed.
 
 ## (top folder)
 
@@ -438,6 +438,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/tag.mjs](../../scripts/tag.mjs) | *no header yet (in the baseline)* |
 | [scripts/tokenize.mjs](../../scripts/tokenize.mjs) | the tool that turns typed names in a file into {{id}} tokens, once, so the file holds no names. |
 | [scripts/two-masters-baseline.json](../../scripts/two-masters-baseline.json) | The cutoff for the two masters gate: the last commit written before the gate existed. |
+| [scripts/two-masters-statements.json](../../scripts/two-masters-statements.json) | The two master lines for published commits whose messages can no longer be changed. |
 | [scripts/verify-continuity.mjs](../../scripts/verify-continuity.mjs) | the continuity gate runner. It reads one gate list and runs every check, then prints one line per gate. |
 
 ## test/

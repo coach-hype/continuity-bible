@@ -20,6 +20,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
 const BASELINE_REL = path.join("scripts", "two-masters-baseline.json");
+const STATEMENTS_REL = path.join("scripts", "two-masters-statements.json");
 
 export const M1 = "Master 1 (framework):";
 export const M2 = "Master 2 (example story):";
@@ -69,6 +70,28 @@ export function baseline({ root = ROOT, file = BASELINE_REL } = {}) {
   if (data.schema !== "continuity/two-masters-baseline@1") throw new Error(`${file}: schema is ${data.schema || "missing"}, expected continuity/two-masters-baseline@1. Fix: correct the header.`);
   if (!/^[0-9a-f]{7,40}$/.test(String(data.cutoff || ""))) throw new Error(`${file}: cutoff is ${data.cutoff || "missing"}, not a commit. Fix: name the last commit that predates the gate.`);
   return data.cutoff;
+}
+
+/**
+ * The lines for published commits whose messages can no longer be changed, by full commit id. A stated commit is still
+ * judged by problemsWith, so an empty or thin statement fails just as a thin commit body does.
+ */
+export function statements({ root = ROOT, file = STATEMENTS_REL } = {}) {
+  const full = path.join(root, file);
+  if (!fs.existsSync(full)) return {};
+  const data = JSON.parse(fs.readFileSync(full, "utf8"));
+  if (data.schema !== "continuity/two-masters-statements@1") throw new Error(`${file}: schema is ${data.schema || "missing"}, expected continuity/two-masters-statements@1. Fix: correct the header.`);
+  for (const sha of Object.keys(data.statements || {})) {
+    if (!/^[0-9a-f]{40}$/.test(sha)) throw new Error(`${file}: ${sha} is not a full commit id. Fix: use all 40 characters.`);
+  }
+  return data.statements || {};
+}
+
+/** A unit with its stated lines in place of a message that carries neither. A message with a line of its own is left as it is. */
+export function withStatement(unit, stated) {
+  const said = Object.hasOwn(stated, unit.sha) ? stated[unit.sha] : null;
+  if (!said || unit.body.includes(M1) || unit.body.includes(M2)) return unit;
+  return { ...unit, body: `${unit.body}\n\n${M1} ${said.master_1 || ""}\n${M2} ${said.master_2 || ""}` };
 }
 
 export const MERGED = "origin/main";
@@ -124,7 +147,8 @@ export function grandfathered({ root = ROOT, sha, cutoff, env = process.env }) {
 export function problemsFor({ root = ROOT, range, file = BASELINE_REL } = {}) {
   const cutoff = baseline({ root, file });
   const rows = units({ root, range }).filter((unit) => !grandfathered({ root, sha: unit.sha, cutoff }));
-  const problems = rows.flatMap((unit) => problemsWith(unit));
+  const stated = statements({ root });
+  const problems = rows.flatMap((unit) => problemsWith(withStatement(unit, stated)));
   return { problems, checked: rows.length };
 }
 
