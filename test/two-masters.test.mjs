@@ -11,7 +11,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
-import { M1, M2, NONE, MIN, problemsWith, problemsFor, baseline, grandfathered, defaultRange, mainRefs } from "../scripts/check-two-masters.mjs";
+import { M1, M2, NONE, MIN, problemsWith, problemsFor, baseline, grandfathered, defaultRange, mainRefs, statements } from "../scripts/check-two-masters.mjs";
 
 const SCRIPT = path.resolve("scripts/check-two-masters.mjs");
 const ENV = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith("GIT_")));
@@ -144,4 +144,33 @@ test("the command passes a commit after the cutoff that names both masters", () 
 test("this repository's own baseline names a real commit", () => {
   const cutoff = baseline();
   assert.match(String(cutoff), /^[0-9a-f]{40}$/);
+});
+
+/** Write a statements file into a fixture repo, at the path the command reads. */
+function stateIn(dir, entries) {
+  fs.writeFileSync(path.join(dir, "scripts", "two-masters-statements.json"), JSON.stringify({ schema: "continuity/two-masters-statements@1", statements: entries }));
+}
+
+test("a published commit passes when its lines are stated in the file, and only that commit", () => {
+  const { dir, shas } = repo(["feat: start", "feat: published bare", "feat: also bare"]);
+  cutoffAt(dir, shas[0]);
+  assert.equal(problemsFor({ root: dir, range: "HEAD" }).problems.length, 4);
+  stateIn(dir, { [shas[1]]: { master_1: "adds the web server and its schemas.", master_2: NONE } });
+  const { problems } = problemsFor({ root: dir, range: "HEAD" });
+  assert.equal(problems.length, 2);
+  assert.ok(problems.every((p) => p.startsWith(shas[2].slice(0, 8))));
+});
+
+test("a thin statement and a short commit id are both refused", () => {
+  const { dir, shas } = repo(["feat: start", "feat: published bare"]);
+  cutoffAt(dir, shas[0]);
+  stateIn(dir, { [shas[1]]: { master_1: "tba", master_2: NONE } });
+  assert.equal(problemsFor({ root: dir, range: "HEAD" }).problems.length, 1);
+  stateIn(dir, { [shas[1].slice(0, 8)]: { master_1: "adds the web server and its schemas.", master_2: NONE } });
+  assert.throws(() => problemsFor({ root: dir, range: "HEAD" }), /not a full commit id/);
+});
+
+test("this repository states exactly the two commits published on 2026-12-10", () => {
+  // A third entry would let new work skip its own message, so this number only goes down.
+  assert.deepEqual(Object.keys(statements()).sort(), ["0b38fb186151e248baf14f8e162e02715318d36a", "933aa5ea65bee1e40dd6de5fb9a475e7bbed311e"].sort());
 });
