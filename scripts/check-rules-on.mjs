@@ -16,7 +16,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { gapVerdict, gapExpired } from "../core/gaps.mjs";
+// A story repo keeps the pulled core folder beside this file; the bible keeps it one level up.
+const { gapVerdict, gapExpired } = await (fs.existsSync(new URL("./core/gaps.mjs", import.meta.url)) ? import("./core/gaps.mjs") : import("../core/gaps.mjs"));
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SCHEMA_DIRS = [path.resolve(HERE), path.resolve(HERE, "..", "schemas"), path.resolve(HERE, "..", "..", "schemas")];

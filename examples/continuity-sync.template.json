@@ -331,6 +331,16 @@
       "kind": "check"
     },
     {
+      "source": "scripts/gates/check-wardrobe-continuity.mjs",
+      "target": "scripts/continuity-bible/check-wardrobe-continuity.mjs",
+      "kind": "check"
+    },
+    {
+      "source": "scripts/check-rules-on.mjs",
+      "target": "scripts/continuity-bible/check-rules-on.mjs",
+      "kind": "check"
+    },
+    {
       "source": "schemas/scene-context.v1.schema.json",
       "target": "scripts/continuity-bible/scene-context.v1.schema.json",
       "kind": "schema"

@@ -135,3 +135,4 @@ computed from real pictures instead of guessed.
 - [How to check spatial shots](2-how-to/HOW-TO-CHECK-SPATIAL-SHOTS.md)
 - [ADR-028 Correct failed work](4-explanation/decisions/ADR-028-correct-failed-work-before-acceptance.md)
   - [ADR-029 Production state record](4-explanation/decisions/ADR-029-production-state-record.md). One spine record for shot and picture state.
+  - [ADR-030 The bible owns rules and a story repo pulls them](4-explanation/decisions/ADR-030-the-bible-owns-rules-and-a-story-repo-pulls-them.md). Who owns a rule, who owns a fact, and how a rule reaches a story.

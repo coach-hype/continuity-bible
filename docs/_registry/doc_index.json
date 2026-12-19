@@ -957,6 +957,15 @@
       "canonical_path": "docs/4-explanation/decisions/ADR-029-production-state-record.md",
       "status": "active",
       "canonical": true
+    },
+    {
+      "doc_id": "adr-030-bible-owns-rules",
+      "title": "ADR-030 The bible owns rules and a story repo pulls them",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/decisions/ADR-030-the-bible-owns-rules-and-a-story-repo-pulls-them.md",
+      "status": "active",
+      "canonical": true
     }
   ]
 }

@@ -29,7 +29,8 @@
       "scripts/gates/check-scene-faces.mjs",
       "scripts/gates/calibrate-thresholds.mjs",
       "scripts/gates/image-check-contract.mjs",
-      "scripts/gates/g36-production-state.mjs"
+      "scripts/gates/g36-production-state.mjs",
+      "scripts/gates/check-wardrobe-continuity.mjs"
     ],
     "thresholds": [
       "scripts/gates/thresholds.v1.json",
@@ -84,6 +85,7 @@
     "scripts/gates/g36-production-state.mjs",
     "core/production-state.mjs",
     "scripts/production-state.config.json",
-    "scripts/production-state.mjs"
+    "scripts/production-state.mjs",
+    "scripts/gates/check-wardrobe-continuity.mjs"
   ]
 }
