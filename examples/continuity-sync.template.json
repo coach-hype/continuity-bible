@@ -544,6 +544,116 @@
       "source": "scripts/production-state.mjs",
       "target": "scripts/continuity-bible/scripts/production-state.mjs",
       "kind": "check"
+    },
+    {
+      "source": "schemas/locked-looks.v1.schema.json",
+      "target": "scripts/continuity-bible/locked-looks.v1.schema.json",
+      "kind": "schema"
+    },
+    {
+      "source": "schemas/story-roster.v1.schema.json",
+      "target": "scripts/continuity-bible/story-roster.v1.schema.json",
+      "kind": "schema"
+    },
+    {
+      "source": "scripts/lock-look.mjs",
+      "target": "scripts/continuity-bible/lock-look.mjs",
+      "kind": "check"
+    },
+    {
+      "source": "scripts/check-approved-locks.mjs",
+      "target": "scripts/continuity-bible/check-approved-locks.mjs",
+      "kind": "check"
+    },
+    {
+      "source": "test/approved-locks.test.mjs",
+      "target": "scripts/continuity-bible/approved-locks.test.mjs",
+      "kind": "check"
+    },
+    {
+      "source": "docs/2-how-to/HOW-TO-LOCK-APPROVED-PICTURES.md",
+      "target": "scripts/continuity-bible/HOW-TO-LOCK-APPROVED-PICTURES.md",
+      "kind": "doc"
+    },
+    {
+      "source": "examples/approved-locks/approved-locks.config.json",
+      "target": "scripts/continuity-bible/examples/approved-locks/approved-locks.config.json",
+      "kind": "doc"
+    },
+    {
+      "source": "examples/approved-locks/store.json",
+      "target": "scripts/continuity-bible/examples/approved-locks/store.json",
+      "kind": "doc"
+    },
+    {
+      "source": "examples/approved-locks/story-facts.json",
+      "target": "scripts/continuity-bible/examples/approved-locks/story-facts.json",
+      "kind": "doc"
+    },
+    {
+      "source": "examples/approved-locks/story-spreads.json",
+      "target": "scripts/continuity-bible/examples/approved-locks/story-spreads.json",
+      "kind": "doc"
+    },
+    {
+      "source": "examples/approved-locks/story/locked-looks.json",
+      "target": "scripts/continuity-bible/examples/approved-locks/story/locked-looks.json",
+      "kind": "doc"
+    },
+    {
+      "source": "examples/approved-locks/story/scene_registry.json",
+      "target": "scripts/continuity-bible/examples/approved-locks/story/scene_registry.json",
+      "kind": "doc"
+    },
+    {
+      "source": "examples/approved-locks/story/story-order.json",
+      "target": "scripts/continuity-bible/examples/approved-locks/story/story-order.json",
+      "kind": "doc"
+    },
+    {
+      "source": "examples/approved-locks/story/story-roster.json",
+      "target": "scripts/continuity-bible/examples/approved-locks/story/story-roster.json",
+      "kind": "doc"
+    },
+    {
+      "source": "examples/approved-locks/story/story.json",
+      "target": "scripts/continuity-bible/examples/approved-locks/story/story.json",
+      "kind": "doc"
+    },
+    {
+      "source": "examples/approved-locks/story/templates/story.html",
+      "target": "scripts/continuity-bible/examples/approved-locks/story/templates/story.html",
+      "kind": "doc"
+    },
+    {
+      "source": "examples/approved-locks/story/pictures/alpha-scene.png",
+      "target": "scripts/continuity-bible/examples/approved-locks/story/pictures/alpha-scene.png",
+      "kind": "doc"
+    },
+    {
+      "source": "examples/approved-locks/story/pictures/beta-scene.png",
+      "target": "scripts/continuity-bible/examples/approved-locks/story/pictures/beta-scene.png",
+      "kind": "doc"
+    },
+    {
+      "source": "examples/approved-locks/story/pictures/gamma-scene.png",
+      "target": "scripts/continuity-bible/examples/approved-locks/story/pictures/gamma-scene.png",
+      "kind": "doc"
+    },
+    {
+      "source": "examples/approved-locks/story/pictures/delta-scene.png",
+      "target": "scripts/continuity-bible/examples/approved-locks/story/pictures/delta-scene.png",
+      "kind": "doc"
+    },
+    {
+      "source": "examples/approved-locks/story/pictures/old-scene.png",
+      "target": "scripts/continuity-bible/examples/approved-locks/story/pictures/old-scene.png",
+      "kind": "doc"
+    },
+    {
+      "source": "examples/approved-locks/story/pictures/ref-style.png",
+      "target": "scripts/continuity-bible/examples/approved-locks/story/pictures/ref-style.png",
+      "kind": "doc"
     }
   ]
 }

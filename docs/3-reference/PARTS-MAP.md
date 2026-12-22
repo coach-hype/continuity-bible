@@ -25,7 +25,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 
 **Next step:** Run node scripts/parts-map.mjs after you add a part. The check fails if this page is out of date.
 
-512 parts. 482 explain themselves. The rest are in the baseline and get their header when next changed.
+518 parts. 488 explain themselves. The rest are in the baseline and get their header when next changed.
 
 ## (top folder)
 
@@ -60,6 +60,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [docs/2-how-to/HOW-TO-INGEST-AN-ANALOG-REPO.md](../2-how-to/HOW-TO-INGEST-AN-ANALOG-REPO.md) | The steps to read an analog repo, take its best ideas, and drop the clone. |
 | [docs/2-how-to/HOW-TO-INGEST-RESEARCH.md](../2-how-to/HOW-TO-INGEST-RESEARCH.md) | The steps that turn a document you were handed into a card, a pack and checked findings. |
 | [docs/2-how-to/HOW-TO-KEEP-CONTINUITY-SHOT-TO-SHOT.md](../2-how-to/HOW-TO-KEEP-CONTINUITY-SHOT-TO-SHOT.md) | How to keep each character's clothes, props and marks the same from one picture to the next, with cards and a shot sheet. |
+| [docs/2-how-to/HOW-TO-LOCK-APPROVED-PICTURES.md](../2-how-to/HOW-TO-LOCK-APPROVED-PICTURES.md) | How to lock an approved picture with its exact recipe, and keep every scene and beat on the story roster. |
 | [docs/2-how-to/HOW-TO-LOCK-SIGNATURE-WARDROBES.md](../2-how-to/HOW-TO-LOCK-SIGNATURE-WARDROBES.md) | A guide to locking each lead's signature wardrobe so other characters stop wearing it. |
 | [docs/2-how-to/HOW-TO-MIGRATE-REGISTRY-V2.md](../2-how-to/HOW-TO-MIGRATE-REGISTRY-V2.md) | Safe way to move a version 1 registry to version 2. |
 | [docs/2-how-to/HOW-TO-PLAN-A-DIORAMA-FILM.md](../2-how-to/HOW-TO-PLAN-A-DIORAMA-FILM.md) | the method for a tilt-shift doll film. Real places are built as miniatures, with doll figures and no spoken voice. It uses the film fields of the [shot sheet](../3-reference/CONTINUITY-CARD-AND-SHOT-SHEET-FIELDS.md). The worked example is `examples/film/origin-film/`, a film of 88.5 seconds in fifteen cuts. |
@@ -228,6 +229,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [schemas/image-provenance.v1.schema.json](../../schemas/image-provenance.v1.schema.json) | the shape of the per-slot image provenance record. |
 | [schemas/jev-system-one.v1.schema.json](../../schemas/jev-system-one.v1.schema.json) | JEV System One Decision Primitives and Narrative Questions Schema, Version 1. |
 | [schemas/judge-rubric.schema.json](../../schemas/judge-rubric.schema.json) | the judge rubric schema for single questions. |
+| [schemas/locked-looks.v1.schema.json](../../schemas/locked-looks.v1.schema.json) | the locked looks file for one story. It holds each approved look text and each locked picture with its recipe. |
 | [schemas/narrative-semantic-contract.v1.schema.json](../../schemas/narrative-semantic-contract.v1.schema.json) | The narrative semantic contract schema for story scenes. |
 | [schemas/panel-contract.v1.schema.json](../../schemas/panel-contract.v1.schema.json) | The shape of one story chapter as panels, with one field for each job a panel does. |
 | [schemas/panel-prompt-spec.v1.schema.json](../../schemas/panel-prompt-spec.v1.schema.json) | The compiled panel prompt specification for an image run. |
@@ -241,6 +243,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [schemas/signature-lock.v1.schema.json](../../schemas/signature-lock.v1.schema.json) | Signature lock and face lock, version 1 (SIG-LOCK-001). *(header not finished; in the baseline)* |
 | [schemas/speaker-anchors.v1.schema.json](../../schemas/speaker-anchors.v1.schema.json) | the shape of site-src/speaker-anchors.json. |
 | [schemas/story-audit.v1.schema.json](../../schemas/story-audit.v1.schema.json) | A story review receipt with checkbox checks for each spread. |
+| [schemas/story-roster.v1.schema.json](../../schemas/story-roster.v1.schema.json) | the story roster file: every scene the story must have and every beat it may not lose. |
 | [schemas/variants.v1.schema.json](../../schemas/variants.v1.schema.json) | Variants, version 1. |
 | [schemas/verification-receipt.schema.json](../../schemas/verification-receipt.schema.json) | The verification receipt shape. |
 | [schemas/visual-continuity.v1.schema.json](../../schemas/visual-continuity.v1.schema.json) | the shape of the visual continuity list. It says where the scenes, clothes and pictures of each story live. |
@@ -264,6 +267,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/character-spine.mjs](../../scripts/character-spine.mjs) | the character spine tools. They check a character's full reference, list what is still missing, write the prompt for each reference picture, and build the HTML look sheet. |
 | [scripts/check-affordance.mjs](../../scripts/check-affordance.mjs) | an affordance checker (an "affordance" is what a tool lets a person do, such as reading a screen) that stops phones, screens and writing from facing the camera instead of the character. |
 | [scripts/check-approval-gates.mjs](../../scripts/check-approval-gates.mjs) | a scan of the files an agent reads before acting, for words that tell it to stop and wait for a person. |
+| [scripts/check-approved-locks.mjs](../../scripts/check-approved-locks.mjs) | the approved locks check for a story. It guards locked pictures, their recipes and the story roster. |
 | [scripts/check-art-ledger.mjs](../../scripts/check-art-ledger.mjs) | The art ledger check. It reads a ledger file and says if each plate row is valid. |
 | [scripts/check-baselines.mjs](../../scripts/check-baselines.mjs) | the check that reads scripts/baselines.json and refuses a baseline that grew. |
 | [scripts/check-docs.mjs](../../scripts/check-docs.mjs) | the docs registry gate. Every canonical document is registered, every registered path exists, front matter is present and consistent, and docs/README.md links each one. |
@@ -394,6 +398,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/jev-narrative-linter.mjs](../../scripts/jev-narrative-linter.mjs) | the Jev narrative linter, a fast tool that checks story text and lines against customer mindsets and reading grade. |
 | [scripts/lessons-feed.mjs](../../scripts/lessons-feed.mjs) | A script that collects lessons from git commit messages and writes docs/LESSONS.md. |
 | [scripts/lib.mjs](../../scripts/lib.mjs) | a thin lib shim that points to core/. |
+| [scripts/lock-look.mjs](../../scripts/lock-look.mjs) | the one tool that locks an approved picture with the recipe that made it. |
 | [scripts/migrate-character-registry.mjs](../../scripts/migrate-character-registry.mjs) | a tool to move a version 1 registry to version 2. |
 | [scripts/model-sheet.config.json](../../scripts/model-sheet.config.json) | Configuration for the model sheet check including forbidden mood words. |
 | [scripts/mutate.mjs](../../scripts/mutate.mjs) | the gate that makes every change (a mutate) to a story: its scenes, its reading orders and its parked art. |
@@ -450,6 +455,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [test/age-lines.test.mjs](../../test/age-lines.test.mjs) | tests that age lines fit the character registry and that a scene may name a story year. |
 | [test/anchor.test.mjs](../../test/anchor.test.mjs) | *no header yet (in the baseline)* |
 | [test/approval-gates.test.mjs](../../test/approval-gates.test.mjs) | the tests for the scanner that finds an invented approval gate. |
+| [test/approved-locks.test.mjs](../../test/approved-locks.test.mjs) | the fixture test for the approved locks check and lock tool. |
 | [test/art-ledger-append.test.mjs](../../test/art-ledger-append.test.mjs) | the tests for the art ledger's append-only mode (check-art-ledger.mjs --base --head). |
 | [test/art-ledger-judge.test.mjs](../../test/art-ledger-judge.test.mjs) | the tests for the art ledger's judge rule (check-art-ledger.mjs). |
 | [test/art-ledger.test.mjs](../../test/art-ledger.test.mjs) | Tests that a valid art ledger passes and a bad art ledger fails with a clear error. |

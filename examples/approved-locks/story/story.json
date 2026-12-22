@@ -1,0 +1,13 @@
+{
+  "art_origin": {
+    "sequence_looks": [
+      {
+        "scenes": [
+          "alpha-scene"
+        ],
+        "look": "Use this photo lock: Photographic film still with soft window light.",
+        "lock": "photo-look"
+      }
+    ]
+  }
+}

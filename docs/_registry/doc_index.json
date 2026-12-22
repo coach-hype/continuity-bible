@@ -966,6 +966,15 @@
       "canonical_path": "docs/4-explanation/decisions/ADR-030-the-bible-owns-rules-and-a-story-repo-pulls-them.md",
       "status": "active",
       "canonical": true
+    },
+    {
+      "doc_id": "how-to-lock-approved-pictures",
+      "title": "How to lock approved pictures and keep the story roster",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "solve",
+      "canonical_path": "docs/2-how-to/HOW-TO-LOCK-APPROVED-PICTURES.md",
+      "status": "active",
+      "canonical": true
     }
   ]
 }

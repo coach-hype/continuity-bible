@@ -459,3 +459,22 @@ test("filterSpineForContext and referencePrompt filter devices by from_age/to_ag
   const prompt2061 = referencePrompt(e, { asOf: "2061", sceneState: {} });
   assert.match(prompt2061, /reading monocle/);
 });
+
+test("device and age-line ranges are checked, and a device may carry from_age and to_age", () => {
+  const schema = JSON.parse(fs.readFileSync(SCHEMA_V2_PATH, "utf8"));
+  const e = sample();
+  e.spine.devices = [{ id: "headphones", name: "headphones", description: "silver headphones", always_present: true, from_age: 0, to_age: 59 }];
+  assert.deepEqual(validate(schema.$defs.character_spine, e.spine, "$", schema), []);
+  assert.ok(!run(e).failures.some((f) => /devices.headphones/.test(f)));
+
+  const filtered = filterSpineForContext({ ...e.spine, devices: [{ name: "child aid", from_age: 0, to_age: 12 }, { name: "adult aid" }] }, { age: 30, sceneState: {} });
+  assert.deepEqual(filtered.devices.map((d) => d.name), ["adult aid"]);
+
+  e.spine.devices[0].from_age = 60;
+  e.spine.devices[0].to_age = 59;
+  assert.ok(run(e).failures.some((f) => /devices.headphones: to_age 59 is before from_age 60/.test(f)));
+
+  e.spine.devices = [];
+  e.spine.by_age = [{ field: "hair", line: "silver hair", from_age: 60, to_age: 59 }];
+  assert.ok(run(e).failures.some((f) => /by_age\[0\]: to_age 59 is before from_age 60/.test(f)));
+});

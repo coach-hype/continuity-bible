@@ -1,0 +1,51 @@
+{
+  "_about": {
+    "what": "The example story roster.",
+    "why": "It names the scenes and beats that must not go missing.",
+    "how": "The approved locks check reads it.",
+    "next": "Add every new scene."
+  },
+  "schema": "story-roster@1",
+  "scenes": [
+    {
+      "slug": "alpha-scene",
+      "beats": [
+        {
+          "beat": "The lantern is on the table",
+          "says": [
+            "bright lantern"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "beta-scene"
+    },
+    {
+      "slug": "gamma-scene"
+    },
+    {
+      "slug": "delta-scene"
+    }
+  ],
+  "must_follow": [
+    [
+      "alpha-scene",
+      "beta-scene",
+      "the second follows the first"
+    ]
+  ],
+  "retired": [
+    {
+      "slug": "old-scene",
+      "on": "2026-01-01",
+      "why": "The owner retired this scene."
+    }
+  ],
+  "merged": [
+    {
+      "was": "old-merged",
+      "now": "gamma-scene"
+    }
+  ]
+}

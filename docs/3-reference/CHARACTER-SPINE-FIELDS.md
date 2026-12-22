@@ -102,13 +102,19 @@ A *line* is one fact a judge can answer yes or no to from a picture, at most 220
 
 *Scars, marks and tattoos (SMT), body map.*
 
-Every mark a picture could show: tattoo, scar, burn, birthmark, mole, freckles, vitiligo, stretch marks, piercing, implant, amputation, limb difference. Each mark has an `id`, a `kind`, a `region` (from the body-part list), a `side`, the `views` it can be seen in, and a `description`. `size_cm`, `from_age` and `to_age` are optional. Left and right are always the character's own, never the viewer's.
+Every mark a picture could show: tattoo, scar, burn, birthmark, mole, freckles, vitiligo, stretch marks, piercing, implant, amputation, limb difference. Each mark has an `id`, a `kind`, a `region` (from the body-part list), a `side`, the `views` it can be seen in, and a `description`. `size_cm`, `from_age` and `to_age` are optional. Left and right are always the character's own, never the viewer's. The age ends are whole years and both ends count.
 
 ### Devices they use: `devices[]`
 
 *Assistive devices, mobility aids.*
 
-A wheelchair, cane, prosthesis, hearing aid, cochlear implant, glasses, insulin pump, oxygen, a service animal. A device is part of the character, not a *prop*: a prop can be put down, a device goes where they go. Each has an `id`, a `kind`, a `description` and `always_present`. If it is not always present, `absent_when` must say when it is missing. `seated: true` means they sit in it, so the single-character lineup uses `seated_height_cm`.
+A wheelchair, cane, prosthesis, hearing aid, cochlear implant, glasses, insulin pump, oxygen, a service animal. A device is part of the character, not a *prop*: a prop can be put down, a device goes where they go. Each has an `id`, a `kind`, a `description` and `always_present`. If it is not always present, `absent_when` must say when it is missing. `seated: true` means they sit in it, so the single-character lineup uses `seated_height_cm`. `name` is an optional short label. `from_age` and `to_age` are optional whole years and both ends count. At an age out of range the device is left out of the prompt and the sheet.
+
+### Lines that change with age: `by_age[]`
+
+*Age lines.*
+
+Each item has a `field` and a `line`, and may have `from_age` and `to_age` in whole years. Both ends count. A line with an age end applies only at ages in its range. The gate fails a range whose `to_age` is before its `from_age`.
 
 ### The body with no costume: `base_figure`
 

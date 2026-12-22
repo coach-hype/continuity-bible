@@ -1,0 +1,71 @@
+{
+  "_about": {
+    "what": "The example config for the approved locks check and lock tool.",
+    "why": "A small test story shows each rule can pass and fail without touching a real story.",
+    "how": "The check reads it. The fixture test copies this folder to a temp place and breaks one thing per case.",
+    "next": "Copy its shape into your story and point the paths at your files."
+  },
+  "schema": "approved-locks-config@1",
+  "asset_root": "story",
+  "picture_dir": "pictures",
+  "registry": "story/scene_registry.json",
+  "book": "story/locked-looks.json",
+  "roster": "story/story-roster.json",
+  "orders": [
+    {
+      "name": "story",
+      "file": "story/story-order.json",
+      "key": "order"
+    }
+  ],
+  "beat_fields": [
+    "paragraphs",
+    "dialogue",
+    "marginNote"
+  ],
+  "look_uses": [
+    {
+      "file": "story/story.json",
+      "path": "art_origin.sequence_looks",
+      "lock_key": "lock",
+      "text_key": "look"
+    }
+  ],
+  "site": {
+    "store": "store.json",
+    "store_spreads_path": "preview.spreads",
+    "spreads": "story-spreads.json",
+    "spreads_key": "spreads",
+    "spreads_id_key": "id",
+    "story": "story-facts.json",
+    "story_total_key": "total",
+    "book_template": "story/templates/story.html",
+    "scene_attr": "data-scene"
+  },
+  "one_order": {
+    "editions_dir": "story/editions",
+    "other_order_dirs": [
+      "story",
+      "data"
+    ],
+    "other_order_pattern": "^(lead|other)-first\\.json$",
+    "templates_dir": "story/templates",
+    "allowed_templates": [
+      "story.html"
+    ],
+    "forbidden_keys": [
+      {
+        "file": "story-facts.json",
+        "key": "editions"
+      }
+    ],
+    "edition_name_pattern": "\\b(?:two|both) editions\\b",
+    "edition_name_flags": "i",
+    "records": [],
+    "scan_dirs": [
+      "story-facts.json",
+      "store.json",
+      "story/templates"
+    ]
+  }
+}
