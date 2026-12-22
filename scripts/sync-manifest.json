@@ -19,7 +19,9 @@
       "schemas/character-registry.v2.schema.json",
       "schemas/verification-receipt.schema.json",
       "schemas/image-check-contract.v1.schema.json",
-      "schemas/continuity/production-state.v1.schema.json"
+      "schemas/continuity/production-state.v1.schema.json",
+      "schemas/locked-looks.v1.schema.json",
+      "schemas/story-roster.v1.schema.json"
     ],
     "gates": [
       "scripts/gates/check-portrait-vision.mjs",
@@ -30,7 +32,9 @@
       "scripts/gates/calibrate-thresholds.mjs",
       "scripts/gates/image-check-contract.mjs",
       "scripts/gates/g36-production-state.mjs",
-      "scripts/gates/check-wardrobe-continuity.mjs"
+      "scripts/gates/check-wardrobe-continuity.mjs",
+      "scripts/lock-look.mjs",
+      "scripts/check-approved-locks.mjs"
     ],
     "thresholds": [
       "scripts/gates/thresholds.v1.json",
@@ -86,6 +90,28 @@
     "core/production-state.mjs",
     "scripts/production-state.config.json",
     "scripts/production-state.mjs",
-    "scripts/gates/check-wardrobe-continuity.mjs"
+    "scripts/gates/check-wardrobe-continuity.mjs",
+    "schemas/locked-looks.v1.schema.json",
+    "schemas/story-roster.v1.schema.json",
+    "scripts/lock-look.mjs",
+    "scripts/check-approved-locks.mjs",
+    "docs/2-how-to/HOW-TO-LOCK-APPROVED-PICTURES.md",
+    "test/approved-locks.test.mjs",
+    "examples/approved-locks/approved-locks.config.json",
+    "examples/approved-locks/store.json",
+    "examples/approved-locks/story-facts.json",
+    "examples/approved-locks/story-spreads.json",
+    "examples/approved-locks/story/locked-looks.json",
+    "examples/approved-locks/story/pictures/alpha-scene.png",
+    "examples/approved-locks/story/pictures/beta-scene.png",
+    "examples/approved-locks/story/pictures/delta-scene.png",
+    "examples/approved-locks/story/pictures/gamma-scene.png",
+    "examples/approved-locks/story/pictures/old-scene.png",
+    "examples/approved-locks/story/pictures/ref-style.png",
+    "examples/approved-locks/story/scene_registry.json",
+    "examples/approved-locks/story/story-order.json",
+    "examples/approved-locks/story/story-roster.json",
+    "examples/approved-locks/story/story.json",
+    "examples/approved-locks/story/templates/story.html"
   ]
 }

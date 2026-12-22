@@ -1,0 +1,52 @@
+{
+  "_about": {
+    "what": "The example scene registry.",
+    "why": "It holds each scene picture and lock digest for the fixture test.",
+    "how": "The approved locks check and lock tool read it.",
+    "next": "Keep one row per scene."
+  },
+  "scenes": {
+    "alpha-scene": {
+      "filename": "alpha-scene.png",
+      "paragraphs": [
+        "A bright lantern sits on the table."
+      ],
+      "dialogue": null,
+      "marginNote": "",
+      "lock": "4037409c9efabb7b245528eca502647b45ae61226dcedd60fd63ed52681204f2"
+    },
+    "beta-scene": {
+      "filename": "beta-scene.png",
+      "paragraphs": [
+        "Words for beta-scene."
+      ],
+      "dialogue": null,
+      "marginNote": "",
+      "lock": "56a29e20f0c1132485ec0a6f0c36b0d64ffbcd5dc189b7ce02ed9f68d096e830"
+    },
+    "gamma-scene": {
+      "filename": "gamma-scene.png",
+      "paragraphs": [
+        "Words for gamma-scene."
+      ],
+      "dialogue": null,
+      "marginNote": ""
+    },
+    "delta-scene": {
+      "filename": "delta-scene.png",
+      "paragraphs": [
+        "Words for delta-scene."
+      ],
+      "dialogue": null,
+      "marginNote": ""
+    },
+    "old-scene": {
+      "filename": "old-scene.png",
+      "paragraphs": [
+        "An old scene kept in the registry."
+      ],
+      "dialogue": null,
+      "marginNote": ""
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/story-roster.v1.schema.json",
+  "title": "Story roster, version 1",
+  "description": "What this is: the story roster file: every scene the story must have and every beat it may not lose. Why it exists: scenes and beats went missing with no error, so the roster says what has to be there. How to use it: check a story roster file against this schema. Next step: run the approved locks check on the story.",
+  "type": "object",
+  "required": [
+    "schema",
+    "scenes",
+    "must_follow",
+    "retired",
+    "merged"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "The link to this schema, so an editor can check the file as you type."
+    },
+    "_about": {
+      "type": "object",
+      "description": "Plain notes for people: what the file is, why it exists, how to use it and the next step."
+    },
+    "schema": {
+      "const": "story-roster@1",
+      "description": "The shape name and version of this file."
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Every scene the story must keep, with the beats it may not lose.",
+      "items": {
+        "type": "object",
+        "required": [
+          "slug"
+        ],
+        "additionalProperties": false,
+        "description": "One scene on the roster and the beats it must keep.",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The scene slug in the story order and the scene registry."
+          },
+          "beats": {
+            "type": "array",
+            "description": "Story beats this scene must still carry.",
+            "items": {
+              "type": "object",
+              "required": [
+                "beat",
+                "says"
+              ],
+              "additionalProperties": false,
+              "description": "One beat and the words that prove it is still there.",
+              "properties": {
+                "beat": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Plain words for the beat a reader must still get."
+                },
+                "says": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "One phrase the scene text must contain."
+                  },
+                  "description": "Phrases the scene prose must still contain for this beat."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "must_follow": {
+      "type": "array",
+      "description": "Scene pairs that must stay side by side in every reading order.",
+      "items": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 3,
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The first scene, the scene right after it, or the reason they stay together."
+        },
+        "description": "One rule: scene A, then the scene right after it, then why."
+      }
+    },
+    "retired": {
+      "type": "array",
+      "description": "Scenes that left the story on purpose, each with a day and a reason.",
+      "items": {
+        "type": "object",
+        "required": [
+          "slug",
+          "on",
+          "why"
+        ],
+        "additionalProperties": false,
+        "description": "One retired scene and the record of why it left.",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The retired scene slug."
+          },
+          "on": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "The day the scene was retired, as YYYY-MM-DD."
+          },
+          "why": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The owner's words or the record that retired the scene."
+          }
+        }
+      }
+    },
+    "merged": {
+      "type": "array",
+      "description": "Old scene slugs that now live inside another scene on the roster.",
+      "items": {
+        "type": "object",
+        "required": [
+          "was",
+          "now"
+        ],
+        "additionalProperties": false,
+        "description": "One old scene slug and the scene that now holds it.",
+        "properties": {
+          "was": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The old scene slug that left the story."
+          },
+          "now": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The scene slug on the roster that holds the old beat."
+          }
+        }
+      }
+    }
+  }
+}

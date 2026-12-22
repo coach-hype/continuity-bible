@@ -1,0 +1,58 @@
+{
+  "_about": {
+    "what": "The example locked looks file: the approved look text and two locked pictures.",
+    "why": "The fixture test needs a small story where each lock rule can pass and fail.",
+    "how": "The approved locks check reads it; the lock tool writes to it.",
+    "next": "Copy the shape into your story and lock only pictures the owner approved."
+  },
+  "schema": "locked-looks@1",
+  "looks": [
+    {
+      "id": "photo-look",
+      "text": "Photographic film still with soft window light.",
+      "sha256": "2bbacac1abdafb2b3b9445523787d9f349e74350b9d4f2e674f51da59ecede21",
+      "approved": {
+        "on": "2026-01-02",
+        "words": "That is the look."
+      }
+    }
+  ],
+  "locks": [
+    {
+      "scene": "alpha-scene",
+      "picture": "pictures/alpha-scene.png",
+      "sha256": "3d7235b1c87408bb15b4bfb6b6718757fcf81bf4f2a4503b209a20504efb3b81",
+      "prompt": "A bright lantern on a wooden table.",
+      "prompt_sha256": "690a27e78cdcdfc92c174c997434e6f816679ca1ef8a13d46d4261400787c69a",
+      "references": [
+        {
+          "role": "style",
+          "path": "pictures/ref-style.png",
+          "sha256": "cf052674a9b88f91656d0b4c2ebda33133eedc206061cdd219b90bfdac61869a"
+        }
+      ],
+      "settings": {
+        "maker": "example maker",
+        "aspect": "9:16",
+        "made_on": "2026-01-02",
+        "job": "job-001"
+      },
+      "approved": {
+        "on": "2026-01-02",
+        "words": "Approved this picture."
+      }
+    },
+    {
+      "scene": "beta-scene",
+      "picture": "pictures/beta-scene.png",
+      "sha256": "9b3fcd0ee20403342eaa4b593f2c20f2b2dbfd6b08f485df52657c7f39060917",
+      "prompt": null,
+      "prompt_missing": "Made outside the queue. The picture itself is the lock.",
+      "references": [],
+      "approved": {
+        "on": "2026-01-02",
+        "words": "Approved this picture."
+      }
+    }
+  ]
+}

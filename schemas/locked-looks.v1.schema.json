@@ -1,0 +1,246 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/locked-looks.v1.schema.json",
+  "title": "Locked looks, version 1",
+  "description": "What this is: the locked looks file for one story. It holds each approved look text and each locked picture with its recipe. Why it exists: an approved picture and its prompt must keep the same shape, or the look drifts. How to use it: check a locked looks file against this schema before a check reads it. Next step: run the approved locks check on the story.",
+  "type": "object",
+  "required": [
+    "schema",
+    "looks",
+    "locks"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "The link to this schema, so an editor can check the file as you type."
+    },
+    "_about": {
+      "type": "object",
+      "description": "Plain notes for people: what the file is, why it exists, how to use it and the next step."
+    },
+    "schema": {
+      "const": "locked-looks@1",
+      "description": "The shape name and version of this file."
+    },
+    "looks": {
+      "type": "array",
+      "minItems": 1,
+      "description": "The approved look texts. Each one is a shared style a set of scene looks points at.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "sha256",
+          "approved"
+        ],
+        "additionalProperties": false,
+        "description": "One approved look text with its hash and the owner's dated words.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$",
+            "description": "Short id used by the scenes that use this look."
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The approved look words, kept exact."
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "description": "Hash of the look text, so a reword fails."
+          },
+          "approved": {
+            "$ref": "#/$defs/approval",
+            "description": "Who approved the look, on what day, in what words."
+          }
+        }
+      }
+    },
+    "locks": {
+      "type": "array",
+      "minItems": 1,
+      "description": "One row per approved picture: the scene, the picture, its hash and the recipe that made it.",
+      "items": {
+        "type": "object",
+        "required": [
+          "scene",
+          "picture",
+          "sha256",
+          "prompt",
+          "references",
+          "approved"
+        ],
+        "additionalProperties": false,
+        "description": "One locked picture and the exact prompt, references and settings that made it.",
+        "properties": {
+          "scene": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$",
+            "description": "The scene slug this picture belongs to."
+          },
+          "picture": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The picture path under the story asset root."
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "description": "Hash of the picture file, so a swap fails."
+          },
+          "prompt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The exact prompt that made the picture, or null when it was never saved."
+          },
+          "prompt_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "description": "Hash of the prompt text, so a reword fails."
+          },
+          "prompt_missing": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Why a picture has no saved prompt, such as a picture made outside the queue."
+          },
+          "references": {
+            "type": "array",
+            "description": "Every reference picture used to make this picture, with its role and hash.",
+            "items": {
+              "$ref": "#/$defs/reference",
+              "description": "One reference picture and its hash."
+            }
+          },
+          "settings": {
+            "$ref": "#/$defs/settings",
+            "description": "How the picture was made: maker, shape, date and job name."
+          },
+          "approved": {
+            "$ref": "#/$defs/approval",
+            "description": "Who approved the picture, on what day, in what words."
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "prompt_sha256"
+            ],
+            "properties": {
+              "prompt": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The exact prompt text."
+              },
+              "prompt_sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$",
+                "description": "Hash of the prompt text."
+              }
+            },
+            "description": "A picture with a saved prompt and its hash."
+          },
+          {
+            "required": [
+              "prompt_missing"
+            ],
+            "properties": {
+              "prompt": {
+                "type": "null",
+                "description": "No prompt was saved."
+              },
+              "prompt_missing": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Why no prompt was saved."
+              }
+            },
+            "description": "A picture locked by its file only, with the reason written down."
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "approval": {
+      "type": "object",
+      "required": [
+        "on",
+        "words"
+      ],
+      "additionalProperties": false,
+      "description": "The owner's dated words that approved this look or picture.",
+      "properties": {
+        "on": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "The day the owner approved it, as YYYY-MM-DD."
+        },
+        "words": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The owner's words from that day, kept exact."
+        }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "required": [
+        "role",
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "description": "One reference picture used to make an approved picture.",
+      "properties": {
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What the reference showed, such as scene, style or identity."
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The reference picture path under the story asset root."
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "Hash of the reference file, so a change fails."
+        }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Notes on how an approved picture was made.",
+      "properties": {
+        "maker": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The tool or queue that made the picture."
+        },
+        "aspect": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The picture shape, such as 9:16."
+        },
+        "made_on": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The day the picture was made."
+        },
+        "job": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The queue job id or name that made the picture."
+        }
+      }
+    }
+  }
+}

@@ -203,6 +203,10 @@ export function checkSpine(id, entry, { root, file, policy: registryPolicy } = {
   for (const d of spine.devices || []) {
     if (d?.always_present === false && !d.absent_when) failures.push(`${at}.devices.${d.id}: not always present, but absent_when does not say when it is missing. Fix: add absent_when`);
     if (d?.seated && spine.body?.seated_height_cm === undefined) failures.push(`${at}.devices.${d.id}: they sit in it, but body.seated_height_cm is missing, so the lineup cannot be drawn to scale. Fix: add seated_height_cm`);
+    if (d?.from_age !== undefined && d?.to_age !== undefined && d.to_age < d.from_age) failures.push(`${at}.devices.${d.id ?? d.name ?? "item"}: to_age ${d.to_age} is before from_age ${d.from_age}. Fix: swap or correct them`);
+  }
+  for (const [index, item] of (spine.by_age || []).entries()) {
+    if (item?.from_age !== undefined && item?.to_age !== undefined && item.to_age < item.from_age) failures.push(`${at}.by_age[${index}]: to_age ${item.to_age} is before from_age ${item.from_age}. Fix: swap or correct them`);
   }
   for (const s of referenceSlots(spine)) {
     const slot = s.slot;
