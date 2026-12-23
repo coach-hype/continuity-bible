@@ -1,0 +1,106 @@
+{
+  "_about": {
+    "what": "Candidate environment plate for the public porch-day example.",
+    "why": "The public example needs one empty set plate tied to a world entry and a real file hash.",
+    "how": "Validate with schemas/continuity/environment-plate.v1.schema.json; check the file hash against v1.png.",
+    "next": "Approve only after machine checks, a second checker and owner approval."
+  },
+  "schema": "continuity/environment-plate@1",
+  "schemaVersion": 1,
+  "plate_id": "porch-day",
+  "story": "examples",
+  "place_entry": "porch",
+  "label": "Porch at night, one bulb",
+  "status": "candidate",
+  "version": 1,
+  "supersedes": null,
+  "superseded_by": null,
+  "file": "registry/plates/porch-day/v1.png",
+  "sha256": "5f25f8a9e55e41e9641973eaeca12cba7811612dca77d645dce26e4aa7fcf2dc",
+  "format": {
+    "mime": "image/png",
+    "width": 1600,
+    "height": 900,
+    "aspect": "16:9",
+    "color_space": "sRGB",
+    "bit_depth": 8,
+    "has_alpha": false
+  },
+  "storage": {
+    "kind": "git",
+    "path": "registry/plates/porch-day/v1.png",
+    "sha256": "5f25f8a9e55e41e9641973eaeca12cba7811612dca77d645dce26e4aa7fcf2dc"
+  },
+  "camera": {
+    "projection": "perspective",
+    "lens_equiv_mm": 50,
+    "height_m": 1.6,
+    "elevation_deg": 0,
+    "azimuth_deg": 0,
+    "locked": true,
+    "usd_camera_ref": null
+  },
+  "light": {
+    "regime": "night",
+    "time_of_day": "night",
+    "weather": "clear",
+    "key_direction": "front",
+    "practicals": [
+      "yellow bulb"
+    ]
+  },
+  "geometry": {
+    "scale": "1:1",
+    "horizon": 0.55,
+    "foreground": [
+      "door step"
+    ],
+    "midground": [
+      "door"
+    ],
+    "background": [
+      "wall"
+    ],
+    "standing_space": [
+      {
+        "id": "porch-box",
+        "where": "left of the door",
+        "facing": "right",
+        "box": [
+          100,
+          300,
+          300,
+          500
+        ]
+      }
+    ]
+  },
+  "occupancy": {
+    "empty": true,
+    "people": 0,
+    "dolls": 0,
+    "text": false,
+    "logos": false
+  },
+  "render_surface": "story-scene",
+  "generation": {
+    "source": "generated",
+    "model": "placeholder",
+    "model_version": "1",
+    "prompt_ref": null,
+    "prompt_sha256": "db72964e478933dbc5cc28ba1d566dce35aa2262c734ac59994ead77a80b64d2",
+    "references": [],
+    "params": {
+      "aspect_ratio": "16:9",
+      "image_size": "1600x900",
+      "seed": null
+    },
+    "generated_at": "2026-12-23T00:00:00Z"
+  },
+  "provenance": {
+    "digital_source_type": "trainedAlgorithmicMedia",
+    "c2pa_manifest": null,
+    "synthid": false,
+    "license": "MIT"
+  }
+}

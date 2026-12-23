@@ -574,6 +574,14 @@ async function buildChecks(root, ledgers, config) {
     "world": () => recordGate(root, "g26-world"),
     "facts": () => recordGate(root, "g27-facts"),
     "production-state": () => recordGate(root, "g36-production-state"),
+    "environment-plate": () => {
+      const file = path.join(root, "scripts", "gates", "check-environment-plate.mjs");
+      if (!fs.existsSync(file)) return { status: "fail", problems: ["missing gate implementation scripts/gates/check-environment-plate.mjs. Fix: restore scripts/gates/check-environment-plate.mjs."] };
+      const run = spawnSync(process.execPath, [file, "--root", root, "--json"], { encoding: "utf8" });
+      if (run.status !== 0 || !run.stdout) return { status: "fail", problems: [String(run.stderr || run.stdout || "check-environment-plate did not run").trim()] };
+      const report = JSON.parse(run.stdout);
+      return report.ok ? { status: "ok", note: report.note } : { status: "fail", problems: report.problems };
+    },
     "receipts": () => {
       const latest = latestReceipt(root);
       if (!latest) return { status: "ok", note: "no receipt yet; this run writes the first one." };

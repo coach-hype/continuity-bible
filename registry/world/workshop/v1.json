@@ -10,7 +10,7 @@
   "entry": "workshop",
   "version": 1,
   "supersedes": null,
-  "superseded_by": null,
+  "superseded_by": 2,
   "fields": {
     "location": "A small workshop with a nail by the door",
     "timeOfDay": "dawn"
