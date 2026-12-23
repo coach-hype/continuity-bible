@@ -5,7 +5,7 @@ triadic_leg: diataxis
 diataxis_mode: understand
 canonical_path: docs/4-explanation/REPOSITORY-NORMS.md
 status: active
-last_reviewed: 2026-10-17
+last_reviewed: 2026-12-23
 canonical: true
 ---
 
@@ -51,9 +51,11 @@ The product core is files, git and gates. `AGENTS.md`, `CLAUDE.md` and `.context
 
 ## 8. One branch per task, humans merge
 
-Work happens on `<agent>/<task>` or `<you>/<task>` branches. For agents it happens in a linked worktree under `.worktrees/`, so the root tree stays on `main`. Files are staged by name. Commits follow Conventional Commits and carry an `Agent: <name>` trailer when an agent wrote them. `CHANGELOG.md` is generated from them. Every change ships as a pull request that a maintainer merges.
+Work happens on `<agent>/<task>` or `<you>/<task>` branches. For agents it happens in a linked worktree under `.worktrees/`, so the root tree stays on `main`. Files are staged by name. Commits follow Conventional Commits and carry an `Agent: <name>` trailer when an agent wrote them. `CHANGELOG.md` is generated from them. Every change ships as a merge request on GitLab that a maintainer merges.
 
-The canonical remote is GitHub (`github.com/enclave402/continuity-bible`, named `github` in maintainer checkouts). Pull requests open there with `gh pr create`. When a pull request conflicts with `main`, merge `github/main` in the worktree (`git fetch github main && git merge github/main`). Keep `main`'s newer wording where both sides touched a line. Add the branch's lines beside it, and run `npm run verify`. An agent app's own base-branch sync may refuse a worktree the agent created. The manual merge is the path.
+Two remotes, two jobs. GitLab (`coachhype/continuity-bible`, named `origin`) is the private test and work repo: every branch, merge request and merge happens there. Merge requests open there with `glab mr create`. When a merge request conflicts with `main`, merge `origin/main` in the worktree (`git fetch origin main && git merge origin/main`). Keep `main`'s newer wording where both sides touched a line. Add the branch's lines beside it, and run `npm run verify`. An agent app's own base-branch sync may refuse a worktree the agent created. The manual merge is the path.
+
+GitHub (`github.com/enclave402/continuity-bible`, named `github`) is the public repo where finished, published work goes. It receives finished `main` from `bash scripts/publish-to-github.sh` and nothing else. No branch is pushed there and no pull request is opened there.
 
 ## 9. Evidence before claims
 
