@@ -25,7 +25,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 
 **Next step:** Run node scripts/parts-map.mjs after you add a part. The check fails if this page is out of date.
 
-526 parts. 496 explain themselves. The rest are in the baseline and get their header when next changed.
+545 parts. 515 explain themselves. The rest are in the baseline and get their header when next changed.
 
 ## (top folder)
 
@@ -62,6 +62,8 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [docs/2-how-to/HOW-TO-KEEP-CONTINUITY-SHOT-TO-SHOT.md](../2-how-to/HOW-TO-KEEP-CONTINUITY-SHOT-TO-SHOT.md) | How to keep each character's clothes, props and marks the same from one picture to the next, with cards and a shot sheet. |
 | [docs/2-how-to/HOW-TO-LOCK-APPROVED-PICTURES.md](../2-how-to/HOW-TO-LOCK-APPROVED-PICTURES.md) | How to lock an approved picture with its exact recipe, and keep every scene and beat on the story roster. |
 | [docs/2-how-to/HOW-TO-LOCK-SIGNATURE-WARDROBES.md](../2-how-to/HOW-TO-LOCK-SIGNATURE-WARDROBES.md) | A guide to locking each lead's signature wardrobe so other characters stop wearing it. |
+| [docs/2-how-to/HOW-TO-MAKE-A-MUSIC-VIDEO-SHOT-LIST.md](../2-how-to/HOW-TO-MAKE-A-MUSIC-VIDEO-SHOT-LIST.md) | the step by step for `examples/music-video/music-video-maker.html`, one page that works offline, and `scripts/music-video-maker.mjs`, one command that checks the result. |
+| [docs/2-how-to/HOW-TO-MAP-WHO-SINGS-IN-A-MUSIC-VIDEO.md](../2-how-to/HOW-TO-MAP-WHO-SINGS-IN-A-MUSIC-VIDEO.md) | the method for any music video, with any cast and any video maker. It adds two parts to the [shot sheet](../3-reference/CONTINUITY-CARD-AND-SHOT-SHEET-FIELDS.md): a `voice-map.json` beside the sheet, and a `vocal` block on each shot. The worked example is `examples/music-video/`. The fields are listed in the [voice map and mouth fields](../3-reference/VOICE-MAP-AND-MOUTH-FIELDS.md) page. |
 | [docs/2-how-to/HOW-TO-MIGRATE-REGISTRY-V2.md](../2-how-to/HOW-TO-MIGRATE-REGISTRY-V2.md) | Safe way to move a version 1 registry to version 2. |
 | [docs/2-how-to/HOW-TO-PLAN-A-DIORAMA-FILM.md](../2-how-to/HOW-TO-PLAN-A-DIORAMA-FILM.md) | the method for a tilt-shift doll film. Real places are built as miniatures, with doll figures and no spoken voice. It uses the film fields of the [shot sheet](../3-reference/CONTINUITY-CARD-AND-SHOT-SHEET-FIELDS.md). The worked example is `examples/film/origin-film/`, a film of 88.5 seconds in fifteen cuts. |
 | [docs/2-how-to/HOW-TO-PLAN-A-SHORT-FILM.md](../2-how-to/HOW-TO-PLAN-A-SHORT-FILM.md) | How to plan a short film or an animatic in the shot sheet, so the gate checks the camera, the clock and the words on screen. |
@@ -100,6 +102,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [docs/3-reference/LAUNCH-READINESS-2026-10-20.md](LAUNCH-READINESS-2026-10-20.md) | The list of what this repository still needs before it launches as a free tool. |
 | [docs/3-reference/LIGHT-COLOR-CAPTIONS-AND-DELIVERY-EXPLAINERS-H-K.md](LIGHT-COLOR-CAPTIONS-AND-DELIVERY-EXPLAINERS-H-K.md) | How the 38 film words for light, color, on-screen words and delivery were checked, with a link to each entry. |
 | [docs/3-reference/MODEL-AGNOSTIC-ART-STYLE-TRANSFER-SSOT.md](MODEL-AGNOSTIC-ART-STYLE-TRANSFER-SSOT.md) | One rule book for one art look across many picture tools. |
+| [docs/3-reference/MUSIC-VIDEO-SHOT-LIST-AND-STORYBOARD.md](MUSIC-VIDEO-SHOT-LIST-AND-STORYBOARD.md) | the fields every shot list row must fill, the words a music video storyboard uses, and the parts every picture or video prompt is built from. Each one says where it comes from. |
 | [docs/3-reference/MUTATION-MATRIX.md](MUTATION-MATRIX.md) | one row per gate. Every firing gate shows a valid pass, a targeted invalid fail, and a restored pass. |
 | [docs/3-reference/NAMING.md](NAMING.md) | The record of the project name, what was rejected, and the parked domain. |
 | [docs/3-reference/NORMATIVE-BASE-FRONT-TEMPLATE-SSOT.md](NORMATIVE-BASE-FRONT-TEMPLATE-SSOT.md) | The rulebook for the first picture of a character pack. It proves the body is built right, before any other picture is made. |
@@ -120,6 +123,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [docs/3-reference/TIME-EDITING-AND-SCALE-EXPLAINERS-E-G.md](TIME-EDITING-AND-SCALE-EXPLAINERS-E-G.md) | The record of how the 19 film words for time, editing, scale and staging were researched, read-checked and dry-run, with a link to each entry. |
 | [docs/3-reference/VARIANTS-AND-THE-APPLIED-RECORD.md](VARIANTS-AND-THE-APPLIED-RECORD.md) | Every field of a variants file and the applied record that a win leaves. |
 | [docs/3-reference/VISION-CALIBRATION-SSOT.md](VISION-CALIBRATION-SSOT.md) | The rulebook for how the portrait vision gate finds a face, where it measures, and where its limits come from. |
+| [docs/3-reference/VOICE-MAP-AND-MOUTH-FIELDS.md](VOICE-MAP-AND-MOUTH-FIELDS.md) | the field list for `voice-map.json` and for the `vocal` block of a shot, the names of the lip-sync failures the check catches, and the sources behind the guard lines. |
 | [docs/3-reference/WARDROBE-EXCLUSIVITY-INVARIANT.md](WARDROBE-EXCLUSIVITY-INVARIANT.md) | The wardrobe rule. Each signature item has one owner. No one else may wear it. |
 | [docs/4-explanation/concepts/APPROVAL-STEPS.md](../4-explanation/concepts/APPROVAL-STEPS.md) | The steps a picture moves through. They are draft, approved and rejected. Each step has a rule. Meet the rule to move on. |
 | [docs/4-explanation/concepts/ASSET-LIBRARY.md](../4-explanation/concepts/ASSET-LIBRARY.md) | The one place that keeps finished pictures and other files. Each file has a name. It has a version. It has details you can search. |
@@ -182,6 +186,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [docs/4-explanation/decisions/ADR-029-production-state-record.md](../4-explanation/decisions/ADR-029-production-state-record.md) | This decision adds one spine record for shot and picture production state. |
 | [docs/4-explanation/decisions/ADR-030-the-bible-owns-rules-and-a-story-repo-pulls-them.md](../4-explanation/decisions/ADR-030-the-bible-owns-rules-and-a-story-repo-pulls-them.md) | This decision says who owns a rule, who owns a fact, and how a rule reaches a story. |
 | [docs/4-explanation/decisions/ADR-031-one-recorder-for-every-world.md](../4-explanation/decisions/ADR-031-one-recorder-for-every-world.md) | This decision puts one voice recorder in the bible and lets each project point it at its own sections. |
+| [docs/4-explanation/decisions/ADR-032-music-video-voice-map-and-mouth-field.md](../4-explanation/decisions/ADR-032-music-video-voice-map-and-mouth-field.md) | The decision to keep who sings each word in one voice map beside the shot sheet, and what the mouths do on each shot, with a check that ties the two together. |
 | [docs/4-explanation/OPERATING-CONSTITUTION.md](../4-explanation/OPERATING-CONSTITUTION.md) | The binding rules for code tools in this project. |
 | [docs/4-explanation/REPOSITORY-NORMS.md](../4-explanation/REPOSITORY-NORMS.md) | The principles and rules that govern this public repository. |
 | [docs/4-explanation/SEO-AND-DISCOVERY.md](../4-explanation/SEO-AND-DISCOVERY.md) | The SEO plan for this repo. It names one search term and the pages that must show it. |
@@ -250,6 +255,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [schemas/variants.v1.schema.json](../../schemas/variants.v1.schema.json) | Variants, version 1. |
 | [schemas/verification-receipt.schema.json](../../schemas/verification-receipt.schema.json) | The verification receipt shape. |
 | [schemas/visual-continuity.v1.schema.json](../../schemas/visual-continuity.v1.schema.json) | the shape of the visual continuity list. It says where the scenes, clothes and pictures of each story live. |
+| [schemas/voice-map.v1.schema.json](../../schemas/voice-map.v1.schema.json) | the shape of a voice map. A voice map says who you hear on each word of a song. |
 | [schemas/wardrobe-and-props.v1.schema.json](../../schemas/wardrobe-and-props.v1.schema.json) | the shape of the wardrobe and props file. It holds each character's clothes in layers, how cloth falls, and where each prop sits. |
 
 ## scripts/
@@ -287,6 +293,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/check-prop-continuity.mjs](../../scripts/check-prop-continuity.mjs) | the check that a prop stays on the correct side of a character's body. |
 | [scripts/check-rules-on.mjs](../../scripts/check-rules-on.mjs) | the check that keeps every story rule on. A story may add rules, but it may never turn one off. |
 | [scripts/check-self-explaining.mjs](../../scripts/check-self-explaining.mjs) | a check that every part of the repo explains itself. A part is a script, schema, data file or doc. |
+| [scripts/check-shot-list.mjs](../../scripts/check-shot-list.mjs) | the check that every row of a shot list answers the same questions, such as shot size, angle, lens, movement, what happens, where and in what light. A music video adds purpose, song times and what the mouths do. |
 | [scripts/check-signature-lock.mjs](../../scripts/check-signature-lock.mjs) | A signature lock check that keeps each lead's item off other cast. |
 | [scripts/check-slot-specs.mjs](../../scripts/check-slot-specs.mjs) | Checks the 21 art pack slot rules against the schema. |
 | [scripts/check-story-art.mjs](../../scripts/check-story-art.mjs) | *no header yet (in the baseline)* |
@@ -295,6 +302,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/check-story-invariants.mjs](../../scripts/check-story-invariants.mjs) | a gate that checks story files for banned lore and scene contracts. |
 | [scripts/check-story-retired.mjs](../../scripts/check-story-retired.mjs) | *no header yet (in the baseline)* |
 | [scripts/check-two-masters.mjs](../../scripts/check-two-masters.mjs) | the check that each unit of work names the framework change and the example story change it makes. |
+| [scripts/check-vocal.mjs](../../scripts/check-vocal.mjs) | the vocal check (vocal means sung or voiced). It reads a voice map and a shot sheet, and says who you hear in each shot and what the mouths do. |
 | [scripts/check.mjs](../../scripts/check.mjs) | the main check script for character names and surfaces. |
 | [scripts/ci.config.json](../../scripts/ci.config.json) | The short list of steps that npm run verify also holds, run first by node scripts/ci.mjs --fast. |
 | [scripts/ci.mjs](../../scripts/ci.mjs) | the pipeline entry point. It proves the index is current, then runs the steps of `npm run verify`, or only the fast ones when you pass --fast. |
@@ -409,6 +417,8 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/lock-look.mjs](../../scripts/lock-look.mjs) | the one tool that locks an approved picture with the recipe that made it. |
 | [scripts/migrate-character-registry.mjs](../../scripts/migrate-character-registry.mjs) | a tool to move a version 1 registry to version 2. |
 | [scripts/model-sheet.config.json](../../scripts/model-sheet.config.json) | Configuration for the model sheet check including forbidden mood words. |
+| [scripts/music-video-core.mjs](../../scripts/music-video-core.mjs) | every step of the music video flow as plain functions. It reads timed lyrics, builds the voice map (who you hear on each word), plans shots, decides what each mouth does, builds the shot sheet, and writes the shot list and the prompts. The maker page (scripts/music-video-maker.mjs page) and the command line (scripts/music-video-maker.mjs build or check) both run this same file, so the page and the script never disagree. |
+| [scripts/music-video-maker.mjs](../../scripts/music-video-maker.mjs) | the music video maker. It is one page and one command. It works for any song and any cast. You need the song, its words, and a time for each line. The page has eight steps. Tap through them. |
 | [scripts/mutate.mjs](../../scripts/mutate.mjs) | the gate that makes every change (a mutate) to a story: its scenes, its reading orders and its parked art. |
 | [scripts/mutation-matrix.mjs](../../scripts/mutation-matrix.mjs) | the mutation matrix. For every firing gate, a valid pass, a targeted invalid fail, and a restored pass. |
 | [scripts/names.mjs](../../scripts/names.mjs) | the code that turns name tokens like {{alex-rivera}} into the names in the registry. |
@@ -441,10 +451,13 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/self-explaining-baseline.json](../../scripts/self-explaining-baseline.json) | The parts that had no full header when the self-explaining check began, each with a fingerprint of its text. |
 | [scripts/self-explaining.config.json](../../scripts/self-explaining.config.json) | The rules for the self-explaining parts check. It says which files count as parts, what their header must hold, and the grade limit. |
 | [scripts/sheet.mjs](../../scripts/sheet.mjs) | *no header yet (in the baseline)* |
+| [scripts/shot-list-profiles.v1.json](../../scripts/shot-list-profiles.v1.json) | The shot list profiles. Each profile names the fields every shot must fill, and the parts every picture or video prompt is built from. |
 | [scripts/showcase.mjs](../../scripts/showcase.mjs) | *no header yet (in the baseline)* |
 | [scripts/spine.mjs](../../scripts/spine.mjs) | the command-line face of the spine in core/. |
 | [scripts/story-variants.mjs](../../scripts/story-variants.mjs) | the tool that tests story variants and writes the winner back. |
 | [scripts/story.mjs](../../scripts/story.mjs) | the loader and check tool for story scenes and reading orders. |
+| [scripts/storyboard-prompt.mjs](../../scripts/storyboard-prompt.mjs) | the tool that turns a folder's shot-sheet.json (and voice-map.json, if it is there) into storyboard-prompt.md. You paste that file into an AI that makes pictures, such as Gemini, with one reference picture of each character attached. |
+| [scripts/storyboard-styles.v1.json](../../scripts/storyboard-styles.v1.json) | Picture styles for the storyboard prompt. Each style is the list of rules every storyboard picture must keep. |
 | [scripts/sync-continuity-ssot.config.json](../../scripts/sync-continuity-ssot.config.json) | The settings for the sync check: where the bible lists its whole engine, and how the check tells a forked copy from a file that only shares a name. |
 | [scripts/sync-continuity-ssot.mjs](../../scripts/sync-continuity-ssot.mjs) | the sync check. It keeps a product repo's copies of bible files the same as one pinned bible version. |
 | [scripts/sync-manifest.json](../../scripts/sync-manifest.json) | The framework surface sync manifest file. |
@@ -453,6 +466,8 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/two-masters-baseline.json](../../scripts/two-masters-baseline.json) | The cutoff for the two masters gate: the last commit written before the gate existed. |
 | [scripts/two-masters-statements.json](../../scripts/two-masters-statements.json) | The two master lines for published commits whose messages can no longer be changed. |
 | [scripts/verify-continuity.mjs](../../scripts/verify-continuity.mjs) | the continuity gate runner. It reads one gate list and runs every check, then prints one line per gate. |
+| [scripts/vocal-guards.v1.json](../../scripts/vocal-guards.v1.json) | The vocal guard lines. These are the words a picture prompt gets for each mouth choice in a music video shot. |
+| [scripts/voice-map-page.mjs](../../scripts/voice-map-page.mjs) | the tool that turns a voice-map.json into one page you open in a browser. You play the song, the line you hear lights up, and you tap each word to say which voice sings it. |
 
 ## test/
 
@@ -536,6 +551,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [test/model-agnostic-art-style.test.mjs](../../test/model-agnostic-art-style.test.mjs) | Tests for the model-agnostic art style documents, rules and Jev gate. |
 | [test/model-sheet.test.mjs](../../test/model-sheet.test.mjs) | the tests for the model sheet and pronoun slots of a registry entry (scripts/lib.mjs checkModelSheet). |
 | [test/motion.test.mjs](../../test/motion.test.mjs) | tests for the motion and film blocks. They must fit the schemas, pass each gate that reads them, and fail by name. |
+| [test/music-video-maker.test.mjs](../../test/music-video-maker.test.mjs) | the proof that the maker's output passes the same checks a hand-made voice map and shot sheet must pass. |
 | [test/mutate-layout.test.mjs](../../test/mutate-layout.test.mjs) | tests for the mutation gate on a story kept in a repo's own files, named by a layout file (--layout). |
 | [test/mutate.test.mjs](../../test/mutate.test.mjs) | tests for mutate.mjs, the single mutation gate for story files. |
 | [test/new-character.test.mjs](../../test/new-character.test.mjs) | *no header yet (in the baseline)* |
@@ -556,6 +572,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [test/regression-fixtures.test.mjs](../../test/regression-fixtures.test.mjs) | The tests for the regression fixtures. It runs our past mistakes against the checks. |
 | [test/scene-context.test.mjs](../../test/scene-context.test.mjs) | tests for the scene context resolver and gate. |
 | [test/self-explaining.test.mjs](../../test/self-explaining.test.mjs) | tests for the self-explaining parts check. Each case builds a tiny repo in a temp folder and runs it. |
+| [test/shot-list.test.mjs](../../test/shot-list.test.mjs) | the proof that the shot list check passes the worked music video example and fails each kind of gap. |
 | [test/shot-spatial.test.mjs](../../test/shot-spatial.test.mjs) | Tests for the spatial shot check. |
 | [test/showcase.test.mjs](../../test/showcase.test.mjs) | the showcase test. |
 | [test/signature-lock.test.mjs](../../test/signature-lock.test.mjs) | *no header yet (in the baseline)* |
@@ -569,11 +586,13 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [test/story-noun-contamination.test.mjs](../../test/story-noun-contamination.test.mjs) | story-noun contamination tests. The nouns come from real downstream content, read at run time: the cast ids of the retired product climax plates in git (bdb76ea:registry/climax-plates.json), plus any names in a downstream checkout named by CONTINUITY_DOWNSTREAM_NAMES (a file with one name per line). No noun is written to this repo. |
 | [test/story-variants.test.mjs](../../test/story-variants.test.mjs) | tests for scripts/story-variants.mjs, the way to try a change to the words before you make it. |
 | [test/story.test.mjs](../../test/story.test.mjs) | tests for story editions and scene files. |
+| [test/storyboard-prompt.test.mjs](../../test/storyboard-prompt.test.mjs) | the tests for the one prompt that has a picture maker draw a whole storyboard. |
 | [test/sync-continuity-ssot.test.mjs](../../test/sync-continuity-ssot.test.mjs) | tests for scripts/sync-continuity-ssot.mjs, the pinned-manifest sync between the bible and a product repo. |
 | [test/test_garment_topology.py](../../test/test_garment_topology.py) | Unit tests for the garment topology module. |
 | [test/tokenize-root.test.mjs](../../test/tokenize-root.test.mjs) | tests for how tokenize.mjs finds the registry: --registry, CHARACTER_REGISTRY, this folder, a folder above. |
 | [test/tokens.test.mjs](../../test/tokens.test.mjs) | tests for tokenizing names into registry tokens. |
 | [test/two-masters.test.mjs](../../test/two-masters.test.mjs) | the tests for the two masters gate, scripts/check-two-masters.mjs. |
 | [test/vision-integrity.test.mjs](../../test/vision-integrity.test.mjs) | The vision integrity tests. Each one fakes a receipt in a new way. |
+| [test/vocal.test.mjs](../../test/vocal.test.mjs) | the proof that the vocal check passes the worked music video example and fails each kind of wrong mouth. |
 | [test/voice-card.test.mjs](../../test/voice-card.test.mjs) | tests that a voice card sample fits the character registry schema. |
 | [test/wardrobe-continuity.test.mjs](../../test/wardrobe-continuity.test.mjs) | tests for the wardrobe continuity gate, the clothes check. |

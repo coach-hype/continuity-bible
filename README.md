@@ -7,6 +7,8 @@ This framework makes sure a character looks like the SAME person in every pictur
 **How to use it:** write each character once in the registry, put `{{tokens}}` where their names go, and run one command before you paste a prompt. Start with [Start here](docs/1-tutorials/START-HERE.md).
 **Next step:** read [Where this repo lives](#where-this-repo-lives) if you will change the repo, or the quick start below if you will use it.
 
+> **Public, structure only.** This repo is public. It holds structures: schemas, checks, pages, docs, and made-up demo stories that show how they work. It never holds the owner's personal details, personal stories or own projects, such as a real music video. Those live in the story repo that uses the Bible. `npm run verify` runs the publication gate (`scripts/check-private.mjs`). It fails on home folder paths and on the owner's private words, which live in a gitignored `.private-terms` file and are never published.
+
 > *Previously named Narrative Token SSOT.* A continuity bible is the living record a production keeps so a long series does not drift out of its own facts. Why this name, what was rejected, what is still free and whether to buy a domain: [Naming, availability and the parked domain decision](docs/3-reference/NAMING.md).
 
 > Keep your characters the same people from the first picture to the last. One file says who they are. Your story pages and picture prompts point at that file instead of repeating it. A checker catches the slip before you paste.

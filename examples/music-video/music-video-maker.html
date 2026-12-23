@@ -1,0 +1,982 @@
+<!doctype html>
+<!-- Made by scripts/music-video-maker.mjs page. Do not edit by hand: edit that script or scripts/music-video-core.mjs, then run it again. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music video maker</title>
+<style>
+:root { --bg:#f7f7f4; --card:#ffffff; --ink:#1d1d1b; --soft:#5d5d57; --line:#d9d9d2; --go:#1f7a3f; --warn:#a14a00; --bad:#b3261e; --accent:#2463c9; --hi:#fff4c2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#161615; --card:#21211f; --ink:#ecece6; --soft:#a8a8a0; --line:#3a3a36; --go:#5cc283; --warn:#f0a35c; --bad:#f2827a; --accent:#7aa7f0; --hi:#3d3720; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+header { padding:14px 16px 6px; max-width:980px; margin:0 auto; }
+h1 { font-size:24px; margin:0 0 4px; }
+.sub { color:var(--soft); margin:0; }
+nav { display:flex; flex-wrap:wrap; gap:6px; padding:8px 16px; max-width:980px; margin:0 auto; }
+nav button { border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; padding:6px 12px; font-size:15px; cursor:pointer; }
+nav button.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+nav button .tick { color:var(--go); font-weight:700; }
+nav button.on .tick { color:#fff; }
+main { max-width:980px; margin:0 auto; padding:8px 16px 120px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin:10px 0; }
+h2 { font-size:22px; margin:0 0 6px; }
+p { margin:6px 0; }
+.hint { color:var(--soft); font-size:15px; }
+button, .btn { font:inherit; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--ink); padding:8px 14px; cursor:pointer; }
+button.big { font-size:19px; padding:12px 20px; }
+button.go { background:var(--go); border-color:var(--go); color:#fff; }
+button.mini { padding:3px 9px; font-size:14px; }
+button:disabled { opacity:.45; cursor:default; }
+input[type=text], input[type=number], select, textarea { font:inherit; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 9px; }
+input[type=number] { width:7em; }
+textarea { width:100%; min-height:220px; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:15px; }
+label.file { display:inline-block; }
+.row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:6px 0; }
+.grow { flex:1 1 220px; }
+.line { border:1px solid var(--line); border-radius:10px; padding:8px 10px; margin:6px 0; }
+.line.now { background:var(--hi); }
+.line.sel { outline:3px solid var(--accent); }
+.words span { display:inline-block; padding:1px 4px; margin:1px; border-radius:5px; cursor:pointer; border-bottom:3px solid transparent; }
+.who { color:#fff; border:none; }
+.who.off { opacity:.35; }
+.chip { display:inline-block; border-radius:999px; padding:2px 10px; margin:2px; font-size:14px; border:1px solid var(--line); }
+.ok { color:var(--go); } .no { color:var(--bad); } .warn { color:var(--warn); }
+.bar { position:sticky; top:0; z-index:5; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px; margin:8px 0; box-shadow:0 2px 6px rgba(0,0,0,.08); }
+.time { font-variant-numeric:tabular-nums; font-weight:600; min-width:5.5em; display:inline-block; }
+.shot { border:1px solid var(--line); border-radius:12px; padding:10px; margin:8px 0; }
+.shot h3 { font-size:17px; margin:0 0 4px; }
+.mouth { font-weight:600; }
+pre { white-space:pre-wrap; font-size:13px; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:10px; max-height:420px; overflow:auto; }
+footer.nav { position:fixed; left:0; right:0; bottom:0; background:var(--card); border-top:1px solid var(--line); padding:10px 16px; }
+footer.nav .in { max-width:980px; margin:0 auto; display:flex; justify-content:space-between; gap:8px; }
+.err { color:var(--bad); font-weight:600; }
+@media (max-width:600px) { body { font-size:16px; } button.big { font-size:17px; padding:10px 14px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Music video maker</h1>
+  <p class="sub">Song, words and times in. Voice map, shot list and prompts out. Everything stays on this computer.</p>
+</header>
+<nav id="steps"></nav>
+<main id="main"></main>
+<footer class="nav"><div class="in"><button id="back" class="big">Back</button><span id="saved" class="hint"></span><button id="next" class="big go">Next</button></div></footer>
+<audio id="audio" preload="auto"></audio>
+<script>
+const CORE = (() => {
+/**
+ * music-video-core.mjs: the music video maker's rules, with no files, no network and no AI.
+ *
+ * What this is: every step of the music video flow as plain functions. It reads timed lyrics, builds the voice map
+ *   (who you hear on each word), plans shots, decides what each mouth does, builds the shot sheet, and writes the
+ *   shot list and the prompts. The maker page (scripts/music-video-maker.mjs page) and the command line
+ *   (scripts/music-video-maker.mjs build or check) both run this same file, so the page and the script never disagree.
+ * Why it exists: the flow has to repeat for any song, cast and story, by anyone, with any picture or video maker.
+ *   Plain functions do the same thing every time. No language model decides anything here.
+ * How to use it: import it in Node or paste it into a page. It imports nothing, so it runs in both. Data that lives in
+ *   its own file (vocal guard lines, shot list profile fields) is passed in, never typed here.
+ * Next step: read docs/2-how-to/HOW-TO-MAKE-A-MUSIC-VIDEO-SHOT-LIST.md.
+ *
+ * Terms, each with its concept page in the continuity bible:
+ *   one home for each fact (no hard coding): docs/4-explanation/concepts/ONE-HOME-FOR-EACH-FACT.md
+ */
+
+const CORE_VERSION = 1;
+
+/** Colors for singers, in order. Easy to tell apart and readable on white. */
+const COLORS = ["#2463c9", "#c2307a", "#a86a00", "#3f7d5a", "#7a4cc2", "#b4441f", "#0f7c8c", "#5c6b00"];
+const EVERYONE_ID = "everyone";
+
+/** Song parts a child can tap. Each is a section kind in schemas/voice-map.v1.schema.json. */
+const PART_CHOICES = [
+  { kind: "intro", label: "Intro" },
+  { kind: "verse", label: "Verse" },
+  { kind: "pre-chorus", label: "Pre-chorus" },
+  { kind: "chorus", label: "Chorus" },
+  { kind: "bridge", label: "Bridge" },
+  { kind: "instrumental", label: "Music only" },
+  { kind: "outro", label: "Outro" },
+];
+
+/** Shot sizes in plain words, each with the lens a shot list writes for it. size is a shot-size term. */
+const SIZE_CHOICES = [
+  { size: "extreme-wide-shot", label: "Very far, the whole place", lens: 18 },
+  { size: "wide-shot", label: "Far, whole body and place", lens: 24 },
+  { size: "medium-wide-shot", label: "Knees up", lens: 35 },
+  { size: "medium-shot", label: "Waist up", lens: 50 },
+  { size: "medium-close-up", label: "Chest up", lens: 50 },
+  { size: "close-up", label: "Face", lens: 85 },
+  { size: "extreme-close-up", label: "Eyes or lips only", lens: 100 },
+  { size: "two-shot", label: "Two people together", lens: 35 },
+  { size: "over-the-shoulder", label: "Over a shoulder", lens: 50 },
+  { size: "insert", label: "A thing up close, like hands or a cup", lens: 100 },
+  { size: "point-of-view", label: "What a person sees", lens: 28 },
+];
+
+/** Camera height in plain words. elevation_deg: down is minus (schemas/shot-sheet.v2.schema.json). */
+const ANGLE_CHOICES = [
+  { id: "eye", label: "Eye level", elevation_deg: 0 },
+  { id: "down", label: "Looking down at them", elevation_deg: -20 },
+  { id: "up", label: "Looking up at them", elevation_deg: 15 },
+  { id: "top", label: "Straight down from the sky", elevation_deg: -90 },
+];
+
+/** Camera moves in plain words. Each move is a camera_move value in the shot sheet schema. */
+const MOVE_CHOICES = [
+  { move: "static", label: "Camera stays still" },
+  { move: "push-in", label: "Camera moves closer" },
+  { move: "pull-out", label: "Camera moves away" },
+  { move: "drift", label: "Camera floats a little" },
+  { move: "pan", label: "Camera turns side to side" },
+  { move: "truck", label: "Camera slides along beside them" },
+  { move: "orbit", label: "Camera circles around them" },
+  { move: "crane", label: "Camera rises up high" },
+  { move: "handheld", label: "Camera is held in a hand" },
+  { move: "aerial", label: "Camera flies, like a drone" },
+];
+
+/** Light in plain words. Each regime is a lighting.regime value in the shot sheet schema. */
+const LIGHT_CHOICES = [
+  { regime: "day-hard", label: "Sunny day" },
+  { regime: "day-soft", label: "Bright day, soft shadows" },
+  { regime: "overcast", label: "Cloudy day" },
+  { regime: "golden-hour", label: "Sunset glow" },
+  { regime: "blue-hour", label: "Just after sunset, blue sky" },
+  { regime: "night-moonlight", label: "Night, moonlight" },
+  { regime: "night-practical", label: "Night, street lights or signs" },
+  { regime: "interior-practical", label: "Inside, lamps on" },
+  { regime: "mixed", label: "Mixed light" },
+];
+
+const LIGHT_FROM = ["frame left", "frame right", "in front of them", "behind them", "above them"];
+
+const MOUTH_WORDS = {
+  sings: "sings (lips move with the song)",
+  closed: "lips closed",
+  free: "mouth moves only for the action",
+  unseen: "no face in the picture",
+};
+
+const round = (n) => Math.round(n * 100) / 100;
+
+/** A name as an id: lower case, letters and numbers, dashes between. "Ana Diaz" becomes ana-diaz. */
+function slug(name) {
+  const s = String(name || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  return s || "x";
+}
+
+/** A time as seconds. Reads 75, 75.5, 1:15, 1:15.5, 01:01:15,500 and [01:15.50]. Returns NaN when it cannot. */
+function parseTime(raw) {
+  const t = String(raw ?? "").trim().replace(/^\[|\]$/g, "").replace(",", ".");
+  if (!t) return NaN;
+  if (/^\d+(\.\d+)?$/.test(t)) return Number(t);
+  const parts = t.split(":");
+  if (parts.length < 2 || parts.length > 3 || !parts.every((p) => /^\d+(\.\d+)?$/.test(p))) return NaN;
+  return parts.reduce((total, p) => total * 60 + Number(p), 0);
+}
+
+/** A time for people: 75.5 becomes 1:15.5. */
+function clock(s) {
+  if (!Number.isFinite(s)) return "?";
+  const m = Math.floor(s / 60);
+  const rest = s - m * 60;
+  const sec = rest.toFixed(1).padStart(4, "0");
+  return `${m}:${sec}`;
+}
+
+const TIME = String.raw`(?:\d+:)?\d+:\d+(?:[.,]\d+)?|\d+(?:\.\d+)?`;
+
+/**
+ * Timed lyrics as lines. Reads LRC ([0:12.5] words), SRT or VTT subtitles, CSV or tab rows (start, end, words or
+ * start, words) and plain lines (0:12 words, or 0:12-0:15 words). A line with a time and no words marks where the
+ * line above it ends. Returns { lines: [{ start_s, end_s, text }], skipped: [the lines it could not read] }.
+ */
+function parseTimedLyrics(text, { duration_s } = {}) {
+  const src = String(text || "").replace(/^﻿/, "").replace(/\r\n?/g, "\n");
+  const rows = [];
+  const skipped = [];
+  if (/-->/.test(src)) {
+    for (const block of src.split(/\n\s*\n/)) {
+      const ls = block.split("\n").map((l) => l.trim()).filter(Boolean);
+      const at = ls.findIndex((l) => l.includes("-->"));
+      if (at < 0) { if (ls.length && !/^WEBVTT/i.test(ls[0]) && !/^\d+$/.test(ls[0])) skipped.push(ls.join(" ")); continue; }
+      const [a, b] = ls[at].split("-->").map((x) => parseTime(x.trim().split(/\s+/)[0]));
+      const words = ls.slice(at + 1).join(" ").replace(/<[^>]+>/g, "").trim();
+      if (Number.isFinite(a) && Number.isFinite(b) && words) rows.push({ start_s: a, end_s: b, text: words });
+      else if (words) skipped.push(ls.join(" "));
+    }
+  } else {
+    for (const rawLine of src.split("\n")) {
+      const line = rawLine.trim();
+      if (!line) continue;
+      const lrc = [...line.matchAll(/\[(\d+:\d+(?:[.:]\d+)?)\]/g)];
+      if (lrc.length) {
+        const words = line.replace(/\[[^\]]*\]/g, "").replace(/<[^>]+>/g, "").trim();
+        for (const m of lrc) {
+          const t = m[1].split(":");
+          rows.push({ start_s: parseTime(t.length === 3 ? `${t[0]}:${t[1]}.${t[2]}` : m[1]), end_s: NaN, text: words });
+        }
+        continue;
+      }
+      if (/^\[[a-z]+:/i.test(line)) continue;
+      const cells = line.includes("\t") ? line.split("\t") : line.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/);
+      const unq = (c) => c.trim().replace(/^"|"$/g, "").replace(/""/g, '"');
+      if (cells.length >= 3 && Number.isFinite(parseTime(cells[0])) && Number.isFinite(parseTime(cells[1]))) {
+        rows.push({ start_s: parseTime(cells[0]), end_s: parseTime(cells[1]), text: unq(cells.slice(2).join(",")) });
+        continue;
+      }
+      if (cells.length === 2 && Number.isFinite(parseTime(cells[0]))) { rows.push({ start_s: parseTime(cells[0]), end_s: NaN, text: unq(cells[1]) }); continue; }
+      const m = line.match(new RegExp(String.raw`^(${TIME})\s*(?:(?:-|–|to)\s*(${TIME}))?\s+(.*)$`)) || line.match(new RegExp(String.raw`^(${TIME})$`));
+      if (m && Number.isFinite(parseTime(m[1]))) { rows.push({ start_s: parseTime(m[1]), end_s: m[2] ? parseTime(m[2]) : NaN, text: (m[3] || "").trim() }); continue; }
+      if (cells.length >= 2 && /start|time|begin/i.test(cells[0])) continue;
+      skipped.push(line);
+    }
+  }
+  rows.sort((a, b) => a.start_s - b.start_s);
+  const lines = [];
+  rows.forEach((r, i) => {
+    const next = rows[i + 1];
+    let end = Number.isFinite(r.end_s) ? r.end_s : next ? next.start_s : (duration_s || r.start_s + 4);
+    if (!r.text) return;
+    if (Number.isFinite(duration_s)) end = Math.min(end, duration_s);
+    if (!(end > r.start_s)) end = r.start_s + 0.5;
+    lines.push({ start_s: round(r.start_s), end_s: round(end), text: r.text.replace(/\s+/g, " ") });
+  });
+  return { lines, skipped };
+}
+
+/**
+ * The cast as people and voices. people: [{ name, looks }]. Each person sings their own voice; with two or more people
+ * there is also an Everyone voice for lines they sing together.
+ */
+function castOf(people) {
+  const seen = new Set();
+  const cast = [];
+  for (const p of people || []) {
+    const name = String(p.name || "").trim();
+    if (!name) continue;
+    let id = slug(name);
+    if (id === EVERYONE_ID) id = `${id}-1`;
+    while (seen.has(id)) id = `${id}-2`;
+    seen.add(id);
+    cast.push({ id, name, looks: String(p.looks || "").trim(), token: `{{${id}}}`, color: COLORS[cast.length % COLORS.length] });
+  }
+  return cast;
+}
+
+function voicesOf(cast) {
+  const voices = {};
+  for (const c of cast) voices[c.id] = { label: c.name, kind: "solo", performers: [c.token], color: c.color };
+  if (cast.length > 1) voices[EVERYONE_ID] = { label: "Everyone", kind: "group", performers: cast.map((c) => c.token), color: "#555555" };
+  return voices;
+}
+
+/** Song parts from the times a child tapped. marks: [{ kind, start_s }]. Fills an intro when the first mark is late. */
+function sectionsOf(marks, duration_s, lines = []) {
+  let list = (marks || []).filter((m) => Number.isFinite(m.start_s) && m.start_s < duration_s).map((m) => ({ kind: m.kind, start_s: Math.max(0, m.start_s) })).sort((a, b) => a.start_s - b.start_s);
+  if (!list.length) {
+    const first = lines.length ? lines[0].start_s : 0;
+    const last = lines.length ? lines[lines.length - 1].end_s : duration_s;
+    if (first > 0.5) list.push({ kind: "intro", start_s: 0 });
+    list.push({ kind: "verse", start_s: first > 0.5 ? first : 0 });
+    if (duration_s - last > 0.5) list.push({ kind: "outro", start_s: last });
+  }
+  if (list[0].start_s > 0.5) list.unshift({ kind: "intro", start_s: 0 });
+  else list[0].start_s = 0;
+  list = list.filter((m, i) => i === 0 || m.start_s - list[i - 1].start_s > 0.05);
+  const counts = {};
+  return list.map((m, i) => {
+    counts[m.kind] = (counts[m.kind] || 0) + 1;
+    return { id: `${m.kind}-${counts[m.kind]}`, kind: m.kind, start_s: round(m.start_s), end_s: round(i + 1 < list.length ? list[i + 1].start_s : duration_s) };
+  });
+}
+
+/**
+ * The voice map (voice-map.v1). project: { song: { title, file, duration_s }, people, lines: [{ start_s, end_s, text,
+ * voice, word_voices? }], parts }. A line's voice tags every word; word_voices overrides single words.
+ */
+function buildVoiceMap(project) {
+  const cast = castOf(project.people);
+  const voices = voicesOf(cast);
+  const duration = Number(project.song?.duration_s);
+  const lines = (project.lines || []).map((l, i) => {
+    const words = String(l.text).split(/\s+/).filter(Boolean);
+    const base = voices[l.voice] ? l.voice : "";
+    const word_voices = words.map((_, j) => {
+      const w = l.word_voices?.[j];
+      return w === undefined || w === null ? base : voices[w] ? w : "";
+    });
+    return { id: String(i + 1), start_s: round(l.start_s), end_s: round(l.end_s), words, word_voices };
+  });
+  const song = { duration_s: round(duration) };
+  if (project.song?.file) song.audio_ref = project.song.file;
+  song.note = `${project.song?.title ? `${project.song.title}. ` : ""}Every time is seconds from the first sample of this one sound file. Made with the music video maker.`;
+  return { schema: "voice-map.v1", song, voices, sections: sectionsOf(project.parts, duration, lines), lines };
+}
+
+/** Rough time of each word: the line's time split evenly across its words. */
+function wordTimes(line) {
+  const n = line.words.length;
+  const step = (line.end_s - line.start_s) / n;
+  return line.words.map((w, i) => ({ word: w, voice: line.word_voices[i] || "", start_s: line.start_s + i * step, end_s: line.start_s + (i + 1) * step, line: line.id }));
+}
+
+/** The voices heard between two song times, with counts, plus the words nobody has tagged yet. */
+function heardBetween(map, inS, outS) {
+  const voices = {};
+  let untagged = 0;
+  for (const line of map.lines || []) {
+    if (line.end_s <= inS || line.start_s >= outS) continue;
+    for (const w of wordTimes(line)) {
+      const overlap = Math.min(w.end_s, outS) - Math.max(w.start_s, inS);
+      if (overlap <= 0) continue;
+      if (!w.voice) untagged += 1;
+      else voices[w.voice] = (voices[w.voice] || 0) + 1;
+    }
+  }
+  return { voices, untagged };
+}
+
+/** The words heard in a shot, as one string. */
+function wordsBetween(map, inS, outS) {
+  const out = [];
+  for (const line of map.lines || []) for (const w of wordTimes(line)) if (Math.min(w.end_s, outS) - Math.max(w.start_s, inS) > 0) out.push(w.word);
+  return out.join(" ");
+}
+
+/**
+ * What the mouths do in one shot. The rule: if someone on screen owns a voice you hear, the one heard most sings it,
+ * and the clip is made silent with a lip-sync pass after. Otherwise lips stay closed (or no face is seen), and the
+ * maker gets no sound. override "closed" or "free" keeps the singer's lips still or lets the mouth move for the action.
+ */
+function mouthFor(map, { in_s, out_s, on_screen = [], override = "auto" }) {
+  const tokens = on_screen.map((id) => `{{${id}}}`);
+  const heard = heardBetween(map, in_s, out_s).voices;
+  const ranked = Object.entries(heard).sort((a, b) => b[1] - a[1]);
+  if (override === "auto" || !override) {
+    for (const [voice] of ranked) {
+      const owners = map.voices[voice]?.performers || [];
+      const singer = tokens.find((t) => owners.includes(t));
+      if (singer) return { mouth: "sings", performer: singer, voice, generator_audio: "none", sync_pass: "after" };
+    }
+  }
+  if (!tokens.length) return { mouth: "unseen", generator_audio: "none", sync_pass: "none" };
+  return { mouth: override === "free" ? "free" : "closed", generator_audio: "none", sync_pass: "none" };
+}
+
+/** The song part a time falls in. */
+function partAt(map, t) {
+  return (map.sections || []).find((s) => t >= s.start_s && t < s.end_s) || (map.sections || [])[map.sections.length - 1] || null;
+}
+
+/**
+ * A first shot plan: one shot per sung line, a mood shot for each gap with no singing, and no shot longer than
+ * max_s seconds (most video makers make short clips). The singer of each line is on screen. Edit it after.
+ */
+function planShots(map, { places = [], max_s = 8 } = {}) {
+  const duration = map.song.duration_s;
+  const spans = [];
+  const lines = map.lines || [];
+  let at = 0;
+  lines.forEach((l, i) => {
+    const next = lines[i + 1];
+    const start = Math.max(at, l.start_s);
+    if (start - at >= 1) spans.push({ in_s: at, out_s: start, line: null });
+    else if (spans.length && start > at) spans[spans.length - 1].out_s = start;
+    const nextStart = next ? next.start_s : duration;
+    const end = nextStart - l.end_s >= 2 ? Math.min(nextStart, l.end_s + 0.5) : nextStart;
+    spans.push({ in_s: spans.length ? Math.max(start, spans[spans.length - 1].out_s) : 0, out_s: end, line: l });
+    at = end;
+  });
+  if (duration - at >= 0.5 || !spans.length) spans.push({ in_s: at, out_s: duration, line: null });
+  else spans[spans.length - 1].out_s = duration;
+  const shots = [];
+  for (const sp of spans) {
+    const parts = Math.max(1, Math.ceil((sp.out_s - sp.in_s) / max_s - 1e-9));
+    const step = (sp.out_s - sp.in_s) / parts;
+    for (let k = 0; k < parts; k++) {
+      const in_s = round(sp.in_s + k * step);
+      const out_s = round(k === parts - 1 ? sp.out_s : sp.in_s + (k + 1) * step);
+      if (!(out_s > in_s)) continue;
+      const heard = heardBetween(map, in_s, out_s).voices;
+      const top = Object.entries(heard).sort((a, b) => b[1] - a[1])[0];
+      const on_screen = top ? (map.voices[top[0]]?.performers || []).map((t) => t.slice(2, -2)) : [];
+      const part = partAt(map, (in_s + out_s) / 2);
+      const partIndex = Math.max(0, (map.sections || []).indexOf(part));
+      const n = shots.length;
+      const size = !on_screen.length ? (n === 0 ? "extreme-wide-shot" : "wide-shot") : on_screen.length > 1 ? (on_screen.length === 2 ? "two-shot" : "medium-wide-shot") : part?.kind === "chorus" ? ["close-up", "medium-shot"][n % 2] : ["medium-close-up", "medium-shot", "close-up"][n % 3];
+      shots.push({
+        in_s,
+        out_s,
+        on_screen,
+        size,
+        angle: "eye",
+        move: !on_screen.length ? "drift" : ["static", "push-in", "static", "drift"][n % 4],
+        place: places.length ? places[partIndex % places.length].id : "",
+        action: "",
+        mouth: "auto",
+      });
+    }
+  }
+  return shots;
+}
+
+/** One place as a scene name and light, from the child's choices. */
+function placesOf(rawPlaces) {
+  const seen = new Set();
+  return (rawPlaces || []).filter((p) => String(p.name || "").trim()).map((p) => {
+    let id = slug(p.name);
+    while (seen.has(id)) id = `${id}-2`;
+    seen.add(id);
+    const light = LIGHT_CHOICES.find((l) => l.regime === p.light) || LIGHT_CHOICES[1];
+    return { id, name: String(p.name).trim(), light: light.regime, from: LIGHT_FROM.includes(p.from) ? p.from : "frame left" };
+  });
+}
+
+const nameOf = (cast, id) => cast.find((c) => c.id === id)?.name || id;
+const list = (names) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`);
+
+/** The action line for a shot that the child left empty. */
+function defaultAction(shot, vocal, cast, place) {
+  const names = shot.on_screen.map((id) => nameOf(cast, id));
+  if (vocal.mouth === "sings") {
+    const singer = nameOf(cast, vocal.performer.slice(2, -2));
+    const others = names.filter((n) => n !== singer);
+    return `${singer} sings to the camera${others.length ? `, while ${list(others)} ${others.length > 1 ? "listen" : "listens"}` : ""}`;
+  }
+  if (names.length && vocal.mouth === "free") return `${list(names)} ${names.length > 1 ? "move" : "moves"} through the scene`;
+  if (names.length) return `${list(names)} ${names.length > 1 ? "listen" : "listens"} to the music, lips closed`;
+  return `${place ? place.name : "the place"}, with nobody in the picture`;
+}
+
+/**
+ * The shot sheet (shot-sheet.v2, music-video profile): one scene per place, every shot numbered in song order.
+ * Fills every field the profile needs, so a child's empty box never fails the check.
+ */
+function buildShotSheet(project, map = buildVoiceMap(project)) {
+  const cast = castOf(project.people);
+  const places = placesOf(project.places);
+  const fallback = { id: "set", name: "the set", light: "day-soft", from: "frame left" };
+  const scenes = {};
+  const shots = [...(project.shots || [])].sort((a, b) => a.in_s - b.in_s);
+  shots.forEach((s, i) => {
+    const place = places.find((p) => p.id === s.place) || places[0] || fallback;
+    if (!scenes[place.id]) scenes[place.id] = { location: place.name, lighting: { regime: place.light, key_direction: place.from }, shots: [] };
+    const on_screen = (s.on_screen || []).filter((id) => cast.some((c) => c.id === id));
+    const vocal = mouthFor(map, { in_s: s.in_s, out_s: s.out_s, on_screen, override: s.mouth });
+    const size = SIZE_CHOICES.find((c) => c.size === s.size) || SIZE_CHOICES[3];
+    const angle = ANGLE_CHOICES.find((a) => a.id === s.angle) || ANGLE_CHOICES[0];
+    const move = MOVE_CHOICES.find((m) => m.move === s.move) || MOVE_CHOICES[0];
+    const purpose = vocal.mouth === "sings" ? "performance" : on_screen.length ? "narrative" : "mood";
+    const shot = {
+      id: String(i + 1),
+      purpose,
+      size: size.size,
+      camera: { elevation_deg: angle.elevation_deg, lens_equiv_mm: Number(s.lens) > 0 ? Number(s.lens) : size.lens, camera_move: move.move },
+    };
+    if (on_screen.length) shot.characters = on_screen.map((id) => `{{${id}}}`);
+    shot.action = String(s.action || "").trim() || defaultAction({ on_screen }, vocal, cast, place);
+    shot.vocal = { song_in_s: round(s.in_s), song_out_s: round(s.out_s), ...vocal };
+    scenes[place.id].shots.push(shot);
+  });
+  return { profile: "music-video", scenes };
+}
+
+/** Every shot of a sheet in song order, with its scene. */
+function shotsInOrder(sheet) {
+  return Object.entries(sheet.scenes || {}).flatMap(([scene, s]) => (s.shots || []).map((shot) => ({ scene, sceneData: s, shot })))
+    .sort((a, b) => (a.shot.vocal?.song_in_s ?? 0) - (b.shot.vocal?.song_in_s ?? 0));
+}
+
+const valueAt = (obj, dotted) => dotted.split(".").reduce((o, k) => (o && typeof o === "object" ? o[k] : undefined), obj);
+const csvCell = (v) => {
+  const s = Array.isArray(v) ? v.join(" ") : v === undefined || v === null ? "" : typeof v === "object" ? JSON.stringify(v) : String(v);
+  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+};
+
+/**
+ * The shot list as CSV for any spreadsheet. fields: the profile's shot and scene fields, from
+ * scripts/shot-list-profiles.v1.json, so the columns are the profile's columns.
+ */
+function shotListCsv(sheet, map, fields) {
+  const cols = [
+    { column: "Shot", get: (r) => r.shot.id },
+    { column: "Scene", get: (r) => r.scene },
+    { column: "Song part", get: (r) => partAt(map, r.shot.vocal?.song_in_s ?? 0)?.id || "" },
+    ...fields.shot.map((f) => ({ column: f.column, get: (r) => valueAt(r.shot, f.field) })),
+    ...fields.scene.map((f) => ({ column: f.column, get: (r) => { const v = valueAt(r.shot, f.field) ?? valueAt(r.sceneData, f.field); return f.field === "lighting" && v ? `${v.regime}, key light ${v.key_direction}` : v; } })),
+    { column: "Performer", get: (r) => r.shot.vocal?.performer || "" },
+    { column: "Voice", get: (r) => r.shot.vocal?.voice || "" },
+    { column: "Words heard", get: (r) => (r.shot.vocal ? wordsBetween(map, r.shot.vocal.song_in_s, r.shot.vocal.song_out_s) : "") },
+  ];
+  const rows = shotsInOrder(sheet);
+  return [cols.map((c) => csvCell(c.column)).join(","), ...rows.map((r) => cols.map((c) => csvCell(c.get(r))).join(","))].join("\n") + "\n";
+}
+
+const label = (choices, key, value) => choices.find((c) => c[key] === value)?.label;
+const angleWords = (deg) => (deg === 0 ? "eye level" : deg <= -80 ? "straight down from above" : deg < 0 ? `camera ${-deg} degrees above them, looking down` : `camera ${deg} degrees below them, looking up`);
+
+/** A performer token as a name: the label of the solo voice only they sing, or the id in words ({{lead-singer}} is Lead Singer). */
+function nameOfPerformer(map, token) {
+  const id = String(token).replace(/^\{\{|\}\}$/g, "");
+  const own = Object.entries(map.voices || {}).find(([vid, v]) => v.kind !== "group" && (vid === id || (v.performers || []).length === 1 && v.performers[0] === `{{${id}}}`));
+  return own ? own[1].label : id.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+}
+
+/**
+ * The prompts, one plain-text block per shot, for any picture or video maker. guards: the vocal guard lines from
+ * scripts/vocal-guards.v1.json. looks: { personId: "what they look like" }, optional.
+ */
+function promptsText(sheet, map, guards, { title = "", looks = {} } = {}) {
+  const rows = shotsInOrder(sheet);
+  const nameOfToken = (t) => nameOfPerformer(map, t);
+  const out = [
+    `PROMPTS${title ? ` FOR ${title.toUpperCase()}` : ""}`,
+    "",
+    "What this is: one block per shot, in song order. Each block is a complete prompt for any picture or video maker.",
+    "How to use it: copy one block into the maker. Make each clip with no sound. Put the song under the clips in your editor.",
+    "For a shot where someone sings, run a lip-sync tool on that clip after, with the song part named in its SOUND line.",
+    `Reference pictures: ${guards.reference_images}`,
+    "",
+  ];
+  for (const { sceneData, shot } of rows) {
+    const v = shot.vocal || {};
+    const dur = round((v.song_out_s ?? 0) - (v.song_in_s ?? 0));
+    const part = partAt(map, v.song_in_s ?? 0);
+    const g = guards.mouths[v.mouth] || { prompt: [], audio: "" };
+    const fill = (s) => s.replace(/<performer>/g, v.performer ? nameOfToken(v.performer) : "the singer");
+    const people = (shot.characters || []).map((c) => (typeof c === "string" ? c : c.who));
+    const light = shot.lighting || sceneData.lighting || {};
+    out.push(`=== SHOT ${shot.id} | ${clock(v.song_in_s)} to ${clock(v.song_out_s)} | ${dur} seconds | ${part ? part.id : ""} ===`);
+    out.push(`SHOT: ${label(SIZE_CHOICES, "size", shot.size) ? `${shot.size.replace(/-/g, " ")} (${label(SIZE_CHOICES, "size", shot.size).toLowerCase()})` : shot.size}, ${shot.purpose} shot.`);
+    out.push(`CAMERA: ${angleWords(shot.camera?.elevation_deg ?? 0)}, ${shot.camera?.lens_equiv_mm} mm lens, ${(label(MOVE_CHOICES, "move", shot.camera?.camera_move) || shot.camera?.camera_move || "").toLowerCase()}.`);
+    out.push(`TIMING: ${dur} seconds.`);
+    if (people.length) for (const p of people) out.push(`CHARACTER: ${nameOfToken(p)}${looks[p.slice(2, -2)] ? `, ${looks[p.slice(2, -2)]}` : ""}.`);
+    else out.push("CHARACTER: nobody in the picture.");
+    out.push(`ACTION: ${shot.action}.`.replace(/\.\.$/, "."));
+    out.push(`SETTING: ${shot.location || sceneData.location}.`);
+    out.push(`LIGHT: ${(label(LIGHT_CHOICES, "regime", light.regime) || light.regime || "").toLowerCase()}, main light from ${String(light.key_direction || "").replace(/^from\s+/i, "")}.`);
+    for (const line of g.prompt) out.push(`MOUTH: ${fill(line)}`);
+    out.push(`SOUND: ${g.audio}${v.mouth === "sings" ? ` Lip-sync words: "${wordsBetween(map, v.song_in_s, v.song_out_s)}".` : ""}`);
+    out.push("");
+  }
+  return out.join("\n");
+}
+
+/**
+ * A quick check the page can run with no files: what is left for the child to do. Each item is { ok, text, fix }.
+ * The command line runs the full checks (scripts/check-vocal.mjs and scripts/check-shot-list.mjs).
+ */
+function whatIsLeft(project) {
+  const items = [];
+  const add = (ok, text, fix) => items.push({ ok, text, fix });
+  const dur = Number(project.song?.duration_s);
+  add(dur > 0, "The song is loaded and its length is known.", "Go to step 1 and pick your song file, or type its length.");
+  const lines = project.lines || [];
+  add(lines.length > 0, `${lines.length} lyric line(s) are read.`, "Go to step 2 and paste your timed lyrics.");
+  const cast = castOf(project.people);
+  add(cast.length > 0, `${cast.length} singer(s) are named.`, "Go to step 3 and type at least one name.");
+  const voices = voicesOf(cast);
+  const untagged = lines.filter((l) => !voices[l.voice] && !(l.word_voices || []).some((w) => voices[w])).length;
+  add(lines.length > 0 && untagged === 0, untagged ? `${untagged} line(s) have no singer yet.` : "Every line has a singer.", "Go to step 4 and tap a name on each line.");
+  add(placesOf(project.places).length > 0, `${placesOf(project.places).length} place(s) are named.`, "Go to step 6 and type at least one place.");
+  const shots = project.shots || [];
+  add(shots.length > 0, `${shots.length} shot(s) are planned.`, "Go to step 7 and press Make my shots.");
+  if (dur > 0 && shots.length && lines.length) {
+    const sorted = [...shots].sort((a, b) => a.in_s - b.in_s);
+    let gap = null;
+    let at = 0;
+    for (const s of sorted) { if (s.in_s - at > 0.05 && !gap) gap = [at, s.in_s]; at = Math.max(at, s.out_s); }
+    if (dur - at > 0.05 && !gap) gap = [at, dur];
+    add(!gap, gap ? `The song has no shot from ${clock(gap[0])} to ${clock(gap[1])}.` : "Every moment of the song has a shot.", "Go to step 7 and stretch a shot over that time, or press Make my shots again.");
+    const bad = sorted.filter((s) => !(s.out_s > s.in_s));
+    add(!bad.length, bad.length ? `${bad.length} shot(s) end before they start.` : "Every shot ends after it starts.", "Go to step 7 and fix the start and end times.");
+  }
+  return items;
+}
+
+/** A blank project. The page and the command line both save and read this shape as project.json. */
+function emptyProject() {
+  return { kind: "music-video-project", version: CORE_VERSION, song: { title: "", file: "", duration_s: 0 }, lyrics_text: "", lines: [], people: [], parts: [], places: [], shots: [] };
+}
+
+return { CORE_VERSION, COLORS, EVERYONE_ID, PART_CHOICES, SIZE_CHOICES, ANGLE_CHOICES, MOVE_CHOICES, LIGHT_CHOICES, LIGHT_FROM, MOUTH_WORDS, slug, parseTime, clock, parseTimedLyrics, castOf, voicesOf, sectionsOf, buildVoiceMap, wordTimes, heardBetween, wordsBetween, mouthFor, partAt, planShots, placesOf, defaultAction, buildShotSheet, shotsInOrder, shotListCsv, nameOfPerformer, promptsText, whatIsLeft, emptyProject };
+})();
+const DATA = {"guards":{"mouths":{"sings":{"prompt":["\u003cperformer> sings this line, lips moving in time with the vocal.","Only \u003cperformer> sings. Everyone else in frame keeps lips closed and still."],"audio":"Give the maker only the voice being mouthed, or make a silent clip and run a lip-sync pass after."},"closed":{"prompt":["Lips stay closed and relaxed the whole shot. The face is calm and still.","The scene is quiet. Everyone in frame is silent, lost in thought."],"audio":"Give the maker no sound. Lay the song under the shot in the edit."},"free":{"prompt":["Mouths move only for the action written here, not in time with any music."],"audio":"Give the maker no sound. Lay the song under the shot in the edit."},"unseen":{"prompt":["No face is turned to the camera. No mouth is in frame."],"audio":"Give the maker no sound. Lay the song under the shot in the edit."}},"reference_images":"Pick reference pictures with the mouth closed for any shot that is not sings. An open mouth in a reference picture invites talking."},"fields":{"shot":[{"field":"size","column":"Shot size"},{"field":"camera.elevation_deg","column":"Angle"},{"field":"camera.lens_equiv_mm","column":"Lens"},{"field":"camera.camera_move","column":"Movement"},{"field":"action","column":"Description"},{"field":"purpose","column":"Purpose"},{"field":"vocal.song_in_s","column":"Song in"},{"field":"vocal.song_out_s","column":"Song out"},{"field":"vocal.mouth","column":"Mouth"},{"field":"characters","column":"Subject"}],"scene":[{"field":"location","column":"Location"},{"field":"lighting","column":"Lighting"}]}};
+
+const C = CORE;
+const KEY = "music-video-maker.v1";
+const STEPS = ["Song", "Words", "Singers", "Who sings", "Song parts", "Places", "Shots", "Check and save"];
+const audio = document.getElementById("audio");
+const main = document.getElementById("main");
+let P = C.emptyProject();
+let step = 1;
+let selLine = 0;
+let audioName = "";
+let lastLine = -1;
+
+function store(get) { try { return get(); } catch (e) { return null; } }
+function load() { const raw = store(() => localStorage.getItem(KEY)); if (!raw) return; const saved = store(() => JSON.parse(raw)); if (saved && saved.project && saved.project.kind === "music-video-project") { P = Object.assign(C.emptyProject(), saved.project); step = saved.step || 1; } }
+let saveTimer = null;
+function save() { clearTimeout(saveTimer); saveTimer = setTimeout(() => { const ok = store(() => { localStorage.setItem(KEY, JSON.stringify({ project: P, step })); return true; }); document.getElementById("saved").textContent = ok ? "Saved on this computer" : "Use Save project in step 8 to keep your work"; }, 300); }
+
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v === undefined || v === null || v === false) continue;
+    if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (k === "style" && typeof v === "object") Object.assign(el.style, v);
+    else if (k in el && k !== "list") el[k] = v;
+    else el.setAttribute(k, v);
+  }
+  for (const kid of kids.flat()) if (kid !== null && kid !== undefined && kid !== false) el.append(kid.nodeType ? kid : String(kid));
+  return el;
+}
+const cast = () => C.castOf(P.people);
+const voices = () => C.voicesOf(cast());
+const voiceList = () => Object.entries(voices()).map(([id, v]) => ({ id, ...v }));
+const dur = () => Number(P.song.duration_s) || 0;
+const mapNow = () => C.buildVoiceMap(P);
+const placesNow = () => C.placesOf(P.places);
+
+function download(name, text, type) {
+  const url = URL.createObjectURL(new Blob([text], { type: type || "text/plain" }));
+  const a = h("a", { href: url, download: name });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+function readFile(file) { return new Promise((ok, bad) => { const r = new FileReader(); r.onload = () => ok(String(r.result)); r.onerror = bad; r.readAsText(file); }); }
+function playFrom(t, until) {
+  if (!audio.src) { alert("Pick your song in step 1 first, so you can hear it."); return; }
+  audio.currentTime = t; audio.play();
+  if (until) { const stop = () => { if (audio.currentTime >= until) { audio.pause(); audio.removeEventListener("timeupdate", stop); } }; audio.addEventListener("timeupdate", stop); }
+}
+function playBar() {
+  const t = h("span", { className: "time", id: "now" }, C.clock(audio.currentTime || 0));
+  return h("div", { className: "row" },
+    h("button", { className: "big", onclick: () => (audio.paused ? audio.play() : audio.pause()), disabled: !audio.src }, audio.paused ? "Play" : "Pause"),
+    h("button", { onclick: () => { audio.currentTime = Math.max(0, audio.currentTime - 5); }, disabled: !audio.src }, "Back 5 s"),
+    t,
+    !audio.src ? h("span", { className: "warn" }, "Pick your song in step 1 to hear it.") : null);
+}
+
+// What makes each step look done, for the ticks along the top.
+function doneSteps() {
+  const v = voices();
+  return {
+    1: dur() > 0,
+    2: P.lines.length > 0,
+    3: cast().length > 0,
+    4: P.lines.length > 0 && P.lines.every((l) => v[l.voice] || (l.word_voices || []).some((w) => v[w])),
+    5: true,
+    6: placesNow().length > 0,
+    7: P.shots.length > 0,
+    8: C.whatIsLeft(P).every((i) => i.ok),
+  };
+}
+
+function renderNav() {
+  const done = doneSteps();
+  const nav = document.getElementById("steps");
+  nav.replaceChildren(...STEPS.map((name, i) => h("button", { className: step === i + 1 ? "on" : "", onclick: () => go(i + 1) }, done[i + 1] ? h("span", { className: "tick" }, "✓ ") : "", (i + 1) + ". " + name)));
+  document.getElementById("back").disabled = step === 1;
+  const next = document.getElementById("next");
+  next.textContent = step === STEPS.length ? "Start a new song" : "Next: " + STEPS[step];
+}
+function go(n) { step = n; save(); render(); window.scrollTo(0, 0); }
+document.getElementById("back").onclick = () => go(Math.max(1, step - 1));
+document.getElementById("next").onclick = () => {
+  if (step < STEPS.length) return go(step + 1);
+  if (confirm("Start a new song? Save your project first if you want to keep it.")) { P = C.emptyProject(); audio.removeAttribute("src"); audioName = ""; go(1); }
+};
+
+function render() {
+  renderNav();
+  const steps = [stepSong, stepWords, stepSingers, stepWhoSings, stepParts, stepPlaces, stepShots, stepSave];
+  main.replaceChildren(steps[step - 1]());
+}
+
+// Step 1: the song.
+function stepSong() {
+  const lenBox = h("input", { type: "number", min: "0", step: "0.1", value: dur() || "", oninput: (e) => { P.song.duration_s = Number(e.target.value) || 0; save(); renderNav(); } });
+  return h("div", {},
+    h("div", { className: "card" },
+      h("h2", {}, "1. Your song"),
+      h("p", {}, "Pick the song's sound file. It does not leave this computer."),
+      h("div", { className: "row" }, h("input", { type: "file", accept: "audio/*,video/*", onchange: (e) => pickSong(e.target.files[0]) })),
+      P.song.file && !audio.src ? h("p", { className: "warn" }, "Pick " + P.song.file + " again so you can hear it. Your work is kept.") : null,
+      audioName ? h("p", { className: "ok" }, "Loaded " + audioName + ".") : null,
+      h("div", { className: "row" }, h("span", {}, "Song name"), h("input", { type: "text", className: "grow", value: P.song.title, placeholder: "My song", oninput: (e) => { P.song.title = e.target.value; save(); } })),
+      h("div", { className: "row" }, h("span", {}, "Song length in seconds"), lenBox, h("span", { className: "hint" }, dur() ? C.clock(dur()) : "Filled in when you pick the song."))),
+    h("div", { className: "card" },
+      h("h2", {}, "Already started?"),
+      h("p", {}, "Open the project.json you saved before, and keep going."),
+      h("div", { className: "row" }, h("input", { type: "file", accept: ".json,application/json", onchange: (e) => openProject(e.target.files[0]) }))));
+}
+function pickSong(file) {
+  if (!file) return;
+  audio.src = URL.createObjectURL(file);
+  audioName = file.name;
+  P.song.file = file.name;
+  if (!P.song.title) P.song.title = file.name.replace(/\.[^.]+$/, "");
+  audio.onloadedmetadata = () => { if (Number.isFinite(audio.duration)) P.song.duration_s = Math.round(audio.duration * 100) / 100; save(); render(); };
+  save(); render();
+}
+async function openProject(file) {
+  if (!file) return;
+  let data = null;
+  try { data = JSON.parse(await readFile(file)); } catch (e) { data = null; }
+  if (!data || data.kind !== "music-video-project") { alert("That file is not a music video project. Pick the project.json this page saved."); return; }
+  P = Object.assign(C.emptyProject(), data);
+  save(); render();
+}
+
+// Step 2: the words and their times.
+function stepWords() {
+  const box = h("textarea", { value: P.lyrics_text, placeholder: "[00:12.50] First line of the song\n[00:16.00] Second line", oninput: (e) => { P.lyrics_text = e.target.value; save(); } });
+  const out = h("div", {});
+  const read = () => {
+    const res = C.parseTimedLyrics(P.lyrics_text, { duration_s: dur() || undefined });
+    const old = new Map(P.lines.map((l) => [l.start_s + "|" + l.text, l]));
+    P.lines = res.lines.map((l) => { const was = old.get(l.start_s + "|" + l.text); return was ? { ...l, voice: was.voice, word_voices: was.word_voices } : { ...l, voice: "" }; });
+    save(); renderNav();
+    out.replaceChildren(
+      h("p", { className: res.lines.length ? "ok" : "err" }, res.lines.length ? "Read " + res.lines.length + " lines." : "No lines with times were found. Check the examples below."),
+      res.skipped.length ? h("div", {}, h("p", { className: "warn" }, res.skipped.length + " line(s) had no time and were skipped:"), h("pre", {}, res.skipped.join("\n"))) : null,
+      res.lines.length ? h("pre", {}, res.lines.map((l) => C.clock(l.start_s) + " to " + C.clock(l.end_s) + "  " + l.text).join("\n")) : null);
+  };
+  return h("div", {},
+    h("div", { className: "card" },
+      h("h2", {}, "2. Your words and their times"),
+      h("p", {}, "Paste your timed lyrics, or open the file. Then press Read my words."),
+      h("div", { className: "row" }, h("input", { type: "file", accept: ".lrc,.srt,.vtt,.csv,.tsv,.txt,text/*", onchange: async (e) => { const f = e.target.files[0]; if (!f) return; P.lyrics_text = await readFile(f); box.value = P.lyrics_text; read(); } })),
+      box,
+      h("div", { className: "row" }, h("button", { className: "big go", onclick: read }, "Read my words")),
+      out,
+      h("details", {}, h("summary", {}, "What can I paste?"),
+        h("p", {}, "Any of these. A time can be 75, 1:15 or 1:15.5."),
+        h("pre", {}, "LRC:        [01:15.50] I keep walking\nSubtitles:  an .srt or .vtt file\nCSV:        75.5,79,I keep walking\nPlain:      1:15.5 I keep walking\nWith ends:  1:15.5-1:19 I keep walking"),
+        h("p", {}, "A time with no words after it marks where the line above it stops."))));
+}
+
+// Step 3: the singers.
+function stepSingers() {
+  if (!P.people.length) P.people = [{ name: "", looks: "" }];
+  const rows = h("div", {});
+  const draw = () => rows.replaceChildren(...P.people.map((p, i) => h("div", { className: "row line" },
+    h("input", { type: "text", placeholder: "Name, like Mia", value: p.name, oninput: (e) => { p.name = e.target.value; save(); renderNav(); } }),
+    h("input", { type: "text", className: "grow", placeholder: "What they look like (optional), like tall, red jacket, curly hair", value: p.looks || "", oninput: (e) => { p.looks = e.target.value; save(); } }),
+    h("button", { className: "mini", onclick: () => { P.people.splice(i, 1); save(); draw(); renderNav(); } }, "Remove"))));
+  draw();
+  return h("div", { className: "card" },
+    h("h2", {}, "3. Your singers"),
+    h("p", {}, "Type each person who sings or is on screen. With two or more, you also get Everyone, for lines they sing together."),
+    rows,
+    h("button", { className: "big", onclick: () => { P.people.push({ name: "", looks: "" }); save(); draw(); } }, "Add a singer"));
+}
+
+// Step 4: who sings each line.
+function lineAt(t) { return P.lines.findIndex((l) => t >= l.start_s && t < l.end_s); }
+function tag(i, voice) { const l = P.lines[i]; if (!l) return; l.voice = voice; l.word_voices = undefined; save(); }
+function stepWhoSings() {
+  const vs = voiceList();
+  if (!P.lines.length) return h("div", { className: "card" }, h("h2", {}, "4. Who sings each line"), h("p", { className: "err" }, "No words yet. Go to step 2 and read your words."));
+  if (!vs.length) return h("div", { className: "card" }, h("h2", {}, "4. Who sings each line"), h("p", { className: "err" }, "No singers yet. Go to step 3 and type a name."));
+  const list = h("div", {});
+  const drawLine = (i) => {
+    const l = P.lines[i];
+    const words = l.text.split(/\s+/).filter(Boolean);
+    const wv = words.map((_, j) => (l.word_voices && l.word_voices[j] !== undefined ? l.word_voices[j] : l.voice));
+    return h("div", { className: "line" + (i === selLine ? " sel" : ""), id: "line-" + i, onclick: () => { selLine = i; redraw(); } },
+      h("div", { className: "row" },
+        h("button", { className: "mini", onclick: (e) => { e.stopPropagation(); selLine = i; playFrom(l.start_s, l.end_s); } }, "Play"),
+        h("span", { className: "time" }, C.clock(l.start_s)),
+        h("span", { className: "words grow" }, words.map((w, j) => { const v = voices()[wv[j]]; return h("span", { title: "Tap to change who sings this word", style: { borderBottomColor: v ? v.color : "transparent", color: v ? v.color : "" }, onclick: (e) => { e.stopPropagation(); cycleWord(i, j, words.length); } }, w); }))),
+      h("div", { className: "row" }, vs.map((v, k) => h("button", { className: "mini who" + (l.voice === v.id ? "" : " off"), style: { background: v.color }, onclick: (e) => { e.stopPropagation(); selLine = i; tag(i, v.id); if (selLine < P.lines.length - 1 && !P.lines[selLine + 1].voice) selLine += 1; redraw(); } }, (k + 1) + " " + v.label))));
+  };
+  const count = h("p", {});
+  const redraw = () => {
+    list.replaceChildren(...P.lines.map((_, i) => drawLine(i)));
+    const empty = P.lines.filter((l) => !voices()[l.voice] && !(l.word_voices || []).some((w) => voices()[w])).length;
+    count.textContent = empty ? empty + " line(s) still need a singer." : "Every line has a singer.";
+    count.className = empty ? "warn" : "ok";
+    renderNav();
+  };
+  redraw();
+  return h("div", {},
+    h("div", { className: "bar" },
+      playBar(),
+      h("div", { className: "row" }, h("span", {}, "Singing now:"), vs.map((v, k) => h("button", { className: "big who", style: { background: v.color }, onclick: () => { const i = !audio.paused ? lineAt(audio.currentTime) : selLine; if (i >= 0) { selLine = i; tag(i, v.id); if (audio.paused && i < P.lines.length - 1) selLine = i + 1; redraw(); } } }, (k + 1) + " " + v.label))),
+      h("p", { className: "hint" }, "Play the song and tap who is singing, or press the number keys. When it is stopped, a tap names the line with the blue box.")),
+    h("div", { className: "card" },
+      h("h2", {}, "4. Who sings each line"),
+      count,
+      h("div", { className: "row" }, h("span", { className: "hint" }, "Give every empty line to:"), vs.map((v) => h("button", { className: "mini who", style: { background: v.color }, onclick: () => { P.lines.forEach((l) => { if (!voices()[l.voice]) l.voice = v.id; }); save(); render(); } }, v.label))),
+      h("p", { className: "hint" }, "Someone else sings one word? Tap that word to change it."),
+      list));
+}
+function cycleWord(i, j, n) {
+  const l = P.lines[i];
+  const ids = ["", ...Object.keys(voices())];
+  const wv = l.word_voices && l.word_voices.length === n ? l.word_voices.slice() : Array(n).fill(l.voice);
+  wv[j] = ids[(ids.indexOf(wv[j] || "") + 1) % ids.length];
+  l.word_voices = wv.every((x) => x === l.voice) ? undefined : wv;
+  save(); render();
+}
+
+// Step 5: song parts.
+function stepParts() {
+  P.parts = P.parts || [];
+  const sections = C.sectionsOf(P.parts, dur() || 1, P.lines);
+  const marks = h("div", {}, P.parts.slice().sort((a, b) => a.start_s - b.start_s).map((m) => h("div", { className: "row line" },
+    h("select", { onchange: (e) => { m.kind = e.target.value; save(); render(); } }, C.PART_CHOICES.map((c) => h("option", { value: c.kind, selected: c.kind === m.kind }, c.label))),
+    h("span", {}, "starts at"),
+    h("input", { type: "number", step: "0.1", min: "0", value: m.start_s, onchange: (e) => { m.start_s = Number(e.target.value) || 0; save(); render(); } }),
+    h("span", { className: "hint" }, C.clock(m.start_s)),
+    h("button", { className: "mini", onclick: () => playFrom(m.start_s) }, "Play"),
+    h("button", { className: "mini", onclick: () => { P.parts.splice(P.parts.indexOf(m), 1); save(); render(); } }, "Remove"))));
+  return h("div", {},
+    h("div", { className: "bar" }, playBar(),
+      h("div", { className: "row" }, C.PART_CHOICES.map((c) => h("button", { onclick: () => { P.parts.push({ kind: c.kind, start_s: Math.round((audio.currentTime || 0) * 10) / 10 }); save(); render(); } }, c.label + " starts now")))),
+    h("div", { className: "card" },
+      h("h2", {}, "5. Song parts"),
+      h("p", {}, "Play the song and tap when each part starts: verse, chorus and so on. You can skip this step. Then you get an intro, one verse and an outro."),
+      marks,
+      h("p", {}, "Your parts:"),
+      h("div", {}, sections.map((s) => h("span", { className: "chip" }, s.id + "  " + C.clock(s.start_s) + " to " + C.clock(s.end_s))))));
+}
+
+// Step 6: places.
+function stepPlaces() {
+  if (!P.places.length) P.places = [{ name: "", light: "day-soft", from: "frame left" }];
+  const rows = h("div", {});
+  const draw = () => rows.replaceChildren(...P.places.map((p, i) => h("div", { className: "line" },
+    h("div", { className: "row" }, h("input", { type: "text", className: "grow", placeholder: "A place, like a rooftop at sunset", value: p.name, oninput: (e) => { p.name = e.target.value; save(); renderNav(); } }),
+      h("button", { className: "mini", onclick: () => { P.places.splice(i, 1); save(); draw(); renderNav(); } }, "Remove")),
+    h("div", { className: "row" }, h("span", {}, "Light:"), h("select", { onchange: (e) => { p.light = e.target.value; save(); } }, C.LIGHT_CHOICES.map((c) => h("option", { value: c.regime, selected: c.regime === p.light }, c.label))),
+      h("span", {}, "coming from"), h("select", { onchange: (e) => { p.from = e.target.value; save(); } }, C.LIGHT_FROM.map((f) => h("option", { value: f, selected: f === p.from }, f)))))));
+  draw();
+  return h("div", { className: "card" },
+    h("h2", {}, "6. Places"),
+    h("p", {}, "Type each place the video happens in, and pick its light. Each place becomes one scene."),
+    rows,
+    h("button", { className: "big", onclick: () => { P.places.push({ name: "", light: "day-soft", from: "frame left" }); save(); draw(); } }, "Add a place"));
+}
+
+// Step 7: shots.
+function stepShots() {
+  const map = mapNow();
+  const people = cast();
+  const places = placesNow();
+  const make = () => {
+    if (P.shots.length && !confirm("Make new shots? This replaces the shots you have now.")) return;
+    P.shots = C.planShots(map, { places });
+    save(); render();
+  };
+  const head = h("div", { className: "card" },
+    h("h2", {}, "7. Shots"),
+    h("p", {}, "Press Make my shots. You get one shot for each line, with its singer on screen, and a scenery shot where nobody sings. Then change anything you like."),
+    h("p", { className: "hint" }, "What the mouths do is worked out for you: whoever is on screen and owns the voice you hear sings. Everyone else keeps their lips closed."),
+    h("div", { className: "row" }, h("button", { className: "big go", onclick: make, disabled: !dur() || !people.length }, P.shots.length ? "Make my shots again" : "Make my shots"), !dur() ? h("span", { className: "err" }, "Step 1 needs the song length first.") : null, !people.length ? h("span", { className: "err" }, "Step 3 needs a singer first.") : null));
+  const sorted = P.shots.slice().sort((a, b) => a.in_s - b.in_s);
+  P.shots = sorted;
+  const cards = sorted.map((s, i) => shotCard(s, i, map, people, places));
+  return h("div", {}, h("div", { className: "bar" }, playBar()), head, cards);
+}
+function shotCard(s, i, map, people, places) {
+  const vocal = C.mouthFor(map, { in_s: s.in_s, out_s: s.out_s, on_screen: s.on_screen.filter((id) => people.some((p) => p.id === id)), override: s.mouth });
+  const singer = vocal.performer ? people.find((p) => "{{" + p.id + "}}" === vocal.performer) : null;
+  const mouthText = vocal.mouth === "sings" ? singer.name + " sings. Make the clip silent, then lip-sync it." : C.MOUTH_WORDS[vocal.mouth] + ". Make the clip silent.";
+  const part = C.partAt(map, s.in_s);
+  const heard = C.wordsBetween(map, s.in_s, s.out_s);
+  const set = (k, v) => { s[k] = v; save(); render(); };
+  const setTime = (k, v) => {
+    v = Math.max(0, Math.min(dur(), Number(v) || 0));
+    const prev = P.shots[i - 1], next = P.shots[i + 1];
+    if (k === "out_s" && next && Math.abs(next.in_s - s.out_s) < 0.06) next.in_s = v;
+    if (k === "in_s" && prev && Math.abs(prev.out_s - s.in_s) < 0.06) prev.out_s = v;
+    s[k] = v; save(); render();
+  };
+  const sel = (choices, key, value, onPick) => h("select", { onchange: (e) => onPick(e.target.value) }, choices.map((c) => h("option", { value: c[key], selected: c[key] === value }, c.label)));
+  return h("div", { className: "shot" },
+    h("h3", {}, "Shot " + (i + 1) + "  ", h("span", { className: "hint" }, C.clock(s.in_s) + " to " + C.clock(s.out_s) + " (" + (Math.round((s.out_s - s.in_s) * 10) / 10) + " s)" + (part ? "  " + part.id : ""))),
+    heard ? h("p", { className: "hint" }, "You hear: " + heard) : h("p", { className: "hint" }, "No singing here."),
+    h("div", { className: "row" }, h("span", {}, "On screen:"), people.map((p) => h("button", { className: "mini who" + (s.on_screen.includes(p.id) ? "" : " off"), style: { background: p.color }, onclick: () => set("on_screen", s.on_screen.includes(p.id) ? s.on_screen.filter((x) => x !== p.id) : [...s.on_screen, p.id]) }, p.name)), s.on_screen.length ? null : h("span", { className: "hint" }, "nobody")),
+    h("div", { className: "row" }, h("span", {}, "How close:"), sel(C.SIZE_CHOICES, "size", s.size, (v) => set("size", v)), h("span", {}, "Camera height:"), sel(C.ANGLE_CHOICES, "id", s.angle, (v) => set("angle", v))),
+    h("div", { className: "row" }, h("span", {}, "Camera:"), sel(C.MOVE_CHOICES, "move", s.move, (v) => set("move", v)), h("span", {}, "Place:"), places.length ? sel(places.map((p) => ({ id: p.id, label: p.name })), "id", s.place, (v) => set("place", v)) : h("span", { className: "err" }, "Add a place in step 6.")),
+    h("div", { className: "row" }, h("span", {}, "What happens:"), h("input", { type: "text", className: "grow", value: s.action, placeholder: C.defaultAction({ on_screen: s.on_screen }, vocal, people, places.find((p) => p.id === s.place)), oninput: (e) => { s.action = e.target.value; save(); } })),
+    h("div", { className: "row" }, h("span", { className: "mouth" }, "Mouth: " + mouthText),
+      h("select", { onchange: (e) => set("mouth", e.target.value) }, [["auto", "Worked out for me"], ["closed", "Keep lips closed"], ["free", "Mouth moves for the action"]].map(([v, t]) => h("option", { value: v, selected: (s.mouth || "auto") === v }, t)))),
+    h("div", { className: "row" },
+      h("button", { className: "mini", onclick: () => playFrom(s.in_s, s.out_s) }, "Play"),
+      h("span", {}, "Starts"), h("input", { type: "number", step: "0.1", value: s.in_s, onchange: (e) => setTime("in_s", e.target.value) }),
+      h("span", {}, "Ends"), h("input", { type: "number", step: "0.1", value: s.out_s, onchange: (e) => setTime("out_s", e.target.value) }),
+      h("button", { className: "mini", onclick: () => { const mid = Math.round(((s.in_s + s.out_s) / 2) * 100) / 100; P.shots.splice(i + 1, 0, { ...s, in_s: mid, on_screen: s.on_screen.slice() }); s.out_s = mid; save(); render(); } }, "Split in two"),
+      h("button", { className: "mini", disabled: P.shots.length < 2, onclick: () => { const keep = P.shots[i - 1] || P.shots[i + 1]; if (P.shots[i - 1]) keep.out_s = s.out_s; else keep.in_s = s.in_s; P.shots.splice(i, 1); save(); render(); } }, "Remove (the shot next to it fills the time)")));
+}
+
+// Step 8: check and save.
+function outputs() {
+  const map = mapNow();
+  const sheet = C.buildShotSheet(P, map);
+  const looks = Object.fromEntries(cast().filter((c) => c.looks).map((c) => [c.id, c.looks]));
+  return {
+    "voice-map.json": JSON.stringify(map, null, 2) + "\n",
+    "shot-sheet.json": JSON.stringify(sheet, null, 2) + "\n",
+    "shot-list.csv": C.shotListCsv(sheet, map, DATA.fields),
+    "prompts.txt": C.promptsText(sheet, map, DATA.guards, { title: P.song.title, looks }),
+    "project.json": JSON.stringify(P, null, 2) + "\n",
+  };
+}
+function stepSave() {
+  const items = C.whatIsLeft(P);
+  const ready = items.every((i) => i.ok);
+  const files = ready ? outputs() : null;
+  const saveAll = () => { const names = Object.keys(files); names.forEach((n, k) => setTimeout(() => download(n, files[n], n.endsWith(".csv") ? "text/csv" : n.endsWith(".json") ? "application/json" : "text/plain"), k * 400)); };
+  return h("div", {},
+    h("div", { className: "card" },
+      h("h2", {}, "8. Check and save"),
+      h("div", {}, items.map((i) => h("p", { className: i.ok ? "ok" : "no" }, (i.ok ? "✓ " : "✗ ") + i.text, i.ok ? null : h("span", { className: "hint" }, "  " + i.fix)))),
+      ready ? h("p", { className: "ok" }, "All done. Save your files into one folder for this song.") : h("p", { className: "err" }, "Fix the red lines above, then come back here."),
+      h("div", { className: "row" },
+        h("button", { className: "big go", disabled: !ready, onclick: saveAll }, "Save all five files"),
+        h("button", { className: "big", onclick: () => download("project.json", JSON.stringify(P, null, 2) + "\n", "application/json") }, "Save project only")),
+      ready ? h("div", { className: "row" }, Object.keys(files).map((n) => h("button", { className: "mini", onclick: () => download(n, files[n]) }, n))) : null,
+      h("p", { className: "hint" }, "Your browser may ask before it saves several files. Say yes."),
+      h("details", {}, h("summary", {}, "What are these files?"),
+        h("p", {}, "voice-map.json: who you hear on every word. shot-sheet.json: every shot, with what the mouths do. shot-list.csv: the shot list for any spreadsheet. prompts.txt: one prompt per shot, for any picture or video maker. project.json: open it in step 1 to keep working."),
+        h("p", {}, "To double-check on a computer with the continuity bible, run:"),
+        h("pre", {}, "node scripts/music-video-maker.mjs build project.json"))),
+    ready ? h("div", { className: "card" }, h("h2", {}, "Your prompts"), h("pre", {}, files["prompts.txt"])) : null);
+}
+
+document.addEventListener("keydown", (e) => {
+  if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  if (e.key === " " && audio.src) { e.preventDefault(); audio.paused ? audio.play() : audio.pause(); return; }
+  if (step === 4 && /^[1-9]$/.test(e.key)) {
+    const v = voiceList()[Number(e.key) - 1];
+    const i = !audio.paused ? lineAt(audio.currentTime) : selLine;
+    if (v && i >= 0) { tag(i, v.id); selLine = audio.paused && i < P.lines.length - 1 ? i + 1 : i; render(); }
+  }
+});
+audio.addEventListener("timeupdate", () => {
+  const now = document.getElementById("now");
+  if (now) now.textContent = C.clock(audio.currentTime);
+  if (step === 4) {
+    const i = lineAt(audio.currentTime);
+    document.querySelectorAll(".line.now").forEach((el) => el.classList.remove("now"));
+    const el = document.getElementById("line-" + i);
+    if (el) { el.classList.add("now"); if (!audio.paused && i !== lastLine) el.scrollIntoView({ block: "center", behavior: "smooth" }); }
+    lastLine = i;
+  }
+});
+audio.addEventListener("play", () => render());
+audio.addEventListener("pause", () => render());
+
+load();
+render();
+
+</script>
+</body>
+</html>

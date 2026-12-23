@@ -1,0 +1,208 @@
+{
+  "_about": {
+    "what": "A finished sample project for the music video maker. The words are placeholders, not a real lyric.",
+    "why": "So you can open it in step 1 of music-video-maker.html and see every step filled in.",
+    "how": "Open music-video-maker.html, go to step 1, and open this file under Already started.",
+    "next": "Run node scripts/music-video-maker.mjs build examples/music-video/sample-project.json <folder> to make its four files."
+  },
+  "kind": "music-video-project",
+  "version": 1,
+  "song": {
+    "title": "Sample song",
+    "file": "sample-song.wav",
+    "duration_s": 40
+  },
+  "lines": [
+    {
+      "start_s": 4,
+      "end_s": 8.5,
+      "text": "Sun comes up over the hill",
+      "voice": "mia",
+      "word_voices": [
+        "sam",
+        "mia",
+        "mia",
+        "mia",
+        "mia",
+        "mia"
+      ]
+    },
+    {
+      "start_s": 8.5,
+      "end_s": 13,
+      "text": "I keep walking, walking still",
+      "voice": "mia"
+    },
+    {
+      "start_s": 16,
+      "end_s": 19,
+      "text": "Hold on, hold on",
+      "voice": "everyone"
+    },
+    {
+      "start_s": 19,
+      "end_s": 30,
+      "text": "We sing it all night long",
+      "voice": "sam"
+    }
+  ],
+  "people": [
+    {
+      "name": "Mia",
+      "looks": ""
+    },
+    {
+      "name": "Sam",
+      "looks": "tall, red jacket"
+    }
+  ],
+  "parts": [
+    {
+      "kind": "verse",
+      "start_s": 4
+    },
+    {
+      "kind": "chorus",
+      "start_s": 16
+    }
+  ],
+  "places": [
+    {
+      "name": "a rooftop at sunset",
+      "light": "golden-hour",
+      "from": "frame left"
+    },
+    {
+      "name": "a diner",
+      "light": "day-soft",
+      "from": "frame left"
+    }
+  ],
+  "shots": [
+    {
+      "in_s": 0,
+      "out_s": 4,
+      "on_screen": [],
+      "size": "extreme-wide-shot",
+      "angle": "eye",
+      "move": "drift",
+      "place": "a-rooftop-at-sunset",
+      "action": "the sun rises over the city roofs",
+      "mouth": "auto"
+    },
+    {
+      "in_s": 4,
+      "out_s": 8.5,
+      "on_screen": [
+        "mia",
+        "sam"
+      ],
+      "size": "medium-shot",
+      "angle": "eye",
+      "move": "push-in",
+      "place": "a-diner",
+      "action": "",
+      "mouth": "auto"
+    },
+    {
+      "in_s": 8.5,
+      "out_s": 11,
+      "on_screen": [
+        "mia"
+      ],
+      "size": "close-up",
+      "angle": "eye",
+      "move": "static",
+      "place": "a-diner",
+      "action": "",
+      "mouth": "auto"
+    },
+    {
+      "in_s": 11,
+      "out_s": 13.5,
+      "on_screen": [
+        "mia"
+      ],
+      "size": "close-up",
+      "angle": "eye",
+      "move": "static",
+      "place": "a-diner",
+      "action": "",
+      "mouth": "auto"
+    },
+    {
+      "in_s": 13.5,
+      "out_s": 16,
+      "on_screen": [],
+      "size": "wide-shot",
+      "angle": "eye",
+      "move": "drift",
+      "place": "a-diner",
+      "action": "",
+      "mouth": "auto"
+    },
+    {
+      "in_s": 16,
+      "out_s": 19,
+      "on_screen": [
+        "mia",
+        "sam"
+      ],
+      "size": "two-shot",
+      "angle": "eye",
+      "move": "static",
+      "place": "a-rooftop-at-sunset",
+      "action": "",
+      "mouth": "auto"
+    },
+    {
+      "in_s": 19,
+      "out_s": 24.75,
+      "on_screen": [
+        "sam"
+      ],
+      "size": "medium-shot",
+      "angle": "eye",
+      "move": "push-in",
+      "place": "a-rooftop-at-sunset",
+      "action": "",
+      "mouth": "auto"
+    },
+    {
+      "in_s": 24.75,
+      "out_s": 30.5,
+      "on_screen": [
+        "sam"
+      ],
+      "size": "close-up",
+      "angle": "eye",
+      "move": "static",
+      "place": "a-rooftop-at-sunset",
+      "action": "",
+      "mouth": "auto"
+    },
+    {
+      "in_s": 30.5,
+      "out_s": 35.25,
+      "on_screen": [],
+      "size": "wide-shot",
+      "angle": "eye",
+      "move": "drift",
+      "place": "a-rooftop-at-sunset",
+      "action": "",
+      "mouth": "auto"
+    },
+    {
+      "in_s": 35.25,
+      "out_s": 40,
+      "on_screen": [],
+      "size": "wide-shot",
+      "angle": "eye",
+      "move": "drift",
+      "place": "a-rooftop-at-sunset",
+      "action": "",
+      "mouth": "auto"
+    }
+  ],
+  "lyrics_text": "[ti:Sample song]\n[00:04.00]Sun comes up over the hill\n[00:08.50]I keep walking, walking still\n[00:13.00]\n[00:16.00]Hold on, hold on\n[00:19.00]We sing it all night long\n[00:30.00]\n"
+}

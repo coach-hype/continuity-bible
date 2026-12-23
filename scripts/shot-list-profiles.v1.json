@@ -1,0 +1,186 @@
+{
+  "_about": {
+    "what": "The shot list profiles. Each profile names the fields every shot must fill, and the parts every picture or video prompt is built from.",
+    "why": "A shot list is only useful when every row answers the same questions. If a field can be left out, the gap shows up later as a guess in a prompt.",
+    "how": "Set profile in your shot sheet, such as music-video. Run node scripts/check-shot-list.mjs <folder>. It fails each shot that leaves a field here empty. Edit a list here, never in a script.",
+    "next": "Read docs/3-reference/MUSIC-VIDEO-SHOT-LIST-AND-STORYBOARD.md to see where each field comes from.",
+    "terms": {
+      "one home for each fact (no hard coding)": "docs/4-explanation/concepts/ONE-HOME-FOR-EACH-FACT.md",
+      "quality gate": "docs/4-explanation/concepts/GATE.md"
+    }
+  },
+  "schema": "shot-list-profiles.v1",
+  "profiles": {
+    "film": {
+      "label": "Film or short",
+      "shot": [
+        {
+          "field": "size",
+          "column": "Shot size",
+          "why": "How much of the subject the frame holds. Every shot list has it."
+        },
+        {
+          "field": "camera.elevation_deg",
+          "column": "Angle",
+          "why": "How high the camera looks from. Shot lists call it the shot type or camera angle."
+        },
+        {
+          "field": "camera.lens_equiv_mm",
+          "column": "Lens",
+          "why": "Changing the lens changes the look, so the list names it for each shot."
+        },
+        {
+          "field": "camera.camera_move",
+          "column": "Movement",
+          "why": "Whether and how the camera moves. A list says static when it does not."
+        },
+        {
+          "field": "action",
+          "column": "Description",
+          "why": "What happens in the shot, in one line."
+        }
+      ],
+      "scene": [
+        {
+          "field": "location",
+          "column": "Location",
+          "why": "Where the shot is set. Shoots are planned by location."
+        },
+        {
+          "field": "lighting",
+          "column": "Lighting",
+          "why": "The light the scene is lit by, so every shot of it matches."
+        }
+      ]
+    },
+    "music-video": {
+      "label": "Music video",
+      "extends": "film",
+      "shot": [
+        {
+          "field": "purpose",
+          "column": "Purpose",
+          "why": "Performance, narrative, mood or coverage. A music video mixes them, and the mix is planned shot by shot."
+        },
+        {
+          "field": "vocal.song_in_s",
+          "column": "Song in",
+          "why": "The song is the timeline. Every shot is placed on it."
+        },
+        {
+          "field": "vocal.song_out_s",
+          "column": "Song out",
+          "why": "Where the shot ends on the song, so the cut can land on the music."
+        },
+        {
+          "field": "vocal.mouth",
+          "column": "Mouth",
+          "why": "Whether a face sings, keeps lips closed, moves for the action or is not seen. Video makers guess this wrong when it is left out."
+        },
+        {
+          "field": "characters",
+          "column": "Subject",
+          "why": "Who is in frame. A mood or coverage shot may have nobody.",
+          "unless_purpose": [
+            "mood",
+            "coverage"
+          ]
+        }
+      ],
+      "song": {
+        "needs_sections": true,
+        "why": "A storyboard plans a few frames for each part of the song, so every part needs at least one shot."
+      }
+    }
+  },
+  "prompt": {
+    "why": "Every prompt covers the same parts, built from the same fields, so no prompt is typed by hand and no part is forgotten. The parts follow a published video prompt formula: cinematography, subject, action, context, style and ambiance. scripts/compile-shot.mjs prints them; it puts the characters first, the order the carded research recommends.",
+    "parts": [
+      {
+        "part": "cinematography",
+        "lines": [
+          "SHOT",
+          "CAMERA",
+          "TIMING"
+        ],
+        "from": [
+          "size",
+          "camera",
+          "timing"
+        ]
+      },
+      {
+        "part": "subject",
+        "lines": [
+          "CHARACTER"
+        ],
+        "from": [
+          "characters"
+        ]
+      },
+      {
+        "part": "action",
+        "lines": [
+          "STAGING",
+          "ACTION"
+        ],
+        "from": [
+          "action"
+        ]
+      },
+      {
+        "part": "context",
+        "lines": [
+          "SETTING",
+          "TIME",
+          "WEATHER"
+        ],
+        "from": [
+          "scene.location",
+          "scene.time_of_day",
+          "scene.weather"
+        ]
+      },
+      {
+        "part": "style and ambiance",
+        "lines": [
+          "LIGHT",
+          "KEEP"
+        ],
+        "from": [
+          "scene.lighting",
+          "scene.grade",
+          "surface"
+        ]
+      },
+      {
+        "part": "mouth",
+        "lines": [
+          "MOUTH"
+        ],
+        "from": [
+          "vocal"
+        ]
+      },
+      {
+        "part": "sound",
+        "lines": [
+          "SOUND"
+        ],
+        "from": [
+          "vocal.generator_audio"
+        ]
+      },
+      {
+        "part": "leave out",
+        "lines": [
+          "AVOID"
+        ],
+        "from": [
+          "props",
+          "surface"
+        ]
+      }
+    ]
+  }
+}

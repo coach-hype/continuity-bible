@@ -23,6 +23,8 @@
  *   - KEEP, from the render surface the shot is for (registry.render_surfaces, named by the shot or its scene header):
  *     the surface's style_lock, must_keep, hands_rule and no_text sentence, in the author's words, labelled with its name
  *     and size; this script holds no rule phrase of its own;
+ *   - MOUTH and SOUND, for a music video shot with a vocal block (ADR-032): the guard lines for its mouth choice, from
+ *     scripts/vocal-guards.v1.json, and what sound to give the video maker;
  *   - AVOID: the held props' negative tokens, the negative tokens of every outfit worn in the shot (bare leg, detached
  *     hood: what the model tends to get wrong about that outfit), every other value's words of the sheet surface's
  *     exclusive markers, and the render surface's exclude list (plus the word text when its no_text is true);
@@ -44,6 +46,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadNames } from "./names.mjs";
 import { garmentTopologyConstraints } from "./character-spine.mjs";
+import { guardFor } from "./check-vocal.mjs";
 import { CARD_REQUIRED, SCENE_REQUIRED, WARDROBE_LAYERS, avoidWords, buildIndex, carryContinuity, checkRegistry, continuityStories, copyReader, loadRegistry, outfitOf, readJson, readWardrobe, registryPath, surfacesOf } from "./lib.mjs";
 import { loadStory, projectAtSpread } from "./story.mjs";
 
@@ -175,6 +178,17 @@ export function lightLine(lighting, propText = (p) => p) {
   return parts.length ? `LIGHT: ${parts.join("; ")}.` : "";
 }
 
+/**
+ * The MOUTH and SOUND lines of a music video shot (ADR-032), from its vocal block and scripts/vocal-guards.v1.json.
+ * Why: a video maker that hears a song makes every face sing it unless the prompt says what each mouth does.
+ * A shot with no vocal block gets no lines, so a still or film shot prints exactly as before.
+ */
+export function mouthLines(vocal, r = (t) => t) {
+  if (!vocal || typeof vocal !== "object" || !vocal.mouth) return [];
+  const g = guardFor(vocal);
+  return [`MOUTH: ${g.prompt.map((p) => r(p)).join(" ")}`, `SOUND: ${g.audio}`];
+}
+
 export function formatShot(scene, shot, { names, story, surface, characters, lead = "look", renderSurfaces = {}, outfits = {} }) {
   const context = { ...scalarsOf(scene), ...scalarsOf(shot) };
   const r = (text, extra = {}) => names.resolveTokens(String(text), story, { context: { ...context, ...extra } });
@@ -237,6 +251,7 @@ export function formatShot(scene, shot, { names, story, surface, characters, lea
     filled(shot.action) ? `STAGING: ${r(shot.action)}.` : "",
     shot.spatial ? spatialPrompt(shot.spatial) : "",
     changes.length ? `CHANGED SINCE THE LAST SHOT: ${changes.join("; ")}.` : shot.first_of_day || !continuity ? "" : "CHANGED SINCE THE LAST SHOT: nothing.",
+    ...mouthLines(shot.vocal, r),
     keep.length ? `KEEP${rules.label ? ` (${rules.label})` : ""}: ${keep.join("; ")}.` : "",
     avoid.length ? `AVOID: ${avoid.join(", ")}.` : "",
   ].filter((l) => l && l !== ".");
@@ -253,6 +268,7 @@ export function formatShot(scene, shot, { names, story, surface, characters, lea
     ...(shot.scale ? { scale: shot.scale } : {}),
     ...(scene.lighting || shot.lighting ? { lighting: scene.lighting || shot.lighting } : {}),
     ...(scene.grade || shot.grade ? { grade: scene.grade || shot.grade } : {}),
+    ...(shot.vocal ? { vocal: shot.vocal } : {}),
     ...(shot.overlays ? { overlays: shot.overlays.map((o) => (o.text === undefined ? o : { ...o, text: r(o.text) })) } : {}),
     block: lines.join("\n"),
   };
