@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "continuity-bible/recorder.schema.json",
+  "title": "recorder.json: how one project feeds the Continuity Bible recorder",
+  "type": "object",
+  "required": ["world", "sections"],
+  "properties": {
+    "world": { "type": "string", "pattern": "^[A-Za-z0-9._-]+$", "description": "Folder name for this world's recordings." },
+    "title": { "type": "string" },
+    "sections": {
+      "oneOf": [
+        { "type": "object", "required": ["from", "glob"], "properties": {
+            "from": { "const": "files" },
+            "glob": { "type": "string", "description": "Files, relative to this recorder.json, e.g. lessons/*.md" },
+            "id_pattern": { "type": "string", "description": "Regex taken from the file name for the section id, e.g. ^L\\d+" } } },
+        { "type": "object", "required": ["from", "file"], "properties": {
+            "from": { "const": "json-list" },
+            "file": { "type": "string" },
+            "list": { "type": "string", "description": "Dot path to the array inside the file; empty when the file is the array." },
+            "id": { "type": "string" }, "title": { "type": "string" },
+            "details": { "type": "array", "items": { "type": "string" }, "description": "Dot paths shown as the section's details." },
+            "image": { "type": "string", "description": "Dot path to an image path, relative to this recorder.json." } } }
+      ]
+    },
+    "slots": { "type": "object", "properties": {
+      "always": { "type": "array", "items": { "type": "object", "required": ["id"], "properties": { "id": { "type": "string" }, "label": { "type": "string" } } } },
+      "marked": { "type": "string", "description": "A pattern like [SPEAKER: ...]; each match in the details becomes a slot named by the ... part." } } },
+    "prompts": { "type": "string", "description": "Glob of prompt files; lines like '- L04-L05 Title: questions'." },
+    "transcribe": { "type": "object", "properties": { "command": { "type": "array", "items": { "type": "string" }, "description": "Uses {input} and {dir}; must write one .json into {dir}." } } },
+    "transcript_clean": { "type": "object", "properties": { "command": { "type": "array", "items": { "type": "string" }, "description": "Uses {input} and {output}; any model or tool." } } }
+  }
+}
