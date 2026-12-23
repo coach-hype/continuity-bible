@@ -7,6 +7,10 @@
 
 ## Rules
 
+### Public, structure only
+
+This repo is public. Put structures here: schemas, checks, pages, docs, and made-up demo stories that show them. Never put the owner's personal details, personal stories or own projects here, such as a real music video, its song, lyrics or cast. Those go in the story repo that uses the Bible. Demo stories use invented names and invented songs. The publication gate (`node scripts/check-private.mjs`, run by `npm run verify`, the pre-commit hook and `scripts/publish-to-github.sh`) fails on home folder paths and on the owner's private words. Those words live in a gitignored `.private-terms` file (or the file named by `PRIVATE_TERMS_FILE`), never in a tracked file, so they are never published. When a new owner project starts, add its name to `.private-terms`.
+
 ### Names and pronouns are tokens
 
 Never type a character's name in a scene, prompt or manifest. Write a token:

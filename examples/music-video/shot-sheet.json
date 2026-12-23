@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/shot-sheet.v2.schema.json",
+  "profile": "music-video",
+  "scenes": {
+    "song": {
+      "location": "a city street at night",
+      "lighting": { "regime": "night-practical", "key_direction": "frame left, from the shop signs" },
+      "shots": [
+        { "id": "1", "purpose": "mood", "size": "establishing", "camera": { "elevation_deg": 0, "lens_equiv_mm": 24, "camera_move": "drift" }, "action": "the empty street before the song starts; no face in frame", "vocal": { "song_in_s": 0, "song_out_s": 6, "mouth": "unseen", "generator_audio": "none", "sync_pass": "none" } },
+        { "id": "2", "purpose": "performance", "size": "close-up", "camera": { "elevation_deg": 0, "lens_equiv_mm": 50, "camera_move": "static" }, "characters": ["{{jordan-lee}}"], "action": "sings to the camera", "vocal": { "song_in_s": 6, "song_out_s": 9, "mouth": "sings", "performer": "{{jordan-lee}}", "voice": "lead", "generator_audio": "none", "sync_pass": "after" } },
+        { "id": "3", "purpose": "narrative", "size": "medium", "camera": { "elevation_deg": -5, "lens_equiv_mm": 35, "camera_move": "push-in" }, "characters": ["{{jordan-lee}}"], "action": "listens; the low voice is heard but its singer is off screen", "vocal": { "song_in_s": 9, "song_out_s": 12, "mouth": "closed", "generator_audio": "none", "sync_pass": "none" } },
+        { "id": "4", "purpose": "performance", "size": "two-shot", "camera": { "elevation_deg": 0, "lens_equiv_mm": 35, "camera_move": "static" }, "characters": ["{{alex-rivera}}", "{{jordan-lee}}"], "action": "sings the hook to the camera while the other listens; the lip-sync pass runs on this one face", "vocal": { "song_in_s": 12, "song_out_s": 15, "mouth": "sings", "performer": "{{alex-rivera}}", "voice": "all", "generator_audio": "none", "sync_pass": "after" } },
+        { "id": "5", "purpose": "narrative", "size": "medium", "camera": { "elevation_deg": 0, "lens_equiv_mm": 28, "camera_move": "truck" }, "characters": ["{{jordan-lee}}"], "action": "drives at night, eyes on the road", "vocal": { "song_in_s": 15, "song_out_s": 20, "mouth": "closed", "generator_audio": "none", "sync_pass": "none", "why": "The lead's voice plays over the drive as a voice-over; the face does not sing." } }
+      ]
+    }
+  }
+}

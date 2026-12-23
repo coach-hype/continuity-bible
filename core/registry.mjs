@@ -1177,6 +1177,7 @@ export function carryContinuity({ cards, sheet, characters = {}, index, story, c
     }
     if (timing) out.timing = { ...timing, ...(fps > 0 ? { frame_rate: fps } : {}), ...(duration !== undefined ? { duration_s: round3(duration) } : {}) };
     if (shot?.camera && typeof shot.camera === "object") out.camera = { ...shot.camera };
+    if (shot?.vocal && typeof shot.vocal === "object") out.vocal = { ...shot.vocal };
     const scale = { ...(edit.scale && typeof edit.scale === "object" ? edit.scale : {}), ...(shot?.scale && typeof shot.scale === "object" ? shot.scale : {}) };
     if (Object.keys(scale).length) out.scale = scale;
     if (shot?.scale?.min_subject_px > frameHeight && frameHeight) gaps.push(`gap: ${where}: scale.min_subject_px ${shot.scale.min_subject_px} is taller than the ${frameHeight} px frame (${edit.resolution}); no subject can meet it. Lower it, or raise edit.resolution`);
@@ -1751,7 +1752,9 @@ export function checkRegistry(registry) {
     if (cards) for (const p of validate(readJson(CARDS_SCHEMA_PATH), withoutNotes(cards))) failures.push(`${pair.cards.file}: ${p}`);
     if (sheet) {
       const hasSpatial = Object.values(sheet.scenes || {}).some(scene => scene?.spatial);
-      const sheetSchema = readJson(hasSpatial ? resolveSchema("shot-sheet.v2.schema.json") : SHOT_SHEET_SCHEMA_PATH), bareSheet = withoutNotes(sheet);
+      // A music video sheet (a profile, or a shot with a vocal block or purpose) needs v2, which holds those fields (ADR-032).
+      const hasMusicVideo = Boolean(sheet.profile) || Object.values(sheet.scenes || {}).some(scene => (scene?.shots || []).some(shot => shot?.vocal || shot?.purpose));
+      const sheetSchema = readJson(hasSpatial || hasMusicVideo ? resolveSchema("shot-sheet.v2.schema.json") : SHOT_SHEET_SCHEMA_PATH), bareSheet = withoutNotes(sheet);
       for (const p of validate(sheetSchema, bareSheet)) failures.push(`${pair.sheet.file}: ${explainSchemaProblem(p, { schema: sheetSchema, data: bareSheet })}`);
     }
     let outfits = {};

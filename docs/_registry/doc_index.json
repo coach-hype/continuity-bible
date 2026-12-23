@@ -916,7 +916,7 @@
     },
     {
       "doc_id": "exp-seo",
-      "title": "SEO and discovery \u2014 one primary term, and where it is planted",
+      "title": "SEO and discovery — one primary term, and where it is planted",
       "triadic_leg": "diataxis",
       "diataxis_mode": "understand",
       "canonical_path": "docs/4-explanation/SEO-AND-DISCOVERY.md",
@@ -982,6 +982,51 @@
       "triadic_leg": "diataxis",
       "diataxis_mode": "solve",
       "canonical_path": "docs/2-how-to/HOW-TO-LOCK-APPROVED-PICTURES.md",
+      "status": "active",
+      "canonical": true
+    },
+    {
+      "doc_id": "adr-032-music-video-voice-map-and-mouth-field",
+      "title": "ADR-032 A music video keeps who sings in a voice map and what each mouth does on the shot",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/decisions/ADR-032-music-video-voice-map-and-mouth-field.md",
+      "status": "active",
+      "canonical": true
+    },
+    {
+      "doc_id": "how-to-map-who-sings-in-a-music-video",
+      "title": "How to map who sings, who is on screen and whose mouth moves in a music video",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "solve",
+      "canonical_path": "docs/2-how-to/HOW-TO-MAP-WHO-SINGS-IN-A-MUSIC-VIDEO.md",
+      "status": "active",
+      "canonical": true
+    },
+    {
+      "doc_id": "ref-voice-map-and-mouth-fields",
+      "title": "Voice map and mouth fields for music videos",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "lookup",
+      "canonical_path": "docs/3-reference/VOICE-MAP-AND-MOUTH-FIELDS.md",
+      "status": "active",
+      "canonical": true
+    },
+    {
+      "doc_id": "ref-music-video-shot-list-and-storyboard",
+      "title": "Music video shot list, storyboard and prompt parts",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "lookup",
+      "canonical_path": "docs/3-reference/MUSIC-VIDEO-SHOT-LIST-AND-STORYBOARD.md",
+      "status": "active",
+      "canonical": true
+    },
+    {
+      "doc_id": "how-to-make-a-music-video-shot-list",
+      "title": "How to make a music video shot list with the music video maker",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "solve",
+      "canonical_path": "docs/2-how-to/HOW-TO-MAKE-A-MUSIC-VIDEO-SHOT-LIST.md",
       "status": "active",
       "canonical": true
     }

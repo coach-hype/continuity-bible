@@ -1,0 +1,42 @@
+{
+  "_about": {
+    "what": "The vocal guard lines. These are the words a picture prompt gets for each mouth choice in a music video shot.",
+    "why": "Video makers that hear a song tend to make every face on screen sing it. Plain, positive words in the prompt cut that down. They live here so no script types them.",
+    "how": "Run node scripts/check-vocal.mjs <folder> --prompts. It prints these lines for each shot. Paste them into that shot's prompt. Edit a line here, never in a script.",
+    "next": "Read docs/3-reference/VOICE-MAP-AND-MOUTH-FIELDS.md to see why each line is worded as it is.",
+    "terms": {
+      "one home for each fact (no hard coding)": "docs/4-explanation/concepts/ONE-HOME-FOR-EACH-FACT.md"
+    }
+  },
+  "schema": "vocal-guards.v1",
+  "wording_rule": "Say what the mouth does, not what it must not do. Video makers often skip the word no, so a line like no singing can call up singing (see the reference page).",
+  "mouths": {
+    "sings": {
+      "prompt": [
+        "<performer> sings this line, lips moving in time with the vocal.",
+        "Only <performer> sings. Everyone else in frame keeps lips closed and still."
+      ],
+      "audio": "Give the maker only the voice being mouthed, or make a silent clip and run a lip-sync pass after."
+    },
+    "closed": {
+      "prompt": [
+        "Lips stay closed and relaxed the whole shot. The face is calm and still.",
+        "The scene is quiet. Everyone in frame is silent, lost in thought."
+      ],
+      "audio": "Give the maker no sound. Lay the song under the shot in the edit."
+    },
+    "free": {
+      "prompt": [
+        "Mouths move only for the action written here, not in time with any music."
+      ],
+      "audio": "Give the maker no sound. Lay the song under the shot in the edit."
+    },
+    "unseen": {
+      "prompt": [
+        "No face is turned to the camera. No mouth is in frame."
+      ],
+      "audio": "Give the maker no sound. Lay the song under the shot in the edit."
+    }
+  },
+  "reference_images": "Pick reference pictures with the mouth closed for any shot that is not sings. An open mouth in a reference picture invites talking."
+}

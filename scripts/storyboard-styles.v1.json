@@ -1,0 +1,29 @@
+{
+  "_about": {
+    "what": "Picture styles for the storyboard prompt. Each style is the list of rules every storyboard picture must keep.",
+    "why": "A picture maker drifts. Its rules live here once, so every storyboard prompt for every song says the same thing.",
+    "how": "node scripts/storyboard-prompt.mjs <folder> --style <id> copies a style's rules into the folder's storyboard-prompt.md.",
+    "next": "Add a style by copying doll-diorama, giving it a new id, and changing its rules. Write each rule as what the picture shows, not what it must not show."
+  },
+  "schema": "storyboard-styles.v1",
+  "styles": {
+    "doll-diorama": {
+      "label": "Doll diorama",
+      "medium": "a photograph of a handmade 1:6 scale doll diorama, shot with a macro lens and shallow focus",
+      "rules": [
+        "Every character is a 1:6 scale fashion doll, about 30 cm tall, made of satin vinyl.",
+        "Wherever bare skin crosses a shoulder, elbow, wrist or knee, the doll's ball joint shows there.",
+        "Each doll keeps the face, face paint, hair, body shape and skin tone of its reference picture in every picture.",
+        "Doll hair is rooted doll hair or sculpted doll hair, exactly as in the reference picture.",
+        "Clothes are doll clothes: real fabric at doll scale, with tiny seams, snaps, buttons and hems you can see.",
+        "Hands are doll hands, holding props sized for a doll.",
+        "Sets are handmade miniature dioramas: painted backdrops, craft materials, tiny practical lights, props at doll scale.",
+        "Light comes from tiny lamps, flashlights or screens inside the set, plus the photographer's studio light.",
+        "Only the dolls listed for the picture appear in it. Any extra figure is a plain background doll with no face detail.",
+        "Pictures hold no words, logos or captions. Put each label in your written reply under the picture."
+      ],
+      "outfit_rule": "Dress each doll for this scene's place, light and action, in doll clothes, while keeping the signature colours and accessories of its reference picture.",
+      "blank_layout_rule": "the empty set at doll scale, with no dolls in it, lit as the scene says, seen from where the scene's first shot stands."
+    }
+  }
+}

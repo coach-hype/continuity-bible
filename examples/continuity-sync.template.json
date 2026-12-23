@@ -151,6 +151,51 @@
       "kind": "schema"
     },
     {
+      "source": "scripts/music-video-core.mjs",
+      "target": "scripts/continuity-bible/music-video-core.mjs",
+      "kind": "check"
+    },
+    {
+      "source": "scripts/music-video-maker.mjs",
+      "target": "scripts/continuity-bible/music-video-maker.mjs",
+      "kind": "check"
+    },
+    {
+      "source": "scripts/storyboard-prompt.mjs",
+      "target": "scripts/continuity-bible/storyboard-prompt.mjs",
+      "kind": "check"
+    },
+    {
+      "source": "scripts/storyboard-styles.v1.json",
+      "target": "scripts/continuity-bible/storyboard-styles.v1.json",
+      "kind": "check"
+    },
+    {
+      "source": "scripts/check-vocal.mjs",
+      "target": "scripts/continuity-bible/check-vocal.mjs",
+      "kind": "check"
+    },
+    {
+      "source": "scripts/vocal-guards.v1.json",
+      "target": "scripts/continuity-bible/vocal-guards.v1.json",
+      "kind": "check"
+    },
+    {
+      "source": "schemas/voice-map.v1.schema.json",
+      "target": "scripts/continuity-bible/voice-map.v1.schema.json",
+      "kind": "schema"
+    },
+    {
+      "source": "scripts/check-shot-list.mjs",
+      "target": "scripts/continuity-bible/check-shot-list.mjs",
+      "kind": "check"
+    },
+    {
+      "source": "scripts/shot-list-profiles.v1.json",
+      "target": "scripts/continuity-bible/shot-list-profiles.v1.json",
+      "kind": "check"
+    },
+    {
       "source": "scripts/story.mjs",
       "target": "scripts/continuity-bible/story.mjs",
       "kind": "check"

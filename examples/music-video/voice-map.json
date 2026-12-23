@@ -1,0 +1,34 @@
+{
+  "_about": {
+    "what": "A worked voice map for a short placeholder song. It says who you hear on each word.",
+    "why": "So you can see every field filled in before you map your own song. The words are placeholders, not a real lyric.",
+    "how": "Copy this file beside your shot sheet. Keep the voices, change the lines, then tag each word on the page that scripts/voice-map-page.mjs builds.",
+    "next": "Run node scripts/check-vocal.mjs examples/music-video to see the check pass."
+  },
+  "schema": "voice-map.v1",
+  "song": {
+    "audio_ref": "song.wav",
+    "duration_s": 20,
+    "note": "A placeholder. Every time below is seconds from the first sample of this one file.",
+    "bpm": 120,
+    "beats_per_bar": 4,
+    "first_downbeat_s": 6
+  },
+  "voices": {
+    "lead": { "label": "Lead", "kind": "solo", "performers": ["{{jordan-lee}}"], "color": "#2463c9" },
+    "low": { "label": "Low voice", "kind": "solo", "performers": ["{{alex-rivera}}"], "color": "#c2307a" },
+    "all": { "label": "Everyone", "kind": "group", "performers": ["{{jordan-lee}}", "{{alex-rivera}}"], "color": "#a86a00" }
+  },
+  "sections": [
+    { "id": "intro", "kind": "intro", "start_s": 0, "end_s": 6 },
+    { "id": "verse-1", "kind": "verse", "start_s": 6, "end_s": 12 },
+    { "id": "chorus-1", "kind": "chorus", "start_s": 12, "end_s": 15 },
+    { "id": "outro", "kind": "outro", "start_s": 15, "end_s": 20 }
+  ],
+  "lines": [
+    { "id": "1", "start_s": 6, "end_s": 9, "words": ["First", "verse,", "line", "one."], "word_voices": ["lead", "lead", "lead", "lead"], "heard_by_ear": true },
+    { "id": "2", "start_s": 9, "end_s": 12, "words": ["The", "low", "voice", "answers."], "word_voices": ["low", "low", "low", "low"], "heard_by_ear": true },
+    { "id": "3", "start_s": 12, "end_s": 15, "words": ["Everyone", "sings", "the", "hook."], "word_voices": ["all", "all", "all", "all"], "heard_by_ear": true },
+    { "id": "4", "start_s": 15, "end_s": 18, "words": ["Lead", "sings", "over", "the", "drive."], "word_voices": ["lead", "lead", "lead", "lead", "lead"], "heard_by_ear": true, "note": "The lead is heard, but on screen they drive with lips closed." }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "voice-map.v1",
+  "title": "Voice map, version 1",
+  "description": "What this is: the shape of a voice map. A voice map says who you hear on each word of a song. Why it exists: the voice you hear is not always the face you see, so a music video needs the sound written down apart from the shots. How to use it: list the voices once, then give each lyric line its times, its words and one voice id per word. Next step: run node scripts/check-vocal.mjs on the folder that holds it.",
+  "type": "object",
+  "required": [
+    "schema",
+    "song",
+    "voices",
+    "lines"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "_about": {
+      "type": "object",
+      "description": "The four-line header: what this is, why it exists, how to use it, next step."
+    },
+    "schema": {
+      "type": "string",
+      "const": "voice-map.v1",
+      "description": "The name of this schema, so a tool knows how to read the file."
+    },
+    "song": {
+      "type": "object",
+      "required": [
+        "duration_s"
+      ],
+      "additionalProperties": false,
+      "description": "The one sound file every time in this map is measured on.",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "The song's name, shown at the top of its voice map page. Leave it out to show audio_ref instead."
+        },
+        "audio_ref": {
+          "type": "string",
+          "description": "The name or path of the sound file. Times are seconds from its first sample."
+        },
+        "duration_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "How long the sound file lasts, in seconds."
+        },
+        "note": {
+          "type": "string",
+          "description": "Anything about the file a reader should know, such as which take it is."
+        },
+        "bpm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "The tempo in beats a minute. With beats_per_bar and first_downbeat_s, it lets a tool say which bar and beat a cut lands on."
+        },
+        "beats_per_bar": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Beats in one bar (bar is also called a measure). Most pop songs have 4."
+        },
+        "first_downbeat_s": {
+          "type": "number",
+          "minimum": 0,
+          "description": "When beat one of bar one is heard, in seconds from the start of the file."
+        }
+      }
+    },
+    "voices": {
+      "type": "object",
+      "minProperties": 1,
+      "description": "Each voice heard in the song, keyed by a short id. A word names one of these ids.",
+      "propertyNames": {
+        "pattern": "^[a-z0-9][a-z0-9-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "label",
+          "kind"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "description": "What the tagging page calls this voice, like Lead, Low voice or Choir."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "solo",
+              "group",
+              "spoken"
+            ],
+            "description": "solo is one singer. group is two or more singing together. spoken is talk, not singing."
+          },
+          "performers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^\\{\\{[a-z0-9-]+\\}\\}$"
+            },
+            "description": "Who owns this voice, as character tokens like {{lead-singer}}. Only these may lip sync it on screen. Leave it out while you do not know."
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "description": "The color the tagging page paints this voice, as #rrggbb. Optional."
+          }
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "description": "The parts of the song in time order: intro, verse, chorus and the rest. Each part is a fact about the song, so it lives here and every shot reads it from its song times. A storyboard plans a few frames for each part.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "start_s",
+          "end_s"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "A short name for this part, such as verse-1 or chorus-2."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "intro",
+              "verse",
+              "pre-chorus",
+              "chorus",
+              "post-chorus",
+              "bridge",
+              "breakdown",
+              "instrumental",
+              "outro"
+            ],
+            "description": "What kind of part it is. A chorus repeats the hook. A verse moves the story on. A bridge breaks the pattern once. An instrumental has no voice."
+          },
+          "label": {
+            "type": "string",
+            "description": "A name a person reads, such as Verse 1 or Final chorus."
+          },
+          "start_s": {
+            "type": "number",
+            "minimum": 0,
+            "description": "When the part starts, in seconds."
+          },
+          "end_s": {
+            "type": "number",
+            "minimum": 0,
+            "description": "When the part ends, in seconds."
+          }
+        }
+      }
+    },
+    "lines": {
+      "type": "array",
+      "description": "The lyric lines in time order. A stretch with no voice (music only) needs no line.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "start_s",
+          "end_s",
+          "words",
+          "word_voices"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Short and unique in the map, like a row number."
+          },
+          "start_s": {
+            "type": "number",
+            "minimum": 0,
+            "description": "When the first word starts, in seconds from the start of the file."
+          },
+          "end_s": {
+            "type": "number",
+            "minimum": 0,
+            "description": "When the last word ends, in seconds from the start of the file."
+          },
+          "words": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "The line split into words, in order, as the song sings them."
+          },
+          "word_voices": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "One voice id per word, in the same order. An empty string means not tagged yet."
+          },
+          "heard_by_ear": {
+            "type": "boolean",
+            "description": "True once a person has listened and tagged this line. Planned voices from a lyric sheet are not proof."
+          },
+          "note": {
+            "type": "string",
+            "description": "Anything the tags cannot say, like a breath or an ad-lib between lines."
+          }
+        }
+      }
+    }
+  }
+}
