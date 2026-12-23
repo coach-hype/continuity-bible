@@ -1,0 +1,7 @@
+{
+  "world": "example-course",
+  "title": "Example course",
+  "sections": { "from": "files", "glob": "lessons/*.md", "id_pattern": "^[A-Za-z]*\\d+" },
+  "slots": { "always": [{ "id": "full-narration", "label": "Full narration" }], "marked": "[SPEAKER: ...]" },
+  "prompts": "buildout/inputs/*prompts*.md"
+}

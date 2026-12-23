@@ -25,7 +25,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 
 **Next step:** Run node scripts/parts-map.mjs after you add a part. The check fails if this page is out of date.
 
-518 parts. 488 explain themselves. The rest are in the baseline and get their header when next changed.
+519 parts. 489 explain themselves. The rest are in the baseline and get their header when next changed.
 
 ## (top folder)
 
@@ -181,6 +181,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [docs/4-explanation/decisions/ADR-028-correct-failed-work-before-acceptance.md](../4-explanation/decisions/ADR-028-correct-failed-work-before-acceptance.md) | This decision sets the steps for correcting failed work. |
 | [docs/4-explanation/decisions/ADR-029-production-state-record.md](../4-explanation/decisions/ADR-029-production-state-record.md) | This decision adds one spine record for shot and picture production state. |
 | [docs/4-explanation/decisions/ADR-030-the-bible-owns-rules-and-a-story-repo-pulls-them.md](../4-explanation/decisions/ADR-030-the-bible-owns-rules-and-a-story-repo-pulls-them.md) | This decision says who owns a rule, who owns a fact, and how a rule reaches a story. |
+| [docs/4-explanation/decisions/ADR-031-one-recorder-for-every-world.md](../4-explanation/decisions/ADR-031-one-recorder-for-every-world.md) | This decision puts one voice recorder in the bible and lets each project point it at its own sections. |
 | [docs/4-explanation/OPERATING-CONSTITUTION.md](../4-explanation/OPERATING-CONSTITUTION.md) | The binding rules for code tools in this project. |
 | [docs/4-explanation/REPOSITORY-NORMS.md](../4-explanation/REPOSITORY-NORMS.md) | The principles and rules that govern this public repository. |
 | [docs/4-explanation/SEO-AND-DISCOVERY.md](../4-explanation/SEO-AND-DISCOVERY.md) | The SEO plan for this repo. It names one search term and the pages that must show it. |

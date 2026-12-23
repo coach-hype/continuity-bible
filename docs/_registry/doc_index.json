@@ -968,6 +968,15 @@
       "canonical": true
     },
     {
+      "doc_id": "adr-031-one-recorder",
+      "title": "ADR-031 One recorder for every world",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/decisions/ADR-031-one-recorder-for-every-world.md",
+      "status": "active",
+      "canonical": true
+    },
+    {
       "doc_id": "how-to-lock-approved-pictures",
       "title": "How to lock approved pictures and keep the story roster",
       "triadic_leg": "diataxis",
