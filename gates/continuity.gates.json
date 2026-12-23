@@ -488,6 +488,21 @@
       "requires": [
         "registry/production-state.json"
       ]
+    },
+    {
+      "id": "G37-environment-plate",
+      "inv": "INV-038",
+      "check": "environment-plate",
+      "severity": "blocker",
+      "state": "firing",
+      "requires": [
+        "registry/plates",
+        "registry/world",
+        "schemas/continuity/place-profile.v1.schema.json",
+        "schemas/continuity/environment-plate.v1.schema.json"
+      ],
+      "message": "An environment plate or place record breaks the environment plate standard.",
+      "fix": "Run node scripts/gates/check-environment-plate.mjs and fix the first line it prints."
     }
   ],
   "retired_checks": [

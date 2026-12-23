@@ -1,0 +1,20 @@
+{
+  "_about": {
+    "what": "Policy values for the environment plate gate.",
+    "why": "The limits live in one file so the gate does not hard-code them.",
+    "how": "Read by check-environment-plate.mjs.",
+    "next": "Change a value here, then run the gate."
+  },
+  "schema": "continuity/environment-plate-gate@1",
+  "policy": {
+    "aspect": "16:9",
+    "min_width": 1600,
+    "min_height": 900,
+    "color_space": "sRGB",
+    "empty": true,
+    "people": 0,
+    "dolls": 0,
+    "text": false,
+    "logos": false
+  }
+}

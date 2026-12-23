@@ -96,19 +96,27 @@
       "description": "Version number, 1 or more."
     },
     "supersedes": {
-      "type": [
-        "integer",
-        "null"
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "type": "null"
+        }
       ],
-      "minimum": 1,
       "description": "Prior version number this record replaces, or null."
     },
     "superseded_by": {
-      "type": [
-        "integer",
-        "null"
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "type": "null"
+        }
       ],
-      "minimum": 1,
       "description": "Newer version number that replaced this record, or null."
     },
     "legacy_id": {

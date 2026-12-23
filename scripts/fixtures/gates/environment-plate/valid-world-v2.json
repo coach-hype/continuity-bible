@@ -1,0 +1,42 @@
+{
+  "schema": "continuity/world-entry@1",
+  "schemaVersion": 1,
+  "_about": {
+    "what": "A valid place v2 fixture.",
+    "why": "It proves the gate accepts a good place record.",
+    "how": "Loaded by check-environment-plate.mjs --test.",
+    "next": "Keep it valid."
+  },
+  "entry": "workshop",
+  "version": 2,
+  "supersedes": 1,
+  "superseded_by": null,
+  "fields": {
+    "location": "A small workshop with a nail by the door",
+    "timeOfDay": "dawn",
+    "place": {
+      "display_name": "Workshop",
+      "kind": "interior",
+      "fictional": true,
+      "naming": "named",
+      "time_variants": [
+        "dawn"
+      ],
+      "weather_variants": [],
+      "visibility": {
+        "reader": true,
+        "production": true
+      },
+      "provenance": {
+        "source": "registry/world/workshop/v1.json",
+        "date": "2026-12-22"
+      }
+    }
+  },
+  "evidence": [
+    {
+      "path": "examples/story/scenes.json",
+      "lines": "80-101"
+    }
+  ]
+}

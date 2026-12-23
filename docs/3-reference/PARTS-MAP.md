@@ -25,7 +25,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 
 **Next step:** Run node scripts/parts-map.mjs after you add a part. The check fails if this page is out of date.
 
-521 parts. 491 explain themselves. The rest are in the baseline and get their header when next changed.
+526 parts. 496 explain themselves. The rest are in the baseline and get their header when next changed.
 
 ## (top folder)
 
@@ -318,6 +318,9 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/film-terms.mjs](../../scripts/film-terms.mjs) | the shared code behind the film glossary. It finds the term for a field, reads a plain answer, fills presets and explains errors. |
 | [scripts/film-terms.v1.json](../../scripts/film-terms.v1.json) | The film terms glossary as data: one entry per camera, timing, light, color and caption word, in plain words. |
 | [scripts/film-timing-match.mjs](../../scripts/film-timing-match.mjs) | the scorer for a timing dry run. It compares the frame rate, model scale, shot lengths, time scales and joins a beginner chose with a reference file that was written before the run. |
+| [scripts/fixtures/gates/environment-plate/invalid-place-fictional-real.json](../../scripts/fixtures/gates/environment-plate/invalid-place-fictional-real.json) | Invalid place fixture with a fictional place that also names a real-world block. |
+| [scripts/fixtures/gates/environment-plate/invalid-plate-character.json](../../scripts/fixtures/gates/environment-plate/invalid-plate-character.json) | Invalid plate fixture that carries a character id. |
+| [scripts/fixtures/gates/environment-plate/valid-world-v2.json](../../scripts/fixtures/gates/environment-plate/valid-world-v2.json) | A valid place v2 fixture. |
 | [scripts/fixtures/gates/g23-knowledge/invalid/character-registry.json](../../scripts/fixtures/gates/g23-knowledge/invalid/character-registry.json) | The character registry fixture for the g23 knowledge gate. |
 | [scripts/fixtures/gates/g23-knowledge/invalid/evidence.md](../../scripts/fixtures/gates/g23-knowledge/invalid/evidence.md) | the proof file a knowledge fixture points at. |
 | [scripts/fixtures/gates/g23-knowledge/invalid/registry/facts.json](../../scripts/fixtures/gates/g23-knowledge/invalid/registry/facts.json) | The facts fixture for the g23 knowledge gate. |
@@ -357,11 +360,13 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/gates/calibration/real-probes-2026-11-19.json](../../scripts/gates/calibration/real-probes-2026-11-19.json) | Old real-probes file with past test pictures and scores. |
 | [scripts/gates/check-character-state.mjs](../../scripts/gates/check-character-state.mjs) | a gate that checks character state and knowledge across scenes. |
 | [scripts/gates/check-diegetic-chronology.mjs](../../scripts/gates/check-diegetic-chronology.mjs) | a gate that checks diegetic chronology files for order and links. |
+| [scripts/gates/check-environment-plate.mjs](../../scripts/gates/check-environment-plate.mjs) | the gate for place facts in world entries and separate environment plate records. |
 | [scripts/gates/check-portrait-vision.mjs](../../scripts/gates/check-portrait-vision.mjs) | The portrait vision gate checks a picture by reading its pixels. |
 | [scripts/gates/check-scene-context.mjs](../../scripts/gates/check-scene-context.mjs) | a gate that checks scene context outputs across media. |
 | [scripts/gates/check-scene-faces.mjs](../../scripts/gates/check-scene-faces.mjs) | The face check for a whole scene. It says, for each character in the scene, if their face is on-model. |
 | [scripts/gates/check-shot-spatial.mjs](../../scripts/gates/check-shot-spatial.mjs) | The picture check for a spatial shot. |
 | [scripts/gates/check-wardrobe-continuity.mjs](../../scripts/gates/check-wardrobe-continuity.mjs) | the wardrobe continuity gate. It compares each person's clothes with the last time a reader saw them that day. |
+| [scripts/gates/environment-plate.config.json](../../scripts/gates/environment-plate.config.json) | Policy values for the environment plate gate. |
 | [scripts/gates/face-box.py](../../scripts/gates/face-box.py) | A small face finder. It reads a picture and prints where the biggest face is. |
 | [scripts/gates/face-embed.mjs](../../scripts/gates/face-embed.mjs) | Runs the face-embedding tool the settings name, and matches faces to characters. |
 | [scripts/gates/face-locate.mjs](../../scripts/gates/face-locate.mjs) | Finds the face box by running the detector the settings name. |

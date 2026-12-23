@@ -1,0 +1,48 @@
+{
+  "schema": "continuity/world-entry@1",
+  "schemaVersion": 1,
+  "entry": "bad",
+  "version": 1,
+  "supersedes": null,
+  "superseded_by": null,
+  "fields": {
+    "location": "A made-up room.",
+    "place": {
+      "display_name": "Made-up room",
+      "kind": "interior",
+      "fictional": true,
+      "naming": "named",
+      "real_world": {
+        "status": "reference_only",
+        "name": "Somewhere",
+        "address": {},
+        "maps": {
+          "url": "https://www.google.com/maps/search/?api=1&query=x",
+          "checked_at": "2026-12-23"
+        },
+        "website": null,
+        "checked_at": "2026-12-23"
+      },
+      "visibility": {
+        "reader": "reference_card",
+        "production": true
+      },
+      "provenance": {
+        "source": "test",
+        "date": "2026-12-23"
+      }
+    }
+  },
+  "evidence": [
+    {
+      "path": "test",
+      "lines": "1"
+    }
+  ],
+  "_about": {
+    "what": "Invalid place fixture with a fictional place that also names a real-world block.",
+    "why": "This fixture proves the place gate rejects a fictional place with real-world data.",
+    "how": "Loaded by check-environment-plate.mjs --test.",
+    "next": "Keep it invalid; do not use it as real data."
+  }
+}
