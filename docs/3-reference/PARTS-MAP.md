@@ -25,7 +25,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 
 **Next step:** Run node scripts/parts-map.mjs after you add a part. The check fails if this page is out of date.
 
-519 parts. 489 explain themselves. The rest are in the baseline and get their header when next changed.
+521 parts. 491 explain themselves. The rest are in the baseline and get their header when next changed.
 
 ## (top folder)
 
@@ -211,8 +211,10 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [schemas/climax-index.schema.json](../../schemas/climax-index.schema.json) | The climax index schema for lead climax plates. |
 | [schemas/continuity-cards.v1.schema.json](../../schemas/continuity-cards.v1.schema.json) | Continuity cards, version 1. |
 | [schemas/continuity/base.v1.schema.json](../../schemas/continuity/base.v1.schema.json) | The base shape every continuity record must match. |
+| [schemas/continuity/environment-plate.v1.schema.json](../../schemas/continuity/environment-plate.v1.schema.json) | The shape for one environment plate record. |
 | [schemas/continuity/facts.v1.schema.json](../../schemas/continuity/facts.v1.schema.json) | The shape for the story facts file. |
 | [schemas/continuity/knowledge.v1.schema.json](../../schemas/continuity/knowledge.v1.schema.json) | The shape for a character knowledge file. |
+| [schemas/continuity/place-profile.v1.schema.json](../../schemas/continuity/place-profile.v1.schema.json) | The shape for the structured fields.place object in a world entry. |
 | [schemas/continuity/production-state.v1.schema.json](../../schemas/continuity/production-state.v1.schema.json) | the production state record shape for shots and pictures. |
 | [schemas/continuity/proposal.v1.schema.json](../../schemas/continuity/proposal.v1.schema.json) | The shape for a change proposal file. |
 | [schemas/continuity/props.v1.schema.json](../../schemas/continuity/props.v1.schema.json) | The shape for the props record file. |

@@ -1,0 +1,41 @@
+{
+  "_about": {
+    "what": "Version 1 of the porch world entry for the public example.",
+    "why": "The public porch-day plate needs a place entry to point at.",
+    "how": "Validate fields.place against place-profile.v1.schema.json; read fields.location as the look.",
+    "next": "Add a new version file when the porch facts change."
+  },
+  "schema": "continuity/world-entry@1",
+  "schemaVersion": 1,
+  "entry": "porch",
+  "version": 1,
+  "supersedes": null,
+  "superseded_by": null,
+  "fields": {
+    "location": "A narrow porch at night with one yellow bulb over the door.",
+    "place": {
+      "display_name": "Porch",
+      "kind": "exterior",
+      "fictional": true,
+      "naming": "named",
+      "time_variants": [
+        "night"
+      ],
+      "weather_variants": [],
+      "visibility": {
+        "reader": true,
+        "production": true
+      },
+      "provenance": {
+        "source": "examples/continuity/shot-sheet.json",
+        "date": "2026-12-23"
+      }
+    }
+  },
+  "evidence": [
+    {
+      "path": "examples/continuity/shot-sheet.json",
+      "lines": "1-40"
+    }
+  ]
+}

@@ -1,0 +1,741 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/continuity/environment-plate.v1.schema.json",
+  "title": "Environment plate record, version 1",
+  "description": "What this is: The shape for one environment plate record. Why it exists: A plate locks one empty set from one camera and one light, without copying character identity or wardrobe. How to use it: Write one versioned file per plate and fill the fields this schema names. Next step: Validate the plate record against this schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "schemaVersion",
+    "plate_id",
+    "story",
+    "place_entry",
+    "label",
+    "status",
+    "version",
+    "occupancy",
+    "render_surface",
+    "generation",
+    "provenance"
+  ],
+  "properties": {
+    "_about": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "what",
+        "why",
+        "how",
+        "next"
+      ],
+      "properties": {
+        "what": {
+          "type": "string",
+          "description": "What this file is."
+        },
+        "why": {
+          "type": "string",
+          "description": "Why this file exists."
+        },
+        "how": {
+          "type": "string",
+          "description": "How to use this file."
+        },
+        "next": {
+          "type": "string",
+          "description": "What to do next."
+        }
+      },
+      "description": "Optional note that says what the file is and why it exists."
+    },
+    "schema": {
+      "const": "continuity/environment-plate@1",
+      "description": "Value for schema."
+    },
+    "schemaVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Value for schemaVersion."
+    },
+    "plate_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Stable plate id, lower-case letters, digits and hyphens."
+    },
+    "story": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Story key for the plate."
+    },
+    "place_entry": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "entry id of the continuity/world-entry place record."
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human label for the plate."
+    },
+    "status": {
+      "enum": [
+        "pending",
+        "prompt_ready",
+        "candidate",
+        "verified",
+        "approved",
+        "superseded",
+        "archived"
+      ],
+      "description": "How the real place is used: reference only, shown or named."
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Version number, 1 or more."
+    },
+    "supersedes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "description": "Prior version number this record replaces, or null."
+    },
+    "superseded_by": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "description": "Newer version number that replaced this record, or null."
+    },
+    "legacy_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Old operator id kept for migration, such as E01."
+    },
+    "legacy_file": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Old file name kept for migration."
+    },
+    "file": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Repo-relative path to the plate image."
+    },
+    "sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 hash of the plate image, 64 lower-case hex digits."
+    },
+    "layers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "role",
+          "file",
+          "sha256"
+        ],
+        "properties": {
+          "role": {
+            "enum": [
+              "background",
+              "midground",
+              "foreground",
+              "mask"
+            ],
+            "description": "Role of one layer: background, midground, foreground or mask."
+          },
+          "file": {
+            "type": "string",
+            "description": "Repo-relative path to the plate image."
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "description": "SHA-256 hash of the plate image, 64 lower-case hex digits."
+          }
+        }
+      },
+      "description": "Optional image layers such as background, midground, foreground or mask."
+    },
+    "format": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mime",
+        "width",
+        "height",
+        "aspect",
+        "color_space",
+        "bit_depth",
+        "has_alpha"
+      ],
+      "properties": {
+        "mime": {
+          "enum": [
+            "image/png",
+            "image/webp"
+          ],
+          "description": "Image MIME type: image/png or image/webp."
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Image width in pixels."
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Image height in pixels."
+        },
+        "aspect": {
+          "const": "16:9",
+          "description": "Frame aspect ratio. Must be 16:9."
+        },
+        "color_space": {
+          "const": "sRGB",
+          "description": "Color space. Must be sRGB."
+        },
+        "bit_depth": {
+          "type": "integer",
+          "minimum": 8,
+          "description": "Bits per channel, 8 or more."
+        },
+        "has_alpha": {
+          "type": "boolean",
+          "description": "True when the image has a transparent alpha channel."
+        }
+      },
+      "description": "Measured format of the plate image."
+    },
+    "storage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "path"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "git",
+            "lfs",
+            "external"
+          ],
+          "description": "Kind of place: interior, exterior, mixed or virtual."
+        },
+        "path": {
+          "type": "string",
+          "description": "Repo-relative path or archive path."
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "SHA-256 hash of the plate image, 64 lower-case hex digits."
+        },
+        "archive_ref": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Reference to an external archive when the file is not in Git."
+        }
+      },
+      "description": "Where the plate file lives and how to check it."
+    },
+    "camera": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "projection",
+        "lens_equiv_mm",
+        "height_m",
+        "elevation_deg",
+        "azimuth_deg",
+        "locked"
+      ],
+      "properties": {
+        "projection": {
+          "enum": [
+            "perspective",
+            "orthographic"
+          ],
+          "description": "Camera projection: perspective or orthographic."
+        },
+        "lens_equiv_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Lens focal length in millimetres, 35 mm equal."
+        },
+        "height_m": {
+          "type": "number",
+          "description": "Camera height in metres."
+        },
+        "elevation_deg": {
+          "type": "number",
+          "description": "Camera elevation in degrees."
+        },
+        "azimuth_deg": {
+          "type": "number",
+          "description": "Camera azimuth in degrees."
+        },
+        "locked": {
+          "const": true,
+          "description": "True when the camera setup is locked."
+        },
+        "usd_camera_ref": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Optional OpenUSD camera reference."
+        }
+      },
+      "description": "Locked camera setup for this plate."
+    },
+    "light": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "regime",
+        "time_of_day",
+        "weather",
+        "key_direction",
+        "practicals"
+      ],
+      "properties": {
+        "regime": {
+          "type": "string",
+          "description": "Light regime name, such as day, dusk or night."
+        },
+        "time_of_day": {
+          "type": "string",
+          "description": "Time of day shown in the plate."
+        },
+        "weather": {
+          "type": "string",
+          "description": "Weather shown in the plate."
+        },
+        "key_direction": {
+          "type": "string",
+          "description": "Direction of the key light."
+        },
+        "practicals": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Practical lights visible in the plate."
+        }
+      },
+      "description": "Light setup for this plate."
+    },
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scale",
+        "horizon",
+        "foreground",
+        "midground",
+        "background",
+        "standing_space"
+      ],
+      "properties": {
+        "scale": {
+          "type": "string",
+          "description": "Set scale, such as 1:6 for a miniature set."
+        },
+        "horizon": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Horizon line as a fraction from 0 to 1."
+        },
+        "foreground": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Things in the foreground."
+        },
+        "midground": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Things in the middle distance."
+        },
+        "background": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Things in the background."
+        },
+        "standing_space": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "where",
+              "facing",
+              "box"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Identifier for one standing-space box."
+              },
+              "where": {
+                "type": "string",
+                "description": "Plain description of where the standing space is."
+              },
+              "facing": {
+                "type": "string",
+                "description": "Direction the character faces in that standing space."
+              },
+              "box": {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4,
+                "items": {
+                  "type": "integer"
+                },
+                "description": "Frame box in pixels as x, y, width, height."
+              }
+            }
+          },
+          "description": "Places where a character may stand in the frame."
+        }
+      },
+      "description": "Set geometry and standing space for this plate."
+    },
+    "occupancy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "empty",
+        "people",
+        "dolls",
+        "text",
+        "logos"
+      ],
+      "properties": {
+        "empty": {
+          "const": true,
+          "description": "True when the plate shows an empty set."
+        },
+        "people": {
+          "const": 0,
+          "description": "Number of people in the plate. Must be 0."
+        },
+        "dolls": {
+          "const": 0,
+          "description": "Number of dolls or figures in the plate. Must be 0."
+        },
+        "text": {
+          "const": false,
+          "description": "True when readable text appears. Must be false."
+        },
+        "logos": {
+          "const": false,
+          "description": "True when a logo appears. Must be false."
+        },
+        "text_exception": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Optional reason for a narrow text exception, such as clock digits."
+        }
+      },
+      "description": "What may appear in the plate. A plate is an empty set."
+    },
+    "render_surface": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Key of the render surface whose style rules this plate reads."
+    },
+    "generation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "model",
+        "generated_at"
+      ],
+      "properties": {
+        "source": {
+          "enum": [
+            "generated",
+            "photographed",
+            "rendered"
+          ],
+          "description": "Source of the place facts, such as storyboard or site visit."
+        },
+        "model": {
+          "type": "string",
+          "description": "Model or tool name that made the plate."
+        },
+        "model_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Model version when one is known."
+        },
+        "prompt_ref": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Reference to the prompt used to make the plate."
+        },
+        "prompt_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "SHA-256 hash of the prompt text."
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "role",
+              "file",
+              "sha256"
+            ],
+            "properties": {
+              "role": {
+                "type": "string",
+                "description": "Role of one layer: background, midground, foreground or mask."
+              },
+              "file": {
+                "type": "string",
+                "description": "Repo-relative path to the plate image."
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$",
+                "description": "SHA-256 hash of the plate image, 64 lower-case hex digits."
+              }
+            }
+          },
+          "description": "Reference images used to make the plate."
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "aspect_ratio": {
+              "type": "string",
+              "description": "Requested aspect ratio, such as 16:9."
+            },
+            "image_size": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Requested image size, such as 1600x900."
+            },
+            "seed": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "Optional generator seed. It is not proof of reproducibility."
+            }
+          },
+          "description": "Generator parameters recorded for this plate."
+        },
+        "generated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Date and time the plate was generated."
+        }
+      },
+      "description": "How the plate image was made."
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "digital_source_type"
+      ],
+      "properties": {
+        "digital_source_type": {
+          "type": "string",
+          "description": "IPTC digital source type, such as trainedAlgorithmicMedia."
+        },
+        "c2pa_manifest": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Optional C2PA manifest path or id."
+        },
+        "synthid": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "True when a SynthID watermark was recorded."
+        },
+        "license": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "License or rights note."
+        }
+      },
+      "description": "Where the place facts came from and when they were checked."
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "verified_at",
+        "verified_by",
+        "approved_at",
+        "approved_by",
+        "receipt"
+      ],
+      "properties": {
+        "verified_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Date and time the second checker verified the plate."
+        },
+        "verified_by": {
+          "type": "string",
+          "description": "Tool or model that checked the plate."
+        },
+        "approved_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Date and time the owner approved the plate."
+        },
+        "approved_by": {
+          "type": "string",
+          "description": "Owner who approved the plate."
+        },
+        "receipt": {
+          "type": "string",
+          "description": "Receipt id that proves the checks ran."
+        }
+      },
+      "description": "Owner approval and receipt for an approved plate."
+    },
+    "change_reason": {
+      "type": "string",
+      "description": "Why this version replaced the last one."
+    },
+    "scene_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Scenes or shots that use this plate."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Short plain note about the place."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "candidate",
+              "verified",
+              "approved",
+              "superseded",
+              "archived"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "file",
+          "sha256",
+          "format",
+          "storage"
+        ],
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "approved"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "approval"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "version": {
+            "minimum": 2
+          }
+        },
+        "required": [
+          "version"
+        ]
+      },
+      "then": {
+        "required": [
+          "change_reason"
+        ]
+      }
+    }
+  ]
+}

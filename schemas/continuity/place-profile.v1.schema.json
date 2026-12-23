@@ -1,0 +1,396 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/continuity/place-profile.v1.schema.json",
+  "title": "Place profile (fields.place), version 1",
+  "description": "What this is: The shape for the structured fields.place object in a world entry. Why it exists: A place needs typed facts such as address, map link and reference-only status without changing the existing fields.location string. How to use it: Put this object under fields.place and keep fields.location as the one-line look. Next step: Validate fields.place against this profile.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "display_name",
+    "kind",
+    "fictional",
+    "naming",
+    "visibility",
+    "provenance"
+  ],
+  "properties": {
+    "display_name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Name a reader or production sees."
+    },
+    "kind": {
+      "enum": [
+        "interior",
+        "exterior",
+        "mixed",
+        "virtual"
+      ],
+      "description": "Kind of place: interior, exterior, mixed or virtual."
+    },
+    "fictional": {
+      "type": "boolean",
+      "description": "True for an invented place; false for a real place or a real-locale reference."
+    },
+    "naming": {
+      "enum": [
+        "named",
+        "unnamed",
+        "fictionalized"
+      ],
+      "description": "Whether the story names the place."
+    },
+    "real_world": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "name",
+        "address",
+        "maps",
+        "website",
+        "checked_at"
+      ],
+      "description": "Real-world reference data. Required when fictional is false.",
+      "properties": {
+        "status": {
+          "enum": [
+            "reference_only",
+            "real_shown",
+            "real_named"
+          ],
+          "description": "How the real place is used: reference only, shown or named."
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Real place name when one is known."
+        },
+        "address": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "street": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Street and number line."
+            },
+            "locality": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Town or city."
+            },
+            "region": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Region or state."
+            },
+            "postal_code": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Postal code."
+            },
+            "country": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Country name or code."
+            }
+          },
+          "description": "Structured street address for a real place."
+        },
+        "coordinates": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "lat",
+            "lng"
+          ],
+          "properties": {
+            "lat": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90,
+              "description": "Latitude in degrees, from -90 to 90."
+            },
+            "lng": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180,
+              "description": "Longitude in degrees, from -180 to 180."
+            }
+          },
+          "description": "Latitude and longitude for a real place."
+        },
+        "reference_points": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label"
+            ],
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Human label for the plate."
+              },
+              "kind": {
+                "type": "string",
+                "description": "Kind of place: interior, exterior, mixed or virtual."
+              },
+              "note": {
+                "type": "string",
+                "description": "Plain note about one reference point."
+              }
+            }
+          },
+          "description": "Short visual cues that help a camera or artist find the place."
+        },
+        "maps": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "url",
+            "checked_at"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "pattern": "^https://www\\.google\\.com/maps/",
+              "description": "Web address."
+            },
+            "google_place_id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Google Place ID when one is known."
+            },
+            "checked_at": {
+              "type": "string",
+              "format": "date",
+              "description": "Date this real-world fact was checked, in YYYY-MM-DD form."
+            }
+          },
+          "description": "Google Maps link and the date it was checked."
+        },
+        "website": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "url",
+            "checked_at"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "pattern": "^https?://",
+              "description": "Web address."
+            },
+            "checked_at": {
+              "type": "string",
+              "format": "date",
+              "description": "Date this real-world fact was checked, in YYYY-MM-DD form."
+            }
+          },
+          "description": "Official website for a real place and the date it was checked."
+        },
+        "source_urls": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^https?://"
+          },
+          "description": "Public sources used to check the real-world facts."
+        },
+        "checked_at": {
+          "type": "string",
+          "format": "date",
+          "description": "Date this real-world fact was checked, in YYYY-MM-DD form."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Short plain note about the place."
+        }
+      }
+    },
+    "reference_only": {
+      "type": "boolean",
+      "description": "True when the real place is used only as reference and the story does not name it."
+    },
+    "prompt_policy": {
+      "enum": [
+        "never_name"
+      ],
+      "description": "How prompts must treat the place name. Use never_name for a reference-only place."
+    },
+    "time_variants": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Times of day this place may be shown in."
+    },
+    "weather_variants": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Weather conditions this place may be shown in."
+    },
+    "visibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reader",
+        "production"
+      ],
+      "properties": {
+        "reader": {
+          "enum": [
+            true,
+            false,
+            "reference_card"
+          ],
+          "description": "Reader visibility: true, false or reference_card."
+        },
+        "production": {
+          "type": "boolean",
+          "description": "Whether production may see the place facts."
+        }
+      },
+      "description": "Who may see the place facts: reader and production."
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "date"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Source of the place facts, such as storyboard or site visit."
+        },
+        "source_url": {
+          "type": "string",
+          "pattern": "^https?://",
+          "description": "Public link to the source when one exists."
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "Date the source was recorded, in YYYY-MM-DD form."
+        }
+      },
+      "description": "Where the place facts came from and when they were checked."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "fictional": {
+            "const": true
+          }
+        },
+        "required": [
+          "fictional"
+        ]
+      },
+      "then": {
+        "not": {
+          "required": [
+            "real_world"
+          ]
+        },
+        "properties": {
+          "reference_only": {
+            "const": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "fictional": {
+            "const": false
+          }
+        },
+        "required": [
+          "fictional"
+        ]
+      },
+      "then": {
+        "required": [
+          "real_world"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "real_world": {
+            "properties": {
+              "status": {
+                "const": "reference_only"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          }
+        },
+        "required": [
+          "real_world"
+        ]
+      },
+      "then": {
+        "required": [
+          "reference_only",
+          "prompt_policy"
+        ],
+        "properties": {
+          "reference_only": {
+            "const": true
+          },
+          "prompt_policy": {
+            "const": "never_name"
+          },
+          "naming": {
+            "const": "unnamed"
+          },
+          "visibility": {
+            "properties": {
+              "reader": {
+                "const": "reference_card"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "continuity/world-entry@1",
+  "schemaVersion": 1,
+  "_about": {
+    "what": "Proposed version 2 of the workshop world entry: keeps fields.location as the one-line look and adds the structured fields.place profile.",
+    "why": "World facts change across drafts, so each new version adds a file instead of overwriting history.",
+    "how": "Validate fields.place against schemas/continuity/place-profile.v1.schema.json; keep fields.location as the look.",
+    "next": "Use this as the public example for the next place entry version."
+  },
+  "entry": "workshop",
+  "version": 2,
+  "supersedes": 1,
+  "superseded_by": null,
+  "fields": {
+    "location": "A small workshop with a nail by the door",
+    "timeOfDay": "dawn",
+    "place": {
+      "display_name": "Workshop",
+      "kind": "interior",
+      "fictional": true,
+      "naming": "named",
+      "time_variants": [
+        "dawn"
+      ],
+      "weather_variants": [],
+      "visibility": {
+        "reader": true,
+        "production": true
+      },
+      "provenance": {
+        "source": "registry/world/workshop/v1.json",
+        "date": "2026-12-22"
+      }
+    }
+  },
+  "evidence": [
+    {
+      "path": "examples/story/scenes.json",
+      "lines": "80-101"
+    }
+  ]
+}
