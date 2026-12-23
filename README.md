@@ -431,9 +431,9 @@ It is not a story. It holds no real cast, plot or brand. Each story lives in its
 
 Two remotes, two jobs. Each one is named in `scripts/remotes.config.json`, and every script reads it from there.
 
-- **The record is GitLab:** `coachhype/continuity-bible`, the remote named `origin`. Every branch, merge request and merge happens there. Push your branch to `origin` and open a merge request with `glab mr create`.
-- **The publish target is GitHub:** `github.com/enclave402/continuity-bible`, the remote named `github`. It receives finished `main` from `bash scripts/publish-to-github.sh` and nothing else. The script refuses unless you are on a clean `main` at the tip of `origin/main`, runs the publication gate and `npm run verify`, then pushes `main` fast-forward only. A pre-push guard (`scripts/guard-publish-target.mjs`) refuses any other push to `github`.
-- **Private until the owner opens it.** Owner, 2026-11-02: "I'm not ready to make the repo public yet. So we should be using GitLab." When he does, going public is one command: `gh repo edit enclave402/continuity-bible --visibility public`.
+- **The private test and work repo is GitLab:** `coachhype/continuity-bible`, the remote named `origin`. Every branch, merge request and merge happens there. Push your branch to `origin` and open a merge request with `glab mr create`.
+- **The public repo is GitHub, where finished work is published:** `github.com/enclave402/continuity-bible`, the remote named `github`. It receives finished `main` from `bash scripts/publish-to-github.sh` and nothing else. The script refuses unless you are on a clean `main` at the tip of `origin/main`, runs the publication gate and `npm run verify`, then pushes `main` fast-forward only. A pre-push guard (`scripts/guard-publish-target.mjs`) refuses any other push to `github`.
+- **Public on GitHub.** Owner, 2026-12-23: the GitHub repo is public and stays public. It is where finished, published work goes. GitLab stays the private test and work repo.
 - **If they ever differ:** `git fetch --all && git rev-list --count origin/main..github/main && git rev-list --count github/main..origin/main`. Both numbers should be 0 after a publish. If the first is not, merge `github/main` into a branch from `origin/main`, verify, and open a merge request on `origin`. Never merge on GitHub.
 
 The reasons: [REPOSITORY-NORMS.md](docs/4-explanation/REPOSITORY-NORMS.md) section 8. The binding rules for agents: [AGENTS.md](AGENTS.md).

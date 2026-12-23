@@ -417,7 +417,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/receipts/chain-lint.mjs](../../scripts/receipts/chain-lint.mjs) | The chain lint check. It reads the receipt chain and says if every link is sound. |
 | [scripts/receipts/mint-receipt.mjs](../../scripts/receipts/mint-receipt.mjs) | The mint receipt tool. It writes a receipt for a picture and adds it to the chain. |
 | [scripts/reference-pack-slot-specs.v1.json](../../scripts/reference-pack-slot-specs.v1.json) | The 21 art pack slot rules in one file. |
-| [scripts/remotes.config.json](../../scripts/remotes.config.json) | The two remotes of this repo and the job each one has. The record is GitLab origin. The publish target is GitHub. |
+| [scripts/remotes.config.json](../../scripts/remotes.config.json) | The two remotes of this repo and the job each one has. GitLab origin is the private test and work repo. GitHub is the public repo where finished work is published. |
 | [scripts/render.mjs](../../scripts/render.mjs) | *no header yet (in the baseline)* |
 | [scripts/research/ask.mjs](../../scripts/research/ask.mjs) | *no header yet (in the baseline)* |
 | [scripts/research/card.mjs](../../scripts/research/card.mjs) | *no header yet (in the baseline)* |
