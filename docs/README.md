@@ -23,7 +23,7 @@ A research process any agent can run on a local model. And a policy engine. It p
 
 The private test and work repo is GitLab `coachhype/continuity-bible` (the remote named `origin`). Every branch happens there. So does every merge request. So does every merge. GitHub `github.com/enclave402/continuity-bible` (the remote named `github`) is the public repo where finished, published work goes. It gets finished `main` from `bash scripts/publish-to-github.sh`. Nothing else goes there.
 
-It stays private until the owner opens it (Owner, 2026-11-02: "I'm not ready to make the repo public yet. So we should be using GitLab."). Going public is one command when he does: `gh repo edit enclave402/continuity-bible --visibility public`. Reasons: [Repository norms](4-explanation/REPOSITORY-NORMS.md) section 8.
+It is public and stays public (Owner, 2026-12-23: GitHub is where finished, published work goes; GitLab is the private test and work repo). Reasons: [Repository norms](4-explanation/REPOSITORY-NORMS.md) section 8.
 
 ## 1. Learn (`1-tutorials/`)
 
