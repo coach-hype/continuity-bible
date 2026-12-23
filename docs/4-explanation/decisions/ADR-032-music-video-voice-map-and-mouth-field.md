@@ -1,6 +1,6 @@
 ---
 title: ADR-032 A music video keeps who sings in a voice map and what each mouth does on the shot
-doc_id: adr-031-music-video-voice-map-and-mouth-field
+doc_id: adr-032-music-video-voice-map-and-mouth-field
 triadic_leg: diataxis
 diataxis_mode: understand
 canonical_path: docs/4-explanation/decisions/ADR-032-music-video-voice-map-and-mouth-field.md
