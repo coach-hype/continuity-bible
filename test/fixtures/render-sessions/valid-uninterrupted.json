@@ -1,0 +1,258 @@
+{
+  "_about": {
+    "what": "A valid, uninterrupted chat run.",
+    "why": "It shows a clean run works with no web.",
+    "how": "The test loads it with the good pics.",
+    "next": "Run node --test test/render-session-lineage.test.mjs."
+  },
+  "schema_version": "production-state.v1",
+  "scene_id": "example-room",
+  "plan": {
+    "path": "scene-plan.json",
+    "sha256": "97a145c699928021e3507872141c4c157578cc559e521625837f0f5d9a83b1af"
+  },
+  "claim": {
+    "ticket": "TICKET-001",
+    "branch": "example/resumable-render-session",
+    "worktree": "/tmp/example-room",
+    "actor": "agent:director",
+    "started_at": "2026-12-18T00:00:00.000Z"
+  },
+  "references": {
+    "ref-identity": {
+      "role": "identity",
+      "state": "approved",
+      "path": "assets/reference-a.png",
+      "sha256": "b44635d0e74a361a6e70cf4687a3db36a12abfb1c41c30305df4a7705ff4f07e",
+      "reason": ""
+    }
+  },
+  "render_sessions": {
+    "room-daylight-browser": {
+      "family": "example-room-daylight",
+      "mode": "browser",
+      "provider": "chatgpt-images",
+      "route": "browser-conversation",
+      "model": null,
+      "session_id": "conv-example-001",
+      "state": "active",
+      "first_turn_id": "t-001",
+      "parent_turn_id": "t-001",
+      "latest_accepted_turn_id": "t-002",
+      "last_accepted_sha256": "431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460",
+      "adapter": {
+        "locator": null,
+        "opaque_state_token": null,
+        "note": "Synthetic browser conversation locator for offline tests."
+      },
+      "writer_lease": {
+        "actor": "agent:director",
+        "ticket": "TICKET-001",
+        "branch": "example/resumable-render-session",
+        "acquired_at": "2026-12-18T00:00:00.000Z",
+        "expires_at": null
+      },
+      "context_refs": [
+        {
+          "ref_id": "ref-identity",
+          "role": "identity",
+          "sha256": "b44635d0e74a361a6e70cf4687a3db36a12abfb1c41c30305df4a7705ff4f07e"
+        }
+      ],
+      "next_action": "Compile shot 02 inside the same family session.",
+      "turns": [
+        {
+          "turn_id": "t-001",
+          "parent_turn_id": null,
+          "shot_id": "01",
+          "family": "example-room-daylight",
+          "kind": "generate_new_plate",
+          "status": "rejected",
+          "prompt_sha256": "11406efa0179aea03ef0e3fdfbb193f37d03250ec529ebd42464bb470b15dad3",
+          "edit_delta": null,
+          "anchor_refs": [
+            {
+              "ref_id": "ref-identity",
+              "role": "identity",
+              "sha256": "b44635d0e74a361a6e70cf4687a3db36a12abfb1c41c30305df4a7705ff4f07e"
+            }
+          ],
+          "output_sha256": null,
+          "receipt_sha256": null,
+          "decision": {
+            "outcome": "rejected",
+            "source": "independent-checker",
+            "by": "agent:checker",
+            "at": "2026-12-18T00:05:00.000Z",
+            "reason": "Left window latch drifted; patch only the latch."
+          },
+          "pixel_review": {
+            "status": "fail",
+            "expected": "Window latch closed on left side",
+            "observed": "Window latch open on right side",
+            "uncertainty": "low",
+            "correction": "Close left window latch without changing pose or light.",
+            "by": "agent:checker",
+            "at": "2026-12-18T00:05:00.000Z"
+          },
+          "at": "2026-12-18T00:02:00.000Z"
+        },
+        {
+          "turn_id": "t-002",
+          "parent_turn_id": "t-001",
+          "shot_id": "01",
+          "family": "example-room-daylight",
+          "kind": "localized_edit",
+          "status": "accepted",
+          "prompt_sha256": "11406efa0179aea03ef0e3fdfbb193f37d03250ec529ebd42464bb470b15dad3",
+          "edit_delta": "Close the left window latch while keeping face, coat, and daylight unchanged.",
+          "anchor_refs": [
+            {
+              "ref_id": "ref-identity",
+              "role": "identity",
+              "sha256": "b44635d0e74a361a6e70cf4687a3db36a12abfb1c41c30305df4a7705ff4f07e"
+            }
+          ],
+          "output_sha256": "431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460",
+          "receipt_sha256": "32b4fa7238c29a3c4648ad63fd8ef3c33b7c67ba7ef0bc0f9ca5281e39458936",
+          "decision": {
+            "outcome": "accepted",
+            "source": "owner-review",
+            "by": "human:owner",
+            "at": "2026-12-18T01:00:00.000Z",
+            "reason": "meets the brief"
+          },
+          "pixel_review": {
+            "status": "pass",
+            "expected": "Window latch closed on left side",
+            "observed": "Window latch closed; pose and daylight intact",
+            "uncertainty": "low",
+            "correction": "",
+            "by": "agent:checker",
+            "at": "2026-12-18T00:55:00.000Z"
+          },
+          "at": "2026-12-18T00:10:00.000Z"
+        }
+      ]
+    }
+  },
+  "shots": {
+    "01": {
+      "state": "accepted",
+      "attempts": 1,
+      "aspect_ratio": "1:1",
+      "required_ref_ids": [
+        "ref-identity"
+      ],
+      "render_context": {
+        "family": "example-room-daylight",
+        "kind": "localized_edit",
+        "narrative_purpose": "Establish the quiet room and the character's identity before the conversation begins.",
+        "persists": ["identity", "daylight direction"],
+        "changes": ["window latch closed"],
+        "adjacent_prev_shot": null,
+        "adjacent_next_shot": "02",
+        "last_appearance_ref": "ref-identity",
+        "edit_delta": "Close the left window latch while keeping face, coat, and daylight unchanged.",
+        "session_key": "room-daylight-browser"
+      },
+      "current": {
+        "file": "assets/shot-01-v1.png",
+        "sha256": "431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460",
+        "width": 1,
+        "height": 1,
+        "aspect_ratio": "1:1",
+        "prompt_sha256": "11406efa0179aea03ef0e3fdfbb193f37d03250ec529ebd42464bb470b15dad3",
+        "maker": "image-tool",
+        "receipt": {
+          "path": "checks/shot-01-v1.json",
+          "sha256": "32b4fa7238c29a3c4648ad63fd8ef3c33b7c67ba7ef0bc0f9ca5281e39458936"
+        },
+        "refs": [
+          {
+            "ref_id": "ref-identity",
+            "role": "identity",
+            "sha256": "b44635d0e74a361a6e70cf4687a3db36a12abfb1c41c30305df4a7705ff4f07e"
+          }
+        ],
+        "lineage": {
+          "session_key": "room-daylight-browser",
+          "turn_id": "t-002",
+          "parent_turn_id": "t-001",
+          "kind": "localized_edit",
+          "edit_delta": "Close the left window latch while keeping face, coat, and daylight unchanged.",
+          "provider": "chatgpt-images",
+          "model": null,
+          "pixel_review_status": "pass"
+        }
+      },
+      "decision": {
+        "by": "human:owner",
+        "at": "2026-12-18T01:00:00.000Z",
+        "sha256": "431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460",
+        "reason": "meets the brief"
+      },
+      "history": [
+        {
+          "at": "2026-12-18T00:00:00.000Z",
+          "event": "compile",
+          "from": "planned",
+          "to": "prompt_ready",
+          "reason": "compiled prompt job",
+          "file": "",
+          "sha256": "",
+          "by": "agent:compiler"
+        },
+        {
+          "at": "2026-12-18T00:10:00.000Z",
+          "event": "render",
+          "from": "prompt_ready",
+          "to": "rendered",
+          "reason": "first render",
+          "file": "assets/shot-01-v1.png",
+          "sha256": "431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460",
+          "by": "agent:maker"
+        },
+        {
+          "at": "2026-12-18T01:00:00.000Z",
+          "event": "accept",
+          "from": "rendered",
+          "to": "accepted",
+          "reason": "meets the brief",
+          "file": "assets/shot-01-v1.png",
+          "sha256": "431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460",
+          "by": "human:owner"
+        }
+      ]
+    },
+    "02": {
+      "state": "planned",
+      "attempts": 0,
+      "aspect_ratio": "1:1",
+      "required_ref_ids": [
+        "shot:01"
+      ],
+      "render_context": {
+        "family": "example-room-daylight",
+        "kind": "generate_new_plate",
+        "narrative_purpose": "Show the character reaction right after entering the room.",
+        "persists": ["identity", "closed window latch", "daylight direction"],
+        "changes": ["facial expression"],
+        "adjacent_prev_shot": "01",
+        "adjacent_next_shot": null,
+        "last_appearance_ref": "shot:01",
+        "edit_delta": null,
+        "session_key": "room-daylight-browser"
+      },
+      "current": null,
+      "decision": null,
+      "history": []
+    }
+  },
+  "derived": [
+    {
+      "path": "review.html",
+      "sha256": "3a5e1700bf841f9543579cd0d02b4d698ae01d28c08059dc96abd4b696dbcc9e"
+    }
+  ]
+}

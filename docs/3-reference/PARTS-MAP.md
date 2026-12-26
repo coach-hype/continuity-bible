@@ -25,7 +25,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 
 **Next step:** Run node scripts/parts-map.mjs after you add a part. The check fails if this page is out of date.
 
-545 parts. 515 explain themselves. The rest are in the baseline and get their header when next changed.
+548 parts. 518 explain themselves. The rest are in the baseline and get their header when next changed.
 
 ## (top folder)
 
@@ -220,7 +220,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [schemas/continuity/facts.v1.schema.json](../../schemas/continuity/facts.v1.schema.json) | The shape for the story facts file. |
 | [schemas/continuity/knowledge.v1.schema.json](../../schemas/continuity/knowledge.v1.schema.json) | The shape for a character knowledge file. |
 | [schemas/continuity/place-profile.v1.schema.json](../../schemas/continuity/place-profile.v1.schema.json) | The shape for the structured fields.place object in a world entry. |
-| [schemas/continuity/production-state.v1.schema.json](../../schemas/continuity/production-state.v1.schema.json) | the production state record shape for shots and pictures. |
+| [schemas/continuity/production-state.v1.schema.json](../../schemas/continuity/production-state.v1.schema.json) | the production state shape for shots, pictures, and render turns. |
 | [schemas/continuity/proposal.v1.schema.json](../../schemas/continuity/proposal.v1.schema.json) | The shape for a change proposal file. |
 | [schemas/continuity/props.v1.schema.json](../../schemas/continuity/props.v1.schema.json) | The shape for the props record file. |
 | [schemas/continuity/timeline.v1.schema.json](../../schemas/continuity/timeline.v1.schema.json) | The shape for the timeline events file. |
@@ -237,7 +237,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [schemas/image-provenance.v1.schema.json](../../schemas/image-provenance.v1.schema.json) | the shape of the per-slot image provenance record. |
 | [schemas/jev-system-one.v1.schema.json](../../schemas/jev-system-one.v1.schema.json) | JEV System One Decision Primitives and Narrative Questions Schema, Version 1. |
 | [schemas/judge-rubric.schema.json](../../schemas/judge-rubric.schema.json) | the judge rubric schema for single questions. |
-| [schemas/locked-looks.v1.schema.json](../../schemas/locked-looks.v1.schema.json) | the locked looks file for one story. It holds each approved look text and each locked picture with its recipe. |
+| [schemas/locked-looks.v1.schema.json](../../schemas/locked-looks.v1.schema.json) | the locked looks file for one story. It holds each approved look text and each locked picture with its recipe and optional render-session lineage. |
 | [schemas/narrative-semantic-contract.v1.schema.json](../../schemas/narrative-semantic-contract.v1.schema.json) | The narrative semantic contract schema for story scenes. |
 | [schemas/panel-contract.v1.schema.json](../../schemas/panel-contract.v1.schema.json) | The shape of one story chapter as panels, with one field for each job a panel does. |
 | [schemas/panel-prompt-spec.v1.schema.json](../../schemas/panel-prompt-spec.v1.schema.json) | The compiled panel prompt specification for an image run. |
@@ -531,6 +531,8 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [test/fixtures/regression/hash-only-gate-verified.json](../../test/fixtures/regression/hash-only-gate-verified.json) | A test receipt with hash checks only. |
 | [test/fixtures/regression/honey-toned-chloe.json](../../test/fixtures/regression/honey-toned-chloe.json) | A test receipt for honey-toned Jordan. |
 | [test/fixtures/regression/pale-skin-tyler.json](../../test/fixtures/regression/pale-skin-tyler.json) | A test receipt for pale skin Tyler. |
+| [test/fixtures/render-sessions/valid-rehydrated.json](../../test/fixtures/render-sessions/valid-rehydrated.json) | A valid, rehydrated example for a stopped render run. |
+| [test/fixtures/render-sessions/valid-uninterrupted.json](../../test/fixtures/render-sessions/valid-uninterrupted.json) | A valid, uninterrupted chat run. |
 | [test/fixtures/vision/png.mjs](../../test/fixtures/vision/png.mjs) | Builds real PNG files for the vision gate tests, pixel by pixel. |
 | [test/fixtures/vision/thresholds.test.json](../../test/fixtures/vision/thresholds.test.json) | The vision gate thresholds data file. |
 | [test/folio.test.mjs](../../test/folio.test.mjs) | the folio test. It proves the page browses scenes and shots from checked records, labels every block with one of four states, keeps the look the spec names, shows receipts that fail closed, and changes no verdict. |
@@ -570,6 +572,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [test/reading-grade.test.mjs](../../test/reading-grade.test.mjs) | the test for the reading grade. It feeds known text to `gradeOf` and checks what the score does and does not include. |
 | [test/receipts.test.mjs](../../test/receipts.test.mjs) | The tests for the receipt tools. It checks the mint tool and the chain lint tool. |
 | [test/regression-fixtures.test.mjs](../../test/regression-fixtures.test.mjs) | The tests for the regression fixtures. It runs our past mistakes against the checks. |
+| [test/render-session-lineage.test.mjs](../../test/render-session-lineage.test.mjs) | tests for render runs that stop and pick back up. |
 | [test/scene-context.test.mjs](../../test/scene-context.test.mjs) | tests for the scene context resolver and gate. |
 | [test/self-explaining.test.mjs](../../test/self-explaining.test.mjs) | tests for the self-explaining parts check. Each case builds a tiny repo in a temp folder and runs it. |
 | [test/shot-list.test.mjs](../../test/shot-list.test.mjs) | the proof that the shot list check passes the worked music video example and fails each kind of gap. |

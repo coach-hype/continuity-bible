@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/locked-looks.v1.schema.json",
   "title": "Locked looks, version 1",
-  "description": "What this is: the locked looks file for one story. It holds each approved look text and each locked picture with its recipe. Why it exists: an approved picture and its prompt must keep the same shape, or the look drifts. How to use it: check a locked looks file against this schema before a check reads it. Next step: run the approved locks check on the story.",
+  "description": "What this is: the locked looks file for one story. It holds each approved look text and each locked picture with its recipe and optional render-session lineage. Why it exists: an approved picture and its prompt must keep the same shape, or the look drifts. Optional lineage records stay outside lock digests so existing approved locks never change. How to use it: check a locked looks file against this schema before a check reads it. Next step: run the approved locks check on the story.",
   "type": "object",
   "required": [
     "schema",
@@ -120,6 +120,10 @@
           "settings": {
             "$ref": "#/$defs/settings",
             "description": "How the picture was made: maker, shape, date and job name."
+          },
+          "lineage": {
+            "$ref": "#/$defs/lineage",
+            "description": "Optional render-session lineage for new or authorized work. Omitted on historical locks and excluded from digestOf so existing lock hashes never change."
           },
           "approved": {
             "$ref": "#/$defs/approval",
@@ -239,6 +243,147 @@
           "type": "string",
           "minLength": 1,
           "description": "The queue job id or name that made the picture."
+        }
+      }
+    },
+    "lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional provider-neutral render-session lineage for a locked picture.",
+      "properties": {
+        "family": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Image family key this picture belongs to."
+        },
+        "session_key": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Provider-neutral session key."
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "browser",
+            "api",
+            "manual",
+            "unknown"
+          ],
+          "description": "How this session ran, or unknown."
+        },
+        "provider": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Provider name if known, or null."
+        },
+        "route": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Route or transport if known, or null."
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Model name if known, or null."
+        },
+        "session_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Conversation/session id or equivalent state token without credentials."
+        },
+        "turn_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Turn or response id that produced this picture."
+        },
+        "parent_turn_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Parent turn id when edited or continued from a prior turn."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "generate_new_plate",
+            "localized_edit",
+            "rehydrate"
+          ],
+          "description": "Whether this lock came from a new plate, a localized edit, or a rehydrated session."
+        },
+        "edit_delta": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Exact localized edit requested, or null."
+        },
+        "receipt_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Checker receipt id bound to this picture."
+        },
+        "receipt_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^$|^[a-f0-9]{64}$",
+          "description": "Hash of the checker receipt bound to this picture."
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "active",
+            "interrupted",
+            "rehydrated",
+            "closed",
+            "unknown"
+          ],
+          "description": "Session state when this picture was locked."
+        },
+        "rehydrated_from": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "description": "Approved anchor used when rehydrating an interrupted session.",
+          "properties": {
+            "anchor_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$",
+              "description": "Hash of the approved anchor image used to resume."
+            },
+            "anchor_role": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Role of that approved anchor image."
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Why the session had to resume from this anchor."
+            }
+          },
+          "required": [
+            "anchor_sha256",
+            "anchor_role",
+            "reason"
+          ]
         }
       }
     }
