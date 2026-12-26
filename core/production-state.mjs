@@ -281,5 +281,250 @@ export function checkProductionRecord(record, { config, readBytes, schemaProblem
     if (actual === null) problems.push(`${where}: file ${item.path} is missing. Fix: restore the derived file.`);
     else if (actual !== item.sha256) problems.push(`${where}: file ${item.path} hashes ${actual.slice(0, 12)}, but the record says ${String(item.sha256).slice(0, 12)}. Fix: rebuild the derived file from the record.`);
   }
+  problems.push(...checkRenderSessionLineage(record));
+  return problems;
+}
+
+const VALID_SESSION_MODES = new Set(["browser", "api", "manual", "unknown"]);
+const VALID_SESSION_STATES = new Set(["active", "interrupted", "rehydrated", "closed", "unknown"]);
+const VALID_TURN_KINDS = new Set(["generate_new_plate", "localized_edit", "rehydrate"]);
+const VALID_TURN_STATUSES = new Set(["planned", "attempted", "completed", "interrupted", "rejected", "accepted"]);
+
+/** Resolve one anchor/context reference entry against the production state's canonical refs and accepted shots. */
+function checkLineageRef(record, ref, where, problems) {
+  if (!ref || typeof ref !== "object") {
+    problems.push(`${where}: reference entry is empty. Fix: provide ref_id, role and sha256.`);
+    return false;
+  }
+  const refId = String(ref.ref_id || "");
+  const role = String(ref.role || "");
+  const hash = String(ref.sha256 || "");
+  if (!refId || !role || !/^[a-f0-9]{64}$/.test(hash)) {
+    problems.push(`${where}: reference needs ref_id, role and a 64-char sha256. Fix: fill all three fields.`);
+    return false;
+  }
+  if (refId.startsWith("shot:")) {
+    const targetId = refId.slice(5);
+    const target = record?.shots?.[targetId];
+    if (!target) { problems.push(`${where}: anchor ${refId} points at a shot not in this record. Fix: add that shot or fix the ref_id.`); return false; }
+    if (target.state !== "accepted") { problems.push(`${where}: anchor ${refId} is ${target.state}, not accepted. Fix: use only accepted shots as anchors.`); return false; }
+    if (role !== "shot_output") { problems.push(`${where}: anchor ${refId} has role "${role}", expected "shot_output". Fix: use role "shot_output".`); return false; }
+    if (!target.current?.sha256 || target.current.sha256 !== hash) { problems.push(`${where}: anchor ${refId} is stale (hash ${hash.slice(0, 12)} does not match accepted ${String(target.current?.sha256 || "").slice(0, 12)}). Fix: use the current accepted sha256.`); return false; }
+    return true;
+  }
+  const canonical = record?.references?.[refId];
+  if (!canonical) { problems.push(`${where}: anchor ${refId} is not in references. Fix: add it or fix the ref_id.`); return false; }
+  if (canonical.state !== "approved") { problems.push(`${where}: anchor ${refId} is ${canonical.state}, not approved. Fix: never use a rejected or retired anchor.`); return false; }
+  if (role !== canonical.role) { problems.push(`${where}: anchor ${refId} has wrong role "${role}", expected "${canonical.role}". Fix: match the canonical role in references.`); return false; }
+  if (canonical.sha256 !== hash) { problems.push(`${where}: anchor ${refId} is stale (hash ${hash.slice(0, 12)} does not match approved ${String(canonical.sha256 || "").slice(0, 12)}). Fix: use the approved reference hash.`); return false; }
+  return true;
+}
+
+/** True when the given sha256 belongs to an approved reference or an accepted shot output. */
+function isApprovedHash(record, sha) {
+  if (!sha || !/^[a-f0-9]{64}$/.test(sha)) return false;
+  for (const ref of Object.values(record?.references || {})) {
+    if (ref?.state === "approved" && ref.sha256 === sha) return true;
+  }
+  for (const shot of Object.values(record?.shots || {})) {
+    if (shot?.state === "accepted" && shot.current?.sha256 === sha) return true;
+  }
+  return false;
+}
+
+/**
+ * Pure deterministic validator for optional resumable render-session lineage and story-aware shot direction.
+ * Records without render_sessions or render_context/current.lineage pass with zero problems.
+ */
+export function checkRenderSessionLineage(record) {
+  const problems = [];
+  if (!record || typeof record !== "object") return problems;
+  const sessions = record.render_sessions;
+  if (sessions !== undefined && (typeof sessions !== "object" || sessions === null || Array.isArray(sessions))) {
+    return ["render_sessions: must be an object keyed by session key. Fix: use an object."];
+  }
+  const sessionMap = sessions || {};
+  const turnsBySession = new Map();
+
+  for (const [sessionKey, session] of Object.entries(sessionMap)) {
+    const at = `render_session ${sessionKey}`;
+    if (!session || typeof session !== "object") { problems.push(`${at}: session record is empty. Fix: provide an object.`); continue; }
+    if (!String(session.family || "").trim()) problems.push(`${at}: missing family key. Fix: set a provider-neutral family key.`);
+    if (!VALID_SESSION_MODES.has(session.mode)) problems.push(`${at}: mode "${session.mode}" is invalid. Fix: use browser, api, manual or unknown.`);
+    if (!VALID_SESSION_STATES.has(session.state)) problems.push(`${at}: state "${session.state}" is invalid. Fix: use active, interrupted, rehydrated, closed or unknown.`);
+    if (session.state === "interrupted" && !String(session.next_action || "").trim()) {
+      problems.push(`${at}: interrupted session is missing next_action. Fix: record how to resume.`);
+    }
+    if (session.writer_lease && record.claim) {
+      if (session.writer_lease.actor !== record.claim.actor || session.writer_lease.ticket !== record.claim.ticket) {
+        problems.push(`${at}: writer_lease (${session.writer_lease.actor}/${session.writer_lease.ticket}) conflicts with scene claim (${record.claim.actor}/${record.claim.ticket}). Fix: keep one active writer.`);
+      }
+    }
+    const contextRefs = Array.isArray(session.context_refs) ? session.context_refs : [];
+    let validContextCount = 0;
+    for (const [ci, ref] of contextRefs.entries()) {
+      if (checkLineageRef(record, ref, `${at} context_refs[${ci}]`, problems)) validContextCount += 1;
+    }
+    if (session.state === "rehydrated") {
+      if (validContextCount === 0) problems.push(`${at}: rehydrated session is missing approved context_refs. Fix: rehydrate from approved canonical anchors.`);
+      if (!isApprovedHash(record, session.last_accepted_sha256)) {
+        problems.push(`${at}: rehydrated session last_accepted_sha256 does not match any approved reference or accepted shot. Fix: rehydrate from the last accepted image hash.`);
+      }
+    }
+
+    const turns = Array.isArray(session.turns) ? session.turns : [];
+    const byId = new Map();
+    const completionKeys = new Set();
+    for (const [ti, turn] of turns.entries()) {
+      const where = `${at} turns[${ti}]`;
+      if (!turn || typeof turn !== "object") { problems.push(`${where}: turn record is empty. Fix: provide an object.`); continue; }
+      const tid = String(turn.turn_id || "").trim();
+      if (!tid) problems.push(`${where}: missing turn_id. Fix: give each turn a unique id.`);
+      else if (byId.has(tid)) problems.push(`${where}: duplicate turn_id "${tid}". Fix: keep turn ids unique in a session.`);
+      else byId.set(tid, turn);
+
+      if (!VALID_TURN_KINDS.has(turn.kind)) problems.push(`${where}: kind "${turn.kind}" is invalid. Fix: use generate_new_plate, localized_edit or rehydrate.`);
+      if (!VALID_TURN_STATUSES.has(turn.status)) problems.push(`${where}: status "${turn.status}" is invalid. Fix: use a valid turn status.`);
+      if (String(turn.family || "") !== String(session.family || "")) {
+        problems.push(`${where}: wrong family "${turn.family}" (session family is "${session.family}"). Fix: keep turns in their session family.`);
+      }
+      if (!record.shots?.[turn.shot_id]) {
+        problems.push(`${where}: shot_id "${turn.shot_id}" is not in shots. Fix: name an existing shot.`);
+      }
+      if (turn.kind === "localized_edit" && !String(turn.edit_delta || "").trim()) {
+        problems.push(`${where}: localized_edit turn is missing edit_delta. Fix: state the exact localized defect fix.`);
+      }
+      if (!/^[a-f0-9]{64}$/.test(String(turn.prompt_sha256 || ""))) {
+        problems.push(`${where}: prompt_sha256 must be a 64-char sha256. Fix: hash the compiled prompt.`);
+      }
+      if (!String(turn.at || "").trim()) problems.push(`${where}: missing at timestamp. Fix: use an ISO date-time.`);
+
+      const anchors = Array.isArray(turn.anchor_refs) ? turn.anchor_refs : [];
+      let validAnchorCount = 0;
+      for (const [ai, ref] of anchors.entries()) {
+        if (checkLineageRef(record, ref, `${where} anchor_refs[${ai}]`, problems)) validAnchorCount += 1;
+      }
+      if (turn.kind === "rehydrate" && validAnchorCount === 0 && validContextCount === 0) {
+        problems.push(`${where}: rehydrate turn is missing approved anchor_refs or session context_refs. Fix: rehydrate from approved anchors.`);
+      }
+
+      if (turn.status === "completed" || turn.status === "accepted") {
+        const dupKey = `${turn.shot_id}::${turn.parent_turn_id || "ROOT"}`;
+        if (completionKeys.has(dupKey)) {
+          problems.push(`${where}: duplicate completion for shot "${turn.shot_id}" with parent "${turn.parent_turn_id || "ROOT"}". Fix: keep one completion per shot and parent turn.`);
+        } else completionKeys.add(dupKey);
+      }
+
+      if (turn.status === "accepted") {
+        const pr = turn.pixel_review;
+        if (!pr || pr.status !== "pass") {
+          problems.push(`${where}: accepted turn cannot pass with pixel_review status "${pr?.status || "missing"}". Fix: require an independent pixel_review with status "pass".`);
+        }
+        const shot = record.shots?.[turn.shot_id];
+        if (shot?.current) {
+          if (turn.output_sha256 && turn.output_sha256 !== shot.current.sha256) {
+            problems.push(`${where}: output_sha256 mismatch with shot ${turn.shot_id} current.sha256. Fix: match the exact rendered picture hash.`);
+          }
+          if (turn.receipt_sha256 && turn.receipt_sha256 !== shot.current.receipt?.sha256) {
+            problems.push(`${where}: receipt_sha256 mismatch with shot ${turn.shot_id} current.receipt.sha256. Fix: bind the exact receipt hash.`);
+          }
+          if (shot.current.lineage?.turn_id === tid && turn.prompt_sha256 !== shot.current.prompt_sha256) {
+            problems.push(`${where}: prompt_sha256 mismatch with shot ${turn.shot_id} current.prompt_sha256. Fix: match the compiled recipe hash.`);
+          }
+        }
+      }
+    }
+
+    for (const [ti, turn] of turns.entries()) {
+      const where = `${at} turns[${ti}]`;
+      if (!turn || typeof turn !== "object") continue;
+      if (turn.kind === "localized_edit" && !turn.parent_turn_id) {
+        problems.push(`${where}: localized_edit turn is missing parent_turn_id. Fix: point to the parent turn being edited.`);
+      }
+      if (turn.parent_turn_id) {
+        if (turn.parent_turn_id === turn.turn_id) {
+          problems.push(`${where}: parent_turn_id cannot point to itself. Fix: link to an earlier turn.`);
+        } else if (!byId.has(turn.parent_turn_id)) {
+          problems.push(`${where}: missing parent_turn_id "${turn.parent_turn_id}" in session "${sessionKey}". Fix: point to an existing turn in this session.`);
+        } else {
+          const parent = byId.get(turn.parent_turn_id);
+          if (String(parent.family || "") !== String(turn.family || "")) {
+            problems.push(`${where}: wrong parent family ("${parent.family}" vs "${turn.family}"). Fix: keep parent and child in the same family.`);
+          }
+        }
+      }
+      const seen = new Set();
+      let cursor = turn;
+      while (cursor?.parent_turn_id && byId.has(cursor.parent_turn_id)) {
+        if (seen.has(cursor.turn_id)) {
+          problems.push(`${where}: parent_turn_id chain contains a cycle at "${cursor.turn_id}". Fix: remove the cycle.`);
+          break;
+        }
+        seen.add(cursor.turn_id);
+        cursor = byId.get(cursor.parent_turn_id);
+      }
+    }
+
+    if (session.first_turn_id && !byId.has(session.first_turn_id)) {
+      problems.push(`${at}: first_turn_id "${session.first_turn_id}" does not exist in turns. Fix: point to an existing turn.`);
+    }
+    if (session.latest_accepted_turn_id) {
+      const latest = byId.get(session.latest_accepted_turn_id);
+      if (!latest) problems.push(`${at}: latest_accepted_turn_id "${session.latest_accepted_turn_id}" does not exist in turns. Fix: point to an accepted turn.`);
+      else if (latest.status !== "accepted") problems.push(`${at}: latest_accepted_turn_id "${session.latest_accepted_turn_id}" is ${latest.status}, not accepted. Fix: point only to an accepted turn.`);
+    }
+    turnsBySession.set(sessionKey, byId);
+  }
+
+  for (const [shotId, shot] of Object.entries(record.shots || {})) {
+    const at = `shot ${shotId}`;
+    const ctx = shot?.render_context;
+    if (ctx && typeof ctx === "object") {
+      if (!String(ctx.family || "").trim()) problems.push(`${at} render_context: missing family. Fix: name the image family.`);
+      if (!String(ctx.narrative_purpose || "").trim()) problems.push(`${at} render_context: missing narrative_purpose. Fix: explain what this shot does in the story.`);
+      if (!["generate_new_plate", "localized_edit"].includes(ctx.kind)) problems.push(`${at} render_context: kind "${ctx.kind}" is invalid. Fix: use generate_new_plate or localized_edit.`);
+      if (ctx.kind === "localized_edit" && !String(ctx.edit_delta || "").trim()) {
+        problems.push(`${at} render_context: localized_edit is missing edit_delta. Fix: state the exact fix.`);
+      }
+      if (ctx.session_key) {
+        const session = sessionMap[ctx.session_key];
+        if (!session) problems.push(`${at} render_context: session_key "${ctx.session_key}" is not in render_sessions. Fix: add the session or fix the key.`);
+        else if (String(session.family || "") !== String(ctx.family || "")) {
+          problems.push(`${at} render_context: wrong family "${ctx.family}" for session "${ctx.session_key}" (session family is "${session.family}"). Fix: keep shot and session in the same family.`);
+        }
+      }
+    }
+    const lin = shot?.current?.lineage;
+    if (lin && typeof lin === "object") {
+      const where = `${at} current.lineage`;
+      const session = sessionMap[lin.session_key];
+      if (!session) {
+        problems.push(`${where}: session_key "${lin.session_key}" is not in render_sessions. Fix: add the session or fix the key.`);
+      } else {
+        const turn = turnsBySession.get(lin.session_key)?.get(lin.turn_id);
+        if (!turn) problems.push(`${where}: turn_id "${lin.turn_id}" is not in render_session "${lin.session_key}". Fix: link to an existing turn.`);
+        else {
+          if ((lin.parent_turn_id ?? null) !== (turn.parent_turn_id ?? null)) {
+            problems.push(`${where}: parent_turn_id "${lin.parent_turn_id}" does not match turn "${turn.turn_id}" parent "${turn.parent_turn_id}". Fix: match the session turn lineage.`);
+          }
+          if (turn.prompt_sha256 !== shot.current.prompt_sha256) {
+            problems.push(`${where}: receipt/recipe mismatch — turn prompt_sha256 does not match shot current.prompt_sha256. Fix: align turn and shot prompt hashes.`);
+          }
+          if (turn.output_sha256 && turn.output_sha256 !== shot.current.sha256) {
+            problems.push(`${where}: turn output_sha256 does not match shot current.sha256. Fix: align turn and shot output hashes.`);
+          }
+          if (turn.receipt_sha256 && turn.receipt_sha256 !== shot.current.receipt?.sha256) {
+            problems.push(`${where}: turn receipt_sha256 does not match shot current.receipt.sha256. Fix: align turn and shot receipt hashes.`);
+          }
+        }
+        if (ctx?.family && String(session.family || "") !== String(ctx.family || "")) {
+          problems.push(`${where}: session family "${session.family}" does not match shot render_context.family "${ctx.family}". Fix: use the right family session.`);
+        }
+      }
+      if (shot.state === "accepted" && lin.pixel_review_status && lin.pixel_review_status !== "pass") {
+        problems.push(`${where}: accepted shot cannot have pixel_review_status "${lin.pixel_review_status}". Fix: require pixel review "pass" before acceptance.`);
+      }
+    }
+  }
   return problems;
 }
