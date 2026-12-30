@@ -25,7 +25,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 
 **Next step:** Run node scripts/parts-map.mjs after you add a part. The check fails if this page is out of date.
 
-545 parts. 515 explain themselves. The rest are in the baseline and get their header when next changed.
+558 parts. 528 explain themselves. The rest are in the baseline and get their header when next changed.
 
 ## (top folder)
 
@@ -36,6 +36,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [CLAUDE.md](../../CLAUDE.md) | A pointer file. It loads AGENTS.md, which holds the rules for agents. |
 | [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md) | The rules for how people treat each other in this project. |
 | [CONTRIBUTING.md](../../CONTRIBUTING.md) | how to send a change to this repo, and where each kind of file goes. |
+| [customer-lab.config.json](../../customer-lab.config.json) | The settings for the customer lab scripts: the judge command, the tie band, the evidence bar and the promo code rule. |
 | [GEMINI.md](../../GEMINI.md) | the file Gemini tools load first in this repo. |
 | [package.json](../../package.json) | The package file. It names this project and lists the commands you can run with npm. |
 | [PRODUCT.md](../../PRODUCT.md) | the list of what this repo ships, who it is for, and when each piece is done. |
@@ -92,6 +93,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [docs/3-reference/CONTINUITY-CARD-AND-SHOT-SHEET-FIELDS.md](CONTINUITY-CARD-AND-SHOT-SHEET-FIELDS.md) | Every field of the continuity cards and the shot sheet. Also the film fields for camera, timing and text. |
 | [docs/3-reference/CONTINUITY-ISSUE-CLASSES.md](CONTINUITY-ISSUE-CLASSES.md) | The kinds of continuity issue found in production, and how each one is stopped. |
 | [docs/3-reference/CROSS-MODAL-SEMANTIC-CONCORDANCE.md](CROSS-MODAL-SEMANTIC-CONCORDANCE.md) | A concordance rule that makes sure story words match the picture. |
+| [docs/3-reference/CUSTOMER-LAB.md](CUSTOMER-LAB.md) | The one home for customer testing. It names the files a lab holds, the scripts that run it and the rules each run must pass. |
 | [docs/3-reference/CUSTOMER-SIMULATION-AND-TESTING-FRAMEWORK.md](CUSTOMER-SIMULATION-AND-TESTING-FRAMEWORK.md) | A fast tool that checks story text and lines against customer mindsets. It runs in half a second. |
 | [docs/3-reference/CUSTOMER-SIMULATION-FRAMEWORK.md](CUSTOMER-SIMULATION-FRAMEWORK.md) | The one standard for a simulated reader run. It joins the full dry-run method with this repo's checks and the Jev System One gates. |
 | [docs/3-reference/FACE-EMBEDDING-CONTRACT.md](FACE-EMBEDDING-CONTRACT.md) | rules for face identity checks. |
@@ -237,11 +239,17 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [schemas/image-provenance.v1.schema.json](../../schemas/image-provenance.v1.schema.json) | the shape of the per-slot image provenance record. |
 | [schemas/jev-system-one.v1.schema.json](../../schemas/jev-system-one.v1.schema.json) | JEV System One Decision Primitives and Narrative Questions Schema, Version 1. |
 | [schemas/judge-rubric.schema.json](../../schemas/judge-rubric.schema.json) | the judge rubric schema for single questions. |
+| [schemas/lab-run.v1.schema.json](../../schemas/lab-run.v1.schema.json) | the shape of one line in a lab's run ledger: one run of any kind, with its cost, result and evidence. |
 | [schemas/locked-looks.v1.schema.json](../../schemas/locked-looks.v1.schema.json) | the locked looks file for one story. It holds each approved look text and each locked picture with its recipe. |
+| [schemas/message-test.v1.schema.json](../../schemas/message-test.v1.schema.json) | the shape of one message test: copy lines for one product, run by the panel script. |
 | [schemas/narrative-semantic-contract.v1.schema.json](../../schemas/narrative-semantic-contract.v1.schema.json) | The narrative semantic contract schema for story scenes. |
 | [schemas/panel-contract.v1.schema.json](../../schemas/panel-contract.v1.schema.json) | The shape of one story chapter as panels, with one field for each job a panel does. |
 | [schemas/panel-prompt-spec.v1.schema.json](../../schemas/panel-prompt-spec.v1.schema.json) | The compiled panel prompt specification for an image run. |
+| [schemas/persona-dimensions.v1.schema.json](../../schemas/persona-dimensions.v1.schema.json) | the shape of the one file that names every way a simulated customer can differ, such as reading patience. |
+| [schemas/persona.v1.schema.json](../../schemas/persona.v1.schema.json) | the shape of one simulated customer in a lab's persona registry. |
+| [schemas/product-coverage.v1.schema.json](../../schemas/product-coverage.v1.schema.json) | the shape of one product's list of the reader groups every test must include. |
 | [schemas/prop-index.v1.schema.json](../../schemas/prop-index.v1.schema.json) | Materialized Inverted Prop Index, version 1. *(header not finished; in the baseline)* |
+| [schemas/question-bank.v1.schema.json](../../schemas/question-bank.v1.schema.json) | the shape of the one file that holds every closed question the lab asks a judge. |
 | [schemas/reference-pack-slot-specs.v1.schema.json](../../schemas/reference-pack-slot-specs.v1.schema.json) | The schema for the 21 art pack slots. |
 | [schemas/scene-context.v1.schema.json](../../schemas/scene-context.v1.schema.json) | the schema for one resolved scene context. |
 | [schemas/scene.v1.schema.json](../../schemas/scene.v1.schema.json) | the shape of one scene file. |
@@ -312,6 +320,10 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/compile-prop-index.mjs](../../scripts/compile-prop-index.mjs) | the prop index compiler. It lists every page a prop appears on, who holds it and which hand it is in. |
 | [scripts/compile-shot.mjs](../../scripts/compile-shot.mjs) | the tool that turns one shot of a shot sheet into the block of words you paste into a picture tool. |
 | [scripts/concept-links.mjs](../../scripts/concept-links.mjs) | a check that ties every doc to the concept pages. A concept page explains one term in plain words. |
+| [scripts/customer-lab/baseline.mjs](../../scripts/customer-lab/baseline.mjs) | the step that turns single runs into a record of growth. Each product has one baseline file that names the champion copy for each slot and the run that set it. |
+| [scripts/customer-lab/ledger.mjs](../../scripts/customer-lab/ledger.mjs) | the one door to ledger/runs.jsonl, the log of every lab run. append adds a line; check proves the log is sound. |
+| [scripts/customer-lab/lib.mjs](../../scripts/customer-lab/lib.mjs) | the one place the customer lab scripts load a lab, check a file against its schema and hash it. |
+| [scripts/customer-lab/panel.mjs](../../scripts/customer-lab/panel.mjs) | the one panel runner. It reads a sealed test, its personas and the question bank, asks the judge, and writes a run folder, a report and one ledger line. |
 | [scripts/dialogue-framework/core/context-bridge.mjs](../../scripts/dialogue-framework/core/context-bridge.mjs) | a context bridge that keeps age, facts, and state safe per medium. |
 | [scripts/dialogue-framework/core/dramatic-gates.mjs](../../scripts/dialogue-framework/core/dramatic-gates.mjs) | dramatic gates that check word count, reading grade, and subtext. |
 | [scripts/dialogue-framework/core/dramatic-schema.mjs](../../scripts/dialogue-framework/core/dramatic-schema.mjs) | the dramatic schema for macro beats, tactics, and state shifts. |
@@ -510,6 +522,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [test/continuity-gates.port.test.mjs](../../test/continuity-gates.port.test.mjs) | tests for the five record gates G23 to G27, run as a child process the same way a person runs them. |
 | [test/continuity.test.mjs](../../test/continuity.test.mjs) | tests for visual continuity between shots and scene cards. |
 | [test/correction-contract.test.mjs](../../test/correction-contract.test.mjs) | Tests for the shared correction rule. |
+| [test/customer-lab.test.mjs](../../test/customer-lab.test.mjs) | tests for the customer lab: the lab loader, the panel runner, the run ledger and the baseline. |
 | [test/customer-simulation-schema.test.mjs](../../test/customer-simulation-schema.test.mjs) | tests for schemas/customer-simulation.v1.schema.json, the shape of one simulated reader run. |
 | [test/derived-fields.test.mjs](../../test/derived-fields.test.mjs) | tests for scripts/build-derived-fields.mjs (B3 derived fields). |
 | [test/design-canon.test.mjs](../../test/design-canon.test.mjs) | tests for the design canon schema and its sample file. |

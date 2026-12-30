@@ -27,6 +27,8 @@ next: Build the run tooling from section 6. Ticket COA-373 starts there.
 
 Simulated readers show where a text loses people. They never measure a real audience. Every run file and every report says so (`simulated: true`).
 
+Short copy tests, the persona registry, the run ledger and baselines live in [the customer lab](CUSTOMER-LAB.md).
+
 This page is the home of the method. It does not replace [the fast linter page](CUSTOMER-SIMULATION-AND-TESTING-FRAMEWORK.md), which is stage 1 and 2 below, or [ADR-008](../4-explanation/decisions/ADR-008-simulated-panel-checks.md), which is the checks in section 2.
 
 ## 1. The audit: what the product repo has and what this repo has

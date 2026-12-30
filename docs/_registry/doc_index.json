@@ -314,6 +314,14 @@
       "status": "active"
     },
     {
+      "doc_id": "ref-customer-lab",
+      "title": "Customer lab: personas, message tests, the run ledger and baselines",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "reference",
+      "canonical_path": "docs/3-reference/CUSTOMER-LAB.md",
+      "status": "active"
+    },
+    {
       "doc_id": "ref-film-terms-glossary",
       "title": "Film terms glossary",
       "triadic_leg": "diataxis",
