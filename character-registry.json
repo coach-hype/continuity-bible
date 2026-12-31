@@ -187,7 +187,11 @@
       "examples/story-audit/**",
       "registry/.index/**",
       "folio/**",
-      "receipts/**"
+      "receipts/**",
+      "examples/demo-earned/**",
+      "visual/LICENSE-ART.md",
+      "visual/art/**",
+      "visual/more/**"
     ],
     "strict": false
   },

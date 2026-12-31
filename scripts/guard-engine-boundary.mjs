@@ -3,7 +3,9 @@
  * guard-engine-boundary.mjs: fails when a tracked file gains a line from the banned-word list.
  *
  * What this is: the engine boundary guard. It counts bad lines in each tracked file and compares the count to a list.
- * Why it exists: old lines can wait. A new line must fail, and the list must only get shorter.
+ * Why it exists: Story Bibler is story-agnostic. Master 1 names must not leak into engine code by accident.
+ *   Intentional exemplars (README, sister-product cards) are allowed when listed under exemplars.
+ *   Old accidental lines can wait on a shrink-only baseline. A new accidental line must fail.
  * How to use it: run node scripts/guard-engine-boundary.mjs. Pass --root to point at another folder.
  * Next step: if a count fell, run the same command with --update-baseline.
  *
@@ -44,17 +46,38 @@ function readJson(file, label) {
   return data;
 }
 
+/** True when rel is an intentional exemplar path (exact match, or under a prefix that ends with /). */
+export function isExemplar(rel, exemplars) {
+  for (const entry of exemplars) {
+    if (entry.endsWith("/")) {
+      if (rel === entry.slice(0, -1) || rel.startsWith(entry)) return true;
+    } else if (rel === entry) {
+      return true;
+    }
+  }
+  return false;
+}
+
 function loadConfig(root) {
   const file = path.join(root, CONFIG_REL);
   const data = readJson(file, CONFIG_REL);
-  if (!data) fail(`boundary: ${CONFIG_REL} is missing. Fix: add that file with a words list and a skip list.`);
+  if (!data) fail(`boundary: ${CONFIG_REL} is missing. Fix: add that file with a words list, a skip list, and an exemplars list.`);
   if (!Array.isArray(data.words) || data.words.length === 0 || data.words.some((word) => typeof word !== "string" || !word.trim())) {
     fail(`boundary: the words list in ${CONFIG_REL} is empty. Fix: add the words, one string each.`);
   }
   if (!Array.isArray(data.skip)) fail(`boundary: skip in ${CONFIG_REL} must be a list. Fix: set skip to a list of paths.`);
+  if (!Array.isArray(data.exemplars) || data.exemplars.some((entry) => typeof entry !== "string" || !entry.trim())) {
+    fail(`boundary: exemplars in ${CONFIG_REL} must be a list of paths. Fix: set exemplars to intentional public surfaces, or [].`);
+  }
+  for (const entry of data.exemplars) {
+    if (entry.startsWith("scripts/") || entry.startsWith("schemas/") || entry.startsWith("core/") || entry.startsWith("gates/")) {
+      fail(`boundary: exemplars cannot cover engine paths (${entry}). Fix: keep Master 1 names out of scripts, schemas, core and gates.`);
+    }
+  }
   return {
     words: data.words.map((word) => word.toLowerCase()),
     skip: new Set(data.skip),
+    exemplars: data.exemplars,
   };
 }
 
@@ -76,7 +99,9 @@ export function scan(root, config) {
   const hits = new Map();
   for (const rel of listFiles(root)) {
     if (config.skip.has(rel)) continue;
+    if (isExemplar(rel, config.exemplars || [])) continue;
     const abs = path.join(root, rel);
+    if (!fs.existsSync(abs)) continue;
     const buf = fs.readFileSync(abs);
     if (buf.includes(0)) continue;
     const lines = lineText(buf.toString("utf8"));
@@ -147,7 +172,7 @@ function report(counts, hits, baseline) {
     const allowed = baseline.get(rel) || 0;
     if (count > allowed) {
       for (const hit of hits.get(rel) || []) console.log(`${rel}:${hit.line}: ${hit.word}`);
-      problems.push(`${rel}: ${count} bad line(s), list allows ${allowed}. Fix: remove the new line. Do not raise the list.`);
+      problems.push(`${rel}: ${count} bad line(s), list allows ${allowed}. Fix: remove the accidental line, or if it is an intentional exemplar add the path under exemplars in ${CONFIG_REL}. Do not raise the baseline.`);
     } else if (count < allowed) {
       problems.push(`${rel}: ${count} bad line(s), list has ${allowed}. Fix: run node scripts/guard-engine-boundary.mjs --update-baseline`);
     }

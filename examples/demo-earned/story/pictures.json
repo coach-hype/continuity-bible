@@ -1,0 +1,244 @@
+{
+ "records": {
+  "story/art/plates/E01.webp": {
+   "slot": "courtyard-lock",
+   "file": "story/art/plates/E01.webp",
+   "sha256": "9a075c5faf6b9be928e3a726ec1846de56e68feed7f8891ee2e1826470476e4f",
+   "source": "approved",
+   "prompt": "earned demo plate for courtyard-lock",
+   "tool": "lookbook",
+   "model": "locked-v2",
+   "maker": "earned-package"
+  },
+  "story/art/casino.webp": {
+   "slot": "casino-lock",
+   "file": "story/art/casino.webp",
+   "sha256": "52b35328c030b04f24ffdec107dd48a8fb3d7d25ad440b890cf8d8bed93e8a1c",
+   "source": "approved",
+   "prompt": "earned demo plate for casino-lock",
+   "tool": "lookbook",
+   "model": "locked-v2",
+   "maker": "earned-package"
+  },
+  "story/art/wireframe-loft.webp": {
+   "slot": "wireframe-lock",
+   "file": "story/art/wireframe-loft.webp",
+   "sha256": "347bbad4c80441c70460b126448c3304dbd860e56d9ac957db98f8734146f5af",
+   "source": "approved",
+   "prompt": "earned demo plate for wireframe-lock",
+   "tool": "lookbook",
+   "model": "locked-v2",
+   "maker": "earned-package"
+  },
+  "story/art/signature-front.webp": {
+   "slot": "signature-front",
+   "file": "story/art/signature-front.webp",
+   "sha256": "444038c8f277c99258d850bc3600bb3d102b9ea2517b0dc7c6a3dce9b78c61c0",
+   "source": "approved",
+   "prompt": "earned demo plate for signature-front",
+   "tool": "lookbook",
+   "model": "locked-v2",
+   "maker": "earned-package"
+  },
+  "story/art/fourth-wall.webp": {
+   "slot": "fourth-wall-scene",
+   "file": "story/art/fourth-wall.webp",
+   "sha256": "a9a3e2d2c8691852c0bda1abcbf9eac326fb1a8f197fcf321f3d9aa655c6e2b0",
+   "source": "approved",
+   "prompt": "earned demo plate for fourth-wall-scene",
+   "tool": "lookbook",
+   "model": "locked-v2",
+   "maker": "earned-package"
+  },
+  "story/art/cast/aleksandr-leather.webp": {
+   "slot": "leather-crop",
+   "file": "story/art/cast/aleksandr-leather.webp",
+   "sha256": "de545b9b3dcf4ff49ed265190631efa0d0edf7259dc06b6b779159518f787a1b",
+   "source": "approved",
+   "prompt": "earned demo plate for leather-crop",
+   "tool": "lookbook",
+   "model": "locked-v2",
+   "maker": "earned-package"
+  },
+  "story/art/cast/aleksandr-sequin.webp": {
+   "slot": "sequin-evening",
+   "file": "story/art/cast/aleksandr-sequin.webp",
+   "sha256": "78a493da28df126b007bfa8668d520a8e5b2e934bbc23c6f90b4487559074c54",
+   "source": "approved",
+   "prompt": "earned demo plate for sequin-evening",
+   "tool": "lookbook",
+   "model": "locked-v2",
+   "maker": "earned-package"
+  },
+  "story/art/cast/aleksandr-signature.webp": {
+   "slot": "aleksandr-signature-glam",
+   "file": "story/art/cast/aleksandr-signature.webp",
+   "sha256": "c2d3196421c788bbffb0e52da8df9d7e8f2f6945aeebcd8b3b1fc76ffe08c149",
+   "source": "approved",
+   "prompt": "earned demo plate for aleksandr-signature-glam",
+   "tool": "lookbook",
+   "model": "locked-v2",
+   "maker": "earned-package"
+  },
+  "story/art/cast/milo-pack.webp": {
+   "slot": "milo-front",
+   "file": "story/art/cast/milo-pack.webp",
+   "sha256": "8e11f133ecbe89afe91faf65806ef240c3e12408c8b9fa5443d2b8d79d32e3f7",
+   "source": "approved",
+   "prompt": "earned demo plate for milo-front",
+   "tool": "lookbook",
+   "model": "locked-v2",
+   "maker": "earned-package"
+  },
+  "story/art/cast/soren-pack.webp": {
+   "slot": "soren-front",
+   "file": "story/art/cast/soren-pack.webp",
+   "sha256": "80d721aad4ba6c7a11a5e576a65ca27c2ddeb23148bc98f077d48f77f8909a63",
+   "source": "approved",
+   "prompt": "earned demo plate for soren-front",
+   "tool": "lookbook",
+   "model": "locked-v2",
+   "maker": "earned-package"
+  },
+  "story/art/cast/vesper-pack.webp": {
+   "slot": "vesper-front",
+   "file": "story/art/cast/vesper-pack.webp",
+   "sha256": "fb5eba3a20d8e847ec10771759dff1e7f70b1c50b2c722a20fef4423fa89cb69",
+   "source": "approved",
+   "prompt": "earned demo plate for vesper-front",
+   "tool": "lookbook",
+   "model": "locked-v2",
+   "maker": "earned-package"
+  },
+  "story/art/looks/L02B-front.webp": {
+   "slot": "L02B-front",
+   "file": "story/art/looks/L02B-front.webp",
+   "sha256": "de545b9b3dcf4ff49ed265190631efa0d0edf7259dc06b6b779159518f787a1b",
+   "source": "approved",
+   "prompt": "earned demo plate for L02B-front",
+   "tool": "lookbook",
+   "model": "locked-v2",
+   "maker": "earned-package"
+  },
+  "story/art/looks/L06-front.webp": {
+   "slot": "L06-front",
+   "file": "story/art/looks/L06-front.webp",
+   "sha256": "78a493da28df126b007bfa8668d520a8e5b2e934bbc23c6f90b4487559074c54",
+   "source": "approved",
+   "prompt": "earned demo plate for L06-front",
+   "tool": "lookbook",
+   "model": "locked-v2",
+   "maker": "earned-package"
+  },
+  "story/art/cast/coach-hype-signature.webp": {
+   "slot": "coach-signature",
+   "file": "story/art/cast/coach-hype-signature.webp",
+   "sha256": "4d8a618b4714ff8049a7e86de2e1704f7a22b251cb930c4ef306a5e02e4a8b03",
+   "source": "approved",
+   "prompt": "earned demo plate for coach-signature",
+   "tool": "lookbook",
+   "model": "locked-v2",
+   "maker": "earned-package"
+  },
+  "story/art/cast/coach-hype-orbit.webp": {
+   "slot": "coach-orbit",
+   "file": "story/art/cast/coach-hype-orbit.webp",
+   "sha256": "e281e9d648e0f7053919bcb205e10caa7ad6b5597658a0309d3e6c27d9c77cce",
+   "source": "approved",
+   "prompt": "earned demo plate for coach-orbit",
+   "tool": "lookbook",
+   "model": "locked-v2",
+   "maker": "earned-package"
+  },
+  "story/art/cast/coach-hype-three-quarter.webp": {
+   "slot": "coach-three-quarter",
+   "file": "story/art/cast/coach-hype-three-quarter.webp",
+   "sha256": "ee77022743f586f4e6945d80328b7a98acf64779afa73bec449b3b1f1fe9c77a",
+   "source": "approved",
+   "prompt": "earned demo plate for coach-three-quarter",
+   "tool": "lookbook",
+   "model": "locked-v2",
+   "maker": "earned-package"
+  },
+  "story/art/cast/coach-hype-side.webp": {
+   "slot": "coach-side",
+   "file": "story/art/cast/coach-hype-side.webp",
+   "sha256": "0c2723b84c124deb4e4caafe6fe118b95623c5b21961ca3dd52b607b3c199d3b",
+   "source": "approved",
+   "prompt": "earned demo plate for coach-side",
+   "tool": "lookbook",
+   "model": "locked-v2",
+   "maker": "earned-package"
+  },
+  "story/art/cast/coach-hype-back.webp": {
+   "slot": "coach-back",
+   "file": "story/art/cast/coach-hype-back.webp",
+   "sha256": "58b19b10218aacf97430c8a2fe1580b08196898eac4fade3818d842928c78a28",
+   "source": "approved",
+   "prompt": "earned demo plate for coach-back",
+   "tool": "lookbook",
+   "model": "locked-v2",
+   "maker": "earned-package"
+  },
+  "story/art/cast/coach-hype-side-right.webp": {
+   "slot": "coach-side-right",
+   "file": "story/art/cast/coach-hype-side-right.webp",
+   "sha256": "04aea34434eca261ef5604db47192301d17867ee8880188b72c959cc64a089a9",
+   "source": "approved",
+   "prompt": "earned demo plate for coach-side-right",
+   "tool": "lookbook",
+   "model": "locked-v2",
+   "maker": "earned-package"
+  },
+  "story/art/cast/coach-hype-three-quarter-back.webp": {
+   "slot": "coach-three-quarter-back",
+   "file": "story/art/cast/coach-hype-three-quarter-back.webp",
+   "sha256": "692851059449cbb5bd76365358693be1ec3f9f41474d6f0c350b34bd352941a5",
+   "source": "approved",
+   "prompt": "earned demo plate for coach-three-quarter-back",
+   "tool": "lookbook",
+   "model": "locked-v2",
+   "maker": "earned-package"
+  },
+  "story/art/cast/coach-hype-neutral-v3.webp": {
+   "slot": "coach-neutral",
+   "file": "story/art/cast/coach-hype-neutral-v3.webp",
+   "sha256": "b44413bc1bf54136a01caf0860d6306d3b710d8d336f1454137e625687faa10d",
+   "source": "approved",
+   "prompt": "earned demo plate for coach-neutral",
+   "tool": "lookbook",
+   "model": "locked-v2",
+   "maker": "earned-package"
+  },
+  "story/art/cast/coach-hype-joy-v1.webp": {
+   "slot": "coach-joy",
+   "file": "story/art/cast/coach-hype-joy-v1.webp",
+   "sha256": "b8858b750b67de6c237aa3d3913a389f041eebde09f12b70d8fc1d0e8ea60b2a",
+   "source": "approved",
+   "prompt": "earned demo plate for coach-joy",
+   "tool": "lookbook",
+   "model": "locked-v2",
+   "maker": "earned-package"
+  },
+  "story/art/cast/coach-hype-anger-v1.webp": {
+   "slot": "coach-anger",
+   "file": "story/art/cast/coach-hype-anger-v1.webp",
+   "sha256": "7b17ae17d3d50452bea846a2d814492a8f757f4fc1b018a75715d38b17af8339",
+   "source": "approved",
+   "prompt": "earned demo plate for coach-anger",
+   "tool": "lookbook",
+   "model": "locked-v2",
+   "maker": "earned-package"
+  },
+  "story/art/cast/coach-hype-hands-v1.webp": {
+   "slot": "coach-hands",
+   "file": "story/art/cast/coach-hype-hands-v1.webp",
+   "sha256": "7d2cb8b0bf15a377f375b1dc47dfa9b882f254c769044b6b405c446e5c65edb7",
+   "source": "approved",
+   "prompt": "earned demo plate for coach-hands",
+   "tool": "lookbook",
+   "model": "locked-v2",
+   "maker": "earned-package"
+  }
+ }
+}

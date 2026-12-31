@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="220" viewBox="0 0 960 220" role="img" aria-label="The AI can forget. The registry cannot.">
+  <rect width="960" height="220" fill="#0b0b0b"/>
+  <rect x="40" y="40" width="280" height="140" rx="12" fill="#1a1a1a" stroke="#ff2a85" stroke-width="2"/>
+  <text x="180" y="100" text-anchor="middle" fill="#eeded0" font-family="Helvetica, Arial, sans-serif" font-size="18">The AI chat</text>
+  <text x="180" y="128" text-anchor="middle" fill="#888" font-family="Helvetica, Arial, sans-serif" font-size="14">forgets the face</text>
+  <path d="M340 110 H420" stroke="#c9a227" stroke-width="3"/>
+  <polygon points="420,100 440,110 420,120" fill="#c9a227"/>
+  <rect x="460" y="40" width="280" height="140" rx="12" fill="#1a1a1a" stroke="#c9a227" stroke-width="2"/>
+  <text x="600" y="100" text-anchor="middle" fill="#eeded0" font-family="Helvetica, Arial, sans-serif" font-size="18">character-registry.json</text>
+  <text x="600" y="128" text-anchor="middle" fill="#888" font-family="Helvetica, Arial, sans-serif" font-size="14">one home for each fact</text>
+  <path d="M760 110 H820" stroke="#c9a227" stroke-width="3"/>
+  <polygon points="820,100 840,110 820,120" fill="#c9a227"/>
+  <circle cx="890" cy="110" r="28" fill="#ff2a85"/>
+  <text x="890" y="116" text-anchor="middle" fill="#0b0b0b" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700">OK</text>
+</svg>

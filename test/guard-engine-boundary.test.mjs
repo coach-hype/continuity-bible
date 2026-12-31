@@ -44,6 +44,7 @@ function repo() {
     _about: { what: "Words for a test.", why: "The check needs a list.", how: "The test writes it.", next: "Run the check." },
     words: [WORD],
     skip: ["scripts/guard-engine-boundary.config.json"],
+    exemplars: ["README.md", "visual/more/"],
   }, null, 2)}\n`);
   return dir;
 }
@@ -140,4 +141,32 @@ test("a missing config fails", () => {
   const result = run(dir);
   assert.equal(result.status, 1);
   assert.match(result.stderr, /is missing/);
+});
+
+test("an intentional exemplar path with a banned word passes", () => {
+  const dir = repo();
+  track(dir, "README.md", `More from Coach Hype includes ${WORD}\n`);
+  track(dir, "visual/more/card.txt", `${WORD} product card\n`);
+  const result = run(dir);
+  assert.equal(result.status, 0, result.stderr + result.stdout);
+});
+
+test("the same banned word in engine code still fails", () => {
+  const dir = repo();
+  track(dir, "scripts/helper.mjs", `const brand = "${WORD}";\n`);
+  const result = run(dir);
+  assert.equal(result.status, 1);
+  assert.match(result.stdout, /scripts\/helper\.mjs:1:/);
+});
+
+test("exemplars cannot cover engine paths", () => {
+  const dir = repo();
+  const configPath = path.join(dir, "scripts", "guard-engine-boundary.config.json");
+  const data = JSON.parse(fs.readFileSync(configPath, "utf8"));
+  data.exemplars = ["scripts/"];
+  fs.writeFileSync(configPath, `${JSON.stringify(data, null, 2)}\n`);
+  track(dir, "note.txt", "ok\n");
+  const result = run(dir);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /exemplars cannot cover engine paths/);
 });

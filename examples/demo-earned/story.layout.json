@@ -1,0 +1,20 @@
+{
+ "story": "earned-demo",
+ "registry": "story/registry.json",
+ "scenes": {
+  "file": "story/viewer-scenes.json",
+  "key": "scenes"
+ },
+ "editions": "story/editions",
+ "places": "story/places",
+ "cards": "story/cards.json",
+ "provenance": "story/pictures.json",
+ "art": {
+  "groups": [
+   {
+    "master": "story/art/{name}"
+   }
+  ]
+ },
+ "setting": "story/setting.json"
+}
