@@ -1,4 +1,10 @@
 {
+  "_about": {
+    "what": "The trigger queries for the plugin: prompts that should and should not wake it.",
+    "why": "A skill that wakes on the wrong prompts adds noise, and one that sleeps on the right prompt misses work.",
+    "how": "Read by the plugin check. Put each sample prompt under should_trigger or should_not_trigger.",
+    "next": "Run npm test in the plugin folder after an edit."
+  },
   "skill_name": "story-bibler",
   "should_trigger": [
     "Check this scene for continuity drift against the story bible.",

@@ -1,4 +1,10 @@
 {
+  "_about": {
+    "what": "The skills manifest: the one list of the Story Bibler agent skills and how people find them.",
+    "why": "Tools read one list to name, check and publish each skill. Two lists would drift apart.",
+    "how": "Read by scripts and tests as JSON. Add one entry per skill folder under skills/.",
+    "next": "Run npm test after you add or rename a skill."
+  },
   "$schema": "./skills-manifest.v1.schema.json",
   "version": "1.0.0",
   "name": "story-bibler-skills",

@@ -1,4 +1,10 @@
 {
+  "_about": {
+    "what": "The plugin's evals: one prompt, expected answer and checks for each job.",
+    "why": "They prove the skill fixes drift, refuses to guess and protects locks without a live model.",
+    "how": "Read by the plugin check and tests. Add a case when a new rule needs a proof.",
+    "next": "Run npm test in the plugin folder after an edit."
+  },
   "skill_name": "story-bibler",
   "evals": [
     {

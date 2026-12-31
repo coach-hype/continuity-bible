@@ -1,6 +1,6 @@
 /**
- * What this is: the small bridge between the window and the main process.
- * Why it exists: the window has no file access of its own. These seven calls are all it can ask for.
+ * What this is: the preload bridge between the window and the main process.
+ * Why it exists: the window has no file access of its own. These calls are all it can ask for.
  * How to use it: the window calls window.bibler.<name>. Electron loads this file by itself.
  * Next step: a new call needs a handler of the same name in main.mjs.
  */

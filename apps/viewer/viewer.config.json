@@ -1,0 +1,128 @@
+{
+  "_about": {
+    "what": "The viewer's settings: the words and marks for each status, where each kind is listed, the window size and the timings.",
+    "why": "The window and the main process need the same values. One file means they cannot drift apart.",
+    "how": "lib/vocabulary.mjs reads it and checks each status, kind and view against the engine's schemas. It stops with the reason if one is wrong.",
+    "next": "Change a value, then run npm test in this folder."
+  },
+  "tabs": [
+    {
+      "id": "story",
+      "role": "viewStory",
+      "label": "Story"
+    },
+    {
+      "id": "cast",
+      "role": "viewCast",
+      "label": "Cast"
+    },
+    {
+      "id": "world",
+      "role": "viewWorld",
+      "label": "World"
+    },
+    {
+      "id": "checks",
+      "role": "viewChecks",
+      "label": "Checks"
+    }
+  ],
+  "verdicts": {
+    "approved": {
+      "label": "Approved",
+      "button": "Approve",
+      "mark": "ring",
+      "tone": "good"
+    },
+    "rejected": {
+      "label": "Rejected",
+      "button": "Reject",
+      "mark": "cross",
+      "tone": "bad",
+      "skip_as_cover": true
+    }
+  },
+  "other_statuses": {
+    "draft": {
+      "label": "Draft, not judged yet",
+      "from_record": true
+    },
+    "unjudged": {
+      "label": "Not judged yet",
+      "default_status": true
+    },
+    "changed": {
+      "label": "Changed since it was recorded",
+      "mark": "cross",
+      "tone": "bad",
+      "when_changed": true
+    }
+  },
+  "kinds": {
+    "person": {
+      "list": "cast",
+      "default": true,
+      "needs_turnaround": true
+    },
+    "companion": {
+      "list": "things"
+    },
+    "prop": {
+      "list": "things",
+      "from_wardrobe": true
+    }
+  },
+  "dial": {
+    "front": "F",
+    "three_quarter_front_left": "F¾",
+    "side_left": "L",
+    "three_quarter_back_left": "B¾",
+    "back": "B",
+    "three_quarter_back_right": "B¾",
+    "side_right": "R",
+    "three_quarter_front_right": "F¾"
+  },
+  "blank_words": [
+    "unknown",
+    "none"
+  ],
+  "note_max": 500,
+  "looks_shown": 7,
+  "drag_px": 34,
+  "copied_ms": 2200,
+  "clock_ms": 5000,
+  "just_now_s": 5,
+  "settle_ms": 200,
+  "author": "human:{user}",
+  "window": {
+    "width": 1440,
+    "height": 900,
+    "minWidth": 760,
+    "minHeight": 560
+  },
+  "window_buttons": {
+    "x": 18,
+    "y": 20
+  },
+  "env": {
+    "data": "STORY_BIBLER_DATA",
+    "hidden": "STORY_BIBLER_HIDDEN"
+  },
+  "app_files": [
+    "main.mjs",
+    "preload.cjs",
+    "viewer.config.json",
+    "lib",
+    "ui"
+  ],
+  "shots": {
+    "start_ms": 2500,
+    "settle_ms": 900,
+    "poll_ms": 250,
+    "polls": 40,
+    "small": {
+      "width": 800,
+      "height": 640
+    }
+  }
+}

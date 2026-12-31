@@ -1,6 +1,6 @@
-# The seven tools
+# The tools
 
-**What this is:** the exact contract for the seven Story Bibler tools, over MCP or as commands.
+**What this is:** the exact contract for each Story Bibler tool, over MCP or as commands.
 **Why it exists:** every tool wraps one existing Story Bibler engine script. If the script or its data is missing, the tool says `not in Bible yet` and never guesses.
 **How to use it:** set `STORY_BIBLER_ROOT` to the Story Bibler repo, call the tool, read the output.
 **Next step:** connect the server with `node scripts/mcp-server.mjs`, or run `node scripts/story-bibler.mjs --help`.

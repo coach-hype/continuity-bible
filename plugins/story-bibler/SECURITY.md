@@ -1,5 +1,10 @@
 # Security policy
 
+**What this is:** the security policy for the plugin and MCP server.
+**Why it exists:** people need one safe way to report a flaw and know what counts.
+**How to use it:** read Reporting a vulnerability before you open an issue.
+**Next step:** use the Security tab to report a flaw in private.
+
 ## Supported versions
 
 Story Bibler has no release branches. Fixes land on `main` and only `main` is supported. Run the installer or `npx -y story-bibler-mcp@0.1.0` again to update.

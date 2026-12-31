@@ -2,6 +2,11 @@
 
 <h1 align="center">Story Bibler</h1>
 
+**What this is:** the guide for the Story Bibler plugin folder: what it holds, and how to install and run it.
+**Why it exists:** a person or agent who copies this folder alone must see how it works and what it wraps.
+**How to use it:** read Install, then Tools. Change settings in `scripts/plugin.config.json`.
+**Next step:** run `npm test` in this folder, then read `references/mcp-tools.md`.
+
 <p align="center"><strong>Open Designer for looks, Bibler for stories.</strong><br>
 An Open Design plugin and MCP server that checks and fixes story continuity against your story bible, inside any linked repo.</p>
 
@@ -75,7 +80,7 @@ Two more grants come from the manifest, not from this list: `mcp:story-bibler` (
 
 No `bash`, no credentials, no hidden install scripts.
 
-## The seven tools
+## The tools
 
 | Tool | Wraps Story Bibler engine script | What it does |
 |---|---|---|

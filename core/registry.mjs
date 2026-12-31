@@ -1,8 +1,8 @@
 /**
  * registry.mjs: the core registry, continuity, and validation library behind the spine and gates.
  *
- * What this is: the shared helper module for loading, checking, and carrying character registries.
- * Why it exists: one module holds every registry rule so scripts and gates read the same code.
+ * What this is: the shared helper for character registries. It loads, checks and carries them.
+ * Why it exists: one module holds each rule. Scripts and gates then read the same code.
  * How to use it: import { loadRegistry, validate, checkRegistry, carryContinuity } from "../core/registry.mjs".
  * Next step: run npm test after any change here.
  */

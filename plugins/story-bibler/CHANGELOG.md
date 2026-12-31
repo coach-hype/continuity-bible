@@ -1,5 +1,10 @@
 # Changelog
 
+**What this is:** the changelog for the Story Bibler plugin: each release and what changed.
+**Why it exists:** a reader can see when a fix or new tool arrived without reading the whole history.
+**How to use it:** read the newest section first, under Unreleased.
+**Next step:** add a line under Unreleased in the same change as your edit.
+
 All notable changes to Story Bibler are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]

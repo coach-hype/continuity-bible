@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * What this is: the single command-line tool for Story Bibler.
- * Why it exists: a story repo can install one pinned package and run checks, migrations, derived builds, or starter setup.
- * How to use it: story-bibler <check | migrate | build-derived | init> [args...]
- * Next step: run story-bibler init my-universe to create a starter story repo, or story-bibler check in an existing one.
+ * What this is: the command-line tool for Story Bibler.
+ * Why it exists: a story repo needs one command for checks, builds and setup.
+ * How to use it: run story-bibler <command> [args...].
+ * Next step: run story-bibler init my-universe to start a repo.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -50,7 +50,7 @@ if (cmd === "build-derived") runScript("scripts/build-derived-fields.mjs", rest)
 if (cmd === "init") {
   const target = rest[0];
   if (!target) {
-    console.error("init needs a target folder: story-bibler init <dir>");
+    console.error("init needs a target folder. Fix: run story-bibler init <dir>.");
     process.exit(2);
   }
   const dest = path.resolve(process.cwd(), target);
@@ -59,5 +59,5 @@ if (cmd === "init") {
   console.log(`story-bibler init: created starter story repo at ${dest}`);
   process.exit(0);
 }
-console.error(`unknown command: ${cmd}\n${usage()}`);
+console.error(`unknown command: ${cmd}. Fix: run story-bibler --help to see the commands.\n${usage()}`);
 process.exit(2);

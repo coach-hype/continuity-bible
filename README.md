@@ -70,7 +70,7 @@ Run `npm run check` to verify your new entry.
 | `schemas/` | Rules for how all data files must look so no fields are missing. |
 | `scripts/` | Code tools that check rules, test pictures, and write files. |
 | `apps/viewer/` | The Story Bibler desktop window. It shows a story's pictures, people, places and problems, live. |
-| `plugins/story-bibler/` | The Open Design plugin. It gives any AI agent seven story tools. |
+| `plugins/story-bibler/` | The Open Design plugin. It gives any AI agent story tools. |
 | `scripts/gates/` | Checks that stop bad pictures from getting through. |
 | `scripts/receipts/` | Tools that stamp verified pictures and keep the chain. |
 | `test/` | Automated tests that prove our tools catch all mistakes. |

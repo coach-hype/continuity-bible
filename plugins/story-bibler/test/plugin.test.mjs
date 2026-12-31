@@ -1,3 +1,9 @@
+/**
+ * What this is: the plugin tests for the folder, manifest, skill, evals and package.
+ * Why it exists: they prove the plugin keeps its contract with Open Design and npm.
+ * How to use it: run npm test in the plugin folder.
+ * Next step: add a case here when a plugin rule changes.
+ */
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

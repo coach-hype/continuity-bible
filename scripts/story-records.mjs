@@ -16,7 +16,10 @@ export const RECORD_PATH_KEYS = ["cards", "places", "setting", "locks", "provena
 /** The rule files a layout may point at. */
 const RULE_KEYS = ["agents", "art"];
 const SCHEMA_OF = { cards: "continuity-cards.v1.schema.json", setting: "setting.v1.schema.json", locks: "locked-looks.v1.schema.json", provenance: "image-provenance.v1.schema.json" };
-export const VERDICTS = ["approved", "rejected"];
+/** The verdicts a judge may give. Their one home is the picture history schema. */
+export const VERDICTS = readJson(resolveSchema(SCHEMA_OF.provenance)).properties.records.additionalProperties.properties.verdict.properties.result.enum;
+/** What a layout means when it leaves a key out. The writer and the viewer both read this. */
+export const LAYOUT_DEFAULTS = { root: ".", scenes_key: "scenes", art_name: "{name}" };
 
 const CREDIT_SHAPE = {
   type: "object",
@@ -37,7 +40,8 @@ const isObject = (v) => Boolean(v) && typeof v === "object" && !Array.isArray(v)
 export const sha256 = (bytes) => crypto.createHash("sha256").update(bytes).digest("hex");
 /** A file's hash as the journal writes it, or null when the file is not there. */
 export const hashFile = (file) => (fs.existsSync(file) ? `sha256:${sha256(fs.readFileSync(file))}` : null);
-const bare = (hash) => String(hash || "").replace(/^sha256:/, "");
+/** A hash without the name of its method in front. */
+export const bareHash = (hash) => String(hash || "").replace(/^sha256:/, "");
 
 /** True when a path, read from the repo root, stays inside the repo. */
 function insidePath(p) {
@@ -119,7 +123,7 @@ export const sameWorker = (a, b) => Boolean(nameOf(a)) && nameOf(a) === nameOf(b
 export function pictureChange(root, record) {
   const file = path.join(root, record.file);
   if (!fs.existsSync(file)) return `${record.file} is not there, but its record is. Fix: put the picture back from git`;
-  if (sha256(fs.readFileSync(file)) === bare(record.sha256)) return null;
+  if (sha256(fs.readFileSync(file)) === bareHash(record.sha256)) return null;
   return `${record.file} changed after it was recorded, so its ${record.source || "recorded"} mark is void. Fix: put the old picture back, save the new one under a new name, and record that with add-picture`;
 }
 
@@ -133,7 +137,7 @@ export function bookProblems(root, book, shown) {
     // A record with no maker was written by check-image-provenance.mjs, which reads its approval from other files.
     if (!r.maker && !r.verdict) continue;
     if (r.verdict && sameWorker(r.maker, r.verdict.by)) out.push(`${shown}: ${r.file}: ${r.verdict.by} made it and judged it, and the maker never judges its own picture. Fix: have someone else look at it`);
-    if (VERDICTS.includes(r.source) && (r.verdict?.result !== r.source || bare(r.verdict.sha256) !== bare(r.sha256))) out.push(`${shown}: ${r.file} is marked ${r.source} with no matching verdict. Fix: record one with judge-picture`);
+    if (VERDICTS.includes(r.source) && (r.verdict?.result !== r.source || bareHash(r.verdict.sha256) !== bareHash(r.sha256))) out.push(`${shown}: ${r.file} is marked ${r.source} with no matching verdict. Fix: record one with judge-picture`);
     if (!VERDICTS.includes(r.source) && r.verdict) out.push(`${shown}: ${r.file} holds a verdict but is marked ${r.source}. Fix: restore the file from git`);
   }
   return out;

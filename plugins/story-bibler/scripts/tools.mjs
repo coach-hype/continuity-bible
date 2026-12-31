@@ -1,5 +1,5 @@
 /**
- * What this is: the seven Story Bibler tools. Each is a thin wrapper around one Story Bibler engine script.
+ * What this is: the plugin's tools. Each is a thin wrapper around one engine script.
  * Why it exists: the MCP server and the story-bibler command share this one list, so they cannot drift apart.
  * How to use it: import callTool(name, input). It needs only Node, so a copied skill folder works with nothing installed.
  * Next step: to add a tool, add one entry to TOOLS. The server, the command and its help pick it up.
@@ -10,8 +10,10 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
-export const VERSION = "0.1.0";
-export const NOT_IN_BIBLE = "not in Bible yet";
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+export const CONFIG = JSON.parse(fs.readFileSync(path.join(HERE, "plugin.config.json"), "utf8"));
+export const NOT_IN_BIBLE = CONFIG.missing_words;
+const PRODUCT = CONFIG.product;
 
 export function expandHome(value) {
   if (typeof value !== "string") return value;
@@ -20,18 +22,16 @@ export function expandHome(value) {
   return value;
 }
 
-const HERE = path.dirname(fileURLToPath(import.meta.url));
+/** The engine folder a person named, from the first setting in engine_env that is set. */
+const namedRoot = (env) => CONFIG.engine_env.map((name) => env[name]).find(Boolean);
 
-/** STORY_BIBLER_ROOT names the engine. The old name, CONTINUITY_BIBLE_ROOT, still works. */
-const namedRoot = (env) => env.STORY_BIBLER_ROOT || env.CONTINUITY_BIBLE_ROOT;
-
-/** Where the engine lives: the env var, the repo this plugin sits in, ~/story-bibler, ./story-bibler, then the old folder name. */
+/** Where the engine lives: the named folder, the repo this plugin sits in, then each engine_folders name at home and here. */
 export function resolveBibleRoot(env = process.env) {
   const candidates = [];
   if (namedRoot(env)) candidates.push(expandHome(namedRoot(env)));
   const around = path.resolve(HERE, "../../..");
-  if (fs.existsSync(path.join(around, "scripts", "mutate.mjs"))) candidates.push(around);
-  for (const name of ["story-bibler", "continuity-bible"]) candidates.push(path.join(os.homedir(), name), path.resolve(process.cwd(), name));
+  if (fs.existsSync(path.join(around, CONFIG.engine_mark))) candidates.push(around);
+  for (const name of CONFIG.engine_folders) candidates.push(path.join(os.homedir(), name), path.resolve(process.cwd(), name));
   for (const candidate of candidates) {
     const full = path.resolve(candidate);
     if (fs.existsSync(path.join(full, "scripts"))) return full;
@@ -48,21 +48,21 @@ function bibleScriptPath(script, env = process.env, rootOverride) {
  * Spawn one Story Bibler engine script unchanged and return its real output.
  * Never throws for a missing script or failing check: the caller reads the honest result.
  */
-export function runBibleScript({ script, args = [], env = process.env, cwd = process.cwd(), rootOverride, timeout = 120000 }) {
+export function runBibleScript({ script, args = [], env = process.env, cwd = process.cwd(), rootOverride, timeout = CONFIG.timeout_ms }) {
   const { root, scriptPath } = bibleScriptPath(script, env, rootOverride);
   if (!fs.existsSync(scriptPath)) {
     return {
       ok: false,
       missing: true,
       exitCode: null,
-      text: `${NOT_IN_BIBLE}: script not found at ${scriptPath}. Set STORY_BIBLER_ROOT to your Story Bibler folder.`
+      text: `${NOT_IN_BIBLE}: script not found at ${scriptPath}. Set ${CONFIG.engine_env[0]} to your ${PRODUCT} folder.`
     };
   }
   const run = spawnSync(process.execPath, [scriptPath, ...args.map(String)], {
     cwd,
     env: { ...process.env, ...env },
     encoding: "utf8",
-    maxBuffer: 32 * 1024 * 1024,
+    maxBuffer: CONFIG.max_output_bytes,
     timeout
   });
   if (run.error) {
@@ -70,7 +70,7 @@ export function runBibleScript({ script, args = [], env = process.env, cwd = pro
       ok: false,
       missing: false,
       exitCode: run.status,
-      text: `check error: ${run.error.message}`
+      text: `check error: ${run.error.message}. Fix: check that Node can start the tool script.`
     };
   }
   const stdout = (run.stdout || "").trimEnd();
@@ -90,14 +90,14 @@ export function runBibleScript({ script, args = [], env = process.env, cwd = pro
 /** Some Bible scripts fill in defaults for a scene they cannot find, so look for it first. Returns the gap, or null. */
 function missingScene(kind, file, slug, scenesOf) {
   const full = path.resolve(expandHome(file));
-  if (!fs.existsSync(full)) return `${NOT_IN_BIBLE}: ${kind} not found at ${full}`;
+  if (!fs.existsSync(full)) return `${NOT_IN_BIBLE}: ${kind} not found at ${full}. Fix: check the path.`;
   let scenes;
   try {
     scenes = scenesOf(JSON.parse(fs.readFileSync(full, "utf8")));
   } catch (error) {
-    return `${NOT_IN_BIBLE}: ${kind} is not readable JSON (${error.message})`;
+    return `${NOT_IN_BIBLE}: ${kind} is not readable JSON (${error.message}). Fix: correct the JSON file.`;
   }
-  return scenes && Object.hasOwn(scenes, slug) ? null : `${NOT_IN_BIBLE}: scene "${slug}" is not in ${kind} ${full}`;
+  return scenes && Object.hasOwn(scenes, slug) ? null : `${NOT_IN_BIBLE}: scene "${slug}" is not in ${kind} ${full}. Fix: add the scene or correct its slug.`;
 }
 
 const DAY = { pattern: /^\d{4}-\d{2}-\d{2}$/, like: "YYYY-MM-DD" };
@@ -107,12 +107,12 @@ export const TOOLS = [
   {
     name: "resolve_scene_context",
     title: "Resolve scene context",
-    description: "Run the Story Bibler engine's scene-context resolver for one scene and medium. Returns the resolver JSON, or 'not in Bible yet' when the script, bundle, or scene is absent.",
+    description: `Run the ${PRODUCT} engine's scene-context resolver for one scene and medium. Returns the resolver JSON, or '${NOT_IN_BIBLE}' when the script, bundle, or scene is absent.`,
     script: "resolve-scene-context.mjs",
     params: {
       story_id: { required: true, description: "Story id the bundle was built for" },
       scene_slug: { required: true, description: "Scene slug present in the bundle" },
-      medium: { type: "enum", values: ["dialogue", "art", "voice", "playback"], required: true, description: "What the scene is for" },
+      medium: { type: "enum", values: CONFIG.mediums, required: true, description: "What the scene is for" },
       bundle_path: { required: true, description: "Path to the scene-context bundle JSON" },
       edition_id: { description: "Edition id" }
     },
@@ -126,7 +126,7 @@ export const TOOLS = [
   {
     name: "compile_panel_prompt",
     title: "Compile panel prompt",
-    description: "Run the Story Bibler panel prompt compiler for one scene. Returns its JSON output, or 'not in Bible yet' when the script or data is missing.",
+    description: `Run the ${PRODUCT} panel prompt compiler for one scene. Returns its JSON output, or '${NOT_IN_BIBLE}' when the script or data is missing.`,
     script: "compile-panel.mjs",
     params: {
       scene: { required: true, description: "Scene slug" },
@@ -150,7 +150,7 @@ export const TOOLS = [
   {
     name: "compile_shot_prompt",
     title: "Compile shot prompt",
-    description: "Run the Story Bibler shot compiler for one scene or shot. Returns the prompt block or JSON, or 'not in Bible yet' when the script or data is missing.",
+    description: `Run the ${PRODUCT} shot compiler for one scene or shot. Returns the prompt block or JSON, or '${NOT_IN_BIBLE}' when the script or data is missing.`,
     script: "compile-shot.mjs",
     params: {
       scene: { required: true, description: "Scene slug" },
@@ -171,7 +171,7 @@ export const TOOLS = [
   {
     name: "get_character_sheet",
     title: "Get character sheet",
-    description: "Run the Story Bibler character sheet builder. Returns the look-sheet HTML or one reference prompt, or 'not in Bible yet' when the script or character is missing.",
+    description: `Run the ${PRODUCT} character sheet builder. Returns the look-sheet HTML or one reference prompt, or '${NOT_IN_BIBLE}' when the script or character is missing.`,
     script: "character-sheet.mjs",
     params: {
       registry: { required: true, description: "Path to character-registry.json" },
@@ -189,7 +189,7 @@ export const TOOLS = [
   {
     name: "check_wardrobe_continuity",
     title: "Check wardrobe continuity",
-    description: "Run the Story Bibler wardrobe continuity gate. Returns the real exit code and PASS/FAIL lines, or 'not in Bible yet' when the script is missing.",
+    description: `Run the ${PRODUCT} wardrobe continuity gate. Returns the real exit code and PASS/FAIL lines, or '${NOT_IN_BIBLE}' when the script is missing.`,
     script: "gates/check-wardrobe-continuity.mjs",
     params: {
       wardrobe: { required: true, description: "Wardrobe JSON with story_day_matrix" },
@@ -206,7 +206,7 @@ export const TOOLS = [
   {
     name: "check_approved_locks",
     title: "Check approved locks",
-    description: "Run the Story Bibler approved picture locks and story roster gate. Returns the real exit code and PASS/FAIL lines, or 'not in Bible yet' when the script is missing.",
+    description: `Run the ${PRODUCT} approved picture locks and story roster gate. Returns the real exit code and PASS/FAIL lines, or '${NOT_IN_BIBLE}' when the script is missing.`,
     script: "check-approved-locks.mjs",
     params: {
       config: { required: true, description: "Path to approved-locks.config.json" },
@@ -221,7 +221,7 @@ export const TOOLS = [
   {
     name: "verify_continuity",
     title: "Verify continuity",
-    description: "Run the Story Bibler full continuity gate runner for a story root. Returns real gate lines and exit code, or 'not in Bible yet' when the script is missing.",
+    description: `Run the ${PRODUCT} full continuity gate runner for a story root. Returns real gate lines and exit code, or '${NOT_IN_BIBLE}' when the script is missing.`,
     script: "verify-continuity.mjs",
     params: {
       root: { required: true, description: "Story root to check" },
@@ -242,7 +242,7 @@ export const TOOL_NAMES = TOOLS.map((tool) => tool.name);
 /** Run one tool. Input must already be checked by the caller (the server's schema or the command's parser). */
 export function callTool(name, input, { env = process.env, cwd = process.cwd() } = {}) {
   const tool = TOOLS.find((item) => item.name === name);
-  if (!tool) throw new Error(`Unknown tool "${name}"`);
+  if (!tool) throw new Error(`Unknown tool "${name}". Fix: use a tool name from TOOLS.`);
   const gap = tool.missing?.(input);
   if (gap) return { ok: false, missing: true, exitCode: null, text: gap };
   return runBibleScript({ script: tool.script, args: tool.args(input), env, cwd, rootOverride: namedRoot(env) });

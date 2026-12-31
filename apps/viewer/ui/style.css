@@ -44,8 +44,8 @@ footer { display: flex; align-items: center; justify-content: space-between; pad
 .verdict { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .verdict input { flex: 1 1 100%; order: 1; min-width: 0; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--lit); }
 .btn { padding: 8px 16px; border-radius: 6px; font-weight: 700; border: 2px solid var(--film); } .btn:hover { background: var(--film); color: #fff; }
-.btn.yes { border-color: var(--blue); color: var(--blue); } .btn.yes:hover { background: var(--blue); color: #fff; }
-.btn.no { border-color: var(--red); color: var(--red); } .btn.no:hover { background: var(--red); color: #fff; }
+.btn.good { border-color: var(--blue); color: var(--blue); } .btn.good:hover { background: var(--blue); color: #fff; }
+.btn.bad { border-color: var(--red); color: var(--red); } .btn.bad:hover { background: var(--red); color: #fff; }
 .btn:disabled { opacity: .5; cursor: default; pointer-events: none; }
 .said { flex-basis: 100%; font-size: 14px; }
 
@@ -60,7 +60,7 @@ footer { display: flex; align-items: center; justify-content: space-between; pad
 .film .new { color: #fff; background: var(--blue); padding: 0 5px; margin-left: 5px; }
 .film .dim { opacity: .22; } .film .lit img { opacity: 1; }
 .mark { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke-width: 4; stroke-linecap: round; pointer-events: none; overflow: visible; }
-.mark.approved { stroke: var(--blue); } .mark.rejected, .mark.changed { stroke: var(--red); }
+.mark.good { stroke: var(--blue); } .mark.bad { stroke: var(--red); }
 .print figure .mark { stroke-width: 7; inset: 2%; width: 96%; height: 96%; }
 .film .mark { inset: 15px 0; height: calc(100% - 30px); }
 

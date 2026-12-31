@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * What this is: the story-bibler-mcp stdio server. It offers the seven tools in tools.mjs over MCP.
+ * What this is: the story-bibler-mcp stdio server. It offers the tools in tools.mjs over MCP.
  * Why it exists: agents in any repo need the Bible's story truth and checks without copying rules by hand.
- * How to use it: set STORY_BIBLER_ROOT to the Story Bibler repo, then run this file with node (or npx -y story-bibler-mcp@0.1.0).
+ * How to use it: set STORY_BIBLER_ROOT to the engine folder, then run this file with node. Settings are in plugin.config.json.
  * Next step: connect it to Open Design or a coding agent; see references/mcp-tools.md. No MCP? Use story-bibler.mjs.
  */
 import fs from "node:fs";
@@ -10,9 +10,11 @@ import { fileURLToPath } from "node:url";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
-import { TOOLS, VERSION, callTool } from "./tools.mjs";
+import { TOOLS, callTool } from "./tools.mjs";
 
 export { NOT_IN_BIBLE, TOOL_NAMES } from "./tools.mjs";
+
+const PACKAGE = JSON.parse(fs.readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 
 function toSchema(param) {
   let schema;
@@ -27,7 +29,7 @@ function toSchema(param) {
 }
 
 export function createServer({ env = process.env, cwd = process.cwd() } = {}) {
-  const server = new McpServer({ name: "story-bibler-mcp", version: VERSION });
+  const server = new McpServer({ name: PACKAGE.name, version: PACKAGE.version });
   for (const { name, title, description, params } of TOOLS) {
     server.registerTool(
       name,
@@ -54,7 +56,7 @@ export async function main() {
 const invokedDirectly = process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url));
 if (invokedDirectly) {
   main().catch((error) => {
-    process.stderr.write(`story-bibler-mcp failed: ${error?.stack || error}\n`);
+    process.stderr.write(`${PACKAGE.name} stopped. Why: ${error?.stack || error}. Fix: run npm ci in the plugin folder, then start it again.\n`);
     process.exit(1);
   });
 }

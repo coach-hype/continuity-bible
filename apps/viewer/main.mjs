@@ -1,5 +1,5 @@
 /**
- * What this is: the Story Bibler viewer's main process. It opens the window, reads the story and watches its files.
+ * What this is: the viewer's main process. It opens the window, reads the story and watches its files.
  * Why it exists: pictures and problems must show up by themselves while an AI model works on the story.
  * How to use it: npm start, or npm start -- <story folder>. It writes one thing, a person's verdict, through the checked writer.
  * Next step: what the window draws is in ui/app.js; what it is given is in lib/load-story.mjs.
@@ -11,19 +11,20 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { LAYOUT_NAME, loadStory } from "./lib/load-story.mjs";
+import { ENGINE, VOCAB } from "./lib/vocabulary.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const ENGINE = app.isPackaged ? path.join(process.resourcesPath, "engine") : path.resolve(HERE, "../..");
-app.setName("Story Bibler");
-if (process.env.STORY_BIBLER_DATA) app.setPath("userData", process.env.STORY_BIBLER_DATA);
+const { product } = VOCAB, ownData = process.env[VOCAB.env.data];
+app.setName(product.name);
+if (ownData) app.setPath("userData", ownData);
 const settingsFile = () => path.join(app.getPath("userData"), "settings.json");
 const settings = () => { try { return JSON.parse(fs.readFileSync(settingsFile(), "utf8")); } catch { return {}; } };
 
-protocol.registerSchemesAsPrivileged([{ scheme: "story-asset", privileges: { standard: true, secure: true } }]);
+protocol.registerSchemesAsPrivileged([{ scheme: product.asset_scheme, privileges: { standard: true, secure: true } }]);
 
 let win, folder, story = null, problem = null, watcher, timer, before = new Map();
 const mark = (s) => JSON.stringify([s.pictures.map((p) => [p.hash, p.status, p.verdict]), s.title, s.paragraphs, s.people, s.props, s.place, s.day]);
-const state = (changed = []) => ({ story, problem, changed, at: Date.now() });
+const state = (changed = []) => ({ vocab: VOCAB, story, problem, changed, at: Date.now() });
 
 /** Read the files again. A broken file keeps the last good story and says what is wrong. */
 function reload() {
@@ -36,8 +37,8 @@ function reload() {
   } catch (e) { problem = { file: e.file || LAYOUT_NAME, why: e.why || e.message, fix: e.fix || "Fix the file. The view updates by itself." }; }
   win?.webContents.send("state", state(changed));
 }
-/** Wait until files have been still for 200 ms, so a half-written file is not read. */
-const soon = () => { clearTimeout(timer); timer = setTimeout(reload, 200); };
+/** Wait until files have been still for a moment, so a half-written file is not read. */
+const soon = () => { clearTimeout(timer); timer = setTimeout(reload, VOCAB.settle_ms); };
 
 function open(dir) {
   watcher?.close(); folder = dir; story = null; problem = null;
@@ -62,8 +63,8 @@ ipcMain.handle("open", async () => {
 });
 ipcMain.handle("judge", async (_, { file, verdict, note }) => {
   const known = story?.scenes.flatMap((s) => s.pictures).find((p) => p.file === file);
-  if (!known || !["approved", "rejected"].includes(verdict)) return { ok: false, text: "That picture is not in this story." };
-  const out = await engine("mutate.mjs", ["judge-picture", "--layout", LAYOUT_NAME, "--file", file, "--verdict", verdict, "--author", `human:${os.userInfo().username}`, "--reason", String(note || "").trim().slice(0, 500) || `Marked ${verdict} in the viewer`]);
+  if (!known || !Object.hasOwn(VOCAB.verdicts, verdict)) return { ok: false, text: "That picture is not in this story. Fix: open the story that holds it." };
+  const out = await engine("mutate.mjs", ["judge-picture", "--layout", LAYOUT_NAME, "--file", file, "--verdict", verdict, "--author", VOCAB.author.replace("{user}", os.userInfo().username), "--reason", String(note || "").trim().slice(0, VOCAB.note_max) || `Marked ${verdict} in the viewer`]);
   reload();
   // Say "saved" only when the story, read again from disk, holds the mark.
   const now = story?.scenes.flatMap((s) => s.pictures).find((p) => p.file === file);
@@ -75,16 +76,16 @@ ipcMain.handle("credit", () => { if (story?.credit) shell.openExternal(story.cre
 
 app.whenReady().then(() => {
   // Only pictures the story names can be loaded, and never one that a link leads out of the folder.
-  protocol.handle("story-asset", (request) => {
+  protocol.handle(product.asset_scheme, (request) => {
     const rel = decodeURIComponent(new URL(request.url).pathname.slice(1));
-    if (!story?.files.includes(rel)) return new Response("not in this story", { status: 404 });
+    if (!story?.files.includes(rel)) return Response.error();
     const file = fs.realpathSync(path.join(story.root, rel));
-    if (path.relative(story.root, file).startsWith("..")) return new Response("outside the story", { status: 403 });
+    if (path.relative(story.root, file).startsWith("..")) return Response.error();
     return net.fetch(pathToFileURL(file).href);
   });
   session.defaultSession.setPermissionRequestHandler((_, __, answer) => answer(false));
   win = new BrowserWindow({
-    width: 1440, height: 900, minWidth: 760, minHeight: 560, show: !process.env.STORY_BIBLER_HIDDEN, backgroundColor: "#dfe5e3", titleBarStyle: "hiddenInset", trafficLightPosition: { x: 18, y: 20 },
+    ...VOCAB.window, show: !process.env[VOCAB.env.hidden], backgroundColor: VOCAB.table_colour, titleBarStyle: "hiddenInset", trafficLightPosition: VOCAB.window_buttons,
     webPreferences: { preload: path.join(HERE, "preload.cjs"), contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false },
   });
   win.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
@@ -92,7 +93,7 @@ app.whenReady().then(() => {
   win.on("focus", soon);
   powerMonitor.on("resume", soon);
   const asked = process.argv.slice(app.isPackaged ? 1 : 2).find((a) => !a.startsWith("-"));
-  const samples = path.join(app.getPath("appData"), "Story Bibler", "samples");
+  const samples = path.join(app.getPath("appData"), product.name, "samples");
   const sample = fs.existsSync(samples) ? fs.readdirSync(samples).map((n) => path.join(samples, n)).find((d) => fs.existsSync(path.join(d, LAYOUT_NAME))) : null;
   const start = [asked && path.resolve(asked), settings().folder, sample].find((d) => d && fs.existsSync(path.join(d, LAYOUT_NAME)));
   if (start) open(start);

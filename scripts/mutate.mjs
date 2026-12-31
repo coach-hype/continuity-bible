@@ -54,7 +54,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { loadStory, readParked, isSlot, SLUG, closest } from "./story.mjs";
 import { readJson, loadRegistry, buildIndex, resolve } from "./lib.mjs";
-import { bookProblems, hashFile, layoutRecordProblems, neverProblems, pictureChange, readSetting, recordProblems, sameWorker, sha256, RECORD_PATH_KEYS, VERDICTS } from "./story-records.mjs";
+import { LAYOUT_DEFAULTS, bookProblems, hashFile, layoutRecordProblems, neverProblems, pictureChange, readSetting, recordProblems, sameWorker, sha256, RECORD_PATH_KEYS, VERDICTS } from "./story-records.mjs";
 import { atomicLabels, labelRegExp, TOKEN } from "./names.mjs";
 import { projectLaterality, validatePropLateralityRegistry, lintPromptLaterality } from "./check-prop-continuity.mjs";
 // In this repo the store is core/store.mjs, one folder up. In a pulled story repo it lands in ./core beside this file.
@@ -712,15 +712,15 @@ export function loadLayout(file, rootFlag) {
   need(typeof L.wardrobe === "string", `"wardrobe" must name the wardrobe file (props by item_id, each owned by one character)`);
   need(Array.isArray(L.art?.groups) && L.art.groups.length && typeof L.art.file === "string", `"art" must be { "file": "<pattern of a picture's file name>", "groups": [{ "name", "master", "copies", "under_key"? }] }`);
   need(L.art.groups.filter((g) => !g.under_key).length === 1, `"art.groups" must have exactly one group with no "under_key": the group a picture belongs to when no other group claims it`);
-  for (const g of L.art.groups) need(typeof g.name === "string" && typeof g.master === "string" && g.master.includes("{name}") && (g.copies || []).every((c) => typeof c === "string"), `art group ${JSON.stringify(g.name)} needs "name" and a "master" path with {name} in it ("copies" may use {name} and {stem})`);
+  for (const g of L.art.groups) need(typeof g.name === "string" && typeof g.master === "string" && g.master.includes(LAYOUT_DEFAULTS.art_name) && (g.copies || []).every((c) => typeof c === "string"), `art group ${JSON.stringify(g.name)} needs "name" and a "master" path with {name} in it ("copies" may use {name} and {stem})`);
   need(L.layouts && typeof L.layouts === "object" && Object.keys(L.layouts).length, `"layouts" must list the page layouts a scene may use (each {} or { "list": "<field>", "count": <n> })`);
   for (const p of layoutRecordProblems(L)) need(false, p);
-  const root = path.resolve(rootFlag ?? path.join(path.dirname(abs), L.root || "."));
+  const root = path.resolve(rootFlag ?? path.join(path.dirname(abs), L.root || LAYOUT_DEFAULTS.root));
   const at = (p) => path.join(root, p);
   return {
     file: abs, root, story: L.story,
     registry: at(L.registry || "character-registry.json"),
-    scenes: { file: at(L.scenes.file), key: L.scenes.key || "scenes" },
+    scenes: { file: at(L.scenes.file), key: L.scenes.key || LAYOUT_DEFAULTS.scenes_key },
     editions: at(L.editions),
     parked: { file: at(L.parked.file), list: L.parked.list, key: L.parked.key },
     wardrobe: at(L.wardrobe),

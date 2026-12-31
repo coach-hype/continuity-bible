@@ -1,3 +1,9 @@
+/**
+ * What this is: the CLI tests for the plugin's command and MCP server.
+ * Why it exists: they prove each tool gives the same arguments by command and by server, and that a copied folder works.
+ * How to use it: run npm test in the plugin folder.
+ * Next step: add a case here when a plugin rule changes.
+ */
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

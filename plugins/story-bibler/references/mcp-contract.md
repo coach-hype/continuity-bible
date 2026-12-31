@@ -1,6 +1,6 @@
 # Open Design surface that actually exists
 
-**What this is:** the Open Design plugin surface this plugin relies on, verified against Open Design 0.27.4 (`7f5c0c0`, `apps/daemon/src/cli.ts`, `apps/daemon/src/plugins/`, `docs/schemas/open-design.plugin.v1.json`).
+**What this is:** the MCP contract for the Open Design plugin surface this plugin relies on, checked against Open Design 0.27.4 (`7f5c0c0`, `apps/daemon/src/cli.ts`, `apps/daemon/src/plugins/`, the Open Design plugin schema file).
 **Why it exists:** plugin authors waste runs hunting for tools and fields that are not there.
 **How to use it:** read this before editing `open-design.json`, the MCP contract, or the README.
 **Next step:** run `od plugin validate ~/story-bibler/plugins/story-bibler` from an Open Design 0.27.4 checkout.
@@ -48,7 +48,7 @@ pnpm --filter @open-design/plugin-runtime typecheck
 
 - Transport: stdio, official `@modelcontextprotocol/sdk` v1.
 - Package: `story-bibler-mcp@0.1.0`, binary `story-bibler-mcp`.
-- Tools: the seven in [`mcp-tools.md`](mcp-tools.md), each a thin wrapper around one Story Bibler engine script.
+- Tools: the ones in [`mcp-tools.md`](mcp-tools.md), each a thin wrapper around one Story Bibler engine script.
 - Environment: `STORY_BIBLER_ROOT` selects the Bible repo; default `~/story-bibler`.
 - No network, no credentials, no hidden install script, no writes. The server only spawns `node` on the named Bible scripts with the paths and flags the caller passed.
 

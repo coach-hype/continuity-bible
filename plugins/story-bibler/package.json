@@ -1,4 +1,10 @@
 {
+  "_about": {
+    "what": "The plugin's package file: its name, version, commands and dependencies.",
+    "why": "npm and npx read it. The manifest and docs copy its version, so one home stops them drifting.",
+    "how": "Run npm test or npm run validate in this folder. The scripts read the name and version from here.",
+    "next": "Change the version here, then run node scripts/check-one-home.mjs --sync from the repo root."
+  },
   "name": "story-bibler-mcp",
   "version": "0.1.0",
   "description": "Open Design plugin and MCP server that gives any agent the story bible: resolves scene context, compiles prompt blocks, checks wardrobe continuity, protects approved picture locks, and runs the continuity checks. Never guesses a missing fact.",

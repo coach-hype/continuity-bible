@@ -1,3 +1,9 @@
+/**
+ * What this is: the server tests for the plugin's MCP server.
+ * Why it exists: they prove the server lists its tools and passes real script output and errors back.
+ * How to use it: run npm test in the plugin folder.
+ * Next step: add a case here when a plugin rule changes.
+ */
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";

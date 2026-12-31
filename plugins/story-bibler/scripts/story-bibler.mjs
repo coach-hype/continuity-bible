@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
- * What this is: the story-bibler command. It runs the same seven tools as the MCP server.
+ * What this is: the story-bibler command. It runs the same tools as the MCP server.
  * Why it exists: some agents have no MCP tools. This needs only Node, with nothing to install.
  * How to use it: node scripts/story-bibler.mjs <tool> --option value. Add --help to see a tool's options.
  * Next step: start with resolve_scene_context, and finish with verify_continuity.
  *
  * Exit codes: 0 passed, 1 a check failed, 2 bad input, 3 not in Bible yet. Other codes come from the Bible's script.
  */
-import { TOOLS, callTool } from "./tools.mjs";
+import { CONFIG, NOT_IN_BIBLE, TOOLS, callTool } from "./tools.mjs";
 
 const EXIT = { usage: 2, missing: 3 };
 const flagOf = (key) => `--${key.replaceAll("_", "-")}`;
@@ -17,13 +17,13 @@ class UsageError extends Error {}
 function overview() {
   const width = Math.max(...TOOLS.map((tool) => tool.name.length));
   return [
-    "Usage: story-bibler <tool> [options]",
+    `Usage: ${CONFIG.plugin_name} <tool> [options]`,
     "",
     ...TOOLS.map((tool) => `  ${tool.name.padEnd(width)}  ${tool.title}`),
     "",
-    "See one tool's options: story-bibler <tool> --help",
-    "Exit codes: 0 passed, 1 a check failed, 2 bad input, 3 not in Bible yet.",
-    "Bible folder: STORY_BIBLER_ROOT, else ~/story-bibler, else ./story-bibler."
+    `See one tool's options: ${CONFIG.plugin_name} <tool> --help`,
+    `Exit codes: 0 passed, 1 a check failed, ${EXIT.usage} bad input, ${EXIT.missing} ${NOT_IN_BIBLE}.`,
+    `${CONFIG.product} folder: ${CONFIG.engine_env[0]}, else a folder named ${CONFIG.engine_folders[0]} at home, or here.`
   ].join("\n");
 }
 
@@ -36,15 +36,15 @@ function toolHelp(tool) {
     if (param.required) notes.push("required");
     return `  ${flagOf(key).padEnd(15)}  ${notes.join("; ")}`;
   });
-  return [`Usage: story-bibler ${tool.name} [options]`, "", tool.description, "", ...rows].join("\n");
+  return [`Usage: ${CONFIG.plugin_name} ${tool.name} [options]`, "", tool.description, "", ...rows].join("\n");
 }
 
 function readValue(flag, param, raw) {
-  if (raw === undefined || raw === "" || raw.startsWith("--")) throw new UsageError(`${flag} needs a value`);
-  if (param.type === "enum" && !param.values.includes(raw)) throw new UsageError(`${flag} must be one of: ${param.values.join(", ")}`);
-  if (param.pattern && !param.pattern.test(raw)) throw new UsageError(`${flag} must look like ${param.like}`);
+  if (raw === undefined || raw === "" || raw.startsWith("--")) throw new UsageError(`${flag} needs a value. Fix: pass a value after the flag.`);
+  if (param.type === "enum" && !param.values.includes(raw)) throw new UsageError(`${flag} must be one of: ${param.values.join(", ")}. Fix: pick one of those values.`);
+  if (param.pattern && !param.pattern.test(raw)) throw new UsageError(`${flag} must look like ${param.like}. Fix: write the date in that form.`);
   if (param.type === "integer") {
-    if (!/^\d+$/.test(raw)) throw new UsageError(`${flag} must be a whole number, 0 or more`);
+    if (!/^\d+$/.test(raw)) throw new UsageError(`${flag} must be a whole number, 0 or more. Fix: pass a whole number.`);
     return Number(raw);
   }
   return raw;
@@ -53,16 +53,16 @@ function readValue(flag, param, raw) {
 function parse(tool, argv) {
   const input = {};
   for (let i = 0; i < argv.length; i += 1) {
-    if (!argv[i].startsWith("--")) throw new UsageError(`Unexpected "${argv[i]}". Every value needs an option name.`);
+    if (!argv[i].startsWith("--")) throw new UsageError(`Unexpected "${argv[i]}". Every value needs an option name. Fix: put -- before the option name.`);
     const eq = argv[i].indexOf("=");
     const name = eq === -1 ? argv[i] : argv[i].slice(0, eq);
     const key = name.slice(2).replaceAll("-", "_");
-    if (!Object.hasOwn(tool.params, key)) throw new UsageError(`Unknown option ${name}`);
+    if (!Object.hasOwn(tool.params, key)) throw new UsageError(`Unknown option ${name}. Fix: run --help to see the options.`);
     const param = tool.params[key];
     const flag = flagOf(key);
-    if (Object.hasOwn(input, key) && param.type !== "strings") throw new UsageError(`${flag} was given twice`);
+    if (Object.hasOwn(input, key) && param.type !== "strings") throw new UsageError(`${flag} was given twice. Fix: pass it once.`);
     if (param.type === "boolean") {
-      if (eq !== -1) throw new UsageError(`${flag} takes no value`);
+      if (eq !== -1) throw new UsageError(`${flag} takes no value. Fix: write the flag alone.`);
       input[key] = true;
       continue;
     }
@@ -71,7 +71,7 @@ function parse(tool, argv) {
     else input[key] = value;
   }
   for (const [key, param] of Object.entries(tool.params)) {
-    if (param.required && !Object.hasOwn(input, key)) throw new UsageError(`${flagOf(key)} is required`);
+    if (param.required && !Object.hasOwn(input, key)) throw new UsageError(`${flagOf(key)} is required. Fix: add that flag and a value.`);
   }
   return input;
 }
@@ -82,7 +82,7 @@ function main([command, ...rest]) {
     return 0;
   }
   const tool = TOOLS.find((item) => item.name === command.replaceAll("-", "_"));
-  if (!tool) throw new UsageError(`Unknown tool "${command}"`);
+  if (!tool) throw new UsageError(`Unknown tool "${command}". Fix: run --help to see the tools.`);
   if (rest.includes("--help") || rest.includes("-h")) {
     console.log(toolHelp(tool));
     return 0;
@@ -103,6 +103,6 @@ try {
   process.exitCode = main(process.argv.slice(2));
 } catch (error) {
   if (!(error instanceof UsageError)) throw error;
-  process.stderr.write(`${error.message}\nRun with --help to see the options.\n`);
+  process.stderr.write(`${error.message}\nFix: run with --help to see the options.\n`);
   process.exitCode = EXIT.usage;
 }

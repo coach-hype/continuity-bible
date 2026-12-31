@@ -1,0 +1,33 @@
+{
+  "_about": {
+    "what": "The folio's settings: its palette, header size, path limit, HTTP status codes and server host.",
+    "why": "The folio page and its server share these values. One file stops colours and protocol numbers hiding in code.",
+    "how": "Read by scripts/folio.mjs, folio-entry.mjs and folio-server.mjs. The HTTP map holds status codes.",
+    "next": "Change a value here, then run node --test test/folio.test.mjs."
+  },
+  "palette": {
+    "paper": "#F6F2EA",
+    "leaf": "#EFE9DC",
+    "ink": "#1E1B18",
+    "muted": "#6A6358",
+    "canon": "#4A6B53",
+    "rule": "#D5CBB8"
+  },
+  "png_header_bytes": 24,
+  "max_path_length": 512,
+  "http_status": {
+    "ok": 200,
+    "bad_request": 400,
+    "forbidden": 403,
+    "not_found": 404,
+    "method_not_allowed": 405,
+    "conflict": 409,
+    "server_error": 500,
+    "unavailable": 503
+  },
+  "server": {
+    "origin": "http://127.0.0.1",
+    "host": "127.0.0.1",
+    "port": 4173
+  }
+}

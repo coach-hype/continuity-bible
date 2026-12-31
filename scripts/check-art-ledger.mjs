@@ -2,7 +2,7 @@
 /**
  * What this is: The art ledger check. It reads a ledger file and says if each plate row is valid.
  * Why it exists: Picture tries get lost in chat. This check keeps the prompt, the hash, and the fail reason.
- * How to use it: Run node scripts/check-art-ledger.mjs path/to/ledger.json, or pass --test to run the built-in fixtures.
+ * How to use it: Run node scripts/check-art-ledger.mjs <ledger file>, or pass --test to run the built-in fixtures.
  *   Append-only mode: --base <old ledger> --head <new ledger> fails when a past try is changed or a plate is removed,
  *   or when a new try reuses an earlier try's sha256 (the same picture logged as a new try).
  *   Judge rule: a try graded pass or fail names its judge, and the judge is not its maker (the try's maker,

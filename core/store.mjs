@@ -1,8 +1,8 @@
 /**
  * store.mjs: the one boundary every change to canon, a record or a story record goes through.
  *
- * What this is: a small transaction. Stage the bytes, run the checks that cannot be skipped, append one history
- *   line, or put every byte back.
+ * What this is: the store, one small transaction. Stage the bytes, run the checks that cannot be skipped,
+ *   append one history line, or put every byte back.
  * Why it exists: a second write path is how the last three-spine mess happened. One door makes "no bypass" true.
  * How to use it: import { applyMutation, applyProposal, readAuthority } from "../core/store.mjs".
  * Next step: run node scripts/gates/g24-props.mjs after a prop change, then node scripts/spine.mjs journal-verify.

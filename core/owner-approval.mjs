@@ -1,10 +1,10 @@
 /**
  * owner-approval.mjs: the one way past a ratchet: the owner types approval at a real terminal.
  *
- * What this is: the single place that asks a person, at the keyboard, to allow a baseline to rise.
- * Why it exists: a baseline holds known defects so a gate fails only on new ones. If a script could raise one,
+ * What this is: the one place for owner approval. It asks a person at the keyboard to let a baseline rise.
+ * Why it exists: a baseline holds known defects, so a gate fails only on new ones. If a script could raise one,
  *   the gate would go quiet. A shell run by an agent has no terminal, so this door is shut for every agent.
- * How to use it: call ownerApproval(gate, what). It returns the owner's words, or null. Never write a second way in.
+ * How to use it: call ownerApproval(gate, what) for one owner approval. It returns the owner's words, or null. Never write a second way in.
  *   Each approval is added to <git-dir>/owner-approvals.jsonl, which stays on this machine.
  * Next step: if it returns null, fix the numbers instead of asking again. The list only goes down.
  *

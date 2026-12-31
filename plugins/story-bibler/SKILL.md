@@ -9,7 +9,7 @@ metadata:
 
 # Story Bibler
 
-**What this is:** a portable story-continuity skill with seven tools. Call them over MCP, or as commands with nothing to install. Every tool wraps an existing script from the Story Bibler repo. It never reimplements a rule and never guesses a fact the Bible does not hold.
+**What this is:** a portable story-continuity skill with its own tools. Call them over MCP, or as commands with nothing to install. Every tool wraps an existing script from the Story Bibler repo. It never reimplements a rule and never guesses a fact the Bible does not hold.
 
 **Why it exists:** story repos drift when agents copy continuity rules into prompts by hand. This plugin asks the Bible directly, edits the linked repo in place, then runs the Bible's own check on the result.
 
