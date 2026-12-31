@@ -25,7 +25,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 
 **Next step:** Run node scripts/parts-map.mjs after you add a part. The check fails if this page is out of date.
 
-553 parts. 523 explain themselves. The rest are in the baseline and get their header when next changed.
+624 parts. 586 explain themselves. The rest are in the baseline and get their header when next changed.
 
 ## (top folder)
 
@@ -39,9 +39,52 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [CONTRIBUTING.md](../../CONTRIBUTING.md) | how to send a change to this repo, and where each kind of file goes. |
 | [GEMINI.md](../../GEMINI.md) | the file Gemini tools load first in this repo. |
 | [package.json](../../package.json) | The package file. It names this project and lists the commands you can run with npm. |
+| [product.json](../../product.json) | The product's own facts: its name, its app id and the names of its files. |
 | [PRODUCT.md](../../PRODUCT.md) | the list of what this repo ships, who it is for, and when each piece is done. |
 | [README.md](../../README.md) | a free tool that keeps the people in an AI story the same from the first picture to the last. One file says who they are; a checker catches the slip. |
 | [SECURITY.md](../../SECURITY.md) | How to report a security problem, and what this project keeps out. |
+
+## apps/
+
+| Part | What this is |
+|---|---|
+| [apps/viewer/lib/load-story.mjs](../../apps/viewer/lib/load-story.mjs) | the story loader. It reads the story's layout file and the files it names, and returns one plain object the viewer draws. |
+| [apps/viewer/lib/vocabulary.mjs](../../apps/viewer/lib/vocabulary.mjs) | the viewer's vocabulary: every status, kind, view and name it uses, read from the one file that owns each. |
+| [apps/viewer/main.mjs](../../apps/viewer/main.mjs) | the viewer's main process. It opens the window, reads the story and watches its files. |
+| [apps/viewer/pack.mjs](../../apps/viewer/pack.mjs) | the viewer's pack script. It makes a Mac app from the Electron copy npm installed. |
+| [apps/viewer/package.json](../../apps/viewer/package.json) | The viewer's package file: its name, version, entry file and Electron dependency. |
+| [apps/viewer/preload.cjs](../../apps/viewer/preload.cjs) | the preload bridge between the window and the main process. |
+| [apps/viewer/test/load-story.test.mjs](../../apps/viewer/test/load-story.test.mjs) | the tests for the viewer's story loader. |
+| [apps/viewer/tools/shots.mjs](../../apps/viewer/tools/shots.mjs) | opens the real app on a story, uses it like a person, and saves shots of each view. |
+| [apps/viewer/ui/app.js](../../apps/viewer/ui/app.js) | everything the viewer app window draws, from the one story object the main process sends. |
+| [apps/viewer/viewer.config.json](../../apps/viewer/viewer.config.json) | The viewer's settings: the words and marks for each status, where each kind is listed, the window size and the timings. |
+
+## bin/
+
+| Part | What this is |
+|---|---|
+| [bin/continuity-bible.mjs](../../bin/continuity-bible.mjs) | the old name of the story-bibler command. It runs the same thing. |
+| [bin/story-bibler.mjs](../../bin/story-bibler.mjs) | the command-line tool for Story Bibler. |
+
+## core/
+
+| Part | What this is |
+|---|---|
+| [core/canon.mjs](../../core/canon.mjs) | the only reader of the json canon-data block, and the only place canon is validated. *(header not finished; in the baseline)* |
+| [core/compose.mjs](../../core/compose.mjs) | the spine function. Canon entry, cast, props, plates, text invariants, all in one bundle. *(header not finished; in the baseline)* |
+| [core/correction-contract.mjs](../../core/correction-contract.mjs) | The shared rule for correcting a failed work item. *(header not finished; in the baseline)* |
+| [core/gaps.mjs](../../core/gaps.mjs) | the rule behind gaps/continuity-gaps.json. One engine, two bindings (framework rules and art rules). |
+| [core/hash.mjs](../../core/hash.mjs) | the hashing rule the spine uses for indexes, bundles and receipts. *(header not finished; in the baseline)* |
+| [core/image-provenance.mjs](../../core/image-provenance.mjs) | the pure half of image provenance: the field list, the hash, and the checks that compare a slot with the file it shows now. |
+| [core/index.mjs](../../core/index.mjs) | a cache built from canon, the character registry and the plates. Never a source. |
+| [core/journal.mjs](../../core/journal.mjs) | the one history of every change to canon and the story records. *(header not finished; in the baseline)* |
+| [core/owner-approval.mjs](../../core/owner-approval.mjs) | the one place for owner approval. It asks a person at the keyboard to let a baseline rise. |
+| [core/production-state.mjs](../../core/production-state.mjs) | the small state machine and lineage checker for shot and picture state. *(header not finished; in the baseline)* |
+| [core/receipts.mjs](../../core/receipts.mjs) | the receipt rule. One file per run holds the hash of every input and every output. |
+| [core/registry.mjs](../../core/registry.mjs) | the shared helper for character registries. It loads, checks and carries them. |
+| [core/shot-spatial.mjs](../../core/shot-spatial.mjs) | The scene and camera check for a set of shots. *(header not finished; in the baseline)* |
+| [core/spine.mjs](../../core/spine.mjs) | the entry point for scripts that need canon, the registry, the plates, the index or a record read. *(header not finished; in the baseline)* |
+| [core/store.mjs](../../core/store.mjs) | the store, one small transaction. Stage the bytes, run the checks that cannot be skipped, append one history line, or put every byte back. |
 
 ## docs/
 
@@ -198,6 +241,29 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [docs/CONTRIBUTING.md](../CONTRIBUTING.md) | a pointer for contributing docs, so the docs folder still leads to its placement rules. |
 | [docs/README.md](../README.md) | the front door to this repo's docs. It is sorted by what you want to do. |
 
+## plugins/
+
+| Part | What this is |
+|---|---|
+| [plugins/story-bibler/CHANGELOG.md](../../plugins/story-bibler/CHANGELOG.md) | the changelog for the Story Bibler plugin: each release and what changed. |
+| [plugins/story-bibler/evals/evals.json](../../plugins/story-bibler/evals/evals.json) | The plugin's evals: one prompt, expected answer and checks for each job. |
+| [plugins/story-bibler/evals/trigger-queries.json](../../plugins/story-bibler/evals/trigger-queries.json) | The trigger queries for the plugin: prompts that should and should not wake it. |
+| [plugins/story-bibler/package.json](../../plugins/story-bibler/package.json) | The plugin's package file: its name, version, commands and dependencies. |
+| [plugins/story-bibler/README.md](../../plugins/story-bibler/README.md) | the guide for the Story Bibler plugin folder: what it holds, and how to install and run it. |
+| [plugins/story-bibler/references/mcp-contract.md](../../plugins/story-bibler/references/mcp-contract.md) | the MCP contract for the Open Design plugin surface this plugin relies on, checked against Open Design 0.27.4 (`7f5c0c0`, `apps/daemon/src/cli.ts`, `apps/daemon/src/plugins/`, the Open Design plugin schema file). |
+| [plugins/story-bibler/references/mcp-tools.md](../../plugins/story-bibler/references/mcp-tools.md) | the exact contract for each Story Bibler tool, over MCP or as commands. |
+| [plugins/story-bibler/references/RUNBOOK.md](../../plugins/story-bibler/references/RUNBOOK.md) | numbered steps to install, connect, and run Story Bibler with no judgement calls. |
+| [plugins/story-bibler/scripts/mcp-server.mjs](../../plugins/story-bibler/scripts/mcp-server.mjs) | the story-bibler-mcp stdio server. It offers the tools in tools.mjs over MCP. |
+| [plugins/story-bibler/scripts/plugin.config.json](../../plugins/story-bibler/scripts/plugin.config.json) | The plugin's settings: where to look for the engine, the words for a missing fact, and the limits of one run. |
+| [plugins/story-bibler/scripts/story-bibler.mjs](../../plugins/story-bibler/scripts/story-bibler.mjs) | the story-bibler command. It runs the same tools as the MCP server. |
+| [plugins/story-bibler/scripts/tools.mjs](../../plugins/story-bibler/scripts/tools.mjs) | the plugin's tools. Each is a thin wrapper around one engine script. |
+| [plugins/story-bibler/scripts/validate.mjs](../../plugins/story-bibler/scripts/validate.mjs) | the plugin's own check before Open Design validation. |
+| [plugins/story-bibler/SECURITY.md](../../plugins/story-bibler/SECURITY.md) | the security policy for the plugin and MCP server. |
+| [plugins/story-bibler/SKILL.md](../../plugins/story-bibler/SKILL.md) | a portable story-continuity skill with its own tools. Call them over MCP, or as commands with nothing to install. Every tool wraps an existing script from the Story Bibler repo. It never reimplements a rule and never guesses a fact the Bible does not hold. |
+| [plugins/story-bibler/test/cli.test.mjs](../../plugins/story-bibler/test/cli.test.mjs) | the CLI tests for the plugin's command and MCP server. |
+| [plugins/story-bibler/test/plugin.test.mjs](../../plugins/story-bibler/test/plugin.test.mjs) | the plugin tests for the folder, manifest, skill, evals and package. |
+| [plugins/story-bibler/test/server.test.mjs](../../plugins/story-bibler/test/server.test.mjs) | the server tests for the plugin's MCP server. |
+
 ## schemas/
 
 | Part | What this is |
@@ -265,6 +331,9 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 
 | Part | What this is |
 |---|---|
+| [scripts/amnesiac-baseline.json](../../scripts/amnesiac-baseline.json) | How many old error messages in each file still do not say the fix. |
+| [scripts/amnesiac-pointer-baseline.json](../../scripts/amnesiac-pointer-baseline.json) | How many old headers in each file still name a file that is not there. |
+| [scripts/amnesiac.config.json](../../scripts/amnesiac.config.json) | The settings of the Amnesiac Protocol check: which code it reads and what a complete error message holds. |
 | [scripts/anchor.mjs](../../scripts/anchor.mjs) | *no header yet (in the baseline)* |
 | [scripts/approval-baseline.json](../../scripts/approval-baseline.json) | The old lines that read as an invented approval gate, one count per file, written by --write-baseline. |
 | [scripts/approval-phrases.json](../../scripts/approval-phrases.json) | The words that count as an invented approval gate, the files an agent reads before acting, and the files left out. |
@@ -278,6 +347,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/character-spine.config.json](../../scripts/character-spine.config.json) | Settings for the character spine: the plain labels on the look sheet, which body parts each base layer hides, and where each body part sits on the body map. |
 | [scripts/character-spine.mjs](../../scripts/character-spine.mjs) | the character spine tools. They check a character's full reference, list what is still missing, write the prompt for each reference picture, and build the HTML look sheet. |
 | [scripts/check-affordance.mjs](../../scripts/check-affordance.mjs) | an affordance checker (an "affordance" is what a tool lets a person do, such as reading a screen) that stops phones, screens and writing from facing the camera instead of the character. |
+| [scripts/check-amnesiac.mjs](../../scripts/check-amnesiac.mjs) | the Amnesiac Protocol check. It fails when a file or an error leaves a reader with no memory stuck. |
 | [scripts/check-approval-gates.mjs](../../scripts/check-approval-gates.mjs) | a scan of the files an agent reads before acting, for words that tell it to stop and wait for a person. |
 | [scripts/check-approved-locks.mjs](../../scripts/check-approved-locks.mjs) | the approved locks check for a story. It guards locked pictures, their recipes and the story roster. |
 | [scripts/check-art-ledger.mjs](../../scripts/check-art-ledger.mjs) | The art ledger check. It reads a ledger file and says if each plate row is valid. |
@@ -286,6 +356,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/check-generated.mjs](../../scripts/check-generated.mjs) | the gate that checks every generated file still equals the build that generated it now. |
 | [scripts/check-image-provenance.mjs](../../scripts/check-image-provenance.mjs) | the command that keeps one image provenance record per slot, and fails when a file changed behind a slot or a fact went back to unknown. |
 | [scripts/check-inventory.mjs](../../scripts/check-inventory.mjs) | a set comparison between the legacy baseline and this working tree. It reads two lists: the frozen 202-row docs/3-reference/PRE-SPINE-INVENTORY.md, and docs/3-reference/BASELINE-TREE.json, which is every path git holds at the baseline commit, with a disposition for each file that left its old path. |
+| [scripts/check-one-home.mjs](../../scripts/check-one-home.mjs) | the one-home check. It fails when code retypes a fact that already has a home, or holds a value that belongs in a data file. |
 | [scripts/check-panel-contract.mjs](../../scripts/check-panel-contract.mjs) | The panel contract check. It reads one chapter file and says which panels pass the rules. |
 | [scripts/check-panel-spec.mjs](../../scripts/check-panel-spec.mjs) | a check for one panel spec: the prompt, the cast, and the pictures sent with it. |
 | [scripts/check-pin-closure.mjs](../../scripts/check-pin-closure.mjs) | a check on examples/continuity-sync.template.json. |
@@ -366,6 +437,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/fixtures/gates/g36-production-state/valid/scene-plan.json](../../scripts/fixtures/gates/g36-production-state/valid/scene-plan.json) | A tiny scene plan for the production state example. |
 | [scripts/folio-entry.mjs](../../scripts/folio-entry.mjs) | entryFor() gives {sourcePath, sha256, generatedAt} for one spine source. checkReceipt() says if a receipt still holds. The folio page and the folio server both use these two, so they agree. |
 | [scripts/folio-server.mjs](../../scripts/folio-server.mjs) | GET /api/entry?path=<repo path>[&expect=sha256:<hex>] answers {sourcePath, sha256, generatedAt}. GET / builds the folio page fresh from the spine on every request. Nothing else is served. |
+| [scripts/folio.config.json](../../scripts/folio.config.json) | The folio's settings: its palette, header size, path limit, HTTP status codes and server host. |
 | [scripts/folio.mjs](../../scripts/folio.mjs) | the read-only folio. One plain page that browses a story's scenes and shots from checked spine records, and shows canon, what is derived, what is only proposed, and the evidence, each with a receipt. |
 | [scripts/gates/calibrate-thresholds.mjs](../../scripts/gates/calibrate-thresholds.mjs) | The calibrate tool for the gate thresholds. It computes every limit from real pictures. |
 | [scripts/gates/calibration/real-probes-2026-11-19.json](../../scripts/gates/calibration/real-probes-2026-11-19.json) | Old real-probes file with past test pictures and scores. |
@@ -426,6 +498,8 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/mutation-matrix.mjs](../../scripts/mutation-matrix.mjs) | the mutation matrix. For every firing gate, a valid pass, a targeted invalid fail, and a restored pass. |
 | [scripts/names.mjs](../../scripts/names.mjs) | the code that turns name tokens like {{alex-rivera}} into the names in the registry. |
 | [scripts/new-character.mjs](../../scripts/new-character.mjs) | *no header yet (in the baseline)* |
+| [scripts/one-home-baseline.json](../../scripts/one-home-baseline.json) | How many retyped values each old engine file still holds. |
+| [scripts/one-home.config.json](../../scripts/one-home.config.json) | The settings of the one-home check: which facts have a home, which code is read, and what never belongs in code. |
 | [scripts/panel-spec-rules.config.json](../../scripts/panel-spec-rules.config.json) | The word lists the panel spec check (check-panel-spec.mjs) reads: text words, clothing layers, shown and hidden phrases, and negation sentences. |
 | [scripts/panel.mjs](../../scripts/panel.mjs) | *no header yet (in the baseline)* |
 | [scripts/parts-map.mjs](../../scripts/parts-map.mjs) | the tool that writes the parts map. The map lists every script, schema, data file and doc, each with its own "What this is" line. |
@@ -452,10 +526,12 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/research/verify.mjs](../../scripts/research/verify.mjs) | *no header yet (in the baseline)* |
 | [scripts/resolve-scene-context.mjs](../../scripts/resolve-scene-context.mjs) | a builder that joins scene, time, look, voice, and state into one file. |
 | [scripts/self-explaining-baseline.json](../../scripts/self-explaining-baseline.json) | The parts that had no full header when the self-explaining check began, each with a fingerprint of its text. |
+| [scripts/self-explaining-scope-baseline.json](../../scripts/self-explaining-scope-baseline.json) | The old parts in folders added to the scope later, each with a fingerprint of its text. |
 | [scripts/self-explaining.config.json](../../scripts/self-explaining.config.json) | The rules for the self-explaining parts check. It says which files count as parts, what their header must hold, and the grade limit. |
 | [scripts/sheet.mjs](../../scripts/sheet.mjs) | *no header yet (in the baseline)* |
 | [scripts/shot-list-profiles.v1.json](../../scripts/shot-list-profiles.v1.json) | The shot list profiles. Each profile names the fields every shot must fill, and the parts every picture or video prompt is built from. |
 | [scripts/showcase.mjs](../../scripts/showcase.mjs) | *no header yet (in the baseline)* |
+| [scripts/shrink-only.mjs](../../scripts/shrink-only.mjs) | the shrink-only rule for checks that count hits per file. Old hits may stay for now, and new ones fail. |
 | [scripts/spine.mjs](../../scripts/spine.mjs) | the command-line face of the spine in core/. |
 | [scripts/story-records.mjs](../../scripts/story-records.mjs) | the rules for the records a story layout names: the period lock, the credit, the picture history and the verdicts. |
 | [scripts/story-variants.mjs](../../scripts/story-variants.mjs) | the tool that tests story variants and writes the winner back. |
@@ -473,6 +549,29 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/vocal-guards.v1.json](../../scripts/vocal-guards.v1.json) | The vocal guard lines. These are the words a picture prompt gets for each mouth choice in a music video shot. |
 | [scripts/voice-map-page.mjs](../../scripts/voice-map-page.mjs) | the tool that turns a voice-map.json into one page you open in a browser. You play the song, the line you hear lights up, and you tap each word to say which voice sings it. |
 
+## skills/
+
+| Part | What this is |
+|---|---|
+| [skills/art-ledger/SKILL.md](../../skills/art-ledger/SKILL.md) | The skill for an art run ledger and a prompt audit. |
+| [skills/character-lock/SKILL.md](../../skills/character-lock/SKILL.md) | The skill to lock a character face, hair, and wardrobe across every scene. |
+| [skills/continuity-bible/SKILL.md](../../skills/continuity-bible/SKILL.md) | The old name of the Story Bibler toolkit skill. |
+| [skills/fix-drift/SKILL.md](../../skills/fix-drift/SKILL.md) | The skill to rescue characters after their look has drifted across old pictures. |
+| [skills/plan-gate/SKILL.md](../../skills/plan-gate/SKILL.md) | The skill to turn a plan into checks and to land work with proof. |
+| [skills/reader-panel/SKILL.md](../../skills/reader-panel/SKILL.md) | The skill to test story changes and reorder scenes without losing art. |
+| [skills/same-art-style/SKILL.md](../../skills/same-art-style/SKILL.md) | The skill to match and lock a visual art look across different picture tools. |
+| [skills/scene-continuity/SKILL.md](../../skills/scene-continuity/SKILL.md) | The skill to track clothes, props, and camera views from shot to shot. |
+| [skills/skills-manifest.json](../../skills/skills-manifest.json) | The skills manifest: the one list of the Story Bibler agent skills and how people find them. |
+| [skills/story-bibler-toolkit/SKILL.md](../../skills/story-bibler-toolkit/SKILL.md) | The master skill for keeping story characters and art styles the same from start to finish. |
+
+## templates/
+
+| Part | What this is |
+|---|---|
+| [templates/starter-story/character-registry.json](../../templates/starter-story/character-registry.json) | The starter character registry for a new story world. |
+| [templates/starter-story/README.md](../../templates/starter-story/README.md) | A starter folder layout for a story universe using Story Bibler. |
+| [templates/starter-story/visual-continuity.json](../../templates/starter-story/visual-continuity.json) | The starter visual continuity manifest for a new story world. |
+
 ## test/
 
 | Part | What this is |
@@ -480,6 +579,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [test/adr-017-gates.test.mjs](../../test/adr-017-gates.test.mjs) | tests for the new ADR-017 safety and file checks. |
 | [test/affordance.test.mjs](../../test/affordance.test.mjs) | tests for the affordance gate, which checks that phones, screens and writing face the character. |
 | [test/age-lines.test.mjs](../../test/age-lines.test.mjs) | tests that age lines fit the character registry and that a scene may name a story year. |
+| [test/amnesiac.test.mjs](../../test/amnesiac.test.mjs) | tests for the amnesiac check: headers, dead pointers, error fixes and baselines. |
 | [test/anchor.test.mjs](../../test/anchor.test.mjs) | *no header yet (in the baseline)* |
 | [test/approval-gates.test.mjs](../../test/approval-gates.test.mjs) | the tests for the scanner that finds an invented approval gate. |
 | [test/approved-locks.test.mjs](../../test/approved-locks.test.mjs) | the fixture test for the approved locks check and lock tool. |
@@ -561,6 +661,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [test/mutate-layout.test.mjs](../../test/mutate-layout.test.mjs) | tests for the mutation gate on a story kept in a repo's own files, named by a layout file (--layout). |
 | [test/mutate.test.mjs](../../test/mutate.test.mjs) | tests for mutate.mjs, the single mutation gate for story files. |
 | [test/new-character.test.mjs](../../test/new-character.test.mjs) | *no header yet (in the baseline)* |
+| [test/one-home.test.mjs](../../test/one-home.test.mjs) | tests for the one-home check. Each case builds a small repo and runs the check. |
 | [test/origin-film.test.mjs](../../test/origin-film.test.mjs) | the proof that the film is sound (runtime, cited history, readable balloons, facing props, tokens) and that a broken sheet fails by name. It runs the renderer's checks on the example film and on edited copies of it. |
 | [test/panel-contract.test.mjs](../../test/panel-contract.test.mjs) | tests for the panel contract schema, its check and the sample chapter. |
 | [test/panel.test.mjs](../../test/panel.test.mjs) | tests for panel.mjs, checking simulated reader panels and quotes. |

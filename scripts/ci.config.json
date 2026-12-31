@@ -17,6 +17,8 @@
     "node scripts/check-art-ledger.mjs --test",
     "node scripts/check-private.mjs",
     "node scripts/check-docs.mjs",
+    "node scripts/check-one-home.mjs",
+    "node scripts/check-amnesiac.mjs",
     "node scripts/check-self-explaining.mjs",
     "node scripts/check-inventory.mjs"
   ]

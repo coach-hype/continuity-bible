@@ -1,0 +1,52 @@
+{
+  "_about": {
+    "what": "The settings of the Amnesiac Protocol check: which code it reads and what a complete error message holds.",
+    "why": "A reader with no memory must be able to act on any file or error in one read.",
+    "how": "Read by scripts/check-amnesiac.mjs. The four header lines have their own rules in scripts/self-explaining.config.json.",
+    "next": "Run node scripts/check-amnesiac.mjs after an edit."
+  },
+  "scan": [
+    "apps/",
+    "bin/",
+    "core/",
+    "plugins/",
+    "scripts/"
+  ],
+  "extensions": [
+    ".mjs",
+    ".cjs",
+    ".js"
+  ],
+  "skip": {
+    "/node_modules/": "other people's code",
+    "/test/": "a test's messages are read beside the test",
+    "/examples/": "built from a real run",
+    "/preview/": "built from a real run"
+  },
+  "error_calls": [
+    "throw new [A-Za-z]*Error",
+    "console\\.error",
+    "process\\.stderr\\.write"
+  ],
+  "fix_words": [
+    "Fix:",
+    "Next step:"
+  ],
+  "min_words": 3,
+  "pointer": "(?:[A-Za-z0-9_.-]+/)+[A-Za-z0-9_.-]+\\.(?:mjs|cjs|js|json|md|html|sh|py)\\b",
+  "pointer_ok": {},
+  "baseline": "scripts/amnesiac-baseline.json",
+  "baseline_about": {
+    "what": "How many old error messages in each file still do not say the fix.",
+    "why": "They were there before the Amnesiac check began. The check fails on any new one, so this list only shrinks.",
+    "how": "Never edit it by hand. node scripts/check-amnesiac.mjs --update-baseline lowers a count after a fix.",
+    "next": "Pick a file below, add the fix to its messages, then run that command."
+  },
+  "pointer_baseline": "scripts/amnesiac-pointer-baseline.json",
+  "pointer_baseline_about": {
+    "what": "How many old headers in each file still name a file that is not there.",
+    "why": "They were there before the Amnesiac check began. The check fails on any new one, so this list only shrinks.",
+    "how": "Never edit it by hand. node scripts/check-amnesiac.mjs --update-baseline lowers a count after a fix.",
+    "next": "Pick a file below, correct the path in its header, then run that command."
+  }
+}

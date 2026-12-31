@@ -27,7 +27,7 @@ if git diff --cached --name-only | grep -qE '^(character-registry\.json|scripts/
   (cd "$ROOT" && node scripts/check.mjs && npm test) || exit 1
 fi
 # Every part explains itself, and the parts map is current (docs/4-explanation/concepts/SELF-EXPLAINING-PART.md).
-(cd "$ROOT" && node scripts/check-self-explaining.mjs) || exit 1
+(cd "$ROOT" && node scripts/check-one-home.mjs && node scripts/check-amnesiac.mjs && node scripts/check-self-explaining.mjs) || exit 1
 (cd "$ROOT" && node scripts/guard-engine-boundary.mjs) || exit 1
 # The spine packets: no invented approval, no unrecorded picture, no hand-edited generated page, no raised baseline.
 (cd "$ROOT" && node scripts/check-approval-gates.mjs) || exit 1

@@ -20,8 +20,9 @@ const cli = (...args) => spawnSync("node", ["scripts/check-baselines.mjs", ...ar
 test("the --list flag takes no path, prints the list and exits 0", () => {
   const result = cli("--list");
   assert.equal(result.status, 0);
-  assert.match(result.stdout, /4 baseline\(s\) in scripts\/baselines\.json/);
+  assert.match(result.stdout, /8 baseline\(s\) in scripts\/baselines\.json/);
   assert.match(result.stdout, /scripts\/guard-engine-boundary-baseline\.json/);
+  assert.match(result.stdout, /scripts\/one-home-baseline\.json/);
 });
 
 test("--show is the same switch as --list", () => {
@@ -31,7 +32,7 @@ test("--show is the same switch as --list", () => {
 test("--config names the list file and is not read as a baseline path", () => {
   const result = cli("--config", "scripts/baselines.json", "--list");
   assert.equal(result.status, 0);
-  assert.match(result.stdout, /4 baseline\(s\) in scripts\/baselines\.json/);
+  assert.match(result.stdout, /8 baseline\(s\) in scripts\/baselines\.json/);
 });
 
 test("an unknown argument exits 2 and names the fix", () => {
