@@ -46,7 +46,7 @@ All terms: [concept index](../../3-reference/CONCEPT-INDEX.md).
   "description": "A set of pictures whose right answer is already known: some are good, some are known mistakes. A checker is tested on it before anyone trusts it.",
   "inDefinedTermSet": {
     "@type": "DefinedTermSet",
-    "name": "Continuity bible concepts"
+    "name": "Story Bibler concepts"
   }
 }
 </script>

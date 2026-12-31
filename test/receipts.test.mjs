@@ -3,7 +3,7 @@
  * Why it exists: The receipt checks must work each time. This test makes sure bad receipts fail.
  * How to use it: Run node --test test/receipts.test.mjs.
  * Next step: Fix any test failure before you push.
- * Governance: continuity-bible framework SSOT.
+ * Governance: Story Bibler framework SSOT.
  *
  * ROLE: Receipt system unit test.
  * READS LIKE: Automated cryptographic test suite.

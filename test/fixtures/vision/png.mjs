@@ -3,7 +3,7 @@
  * Why it exists: The gate measures pixels; tests must give it pixels, not hand-written answers.
  * How to use it: import { writePng, portrait } from "./png.mjs"; writePng(file, w, h, portrait({...})).
  * Next step: Run node --test test/check-portrait-vision.test.mjs.
- * Governance: continuity-bible framework SSOT.
+ * Governance: Story Bibler framework SSOT.
  *
  * Plain explanation for an 8th grader:
  * This file draws small test pictures and saves them as real PNG files, so the gate has something honest to measure.

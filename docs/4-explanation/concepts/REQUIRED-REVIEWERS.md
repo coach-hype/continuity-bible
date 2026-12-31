@@ -45,7 +45,7 @@ All terms: [concept index](../../3-reference/CONCEPT-INDEX.md).
   "description": "A rule in the code host that says who must approve a change to certain files before it can merge.",
   "inDefinedTermSet": {
     "@type": "DefinedTermSet",
-    "name": "Continuity bible concepts"
+    "name": "Story Bibler concepts"
   }
 }
 </script>

@@ -6,7 +6,7 @@ description: "Tests story drafts with honest simulated reader panels and manages
 # reader-panel
 # ROLE: editorial variant bench, scene reading order manager, and reader panel verifier
 # READS LIKE: test word variants as reproducible diffs, reorder editions, verify panel quotes
-# COMPANION: scene-continuity (for visual panels), continuity-bible (master navigation)
+# COMPANION: scene-continuity (for visual panels), story-bibler-toolkit (master navigation)
 # DO NOT: never delete retired art; park retired panels with an author reason in the manifest
 
 # Reader Panel: Test Stories with Simulated Readers

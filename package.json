@@ -8,13 +8,14 @@
       "gate (npm run verify)": "docs/4-explanation/concepts/GATE.md"
     }
   },
-  "name": "continuity-bible",
+  "name": "story-bibler",
   "version": "1.0.0",
-  "description": "Continuity bible for AI story characters: keep them the same from the first picture to the last. One file says who they are; a checker catches the slip.",
+  "description": "Story Bibler, a continuity bible for AI stories: keep them the same from the first picture to the last. One file says who they are; a checker catches the slip.",
   "type": "module",
   "main": "scripts/names.mjs",
   "bin": {
-    "continuity-bible": "./bin/continuity-bible.mjs"
+    "story-bibler": "./bin/story-bibler.mjs",
+    "continuity-bible": "./bin/story-bibler.mjs"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -87,6 +88,7 @@
     "storyboard-prompt": "node scripts/storyboard-prompt.mjs"
   },
   "keywords": [
+    "story-bibler",
     "narrative-continuity",
     "series-bible",
     "story-bible",

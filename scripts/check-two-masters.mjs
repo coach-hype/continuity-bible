@@ -8,7 +8,7 @@
  *   Without --blocking it warns and exits 0. That is the advisory phase. With it, a missing line exits 1.
  * Next step: on a warning, add both lines to the commit body. No story change? Write the "none" line and say why.
  *
- * Terms, each with its concept page in the continuity bible:
+ * Terms, each with its concept page in Story Bibler:
  *   two masters: docs/4-explanation/concepts/TWO-MASTERS.md
  *   gate: docs/4-explanation/concepts/GATE.md
  */

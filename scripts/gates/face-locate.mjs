@@ -5,7 +5,7 @@
  * of detector is data, not code, so any agent on any machine can swap it without touching logic.
  * How to use it: import { locateFace } from "./face-locate.mjs"; pass the image path and thresholds data.
  * Next step: The gate measures cheek, eyes, hair and jaw inside the box this returns.
- * Governance: continuity-bible framework SSOT.
+ * Governance: Story Bibler framework SSOT.
  *
  * ROLE: Face locator dispatch. Reads thresholds face_detection.provider and runs it.
  * READS LIKE: A phone book for detectors: the settings name one, this calls it.

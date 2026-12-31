@@ -6,7 +6,7 @@
  * How to use it: import what you need. explainSchemaProblem turns a schema error into plain words and a fix.
  * Next step: read docs/3-reference/FILM-TERMS-GLOSSARY.md to see the terms this code reads.
  *
- * Terms, each with its concept page in the continuity bible:
+ * Terms, each with its concept page in Story Bibler:
  *   one home for each fact: docs/4-explanation/concepts/ONE-HOME-FOR-EACH-FACT.md
  *   self-explaining part: docs/4-explanation/concepts/SELF-EXPLAINING-PART.md
  *

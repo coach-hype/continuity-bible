@@ -5,7 +5,7 @@ Why it exists: Guessing a face from skin colour goes wrong on walls, hands and s
                is the honest answer, and the gate is told to use it by the settings file.
 How to use it: python3 scripts/gates/face-box.py <image.png>
 Next step: Run the portrait gate; it calls this and measures the face it finds.
-Governance: continuity-bible framework SSOT.
+Governance: Story Bibler framework SSOT.
 
 ROLE: Face locator used by the portrait vision gate.
 READS LIKE: A metal detector for faces: it sweeps, it reports, it never guesses.

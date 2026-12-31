@@ -46,7 +46,7 @@ All terms: [concept index](../../3-reference/CONCEPT-INDEX.md).
   "description": "One page per character that says exactly how they look: face, body, hair, clothes, and the marks that never change. It shows them from the front, the side and the back.",
   "inDefinedTermSet": {
     "@type": "DefinedTermSet",
-    "name": "Continuity bible concepts"
+    "name": "Story Bibler concepts"
   }
 }
 </script>

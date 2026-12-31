@@ -9,7 +9,7 @@
  *   Add --update-baseline to drop fixed parts from the baseline.
  * Next step: read the first failure. It names the file, the missing line and the one fix.
  *
- * Terms, each with its concept page in the continuity bible:
+ * Terms, each with its concept page in Story Bibler:
  *   self-explaining part: docs/4-explanation/concepts/SELF-EXPLAINING-PART.md
  *   rules the computer checks: docs/4-explanation/concepts/RULES-THE-COMPUTER-CHECKS.md
  *   reading grade: docs/4-explanation/concepts/READING-GRADE.md

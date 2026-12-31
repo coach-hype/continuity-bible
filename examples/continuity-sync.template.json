@@ -1,6 +1,6 @@
 {
   "_about": {
-    "what": "The list of every engine file a story repo pulls from the continuity bible, with the bible commit they came from and a hash of each copy.",
+    "what": "The list of every engine file a story repo pulls from Story Bibler, with the bible commit they came from and a hash of each copy.",
     "why": "A story repo should hold one pinned copy of the engine and never a hand copy. Hand copies drift, and then a rule is checked one way here and another way there.",
     "how": "Copy this file into your repo as scripts/continuity-sync.json, then run --pull to fetch and pin every file. Run --check in your CI. The guide is docs/2-how-to/HOW-TO-ADOPT-THE-REGISTRY.md, step 1.",
     "next": "Never edit a pulled file. Change it in the bible first, then pull again.",

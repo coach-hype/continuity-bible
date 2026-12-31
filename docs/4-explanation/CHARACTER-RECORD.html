@@ -1,4 +1,4 @@
-<!-- What this is: the explainer for the one character record: what the industry calls it, how a story uses Continuity Bible, and where each scattered character fact goes. -->
+<!-- What this is: the explainer for the one character record: what the industry calls it, how a story uses Story Bibler, and where each scattered character fact goes. -->
 <!-- Why it exists: so anyone, person or agent, can learn the structure in one read and click through each move. -->
 <!-- How to use it: open it in a browser. The map's canonical copy is docs/4-explanation/decisions/ADR-015-one-character-record.md; test/character-record-page.test.mjs fails if the two disagree. -->
 <!-- Next step: do the next open step in Linear COA-1116. -->
@@ -158,9 +158,9 @@ ol.plan li p{color:var(--soft);font-size:.93rem;margin-top:4px}
 
 <header class="hero">
   <div>
-    <p class="eyebrow">Continuity Bible · how the character record works</p>
+    <p class="eyebrow">Story Bibler · how the character record works</p>
     <h1 style="margin-top:14px">One character, one record.</h1>
-    <p class="lede col">Every fact about how a character looks gets written down once, in one record, and every other file points to that record. This page shows what the industry calls that record, how a story uses Continuity Bible without changing it, and how to fold today's scattered character facts back into one place.</p>
+    <p class="lede col">Every fact about how a character looks gets written down once, in one record, and every other file points to that record. This page shows what the industry calls that record, how a story uses Story Bibler without changing it, and how to fold today's scattered character facts back into one place.</p>
     <nav class="answers" aria-label="The three answers">
       <a href="#terms"><b>1</b><span><strong>What it is called.</strong> Master data, golden record, authority file, aggregate root.</span></a>
       <a href="#product"><b>2</b><span><strong>How a story uses the bible.</strong> An engine you install, a story repo you own, an AI that proposes, and a gate that decides.</span></a>
@@ -190,7 +190,7 @@ ol.plan li p{color:var(--soft);font-size:.93rem;margin-top:4px}
   <div class="head">
     <p class="eyebrow">Answer 1</p>
     <h2>What the industry calls it</h2>
-    <p class="col">Yes: it is the top-level structure, and it replaces the scattered fields. It is not a side file. Data management, libraries and software design each have a name for it. Each name below starts with the plain idea, then the term, then where it lives in Continuity Bible.</p>
+    <p class="col">Yes: it is the top-level structure, and it replaces the scattered fields. It is not a side file. Data management, libraries and software design each have a name for it. Each name below starts with the plain idea, then the term, then where it lives in Story Bibler.</p>
   </div>
   <div class="terms">
     <article class="t">
@@ -239,14 +239,14 @@ ol.plan li p{color:var(--soft);font-size:.93rem;margin-top:4px}
 <section id="product">
   <div class="head">
     <p class="eyebrow">Answer 2</p>
-    <h2>How a story uses Continuity Bible without changing it</h2>
+    <h2>How a story uses Story Bibler without changing it</h2>
     <p class="col">The common pattern is called the framework and project split, also called separating engine from content. The framework is installed at one pinned version and never edited. The user's story lives in its own repo, laid out the way the framework expects, and the framework's checks run there.</p>
   </div>
 
   <div class="arch">
     <div class="box">
-      <h3>Continuity Bible<small>the framework · stays story-agnostic</small></h3>
-      <pre class="tree">continuity-bible/
+      <h3>Story Bibler<small>the framework · stays story-agnostic</small></h3>
+      <pre class="tree">story-bibler/
   <b>schemas</b>        <em># the canonical shapes</em>
   <b>scripts</b>        <em># gates and builders (CLI)</em>
   <b>skills</b>         <em># AI instructions that call the CLI</em>
@@ -267,7 +267,7 @@ ol.plan li p{color:var(--soft);font-size:.93rem;margin-top:4px}
       scenes.json  shot-sheet.json  continuity-cards.json
     film-short/ …
   art/ida-north/reference/   <em># the reference pack pictures</em>
-  .continuity/ or node_modules/continuity-bible   <em># the pinned engine</em>
+  .continuity/ or node_modules/story-bibler   <em># the pinned engine</em>
   .github or .gitlab-ci.yml  <em># runs the gate on every change</em></pre>
       <p class="term">The characters are shared across every story in the universe; <code>also_in</code> says which stories each one may appear in.</p>
     </div>
@@ -306,9 +306,9 @@ ol.plan li p{color:var(--soft);font-size:.93rem;margin-top:4px}
   <h3 style="margin-top:36px">Ways to get the engine into a story repo</h3>
   <div class="tablewrap" style="margin-top:12px">
     <table>
-      <thead><tr><th>Pattern</th><th>Who does it this way</th><th>Fit for Continuity Bible</th><th></th></tr></thead>
+      <thead><tr><th>Pattern</th><th>Who does it this way</th><th>Fit for Story Bibler</th><th></th></tr></thead>
       <tbody>
-        <tr><td><strong>Package plus a command-line tool</strong><br><span class="term">versioned dependency, CLI</span></td><td>ESLint shareable configs, dbt packages, Terraform modules</td><td>Install one pinned version, then run <code>npx continuity-bible check</code>. Upgrading means changing one version number. It ships with zero dependencies, so the no-new-packages rule still holds.</td><td class="pick">Recommended</td></tr>
+        <tr><td><strong>Package plus a command-line tool</strong><br><span class="term">versioned dependency, CLI</span></td><td>ESLint shareable configs, dbt packages, Terraform modules</td><td>Install one pinned version, then run <code>npx story-bibler check</code>. Upgrading means changing one version number. It ships with zero dependencies, so the no-new-packages rule still holds.</td><td class="pick">Recommended</td></tr>
         <tr><td><strong>Copy-in with a lock file</strong><br><span class="term">vendoring, lockfile</span></td><td>Go vendor folders, shadcn/ui components</td><td>This is what exists today: 66 engine files are copied into <code>scripts/continuity-bible/</code>, each pinned by a sha256 fingerprint (HOW-TO-SYNC-A-PRODUCT-REPO). It works offline and can be audited, but it is heavy to upgrade.</td><td class="now">Current · keep as fallback</td></tr>
         <tr><td><strong>Starter template</strong><br><span class="term">scaffolder, project generator</span></td><td><code>npm create vite</code>, cookiecutter</td><td>Creates the story repo layout above with one command: <code>npm create continuity-bible my-universe</code>. It pairs with the package and does not replace it.</td><td class="pick">Add alongside</td></tr>
         <tr><td><strong>Git submodule</strong></td><td>Older C and C++ projects</td><td>Hard for non-engineers, and easy to leave in a broken state.</td><td class="no">Avoid</td></tr>
@@ -321,7 +321,7 @@ ol.plan li p{color:var(--soft);font-size:.93rem;margin-top:4px}
   <div class="head">
     <p class="eyebrow">Answer 3</p>
     <h2>Where character facts live today, and where each one goes</h2>
-    <p class="col">I counted 19 homes for character facts across Continuity Bible and story-repo. Sorting them by kind shows the fix. Master facts move into the one record. Built things are generated from it. Logs keep pointing at it. Copies are deleted. Click a row to see the move.</p>
+    <p class="col">I counted 19 homes for character facts across Story Bibler and story-repo. Sorting them by kind shows the fix. Master facts move into the one record. Built things are generated from it. Logs keep pointing at it. Copies are deleted. Click a row to see the move.</p>
   </div>
   <div class="legend" role="group" aria-label="Filter by kind">
     <button class="chip" data-k="all" aria-pressed="true">All</button>

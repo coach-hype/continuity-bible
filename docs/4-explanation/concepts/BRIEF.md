@@ -45,7 +45,7 @@ All terms: [concept index](../../3-reference/CONCEPT-INDEX.md).
   "description": "A short note, written before the work starts, that says what to make and what it must show. The person asking and the people making both agree to it.",
   "inDefinedTermSet": {
     "@type": "DefinedTermSet",
-    "name": "Continuity bible concepts"
+    "name": "Story Bibler concepts"
   }
 }
 </script>

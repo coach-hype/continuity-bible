@@ -44,7 +44,7 @@ All terms: [concept index](../../3-reference/CONCEPT-INDEX.md).
   "description": "A rule written as a script or data file that a computer can test, instead of only as a sentence in a doc.",
   "inDefinedTermSet": {
     "@type": "DefinedTermSet",
-    "name": "Continuity bible concepts"
+    "name": "Story Bibler concepts"
   }
 }
 </script>

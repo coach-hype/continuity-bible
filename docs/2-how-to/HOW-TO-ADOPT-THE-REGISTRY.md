@@ -32,7 +32,7 @@ From your repo's root folder, with a bible checkout on your machine at `<bible>`
 mkdir -p scripts/continuity-bible
 cp <bible>/scripts/sync-continuity-ssot.mjs scripts/continuity-bible/
 cp <bible>/examples/continuity-sync.template.json scripts/continuity-sync.json
-CONTINUITY_BIBLE_DIR=<bible> node scripts/continuity-bible/sync-continuity-ssot.mjs --pull scripts/continuity-sync.json
+STORY_BIBLER_DIR=<bible> node scripts/continuity-bible/sync-continuity-ssot.mjs --pull scripts/continuity-sync.json
 node scripts/continuity-bible/sync-continuity-ssot.mjs --check scripts/continuity-sync.json
 ```
 

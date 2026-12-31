@@ -17,7 +17,7 @@
  *       prompts.txt from them
  * Next step: open examples/music-video/music-video-maker.html in a browser and do step 1.
  *
- * Terms, each with its concept page in the continuity bible:
+ * Terms, each with its concept page in Story Bibler:
  *   one home for each fact (no hard coding): docs/4-explanation/concepts/ONE-HOME-FOR-EACH-FACT.md
  *   gate: docs/4-explanation/concepts/GATE.md
  */
@@ -484,7 +484,7 @@ function stepSave() {
       h("p", { className: "hint" }, "Your browser may ask before it saves several files. Say yes."),
       h("details", {}, h("summary", {}, "What are these files?"),
         h("p", {}, "voice-map.json: who you hear on every word. shot-sheet.json: every shot, with what the mouths do. shot-list.csv: the shot list for any spreadsheet. prompts.txt: one prompt per shot, for any picture or video maker. project.json: open it in step 1 to keep working."),
-        h("p", {}, "To double-check on a computer with the continuity bible, run:"),
+        h("p", {}, "To double-check on a computer with Story Bibler, run:"),
         h("pre", {}, "node scripts/music-video-maker.mjs build project.json"))),
     ready ? h("div", { className: "card" }, h("h2", {}, "Your prompts"), h("pre", {}, files["prompts.txt"])) : null);
 }

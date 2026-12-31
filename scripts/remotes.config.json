@@ -11,8 +11,8 @@
   "record": {
     "remote": "origin",
     "host": "GitLab",
-    "project": "coachhype/continuity-bible",
-    "url": "https://gitlab.com/coachhype/continuity-bible.git",
+    "project": "coachhype/story-bibler",
+    "url": "https://gitlab.com/coachhype/story-bibler.git",
     "branch": "main",
     "job": "the private test and work repo: every branch, merge request and merge happens here"
   },
@@ -21,7 +21,7 @@
     "host": "GitHub",
     "project": "coach-hype/continuity-bible",
     "url": "https://github.com/coach-hype/continuity-bible.git",
-    "url_match": "github\\.com[/:](coach-hype|enclave402)/continuity-bible",
+    "url_match": "github\\.com[/:](coach-hype|enclave402)/(continuity-bible|story-bibler)",
     "branch": "main",
     "job": "the public repo where finished, published work goes: it receives finished main from scripts/publish-to-github.sh and nothing else",
     "visibility": "public",

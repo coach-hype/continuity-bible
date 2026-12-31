@@ -1,0 +1,17 @@
+{
+  "name": "story-bibler-viewer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "main.mjs",
+  "devDependencies": {
+    "electron": "45.8.3"
+  },
+  "description": "The Story Bibler viewer: frames, characters, world and checks for one story folder, kept live.",
+  "scripts": {
+    "start": "electron .",
+    "app": "node pack.mjs",
+    "test": "node --test test/load-story.test.mjs"
+  },
+  "license": "MIT"
+}

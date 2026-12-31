@@ -47,7 +47,7 @@ All terms: [concept index](../../3-reference/CONCEPT-INDEX.md).
   "description": "Docs that no longer match what the code or the files do.",
   "inDefinedTermSet": {
     "@type": "DefinedTermSet",
-    "name": "Continuity bible concepts"
+    "name": "Story Bibler concepts"
   }
 }
 </script>

@@ -11,7 +11,7 @@
 
 1. Put the rule in `canon/CANON.md`. That file is the one home for rules. Do not copy a rule into another page; link to its INV id.
 2. Pick the next number. Ids look like `INV-024`. Never reuse a number. If a rule is retired, keep its row and say so; a new version gets a new id.
-3. Name one owning repo: `continuity-bible` or `story-repo`. The owner is the repo whose docs or data state the rule, and which must fix a break.
+3. Name one owning repo: `story-bibler` or `story-repo`. The owner is the repo whose docs or data state the rule, and which must fix a break.
 4. Add the row to the table and the same entry to the `canon-data` block. The two must match.
 5. Add the rule to `docs/continuity-canon/OWNERSHIP-MATRIX.md` (owner, enforcing file, backup owner). If it closes a gap from the parity matrix, add it to `docs/continuity-canon/PARITY-RULES.md` too.
 

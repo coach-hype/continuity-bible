@@ -7,7 +7,7 @@
  * How to use it: scripts/git-hooks/pre-push runs it with the remote name, the remote url and git's ref lines on stdin.
  * Next step: if it refuses, push your branch to origin and open a merge request there. To publish main, run bash scripts/publish-to-github.sh.
  *
- * Terms, each with its concept page in the continuity bible:
+ * Terms, each with its concept page in Story Bibler:
  *   gate: docs/4-explanation/concepts/GATE.md
  *   one home for each fact (the remotes file): docs/4-explanation/concepts/ONE-HOME-FOR-EACH-FACT.md
  *

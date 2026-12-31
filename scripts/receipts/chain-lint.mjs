@@ -4,7 +4,7 @@
  * Why it exists: Picture checks must not be changed or lost. This tool checks every receipt in order.
  * How to use it: Run node scripts/receipts/chain-lint.mjs to check the chain.
  * Next step: Run this check in CI before you push.
- * Governance: continuity-bible framework SSOT.
+ * Governance: Story Bibler framework SSOT.
  *
  * ROLE: Receipt chain integrity and schema auditor.
  * READS LIKE: Cryptographic blockchain/ledger verification pass.

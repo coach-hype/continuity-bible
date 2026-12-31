@@ -12,7 +12,7 @@
  *   with a role and a family, so two ids for the same underlying tool cannot make and judge the same try.
  * Next step: Fix the line it prints, then run the check again.
  *
- * Terms, each with its concept page in the continuity bible:
+ * Terms, each with its concept page in Story Bibler:
  *   rules the computer checks: docs/4-explanation/concepts/RULES-THE-COMPUTER-CHECKS.md
  *   second checker: docs/4-explanation/concepts/SECOND-CHECKER.md
  *   quality gate: docs/4-explanation/concepts/GATE.md

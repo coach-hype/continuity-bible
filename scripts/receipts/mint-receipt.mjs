@@ -4,7 +4,7 @@
  * Why it exists: A picture must have proof that a computer checked it. This tool writes that proof.
  * How to use it: Run node scripts/receipts/mint-receipt.mjs with a receipt file to add it.
  * Next step: Run the chain lint tool to check the whole list.
- * Governance: continuity-bible framework SSOT.
+ * Governance: Story Bibler framework SSOT.
  *
  * ROLE: Machine receipt minter and chain custodian.
  * READS LIKE: Cryptographic signing and ledger append utility.

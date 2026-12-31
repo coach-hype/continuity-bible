@@ -9,7 +9,7 @@
  * How to use it: node scripts/ci.mjs [--fast] [--list]. Exit 0 is pass, 1 is a failure, 2 is bad usage.
  * Next step: on a failure the step is named with its exit code. Fix that step, then run the same command again.
  *
- * Terms, each with its concept page in the continuity bible:
+ * Terms, each with its concept page in Story Bibler:
  *   gate: docs/4-explanation/concepts/GATE.md
  *   stale docs: docs/4-explanation/concepts/STALE-DOCS.md
  */

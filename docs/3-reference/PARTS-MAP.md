@@ -25,12 +25,13 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 
 **Next step:** Run node scripts/parts-map.mjs after you add a part. The check fails if this page is out of date.
 
-551 parts. 521 explain themselves. The rest are in the baseline and get their header when next changed.
+553 parts. 523 explain themselves. The rest are in the baseline and get their header when next changed.
 
 ## (top folder)
 
 | Part | What this is |
 |---|---|
+| [adhd-retention.json](../../adhd-retention.json) | The folders whose words and buttons the ADHD design check reads. |
 | [AGENTS.md](../../AGENTS.md) | the rules for any coding agent in this repo (Claude Code, Codex, Cursor, Copilot, Gemini, and others). |
 | [character-registry.json](../../character-registry.json) | The one file that holds every character's name, forms and look, plus the props and the rules the checker reads. |
 | [CLAUDE.md](../../CLAUDE.md) | A pointer file. It loads AGENTS.md, which holds the rules for agents. |
@@ -117,7 +118,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [docs/3-reference/SCENE-AND-EDITION-FIELDS.md](SCENE-AND-EDITION-FIELDS.md) | Every field of a scene file, an edition file and the parked-art manifest. |
 | [docs/3-reference/SCHEMA-MOVE-MAP.json](SCHEMA-MOVE-MAP.json) | The move map: each frozen old schema path and the new home it moved to. |
 | [docs/3-reference/SINGLE-MUTATION-GATE-ARCHITECTURE.md](SINGLE-MUTATION-GATE-ARCHITECTURE.md) | The page for the one script every story change goes through, and the rules it checks. |
-| [docs/3-reference/SOUND-DESIGN-AND-TYPOLOGY-SSOT.md](SOUND-DESIGN-AND-TYPOLOGY-SSOT.md) | The Framework Master rulebook for sound design in the Continuity Bible. > |
+| [docs/3-reference/SOUND-DESIGN-AND-TYPOLOGY-SSOT.md](SOUND-DESIGN-AND-TYPOLOGY-SSOT.md) | The Framework Master rulebook for sound design in Story Bibler. > |
 | [docs/3-reference/SPINE-LANDING-REPORT.md](SPINE-LANDING-REPORT.md) | the verified evidence for the spine repair: what changed, what ran, what each gate proved, and what is still not proved. |
 | [docs/3-reference/STORY-AUDIT-FRAMEWORK.md](STORY-AUDIT-FRAMEWORK.md) | A guide to the story audit framework for visual reviews. |
 | [docs/3-reference/TIME-EDITING-AND-SCALE-EXPLAINERS-E-G.md](TIME-EDITING-AND-SCALE-EXPLAINERS-E-G.md) | The record of how the 19 film words for time, editing, scale and staging were researched, read-checked and dry-run, with a link to each entry. |
@@ -187,10 +188,11 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [docs/4-explanation/decisions/ADR-030-the-bible-owns-rules-and-a-story-repo-pulls-them.md](../4-explanation/decisions/ADR-030-the-bible-owns-rules-and-a-story-repo-pulls-them.md) | This decision says who owns a rule, who owns a fact, and how a rule reaches a story. |
 | [docs/4-explanation/decisions/ADR-031-one-recorder-for-every-world.md](../4-explanation/decisions/ADR-031-one-recorder-for-every-world.md) | This decision puts one voice recorder in the bible and lets each project point it at its own sections. |
 | [docs/4-explanation/decisions/ADR-032-music-video-voice-map-and-mouth-field.md](../4-explanation/decisions/ADR-032-music-video-voice-map-and-mouth-field.md) | The decision to keep who sings each word in one voice map beside the shot sheet, and what the mouths do on each shot, with a check that ties the two together. |
+| [docs/4-explanation/decisions/ADR-033-one-repo-one-name-story-bibler.md](../4-explanation/decisions/ADR-033-one-repo-one-name-story-bibler.md) | The decision to keep the engine, the plugin and the viewer in one repo, and to call all of it Story Bibler. |
 | [docs/4-explanation/OPERATING-CONSTITUTION.md](../4-explanation/OPERATING-CONSTITUTION.md) | The binding rules for code tools in this project. |
 | [docs/4-explanation/REPOSITORY-NORMS.md](../4-explanation/REPOSITORY-NORMS.md) | The principles and rules that govern this public repository. |
 | [docs/4-explanation/SEO-AND-DISCOVERY.md](../4-explanation/SEO-AND-DISCOVERY.md) | The SEO plan for this repo. It names one search term and the pages that must show it. |
-| [docs/continuity-canon/CONTINUITY-CANON.md](../continuity-canon/CONTINUITY-CANON.md) | the list of rules (invariants) that must stay true in continuity-bible and story-repo. |
+| [docs/continuity-canon/CONTINUITY-CANON.md](../continuity-canon/CONTINUITY-CANON.md) | the list of rules (invariants) that must stay true in story-bibler and story-repo. |
 | [docs/continuity-canon/OWNERSHIP-MATRIX.md](../continuity-canon/OWNERSHIP-MATRIX.md) | the ownership matrix. For each invariant it names the owner repo, the file that enforces it, and a backup owner. |
 | [docs/continuity-canon/PARITY-RULES.md](../continuity-canon/PARITY-RULES.md) | the parity rules. For each row of the Phase 1 parity matrix, this page gives the rule that closes the gap, the gate that checks it, and how serious a break is. |
 | [docs/CONTRIBUTING.md](../CONTRIBUTING.md) | a pointer for contributing docs, so the docs folder still leads to its placement rules. |
@@ -581,7 +583,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [test/shot-spatial.test.mjs](../../test/shot-spatial.test.mjs) | Tests for the spatial shot check. |
 | [test/showcase.test.mjs](../../test/showcase.test.mjs) | the showcase test. |
 | [test/signature-lock.test.mjs](../../test/signature-lock.test.mjs) | *no header yet (in the baseline)* |
-| [test/skills-manifest.test.mjs](../../test/skills-manifest.test.mjs) | Tests for the continuity-bible essential skills and manifest. |
+| [test/skills-manifest.test.mjs](../../test/skills-manifest.test.mjs) | Tests for the Story Bibler essential skills and manifest. |
 | [test/slot-specs.test.mjs](../../test/slot-specs.test.mjs) | Tests for the 21 art pack slot rules and checker. |
 | [test/spine-authority.test.mjs](../../test/spine-authority.test.mjs) | proof that a gate answers from the injected spine, not from a registry file it reopens. |
 | [test/spine-receipts.test.mjs](../../test/spine-receipts.test.mjs) | tests for receipts, the run record that ties every input to every output by hash. |

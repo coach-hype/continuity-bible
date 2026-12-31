@@ -4,7 +4,7 @@
  * Why it exists: A face check must say who is who. The model is a slot: each story names its own tool.
  * How to use it: import { embedFaces, assignFaces } from "./face-embed.mjs"; pass an image and thresholds data.
  * Next step: check-portrait-vision.mjs and check-scene-faces.mjs use these to judge each face.
- * Governance: continuity-bible framework SSOT.
+ * Governance: Story Bibler framework SSOT.
  *
  * ROLE: Face-embedding slot dispatch, plus one-to-one face matching.
  * READS LIKE: A phone book for face tools, then a seating chart that gives each face to one character.

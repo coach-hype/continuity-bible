@@ -1,0 +1,60 @@
+{
+  "name": "story-bibler-mcp",
+  "version": "0.1.0",
+  "description": "Open Design plugin and MCP server that gives any agent the story bible: resolves scene context, compiles prompt blocks, checks wardrobe continuity, protects approved picture locks, and runs the continuity checks. Never guesses a missing fact.",
+  "type": "module",
+  "bin": {
+    "story-bibler-mcp": "./scripts/mcp-server.mjs",
+    "story-bibler-tools": "./scripts/story-bibler.mjs"
+  },
+  "files": [
+    "SKILL.md",
+    "open-design.json",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "SECURITY.md",
+    "icon.svg",
+    "scripts",
+    "references",
+    "evals",
+    "examples",
+    "preview",
+    "test"
+  ],
+  "scripts": {
+    "start": "node ./scripts/mcp-server.mjs",
+    "test": "node --test",
+    "validate": "node ./scripts/validate.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coach-hype/story-bibler.git",
+    "directory": "plugins/story-bibler"
+  },
+  "homepage": "https://github.com/coach-hype/story-bibler/tree/main/plugins/story-bibler",
+  "bugs": {
+    "url": "https://github.com/coach-hype/story-bibler/issues"
+  },
+  "keywords": [
+    "open-design",
+    "open-design-plugin",
+    "story-bibler",
+    "story-continuity",
+    "mcp",
+    "story-bible",
+    "character-continuity"
+  ],
+  "author": "Coach Hype (https://coachhype.com)",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^3.25.76"
+  }
+}

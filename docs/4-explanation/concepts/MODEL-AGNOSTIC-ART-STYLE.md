@@ -79,7 +79,7 @@ All terms: [concept index](../../3-reference/CONCEPT-INDEX.md).
   "description": "A way to describe an art style so any image generator can make the exact same look.",
   "inDefinedTermSet": {
     "@type": "DefinedTermSet",
-    "name": "Continuity bible concepts"
+    "name": "Story Bibler concepts"
   }
 }
 </script>

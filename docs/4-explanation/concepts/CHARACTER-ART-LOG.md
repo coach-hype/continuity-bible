@@ -60,7 +60,7 @@ All terms: [concept index](../../3-reference/CONCEPT-INDEX.md).
   "description": "One file per character that lists every picture of them: where it is, when it was made, who made it, what it shows, where it is used and its state.",
   "inDefinedTermSet": {
     "@type": "DefinedTermSet",
-    "name": "Continuity bible concepts"
+    "name": "Story Bibler concepts"
   }
 }
 </script>

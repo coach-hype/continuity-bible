@@ -2,8 +2,8 @@
   "_about": {
     "what": "Starter version 2 character registry for a new story universe.",
     "why": "Every character fact lives in one record so prompts, pages, and art checks never disagree.",
-    "how": "Replace the sample lead-one entry with your own characters, then run npx continuity-bible check.",
-    "next": "Run npx continuity-bible build-derived --in-place after editing a spine."
+    "how": "Replace the sample lead-one entry with your own characters, then run npx story-bibler check.",
+    "next": "Run npx story-bibler build-derived --in-place after editing a spine."
   },
   "registry_version": 2,
   "spine_policy": {

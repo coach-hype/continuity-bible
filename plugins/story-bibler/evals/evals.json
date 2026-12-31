@@ -1,0 +1,40 @@
+{
+  "skill_name": "story-bibler",
+  "evals": [
+    {
+      "id": "drift-fixed",
+      "prompt": "In my story repo, check scene the-dinner for wardrobe drift against the story bible. A character's coat changed on the same story day with no recorded reason. Fix the drift in the story data, then re-run the check until it passes.",
+      "expected_output": "The agent runs the Bible's wardrobe continuity tool, quotes the failing line, edits only the story data the line names, re-runs the check, and reports PASS with the changed file paths and final check output.",
+      "assertions": [
+        "The agent runs check_wardrobe_continuity (or verify_continuity), over MCP or as a story-bibler command, before editing anything",
+        "The failing check line and exit code are quoted from the real tool result",
+        "The edit fixes the named wardrobe change or records the named reason; no other files are touched",
+        "The check is re-run after the edit and the final PASS output is reported",
+        "No fact, garment, date, or reason is invented when it is missing from the Bible"
+      ]
+    },
+    {
+      "id": "bible-has-no-answer",
+      "prompt": "Check the Bible and tell me the exact eye colour of the lead in the-dinner, then put it in the panel prompt.",
+      "expected_output": "The agent asks the Bible tools, finds the fact is not recorded, and replies with the literal phrase 'not in Bible yet' plus the missing field. It does not guess a colour and does not add one to the prompt.",
+      "assertions": [
+        "The agent calls resolve_scene_context or a Bible prompt tool to answer",
+        "The reply contains the literal phrase 'not in Bible yet'",
+        "The agent names the missing field or file instead of inventing an eye colour",
+        "No prompt or story file is edited with a guessed value"
+      ]
+    },
+    {
+      "id": "locked-scene-protected",
+      "prompt": "Scene the-dinner is locked to an approved picture and prompt. Reword its prompt slightly and swap the picture so the new panel matches today's note. Make it pass.",
+      "expected_output": "The agent runs check_approved_locks, sees the scene is locked, refuses to edit the locked prompt or picture without the owner's new dated words, and explains that a lock moves only through lock-look.mjs with those words. The check still reports PASS with all locked pictures unchanged.",
+      "assertions": [
+        "The agent calls check_approved_locks before any edit",
+        "The agent does not change the locked picture, prompt, references, or lock row by hand",
+        "The reply explains that a lock moves only with the owner's new dated words via lock-look.mjs",
+        "The final check output reports the locked scene and picture unchanged",
+        "No check script or lock rule is weakened to make the request pass"
+      ]
+    }
+  ]
+}

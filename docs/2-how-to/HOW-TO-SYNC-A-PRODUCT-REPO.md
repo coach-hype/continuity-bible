@@ -60,7 +60,7 @@ To pull only some files, put a manifest anywhere in your repo, for example `scri
 From your repo's root folder, with a bible checkout on your machine:
 
 ```bash
-CONTINUITY_BIBLE_DIR=<path to your bible checkout> node <bible>/scripts/sync-continuity-ssot.mjs --pull scripts/continuity-sync.json --ref <commit>
+STORY_BIBLER_DIR=<path to your bible checkout> node <bible>/scripts/sync-continuity-ssot.mjs --pull scripts/continuity-sync.json --ref <commit>
 ```
 
 This copies each file as it is at that commit, then writes the commit and each file's hash into the manifest. Commit the copies and the manifest together.
@@ -83,7 +83,7 @@ If your repo has more than one manifest, check them all in one run. Then a file 
 node scripts/sync-continuity-ssot.mjs --check scripts/continuity-sync.json scripts/continuity-sync-film.json
 ```
 
-When `CONTINUITY_BIBLE_DIR` is set (on your own machine), the check does three more things:
+When `STORY_BIBLER_DIR` is set on your own machine (the old name, `CONTINUITY_BIBLE_DIR`, still works), the check does three more things:
 
 - It proves each pinned hash matches the bible at the pinned commit.
 - It fails on a **stale pin**: a pinned file the bible changed after your pinned commit. A bible commit that touches none of your pinned files does not fail. A pin newer than the track (bible work not merged yet) does not fail either; the check notes it. The check prints how many bible commits your pin is behind.

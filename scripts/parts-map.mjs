@@ -11,7 +11,7 @@
  * Next step: open the map. A part marked "no header yet" or "header not finished" is in the baseline. Give it
  *   its four lines.
  *
- * Terms, each with its concept page in the continuity bible:
+ * Terms, each with its concept page in Story Bibler:
  *   self-explaining part: docs/4-explanation/concepts/SELF-EXPLAINING-PART.md
  *   stale docs (why the map is generated): docs/4-explanation/concepts/STALE-DOCS.md
  */

@@ -1,0 +1,16 @@
+{
+  "skill_name": "story-bibler",
+  "should_trigger": [
+    "Check this scene for continuity drift against the story bible.",
+    "Run the continuity check on dinner-his-plate and fix what fails.",
+    "Is this locked scene's picture and prompt still protected?",
+    "Compile the panel prompt for this scene from the Bible.",
+    "Run the wardrobe continuity check on the story repo.",
+    "Give me the resolved scene context for this scene."
+  ],
+  "should_not_trigger": [
+    "Write a brand-new short story with no continuity check.",
+    "Change the Story Bibler engine's check rules from inside the story repo.",
+    "Edit this UI component's spacing."
+  ]
+}

@@ -8,7 +8,7 @@
  *   Each approval is added to <git-dir>/owner-approvals.jsonl, which stays on this machine.
  * Next step: if it returns null, fix the numbers instead of asking again. The list only goes down.
  *
- * Terms, each with its concept page in the continuity bible:
+ * Terms, each with its concept page in Story Bibler:
  *   shrink-only list (baseline): docs/4-explanation/concepts/SHRINK-ONLY-LIST.md
  */
 import { appendFileSync, closeSync, openSync, readSync, writeSync } from "node:fs";

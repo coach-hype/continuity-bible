@@ -5,7 +5,7 @@
 // How to use it: run node --test test/self-explaining.test.mjs. npm run verify runs it too.
 // Next step: when you add a rule to the check, add a case here that fails without it.
 //
-// Terms, each with its concept page in the continuity bible:
+// Terms, each with its concept page in Story Bibler:
 //   self-explaining part: docs/4-explanation/concepts/SELF-EXPLAINING-PART.md
 //   backslide (what these tests guard against): docs/4-explanation/concepts/BACKSLIDE.md
 import test from "node:test";

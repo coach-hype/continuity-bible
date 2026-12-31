@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// WHAT IS THIS: the Continuity Bible recorder. A local web page for voicing any story world,
+// WHAT IS THIS: Story Bibler recorder. A local web page for voicing any story world,
 //   section by section, with background audio cleanup and transcripts.
 // PURPOSE: one recorder for every project. Each project points it at its own content with a
 //   recorder.json (see SPEC.md and recorder.schema.json); nothing here names a project.

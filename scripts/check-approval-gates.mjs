@@ -10,7 +10,7 @@
  *   scripts/approval-baseline.json, a shrink-only list: the same line may not appear again, and the count may not rise.
  * Next step: on a hit, change the line so it says what to do, then run --write-baseline to drop the old row.
  *
- * Terms, each with its concept page in the continuity bible:
+ * Terms, each with its concept page in Story Bibler:
  *   shrink-only list (baseline): docs/4-explanation/concepts/SHRINK-ONLY-LIST.md
  *   gate: docs/4-explanation/concepts/GATE.md
  */

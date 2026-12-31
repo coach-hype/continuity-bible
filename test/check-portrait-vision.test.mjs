@@ -3,7 +3,7 @@
  * Why it exists: The gate must never pass a picture without a real measurement, and must never invent one.
  * How to use it: Run node --test test/check-portrait-vision.test.mjs.
  * Next step: Run npm run verify to test the whole project.
- * Governance: continuity-bible framework SSOT.
+ * Governance: Story Bibler framework SSOT.
  *
  * ROLE: Portrait vision gate test suite, including anti-fabrication regression tests.
  * READS LIKE: Automated machine vision integration test with adversarial fixtures.

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="#dfe5e3"/>
+  <g transform="rotate(-7 512 512)">
+    <rect x="250" y="190" width="524" height="644" fill="#14171a"/>
+    <g fill="#f2b632"><rect x="282" y="218" width="40" height="28" rx="6"/><rect x="366" y="218" width="40" height="28" rx="6"/><rect x="450" y="218" width="40" height="28" rx="6"/><rect x="534" y="218" width="40" height="28" rx="6"/><rect x="618" y="218" width="40" height="28" rx="6"/><rect x="702" y="218" width="40" height="28" rx="6"/><rect x="282" y="778" width="40" height="28" rx="6"/><rect x="366" y="778" width="40" height="28" rx="6"/><rect x="450" y="778" width="40" height="28" rx="6"/><rect x="534" y="778" width="40" height="28" rx="6"/><rect x="618" y="778" width="40" height="28" rx="6"/><rect x="702" y="778" width="40" height="28" rx="6"/></g>
+    <rect x="282" y="274" width="460" height="476" fill="#f1f5f3"/>
+    <path d="M512 398c-44-38-104-46-158-32v254c54-14 114-6 158 32 44-38 104-46 158-32V366c-54-14-114-6-158 32z" fill="#14171a"/><path d="M512 398v254" stroke="#f1f5f3" stroke-width="14"/>
+  </g>
+  <path d="M590 268C420 236 262 330 250 520c-10 180 118 282 288 272 176-10 262-146 244-300C764 340 634 262 470 296" fill="none" stroke="#1c4fc4" stroke-width="34" stroke-linecap="round"/>
+</svg>

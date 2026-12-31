@@ -1,0 +1,14 @@
+{
+  "_about": {
+    "what": "The folders whose words and buttons the ADHD design check reads.",
+    "why": "People stop reading when a page nags, stalls or has a button that does nothing.",
+    "how": "The check reads this file. Its counts of old problems may only go down.",
+    "next": "When you add a page people see, add its folder to copy_roots and run the check again."
+  },
+  "copy_roots": [
+    "apps/viewer/ui",
+    "plugins/story-bibler/examples",
+    "plugins/story-bibler/preview"
+  ],
+  "surfaces": []
+}

@@ -3,7 +3,7 @@
  * Why it exists: Vision receipts must fail when the numbers were not measured from pixels.
  * How to use it: Run node --test test/vision-integrity.test.mjs.
  * Next step: Run npm run verify to test the whole project.
- * Governance: continuity-bible framework SSOT.
+ * Governance: Story Bibler framework SSOT.
  *
  * ROLE: Adversarial test suite for receipt replay and fraud defences.
  * READS LIKE: Red-team test set: each case is a specific way someone could fake a receipt.

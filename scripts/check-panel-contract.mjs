@@ -5,7 +5,7 @@
  * How to use it: Run node scripts/check-panel-contract.mjs <chapter.json>. Add --schema <path> or --registry <path> when they live elsewhere.
  * Next step: Fix each FAIL line it prints, then run the check again.
  *
- * Terms, each with its concept page in the continuity bible:
+ * Terms, each with its concept page in Story Bibler:
  *   panel contract: docs/4-explanation/concepts/PANEL-CONTRACT.md
  *   rules the computer checks: docs/4-explanation/concepts/RULES-THE-COMPUTER-CHECKS.md
  *

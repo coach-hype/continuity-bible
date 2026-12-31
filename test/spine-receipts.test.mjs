@@ -28,7 +28,7 @@ function tempRepo() {
     id: "INV-001",
     statement: "Keep one name for one person.",
     evidence: [{ file: "canon/CANON.md", line: 1 }],
-    owning_repo: "continuity-bible",
+    owning_repo: "story-bibler",
     enforcement: { status: "existing", coverage: "full", mechanism: "test/spine-receipts.test.mjs" },
   };
   const files = {

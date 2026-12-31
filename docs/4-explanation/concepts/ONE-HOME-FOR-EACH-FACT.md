@@ -47,7 +47,7 @@ All terms: [concept index](../../3-reference/CONCEPT-INDEX.md).
   "description": "Each fact is written down in exactly one place. Everything else reads it from there.",
   "inDefinedTermSet": {
     "@type": "DefinedTermSet",
-    "name": "Continuity bible concepts"
+    "name": "Story Bibler concepts"
   }
 }
 </script>

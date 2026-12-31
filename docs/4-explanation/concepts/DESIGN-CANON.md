@@ -75,7 +75,7 @@ All terms: [concept index](../../3-reference/CONCEPT-INDEX.md).
   "description": "One file that holds each design rule of a site as an entry. Each entry has one test that runs on the built page.",
   "inDefinedTermSet": {
     "@type": "DefinedTermSet",
-    "name": "Continuity bible concepts"
+    "name": "Story Bibler concepts"
   }
 }
 </script>

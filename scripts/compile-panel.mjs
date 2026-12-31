@@ -7,7 +7,7 @@
  * How to use it: run it with a scene name: node scripts/compile-panel.mjs --scene <slug>.
  * Next step: pass the prompt and the picture links to your art tool.
  *
- * Terms, each with its concept page in the continuity bible:
+ * Terms, each with its concept page in Story Bibler:
  *   panel contract: docs/4-explanation/concepts/PANEL-CONTRACT.md
  *   one home for each fact: docs/4-explanation/concepts/ONE-HOME-FOR-EACH-FACT.md
  *   model-agnostic art style: docs/4-explanation/concepts/MODEL-AGNOSTIC-ART-STYLE.md

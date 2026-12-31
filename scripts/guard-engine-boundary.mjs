@@ -7,7 +7,7 @@
  * How to use it: run node scripts/guard-engine-boundary.mjs. Pass --root to point at another folder.
  * Next step: if a count fell, run the same command with --update-baseline.
  *
- * Terms, each with its concept page in the continuity bible:
+ * Terms, each with its concept page in Story Bibler:
  *   shrink-only list: docs/4-explanation/concepts/SHRINK-ONLY-LIST.md
  */
 import { spawnSync } from "node:child_process";

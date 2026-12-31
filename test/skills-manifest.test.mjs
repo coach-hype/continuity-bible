@@ -1,5 +1,5 @@
 /**
- * What this is: Tests for the continuity-bible essential skills and manifest.
+ * What this is: Tests for the Story Bibler essential skills and manifest.
  * Why it exists: Proves all 6 agent skills conform to Karpathy principles and Agent Skills standards.
  * How to use it: Run node --test test/skills-manifest.test.mjs to execute these checks.
  * Next step: Run npm test to verify the full suite.
@@ -18,10 +18,10 @@ test("skills manifest exists and defines the 6 essential skills", () => {
   assert.ok(fs.existsSync(manifestPath), "skills-manifest.json must exist");
 
   const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
-  assert.equal(manifest.name, "continuity-bible-skills");
+  assert.equal(manifest.name, "story-bibler-skills");
 
   const expectedSkills = [
-    "continuity-bible",
+    "story-bibler-toolkit",
     "character-lock",
     "same-art-style",
     "scene-continuity",

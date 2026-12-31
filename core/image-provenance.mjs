@@ -10,7 +10,7 @@
  * Next step: change a record's file on purpose and run node scripts/check-image-provenance.mjs --check; it must say
  *   the slot changed its file.
  *
- * Terms, each with its concept page in the continuity bible:
+ * Terms, each with its concept page in Story Bibler:
  *   provenance: docs/4-explanation/concepts/PROVENANCE.md
  */
 import crypto from "node:crypto";

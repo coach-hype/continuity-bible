@@ -1,4 +1,4 @@
-# Continuity Bible
+# Story Bibler
 
 This framework makes sure a character looks like the SAME person in every picture of a story. There is one file that says what each person looks like — their eye color, hair, skin, and what they never look like. Every new picture of that person is measured against that one file by a computer program. If the picture doesn't match, it gets thrown out automatically and redrawn until it does. Nobody has to remember the rules, and nobody gets asked 'does this look right?' — the program says yes or no, and the computer stops anyone from using a picture the program rejected. The rules live in exactly one place: if a fact about a character changes, you change it there, and everywhere else updates on its own.
 
@@ -9,7 +9,7 @@ This framework makes sure a character looks like the SAME person in every pictur
 
 > **Public, structure only.** This repo is public. It holds structures: schemas, checks, pages, docs, and made-up demo stories that show how they work. It never holds the owner's personal details, personal stories or own projects, such as a real music video. Those live in the story repo that uses the Bible. `npm run verify` runs the publication gate (`scripts/check-private.mjs`). It fails on home folder paths and on the owner's private words, which live in a gitignored `.private-terms` file and are never published.
 
-> *Previously named Narrative Token SSOT.* A continuity bible is the living record a production keeps so a long series does not drift out of its own facts. Why this name, what was rejected, what is still free and whether to buy a domain: [Naming, availability and the parked domain decision](docs/3-reference/NAMING.md).
+> *Previously named Continuity Bible, and before that Narrative Token SSOT.* A continuity bible is the living record a production keeps so a long series does not drift out of its own facts. Why this name, what was rejected, what is still free and whether to buy a domain: [Naming, availability and the parked domain decision](docs/3-reference/NAMING.md).
 
 > Keep your characters the same people from the first picture to the last. One file says who they are. Your story pages and picture prompts point at that file instead of repeating it. A checker catches the slip before you paste.
 >
@@ -69,6 +69,8 @@ Run `npm run check` to verify your new entry.
 | :--- | :--- |
 | `schemas/` | Rules for how all data files must look so no fields are missing. |
 | `scripts/` | Code tools that check rules, test pictures, and write files. |
+| `apps/viewer/` | The Story Bibler desktop window. It shows a story's pictures, people, places and problems, live. |
+| `plugins/story-bibler/` | The Open Design plugin. It gives any AI agent seven story tools. |
 | `scripts/gates/` | Checks that stop bad pictures from getting through. |
 | `scripts/receipts/` | Tools that stamp verified pictures and keep the chain. |
 | `test/` | Automated tests that prove our tools catch all mistakes. |
@@ -414,7 +416,7 @@ dropped: across-town (was spread 3 of 5; retired in every edition when applied)
 
 `render` prints each version for your readers; when one wins, `apply` writes exactly it into the records, names as tokens, and proves the records render as the tested text, or puts every file back. A spread an AI drafted and the readers liked is not written: it becomes a labelled empty place in the book, draft beside it, until you write it. The loop, and the three rules an AI is held to: [How to test a change to the words before you make it](docs/2-how-to/HOW-TO-TEST-A-CHANGE-BEFORE-YOU-MAKE-IT.md).
 
-## What Continuity Bible is and what it is not
+## What Story Bibler is and what it is not
 
 It is a framework. It holds the rules, the data shapes and the checks that keep a story the same from start to end. It works for any story and any AI model.
 
@@ -433,7 +435,7 @@ It is not a story. It holds no real cast, plot or brand. Each story lives in its
 
 Two remotes, two jobs. Each one is named in `scripts/remotes.config.json`, and every script reads it from there.
 
-- **The private test and work repo is GitLab:** `coachhype/continuity-bible`, the remote named `origin`. Every branch, merge request and merge happens there. Push your branch to `origin` and open a merge request with `glab mr create`.
+- **The private test and work repo is GitLab:** `coachhype/story-bibler`, the remote named `origin`. Every branch, merge request and merge happens there. Push your branch to `origin` and open a merge request with `glab mr create`.
 - **The public repo is GitHub, where finished work is published:** `github.com/coach-hype/continuity-bible`, the remote named `github`. It receives finished `main` from `bash scripts/publish-to-github.sh` and nothing else. The script refuses unless you are on a clean `main` at the tip of `origin/main`, runs the publication gate and `npm run verify`, then pushes `main` fast-forward only. A pre-push guard (`scripts/guard-publish-target.mjs`) refuses any other push to `github`.
 - **Public on GitHub.** Owner, 2026-12-23: the GitHub repo is public and stays public. It is where finished, published work goes. GitLab stays the private test and work repo.
 - **If they ever differ:** `git fetch --all && git rev-list --count origin/main..github/main && git rev-list --count github/main..origin/main`. Both numbers should be 0 after a publish. If the first is not, merge `github/main` into a branch from `origin/main`, verify, and open a merge request on `origin`. Never merge on GitHub.

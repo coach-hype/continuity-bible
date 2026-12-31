@@ -21,7 +21,7 @@ A research process any agent can run on a local model. And a policy engine. It p
 
 ## Where this repo lives
 
-The private test and work repo is GitLab `coachhype/continuity-bible` (the remote named `origin`). Every branch happens there. So does every merge request. So does every merge. GitHub `github.com/coach-hype/continuity-bible` (the remote named `github`) is the public repo where finished, published work goes. It gets finished `main` from `bash scripts/publish-to-github.sh`. Nothing else goes there.
+The private test and work repo is GitLab `coachhype/story-bibler` (the remote named `origin`). Every branch happens there. So does every merge request. So does every merge. GitHub `github.com/coach-hype/continuity-bible` (the remote named `github`) is the public repo where finished, published work goes. It gets finished `main` from `bash scripts/publish-to-github.sh`. Nothing else goes there.
 
 It is public and stays public (Owner, 2026-12-23: GitHub is where finished, published work goes; GitLab is the private test and work repo). Reasons: [Repository norms](4-explanation/REPOSITORY-NORMS.md) section 8.
 
@@ -143,3 +143,4 @@ computed from real pictures instead of guessed.
   - [ADR-030 The bible owns rules and a story repo pulls them](4-explanation/decisions/ADR-030-the-bible-owns-rules-and-a-story-repo-pulls-them.md). Who owns a rule, who owns a fact, and how a rule reaches a story.
   - [ADR-031 One recorder for every world](4-explanation/decisions/ADR-031-one-recorder-for-every-world.md). One voice recorder in the bible; each project points it at its own sections.
   - [ADR-032 A music video keeps who sings in a voice map and what each mouth does on the shot](4-explanation/decisions/ADR-032-music-video-voice-map-and-mouth-field.md).
+  - [ADR-033 One repo and one name, Story Bibler](4-explanation/decisions/ADR-033-one-repo-one-name-story-bibler.md).

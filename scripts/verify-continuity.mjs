@@ -63,6 +63,9 @@ export function gitEnvFor() {
 
 /** The name of the repo a folder belongs to, even inside a worktree. */
 export function repoName(root) {
+  // A repo that records its own address is named by it, so a clone in a folder with another name still passes.
+  const project = (readJson(path.join(root, "scripts", "remotes.config.json")) || {}).record?.project;
+  if (project) return path.basename(project);
   try {
     const common = execFileSync("git", ["rev-parse", "--path-format=absolute", "--git-common-dir"], { cwd: root, encoding: "utf8", env: gitEnvFor() }).trim();
     return path.basename(path.dirname(common));
@@ -495,10 +498,19 @@ async function buildChecks(root, ledgers, config) {
       return evidence.mains.has("scripts/check-self-explaining.mjs") ? { status: "ok" } : { status: "fail", problems: ["check-self-explaining.mjs exists but npm run verify never executed it. Fix: make a verify step run it."], note: stepNote(evidence) };
     },
     "no-dependencies": () => {
-      const deps = Object.keys(pkg.dependencies || {});
-      const dev = Object.keys(pkg.devDependencies || {});
-      const all = [...deps, ...dev];
-      return all.length ? { status: "fail", problems: all.map((name) => `package.json depends on "${name}". This repo runs on Node's own library.`) } : { status: "ok" };
+      // Only plugins/<name> and apps/<name> may use packages. They sit outside the engine, and the engine never loads them.
+      const problems = [];
+      for (const file of walk(root, (f) => path.basename(f) === "package.json")) {
+        const rel = path.relative(root, file).split(path.sep).join("/");
+        if (/^(plugins|apps)\/[^/]+\/package\.json$/.test(rel)) continue;
+        const { dependencies = {}, devDependencies = {} } = rel === "package.json" ? pkg : JSON.parse(readText(file));
+        for (const name of Object.keys({ ...dependencies, ...devDependencies })) problems.push(`${rel} depends on "${name}". The engine runs on Node's own library. Only plugins/ and apps/ may use packages.`);
+      }
+      const engine = ["scripts", "core", "bin"].filter((dir) => fs.existsSync(path.join(root, dir))).flatMap((dir) => walk(path.join(root, dir), (f) => f.endsWith(".mjs")));
+      for (const file of engine) {
+        if (/(?:from\s+|import\s*\(?\s*)["'][^"']*\/(?:plugins|apps)\//.test(readText(file))) problems.push(`${path.relative(root, file)} loads code from plugins/ or apps/. The engine must work without them.`);
+      }
+      return problems.length ? { status: "fail", problems } : { status: "ok" };
     },
     "files-cover-reads": () => {
       const files = Array.isArray(pkg.files) ? pkg.files : [];

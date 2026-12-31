@@ -1,6 +1,6 @@
 // What this is: the balloon drawer. It places each balloon beside its speaker's face and draws its shape and tail in SVG.
 // Why it exists: a balloon placed by hand lands anywhere. A speech tail must point at the mouth and a thought trail at the
-//   head, and no balloon may cover a face (continuity bible findings ehk-14, ehk-15, ehk-10).
+//   head, and no balloon may cover a face (Story Bibler findings ehk-14, ehk-15, ehk-10).
 // How to use it: load it as a module on a page whose panels hold balloons. The picture needs its speaker in
 //   site-src/speaker-anchors.json; the build writes that onto the <img> as data-speakers.
 // Next step: run node scripts/check-balloons.mjs (add --browser to measure the drawn tails).

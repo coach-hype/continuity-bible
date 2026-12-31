@@ -5,7 +5,7 @@ triadic_leg: diataxis
 diataxis_mode: understand
 canonical_path: docs/4-explanation/SEO-AND-DISCOVERY.md
 status: active
-last_reviewed: 2026-10-23
+last_reviewed: 2026-12-31
 canonical: true
 what: The SEO plan for this repo. It names one search term and the pages that must show it.
 why: A term picked in chat gets lost. This page keeps it where a session can check it.
@@ -27,7 +27,7 @@ next: Read docs/3-reference/NAMING.md before you pick another term.
 
 ## The goal
 
-**Primary term: `continuity bible`.** Use the exact phrase. Write it lowercase in prose. Capitalise it as a proper noun only when you name the product.
+**Primary term: `continuity bible`.** Use the exact phrase. Write it lowercase in prose. The product is called Story Bibler, so never capitalise the term as a name.
 
 **Why this term and not a branded one.** Nobody owns it as a product. Today it returns explainer articles, not software. Those are a script supervisor's guide, a vertical-drama production guide, and a job description for a script coordinator. It is also the trade's own word for the artifact this repository automates. So the phrase carries intent: whoever types it is already trying to stop a story drifting. See [NAMING.md](../3-reference/NAMING.md) for the full decision and the rejected names.
 
@@ -49,10 +49,10 @@ Use it in ordinary prose only where it is genuinely accurate. Never stuff it. Ne
 
 | Surface | Requirement | State |
 |---|---|---|
-| Repository name | `continuity-bible` | done |
+| Repository name | `story-bibler`; the description carries the term | GitHub rename waits for the owner |
 | Repository description (GitHub) | leads with the term | done |
 | GitHub topics | `continuity-bible`, `story-bible`, `series-bible`, `narrative-continuity` | done |
-| `README.md` H1 | Continuity Bible | done |
+| `README.md` H1 | Story Bibler | done |
 | `README.md` first paragraph | defines the term in one plain sentence | done |
 | `package.json` description | term first, human line second | done |
 | `package.json` keywords | the four exact phrase variants | done |

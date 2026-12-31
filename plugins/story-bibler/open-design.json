@@ -1,0 +1,119 @@
+{
+  "$schema": "https://open-design.ai/schemas/plugin.v1.json",
+  "specVersion": "1.0.0",
+  "name": "story-bibler",
+  "title": "Story Bibler",
+  "version": "0.1.0",
+  "description": "Checks and fixes story continuity against your story bible in any linked repo. Resolves scene context, compiles panel and shot prompts, checks wardrobe continuity and approved picture locks, and re-runs the Bible's checks after every edit. If a fact is not in the Bible yet, it says so and never guesses.",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Coach Hype",
+    "url": "https://coachhype.com"
+  },
+  "homepage": "https://github.com/coach-hype/story-bibler/tree/main/plugins/story-bibler",
+  "icon": "./icon.svg",
+  "tags": [
+    "refine",
+    "continuity",
+    "story",
+    "story-bible",
+    "mcp",
+    "review"
+  ],
+  "compat": {
+    "agentSkills": [
+      { "path": "./SKILL.md" }
+    ]
+  },
+  "od": {
+    "kind": "scenario",
+    "taskKind": "tune-collab",
+    "mode": "refine",
+    "platform": "desktop",
+    "scenario": "story-continuity",
+    "engineRequirements": {
+      "od": ">=0.27.4"
+    },
+    "preview": {
+      "type": "html",
+      "entry": "./preview/index.html",
+      "poster": "./preview/poster.png",
+      "video": "./preview/demo.mp4",
+      "motion": "static"
+    },
+    "useCase": {
+      "query": "Check and fix continuity for scene {{scene_slug}} in my linked story repo against the story bible. Use the Bible's tools, never guess a missing fact, and re-run the continuity check after every edit. Report the check output and the files changed.",
+      "exampleOutputs": [
+        {
+          "path": "./examples/example.html",
+          "title": "Approved picture check on the sample story"
+        }
+      ]
+    },
+    "context": {
+      "skills": [
+        { "path": "./SKILL.md" }
+      ],
+      "mcp": [
+        {
+          "name": "story-bibler",
+          "command": "npx",
+          "args": ["-y", "story-bibler-mcp@0.1.0"]
+        }
+      ],
+      "atoms": [
+        "todo-write",
+        "critique-theater",
+        "diff-review"
+      ]
+    },
+    "pipeline": {
+      "stages": [
+        { "id": "resolve", "atoms": ["todo-write"], "onFailure": "abort" },
+        {
+          "id": "check",
+          "atoms": ["critique-theater"],
+          "repeat": true,
+          "until": "critique.score>=4 || iterations>=3",
+          "onFailure": "abort"
+        },
+        { "id": "fix", "atoms": ["diff-review"], "onFailure": "abort" },
+        {
+          "id": "recheck",
+          "atoms": ["critique-theater"],
+          "repeat": true,
+          "until": "critique.score>=4 || iterations>=3",
+          "onFailure": "abort"
+        }
+      ]
+    },
+    "inputs": [
+      {
+        "name": "scene_slug",
+        "type": "string",
+        "label": "Scene slug",
+        "required": true
+      },
+      {
+        "name": "story_id",
+        "type": "string",
+        "label": "Story id",
+        "required": false
+      },
+      {
+        "name": "story_root",
+        "type": "string",
+        "label": "Story repo folder",
+        "required": false,
+        "placeholder": "defaults to the linked project folder"
+      }
+    ],
+    "capabilities": [
+      "prompt:inject",
+      "mcp",
+      "fs:write",
+      "subprocess",
+      "network"
+    ]
+  }
+}
