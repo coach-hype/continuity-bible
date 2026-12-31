@@ -55,7 +55,7 @@ Work happens on `<agent>/<task>` or `<you>/<task>` branches. For agents it happe
 
 Two remotes, two jobs. GitLab (`coachhype/continuity-bible`, named `origin`) is the private test and work repo: every branch, merge request and merge happens there. Merge requests open there with `glab mr create`. When a merge request conflicts with `main`, merge `origin/main` in the worktree (`git fetch origin main && git merge origin/main`). Keep `main`'s newer wording where both sides touched a line. Add the branch's lines beside it, and run `npm run verify`. An agent app's own base-branch sync may refuse a worktree the agent created. The manual merge is the path.
 
-GitHub (`github.com/enclave402/continuity-bible`, named `github`) is the public repo where finished, published work goes. It receives finished `main` from `bash scripts/publish-to-github.sh` and nothing else. No branch is pushed there and no pull request is opened there.
+GitHub (`github.com/coach-hype/continuity-bible`, named `github`) is the public repo where finished, published work goes. It receives finished `main` from `bash scripts/publish-to-github.sh` and nothing else. No branch is pushed there and no pull request is opened there.
 
 ## 9. Evidence before claims
 
