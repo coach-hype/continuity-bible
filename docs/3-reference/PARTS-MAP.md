@@ -25,7 +25,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 
 **Next step:** Run node scripts/parts-map.mjs after you add a part. The check fails if this page is out of date.
 
-548 parts. 518 explain themselves. The rest are in the baseline and get their header when next changed.
+551 parts. 521 explain themselves. The rest are in the baseline and get their header when next changed.
 
 ## (top folder)
 
@@ -245,6 +245,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [schemas/reference-pack-slot-specs.v1.schema.json](../../schemas/reference-pack-slot-specs.v1.schema.json) | The schema for the 21 art pack slots. |
 | [schemas/scene-context.v1.schema.json](../../schemas/scene-context.v1.schema.json) | the schema for one resolved scene context. |
 | [schemas/scene.v1.schema.json](../../schemas/scene.v1.schema.json) | the shape of one scene file. |
+| [schemas/setting.v1.schema.json](../../schemas/setting.v1.schema.json) | the shape of a story's setting, its time and place, also called the period lock. |
 | [schemas/shot-sheet.v1.schema.json](../../schemas/shot-sheet.v1.schema.json) | the shape of a shot sheet. It lists a story's scenes and shots in order. |
 | [schemas/shot-sheet.v2.schema.json](../../schemas/shot-sheet.v2.schema.json) | the shape of a shot sheet. It lists a story's scenes and shots in order. |
 | [schemas/shot-spatial.v1.schema.json](../../schemas/shot-spatial.v1.schema.json) | A scene with places, actions and views. |
@@ -454,6 +455,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/shot-list-profiles.v1.json](../../scripts/shot-list-profiles.v1.json) | The shot list profiles. Each profile names the fields every shot must fill, and the parts every picture or video prompt is built from. |
 | [scripts/showcase.mjs](../../scripts/showcase.mjs) | *no header yet (in the baseline)* |
 | [scripts/spine.mjs](../../scripts/spine.mjs) | the command-line face of the spine in core/. |
+| [scripts/story-records.mjs](../../scripts/story-records.mjs) | the rules for the records a story layout names: the period lock, the credit, the picture history and the verdicts. |
 | [scripts/story-variants.mjs](../../scripts/story-variants.mjs) | the tool that tests story variants and writes the winner back. |
 | [scripts/story.mjs](../../scripts/story.mjs) | the loader and check tool for story scenes and reading orders. |
 | [scripts/storyboard-prompt.mjs](../../scripts/storyboard-prompt.mjs) | the tool that turns a folder's shot-sheet.json (and voice-map.json, if it is there) into storyboard-prompt.md. You paste that file into an AI that makes pictures, such as Gemini, with one reference picture of each character attached. |
@@ -587,6 +589,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [test/store-lifecycle.test.mjs](../../test/store-lifecycle.test.mjs) | the store lifecycle test. One prop reads, composes, proposes, refuses, writes, gates, replays and receipts. |
 | [test/story-audit.test.mjs](../../test/story-audit.test.mjs) | tests for the story audit console, builder, and receipt schema. |
 | [test/story-noun-contamination.test.mjs](../../test/story-noun-contamination.test.mjs) | story-noun contamination tests. The nouns come from real downstream content, read at run time: the cast ids of the retired product climax plates in git (bdb76ea:registry/climax-plates.json), plus any names in a downstream checkout named by CONTINUITY_DOWNSTREAM_NAMES (a file with one name per line). No noun is written to this repo. |
+| [test/story-records.test.mjs](../../test/story-records.test.mjs) | tests for the records a story layout names: the period lock, the credit, the picture history and the verdicts. |
 | [test/story-variants.test.mjs](../../test/story-variants.test.mjs) | tests for scripts/story-variants.mjs, the way to try a change to the words before you make it. |
 | [test/story.test.mjs](../../test/story.test.mjs) | tests for story editions and scene files. |
 | [test/storyboard-prompt.test.mjs](../../test/storyboard-prompt.test.mjs) | the tests for the one prompt that has a picture maker draw a whole storyboard. |

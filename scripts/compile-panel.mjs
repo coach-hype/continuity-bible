@@ -12,7 +12,8 @@
  *   one home for each fact: docs/4-explanation/concepts/ONE-HOME-FOR-EACH-FACT.md
  *   model-agnostic art style: docs/4-explanation/concepts/MODEL-AGNOSTIC-ART-STYLE.md
  *
- *   node scripts/compile-panel.mjs --scene <slug> [--story <id>] [--manifest <path>] [--registry <path>] [--out <file>] [--json]
+ *   node scripts/compile-panel.mjs --scene <slug> [--story <id>] [--manifest <path>] [--registry <path>] [--setting <file>] [--out <file>] [--json]
+ *   --setting names the story's period lock: its never list joins the negative prompt, less the exceptions for this scene.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -20,6 +21,7 @@ import { fileURLToPath } from "node:url";
 import { loadNames } from "./names.mjs";
 import { loadRegistry, outfitOf, readJson, readWardrobe, registryPath, surfacesOf, WARDROBE_LAYERS } from "./lib.mjs";
 import { wardrobeLine } from "./compile-shot.mjs";
+import { neverFor, readSetting } from "./story-records.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
@@ -48,11 +50,11 @@ export function assemblePositivePrompt({ visualDescription, characters = [], con
 }
 
 /**
- * Assemble negative prompt from prop negatives, outfit negatives, exclusive markers, and banned tokens.
+ * Assemble negative prompt from prop negatives, outfit negatives, exclusive markers, banned tokens, and the period lock.
  */
-export function assembleNegativePrompt({ propNegatives = [], outfitNegativesList = [], exclusiveMarkers = [], bannedTokens = [] }) {
+export function assembleNegativePrompt({ propNegatives = [], outfitNegativesList = [], exclusiveMarkers = [], bannedTokens = [], never = [] }) {
   const set = new Set();
-  for (const t of [...propNegatives, ...outfitNegativesList, ...exclusiveMarkers, ...bannedTokens]) {
+  for (const t of [...propNegatives, ...outfitNegativesList, ...exclusiveMarkers, ...bannedTokens, ...never]) {
     if (filled(t)) set.add(String(t).trim());
   }
   return [...set].join(", ");
@@ -177,6 +179,7 @@ export function compilePanel(options = {}) {
     outfitNegativesList,
     exclusiveMarkers: sceneData.exclusive_markers || [],
     bannedTokens: options.bannedTokens || [],
+    never: neverFor(options.setting, sceneSlug),
   });
 
   const attachments = assembleReferenceAttachments({
@@ -243,7 +246,7 @@ export function compilePanel(options = {}) {
     art_origin: artOrigin,
     continuity: {
       scene: sceneSlug,
-      story_day: sceneData.story_day || "day-1",
+      story_day: sceneData.story_day || "",
       time_of_day: sceneData.time_of_day || "",
       set: sceneData.set || sceneData.location || "",
       tone: sceneData.tone || "",
@@ -274,13 +277,14 @@ export function compilePanel(options = {}) {
 }
 
 function parseArgs(argv) {
-  const args = { scene: "", story: "", manifest: "", registry: "", out: "", json: false };
+  const args = { scene: "", story: "", manifest: "", registry: "", setting: "", out: "", json: false };
   for (let i = 2; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--scene") args.scene = argv[++i] || "";
     else if (a === "--story") args.story = argv[++i] || "";
     else if (a === "--manifest") args.manifest = argv[++i] || "";
     else if (a === "--registry") args.registry = argv[++i] || "";
+    else if (a === "--setting") args.setting = argv[++i] || "";
     else if (a === "--out") args.out = argv[++i] || "";
     else if (a === "--json") args.json = true;
   }
@@ -290,7 +294,7 @@ function parseArgs(argv) {
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const args = parseArgs(process.argv);
   if (!args.scene) {
-    process.stderr.write("usage: node scripts/compile-panel.mjs --scene <slug> [--story <id>] [--manifest <path>] [--out <file>] [--json]\n");
+    process.stderr.write("usage: node scripts/compile-panel.mjs --scene <slug> [--story <id>] [--manifest <path>] [--setting <file>] [--out <file>] [--json]\n");
     process.exit(2);
   }
 
@@ -301,11 +305,18 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     if (scenes[args.scene]) sceneData = { ...scenes[args.scene], slug: args.scene };
   }
 
+  let setting = null;
+  if (process.argv.includes("--setting")) {
+    try { setting = readSetting(args.setting); } catch (e) { process.stderr.write(`compile-panel: ${e.message}\n`); process.exit(1); }
+  }
+  if (!filled(sceneData.story_day)) process.stderr.write(`compile-panel: gap: scene "${args.scene}" has no story_day, so the day is left empty. Fix: add story_day to the scene record\n`);
+
   const result = compilePanel({
     scene: args.scene,
     story: args.story,
     manifest: args.manifest,
     registry: args.registry,
+    setting,
     sceneData
   });
 

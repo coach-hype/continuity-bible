@@ -236,6 +236,21 @@
       "kind": "check"
     },
     {
+      "source": "scripts/story-records.mjs",
+      "target": "scripts/continuity-bible/story-records.mjs",
+      "kind": "check"
+    },
+    {
+      "source": "schemas/setting.v1.schema.json",
+      "target": "scripts/continuity-bible/setting.v1.schema.json",
+      "kind": "schema"
+    },
+    {
+      "source": "schemas/image-provenance.v1.schema.json",
+      "target": "scripts/continuity-bible/image-provenance.v1.schema.json",
+      "kind": "schema"
+    },
+    {
       "source": "scripts/panel.mjs",
       "target": "scripts/continuity-bible/panel.mjs",
       "kind": "check"

@@ -5,7 +5,7 @@ triadic_leg: diataxis
 diataxis_mode: lookup
 canonical_path: docs/3-reference/SINGLE-MUTATION-GATE-ARCHITECTURE.md
 status: active
-last_reviewed: 2026-11-08
+last_reviewed: 2026-12-31
 canonical: true
 what: The page for the one script every story change goes through, and the rules it checks.
 why: So a person or an agent knows what each command writes and why a change was refused.
@@ -36,6 +36,7 @@ node scripts/mutate.mjs verify       <story-folder>
 - `--registry <path>` works with every command. The default is `character-registry.json` in the current folder.
 - `--worklog <repo>` names the repository whose `logs/story-mutations.jsonl` records the change. The default is the nearest folder at or above the story folder that holds `logs/story-mutations.jsonl`. With no log found, the change is refused before anything is written.
 - `--market-test <id>` or `--owner-auth <text>` may go on any change. It is required for a change that loses a value (rule 1).
+- `--expect <sha256>` may go on any change. It is the hash of the file as you read it: the scene records, or the picture history for a picture command. If the file changed since, the change is refused and nothing is written over. Each change prints the new hash. Without the flag, the gate still refuses a file that changes while it runs.
 - Exit codes: 0 when the change is written and logged, 1 when a rule refuses it, 2 when the command is malformed.
 
 | Command | What it writes |
@@ -76,9 +77,50 @@ node scripts/mutate.mjs add-scene    --layout <layout.json> --slug <slug> --payl
 | `layouts` | The page layouts a scene may use. `{ "list": "strips", "count": 3 }` means that layout needs a list of that many items. |
 | `slug_pattern` | The pattern a slug must match. Default: the story folder's. |
 | `picture_rules` | `{ "field", "value", "refuse", "says" }`: a scene whose field holds the value may not have a picture line that matches `refuse`. Example: an indoor scene with "street" in its picture line. Verify checks them. |
+| `cards` | The continuity cards file. |
+| `places` | The folder of places, one `<id>.json` each. |
+| `setting` | The period lock file (below). |
+| `locks` | The locked looks file. `scripts/lock-look.mjs` is its only writer. |
+| `provenance` | The picture history file. `add-picture` makes it. Name a new file if the story already has a log. |
+| `rules` | `{ "agents", "art" }`: the rule files for agents and for the art style. |
+| `credit` | `{ "creator", "line", "url", "rights", "rights_url", "ai_made" }`: who made the art and where the credit links. Links start with `https://`. Only `rights_url` may be left out. |
 | `next` | A line printed after a change, such as the command that rebuilds the pages. |
 
 In a layout story, props are wardrobe `item_id`s, so `set-prop` also takes `--character`, and that character must wear the prop. `verify --strict` fails on a wrist prop that declares only `worn_on`. Without `--strict` the gate prints it as a gap, because it computes the screen side from `worn_on`. A story folder always fails on it. Every other rule below holds the same way in both shapes. The tests are in `test/mutate-layout.test.mjs`.
+
+The last seven records are optional. When the layout names one, `verify` fails if the file is missing or has the wrong shape. Their paths stay inside the repo. The rules are in `scripts/story-records.mjs`, and the tests are in `test/story-records.test.mjs`.
+
+### The period lock (`setting`)
+
+```json
+{
+  "schema": "setting.v1",
+  "period": { "label": "Late 2020s city life", "from": 2026, "to": 2029 },
+  "home_place": "city-flat",
+  "must_fit": ["smartphones"],
+  "never": ["flip phones", "vintage cars"],
+  "exceptions": [{ "thing": "vintage cars", "why": "A restored classic car", "scenes": ["the-drive"] }]
+}
+```
+
+- Run `compile-panel.mjs` or `compile-shot.mjs` with `--setting <file>`. Each `never` item joins the avoid list of that prompt. An exception lifts it only in the scenes it names.
+- `verify` fails when a placed scene's picture line shows a `never` thing. It also fails on an exception with no reason, an unknown scene, or a `home_place` with no file.
+- The check reads words. It does not look at the picture. It also flags "no flip phones", so leave the `never` words out of the picture line.
+- A scene change that brings a `never` thing into its picture line is refused.
+
+### Pictures and verdicts
+
+```bash
+node scripts/mutate.mjs add-picture   --layout <layout.json> --file <picture> --slug <slug> (--prompt <text> | --prompt-file <file>) \
+                                      --tool <tool> [--model <model>] --author <who> --reason <text>
+node scripts/mutate.mjs judge-picture --layout <layout.json> --file <picture> --verdict <approved|rejected> --author <who> --reason <text>
+```
+
+- `add-picture` records the file's hash, prompt, tool, maker and scene. A new picture is always a `draft`. A record is never replaced: save a new version under a new name.
+- `judge-picture` marks it `approved` or `rejected`, with who, when and why. The maker never judges its own picture. An agent never overturns a person's verdict.
+- A changed file voids its verdict, because the hash no longer matches. `verify` then fails and names the file.
+- An approval here does not lock the look. `scripts/lock-look.mjs` does that.
+- **The limit:** the gate compares names. It cannot tell if an agent gives a false one.
 
 ## The assertion rules
 

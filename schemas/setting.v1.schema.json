@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/setting.v1.schema.json",
+  "title": "Period lock, version 1",
+  "description": "What this is: the shape of a story's setting, its time and place, also called the period lock. Why it exists: a wrong phone or car in one picture breaks the time and place of the whole story. How to use it: name the file under setting in your layout, then run node scripts/mutate.mjs verify --layout <file>. Next step: list the things that must never show, and give each exception a reason.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "period",
+    "never"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "The link or path to this schema."
+    },
+    "_about": {
+      "type": "object",
+      "description": "Four plain lines so a new reader knows what this file is."
+    },
+    "schema": {
+      "const": "setting.v1",
+      "description": "The name and version of this shape."
+    },
+    "period": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "from",
+        "to"
+      ],
+      "description": "When the story takes place.",
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The time in a few plain words."
+        },
+        "from": {
+          "type": "integer",
+          "description": "The first year of the story."
+        },
+        "to": {
+          "type": "integer",
+          "description": "The last year of the story."
+        }
+      }
+    },
+    "home_place": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The id of the story's main place: a file in the places folder."
+    },
+    "must_fit": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "Things that belong in this time and place.",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "description": "One thing that fits."
+      }
+    },
+    "never": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "Things no picture may show. Each one joins the avoid list of every picture prompt.",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "description": "One thing that must not show."
+      }
+    },
+    "exceptions": {
+      "type": "array",
+      "description": "Things from the never list that a few scenes may show.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "thing",
+          "why",
+          "scenes"
+        ],
+        "description": "One exception.",
+        "properties": {
+          "thing": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The thing, written as it is in never."
+          },
+          "why": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Why these scenes may show it."
+          },
+          "scenes": {
+            "type": "array",
+            "uniqueItems": true,
+            "description": "The scenes that may show it.",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "description": "One scene slug."
+            },
+            "minItems": 1
+          }
+        }
+      }
+    }
+  }
+}

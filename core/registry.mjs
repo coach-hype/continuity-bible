@@ -1576,6 +1576,11 @@ export function checkRegistry(registry) {
     return `character "${m[1]}", field "${m[2]}": ${m[3]}.${hint}`;
   };
   for (const problem of validate(schema, bare)) failures.push(`${registry._file}: ${plainSchema(problem)}`);
+  // Version 2 allows render_surfaces but does not define it, so version 1 stays the one home for a surface's shape.
+  if (registry.registry_version === 2 && bare.render_surfaces !== undefined) {
+    const v1 = readJson(SCHEMA_PATH);
+    for (const problem of validate(v1.properties.render_surfaces, bare.render_surfaces, "$.render_surfaces", v1)) failures.push(`${registry._file}: ${problem.startsWith("$.render_surfaces.") ? explainSchemaProblem(problem, { schema: v1, data: bare }) : problem}`);
+  }
   failures.push(...checkSpineLogDerivedBoundary(registry, spineCfg.boundary));
   const characters = normalizeCharacters(registry.characters || {});
   const { index, failures: indexFailures, retired } = buildIndex(registry);

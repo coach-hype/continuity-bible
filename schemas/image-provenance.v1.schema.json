@@ -23,12 +23,26 @@
           "file": { "type": "string", "minLength": 1, "description": "the file the slot shows now, as a path from the project root" },
           "sha256": { "type": "string", "minLength": 16, "description": "the hash of the bytes on disk; a changed file no longer matches" },
           "bytes": { "type": "number", "description": "the size of the file when the record was written" },
-          "prompt": { "type": "string", "minLength": 1, "description": "what was asked for: a file pointer (file:<path>#prompt) or unknown" },
+          "prompt": { "type": "string", "minLength": 1, "description": "what was asked for: the prompt itself, a file pointer (file:<path>#prompt) or unknown" },
           "model": { "type": "string", "minLength": 1, "description": "the model that made the picture, or unknown" },
           "tool": { "type": "string", "minLength": 1, "description": "the tool that made the picture, or unknown" },
           "date": { "type": "string", "description": "the day the file first entered git, or 1970-01-01 when that is unknown" },
           "date_source": { "type": "string", "enum": ["git-first-commit", "record", "unknown"], "description": "where the date came from" },
-          "source": { "type": "string", "minLength": 1, "description": "the approval state of the picture: approved, held or unknown" },
+          "source": { "type": "string", "minLength": 1, "description": "the approval state of the picture: draft, approved, rejected, held or unknown" },
+          "maker": { "type": "string", "minLength": 1, "description": "who made the picture: agent:<name> or human:<name>; add-picture writes it" },
+          "verdict": {
+            "type": "object",
+            "description": "the last judgment of this picture; judge-picture writes it, and the maker may not",
+            "additionalProperties": false,
+            "required": ["result", "by", "date", "sha256", "note"],
+            "properties": {
+              "result": { "type": "string", "enum": ["approved", "rejected"], "description": "what the checker decided" },
+              "by": { "type": "string", "minLength": 1, "description": "who checked it: agent:<name> or human:<name>" },
+              "date": { "type": "string", "minLength": 1, "description": "the day of the verdict" },
+              "sha256": { "type": "string", "minLength": 16, "description": "the hash of the bytes that were checked; a changed file voids the verdict" },
+              "note": { "type": "string", "minLength": 1, "description": "why, in the checker's words" }
+            }
+          },
           "evidence": { "type": "array", "description": "the real records the known values were read from, one line each", "items": { "type": "string", "minLength": 1 } }
         }
       }
