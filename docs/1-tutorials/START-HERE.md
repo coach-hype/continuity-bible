@@ -44,12 +44,12 @@ These steps were tested on a Mac. Once you have the folder, nothing here talks t
 
 **Did the README's quick start already?** Then you have the folder and `my-story`. Make sure the terminal is inside `my-story`: type `pwd` and press Enter, and the last part should be `my-story`. Then skip to step 3.
 
-The easiest way, with nothing extra to install: on the [project page](https://github.com/enclave402/narrative-token-ssot) press **Code**, then **Download ZIP**, and open the ZIP to unzip it. In the terminal, type `cd ` with a space after it, drag the unzipped folder onto the terminal window, and press Enter.
+The easiest way, with nothing extra to install: on the [project page](https://github.com/coach-hype/continuity-bible) press **Code**, then **Download ZIP**, and open the ZIP to unzip it. In the terminal, type `cd ` with a space after it, drag the unzipped folder onto the terminal window, and press Enter.
 
 If you use git, this does the same:
 
 ```bash
-git clone https://github.com/enclave402/narrative-token-ssot.git
+git clone https://github.com/coach-hype/continuity-bible.git
 cd narrative-token-ssot
 ```
 

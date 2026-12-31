@@ -75,7 +75,7 @@ A story audit is a visual [gate](GATE.md). It uses the [amnesiac protocol](SELF-
   ],
   "termCode": "concept-story-audit",
   "description": "A rapid dual-view visual review workflow combining human qualitative inspection with checkbox defect tagging and JSON receipt export for autonomous agent remediation.",
-  "inDefinedTermSet": "https://github.com/enclave402/continuity-bible"
+  "inDefinedTermSet": "https://github.com/coach-hype/continuity-bible"
 }
 </script>
 

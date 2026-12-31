@@ -28,7 +28,7 @@ next: Read "Parked: the domain" before you register continuitybible.com.
 ## The decision
 
 - **Repository and product name: Continuity Bible.** Chosen 2026-10-23 by the owner.
-- **GitHub:** `enclave402/continuity-bible` (renamed from `narrative-token-ssot`; GitHub redirects the old path).
+- **GitHub:** `coach-hype/continuity-bible` (renamed from `narrative-token-ssot`; GitHub redirects the old path).
 - **Local path:** `~/continuity-bible`.
 
 ## Why this term, and not an invented one
