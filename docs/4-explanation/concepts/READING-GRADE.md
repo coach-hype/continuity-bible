@@ -45,7 +45,7 @@ All terms: [concept index](../../3-reference/CONCEPT-INDEX.md).
   "description": "A school grade that says how hard a piece of text is to read. Grade 8 means a typical 13-year-old can read it.",
   "inDefinedTermSet": {
     "@type": "DefinedTermSet",
-    "name": "Continuity bible concepts"
+    "name": "Story Bibler concepts"
   }
 }
 </script>

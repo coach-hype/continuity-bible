@@ -49,7 +49,7 @@ The schema is `schemas/continuity/production-state.v1.schema.json`. The rules li
   "description": "One record that says what each shot is allowed to use now: exact file, hash, references, checker receipt and decision.",
   "inDefinedTermSet": {
     "@type": "DefinedTermSet",
-    "name": "Continuity bible concepts"
+    "name": "Story Bibler concepts"
   }
 }
 </script>

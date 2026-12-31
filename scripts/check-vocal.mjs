@@ -9,7 +9,7 @@
  *   have shots yet. Add --prompts to print the guard lines for each shot. Add --json for the report as data.
  * Next step: read docs/2-how-to/HOW-TO-MAP-WHO-SINGS-IN-A-MUSIC-VIDEO.md for the whole method.
  *
- * Terms, each with its concept page in the continuity bible:
+ * Terms, each with its concept page in Story Bibler:
  *   gate: docs/4-explanation/concepts/GATE.md
  *   one home for each fact (no hard coding): docs/4-explanation/concepts/ONE-HOME-FOR-EACH-FACT.md
  *

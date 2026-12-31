@@ -14,6 +14,11 @@
  *   node scripts/mutate.mjs set-prop     <story-folder> --slug <slug> --prop <prop-id> --intrinsic-wrist <left|right>
  *                                        --camera-facing <facing|back|profile> [--toward <screen-left|screen-right>] --author <who> [--reason <text>]
  *   node scripts/mutate.mjs verify       <story-folder>
+ *   node scripts/mutate.mjs add-picture   --layout <file> --file <picture> --slug <slug> (--prompt <text> | --prompt-file <file>)
+ *                                         --tool <tool> [--model <model>] --author <who> --reason <text>
+ *   node scripts/mutate.mjs judge-picture --layout <file> --file <picture> --verdict <approved|rejected> --author <who> --reason <text>
+ *   every change takes --expect <sha256>: the hash of the file as you read it (the scene records, or the picture history
+ *   for a picture command). A file that changed since is refused, not overwritten. The new hash is printed after a change.
  *   every command takes --registry <path> (default: character-registry.json in the current folder);
  *   every mutation takes --worklog <repo> (default: the nearest folder above the story that holds logs/story-mutations.jsonl)
  *   and may carry --market-test <id> or --owner-auth <text> to authorize a change that loses a value.
@@ -49,6 +54,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { loadStory, readParked, isSlot, SLUG, closest } from "./story.mjs";
 import { readJson, loadRegistry, buildIndex, resolve } from "./lib.mjs";
+import { LAYOUT_DEFAULTS, bookProblems, hashFile, layoutRecordProblems, neverProblems, pictureChange, readSetting, recordProblems, sameWorker, sha256, RECORD_PATH_KEYS, VERDICTS } from "./story-records.mjs";
 import { atomicLabels, labelRegExp, TOKEN } from "./names.mjs";
 import { projectLaterality, validatePropLateralityRegistry, lintPromptLaterality } from "./check-prop-continuity.mjs";
 // In this repo the store is core/store.mjs, one folder up. In a pulled story repo it lands in ./core beside this file.
@@ -58,11 +64,13 @@ const { applyMutation } = await (fs.existsSync(new URL("./core/store.mjs", impor
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 /** This script as the current folder sees it, for the Fix: lines (scripts/mutate.mjs here; a story repo's pinned path there). */
 const SELF = () => path.relative(process.cwd(), fileURLToPath(import.meta.url)).split(path.sep).join("/");
-export const COMMANDS = ["add-scene", "update-scene", "retire-scene", "set-prop", "verify"];
-const VALUE_FLAGS = ["slug", "payload", "patch", "after", "author", "reason", "market-test", "owner-auth", "prop", "intrinsic-wrist", "camera-facing", "toward", "registry", "worklog", "layout", "root", "character"];
+export const COMMANDS = ["add-scene", "update-scene", "retire-scene", "set-prop", "verify", "add-picture", "judge-picture"];
+const VALUE_FLAGS = ["slug", "payload", "patch", "after", "author", "reason", "market-test", "owner-auth", "prop", "intrinsic-wrist", "camera-facing", "toward", "registry", "worklog", "layout", "root", "character", "expect", "file", "prompt", "prompt-file", "tool", "model", "verdict"];
 const BOOLEAN_FLAGS = ["strict"];
 /** Flags only a layout story takes: its repo root, and the character who wears a wardrobe prop. */
 const LAYOUT_ONLY_FLAGS = ["root", "character"];
+/** Commands on the picture history, which only a layout names. */
+const PICTURE_COMMANDS = ["add-picture", "judge-picture"];
 export const AUTHOR = /^(agent|human|operator|system):[A-Za-z0-9._-]+$/;
 export const WRISTS = ["left", "right"];
 export const FACINGS = ["facing", "back", "profile"];
@@ -111,12 +119,20 @@ export function parseArgs(argv) {
     if (words.length) throw new Refusal(`unexpected word(s) ${words.map((r) => `"${r}"`).join(", ")}: with --layout the layout file names the story, so no story folder follows the command. Fix: every value follows its flag`, 2);
     return { command, flags };
   }
+  if (PICTURE_COMMANDS.includes(command)) throw new Refusal(`${command} is for a story given by --layout, because the layout names the picture history. Fix: give --layout <file>`, 2);
   const [dir, ...rest] = words;
   if (!dir) throw new Refusal(`usage: node scripts/mutate.mjs ${command} <story-folder> [flags]: the story folder is missing (or give --layout <file> for a story kept in its own files)`, 2);
   if (rest.length) throw new Refusal(`unexpected word(s) ${rest.map((r) => `"${r}"`).join(", ")}. Fix: every value follows its flag`, 2);
   const layoutOnly = LAYOUT_ONLY_FLAGS.filter((f) => f in flags);
   if (layoutOnly.length) throw new Refusal(`${layoutOnly.map((f) => `--${f}`).join(" and ")} ${layoutOnly.length === 1 ? "is" : "are"} for a story given by --layout. A story folder keeps its props in the registry and finds its own root. Fix: drop ${layoutOnly.map((f) => `--${f}`).join(" and ")}`, 2);
   return { command, dir, flags };
+}
+
+/** --expect: refuse when the file on disk is not the one the caller read. `now` is its hash, or null when it is not there. */
+function checkExpect(flags, shown, now) {
+  if (flags.expect === undefined) return;
+  if (!/^(sha256:)?[0-9a-f]{64}$/.test(flags.expect)) throw new Refusal(`--expect must be a sha256: 64 digits and letters a to f, the hash of ${shown} as you read it`, 2);
+  if (`sha256:${flags.expect.replace("sha256:", "")}` !== now) throw new Refusal(`${shown} changed since you read it (it is now ${now || "not there"}). Fix: read it again, check that your change still fits, then send its new hash`);
 }
 
 /** RFC 7386 JSON merge patch: an object merges key by key, null removes a key, anything else replaces. */
@@ -510,14 +526,14 @@ function filesOf(story, state) {
 }
 
 /** Write the new state through core/store.mjs, rebuild, run the story gates, append the chained log entry; on any failure put every file back. */
-async function commit({ story, before, after, flags, command, slug, summary, auth, notes, registry, repo }) {
+async function commit({ story, read, before, after, flags, command, slug, summary, auth, notes, registry, repo }) {
   const builtDir = path.join(story.dir, "built");
   const builtBefore = new Map((fs.existsSync(builtDir) ? fs.readdirSync(builtDir).filter((f) => f.endsWith(".txt")) : []).map((f) => [path.join(builtDir, f), fs.readFileSync(path.join(builtDir, f), "utf8")]));
   const changes = [];
   for (const [file, value] of filesOf(story, after)) {
     const sample = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "";
     if (sample && JSON.stringify(JSON.parse(sample)) === JSON.stringify(value)) continue;
-    changes.push({ path: rel(repo, file), bytes: formatJsonLike(value, sample) });
+    changes.push({ path: rel(repo, file), bytes: formatJsonLike(value, sample), expect: read.get(path.resolve(file)) ?? null });
   }
   const diff = {
     "scenes.json": diffJson(before.scenes, after.scenes),
@@ -674,7 +690,7 @@ export function verifyStory(dir, registry) {
 // --layout <file>. The layout holds only story data: where each file is and what its fields are called. Every rule is here.
 
 /** The keys a layout file may hold; each is described in docs/3-reference/SINGLE-MUTATION-GATE-ARCHITECTURE.md. */
-export const LAYOUT_KEYS = ["_about", "root", "story", "registry", "scenes", "editions", "parked", "wardrobe", "market_tests", "log", "fields", "cast", "art", "layouts", "slug_pattern", "picture_rules", "next"];
+export const LAYOUT_KEYS = ["_about", "root", "story", "registry", "scenes", "editions", "parked", "wardrobe", "market_tests", "log", "fields", "cast", "art", "layouts", "slug_pattern", "picture_rules", "next", ...RECORD_PATH_KEYS, "rules", "credit"];
 
 /**
  * Read a layout file into the form the gate uses. Paths in it are relative to its root: the layout's "root" (relative to
@@ -696,14 +712,15 @@ export function loadLayout(file, rootFlag) {
   need(typeof L.wardrobe === "string", `"wardrobe" must name the wardrobe file (props by item_id, each owned by one character)`);
   need(Array.isArray(L.art?.groups) && L.art.groups.length && typeof L.art.file === "string", `"art" must be { "file": "<pattern of a picture's file name>", "groups": [{ "name", "master", "copies", "under_key"? }] }`);
   need(L.art.groups.filter((g) => !g.under_key).length === 1, `"art.groups" must have exactly one group with no "under_key": the group a picture belongs to when no other group claims it`);
-  for (const g of L.art.groups) need(typeof g.name === "string" && typeof g.master === "string" && g.master.includes("{name}") && (g.copies || []).every((c) => typeof c === "string"), `art group ${JSON.stringify(g.name)} needs "name" and a "master" path with {name} in it ("copies" may use {name} and {stem})`);
+  for (const g of L.art.groups) need(typeof g.name === "string" && typeof g.master === "string" && g.master.includes(LAYOUT_DEFAULTS.art_name) && (g.copies || []).every((c) => typeof c === "string"), `art group ${JSON.stringify(g.name)} needs "name" and a "master" path with {name} in it ("copies" may use {name} and {stem})`);
   need(L.layouts && typeof L.layouts === "object" && Object.keys(L.layouts).length, `"layouts" must list the page layouts a scene may use (each {} or { "list": "<field>", "count": <n> })`);
-  const root = path.resolve(rootFlag ?? path.join(path.dirname(abs), L.root || "."));
+  for (const p of layoutRecordProblems(L)) need(false, p);
+  const root = path.resolve(rootFlag ?? path.join(path.dirname(abs), L.root || LAYOUT_DEFAULTS.root));
   const at = (p) => path.join(root, p);
   return {
     file: abs, root, story: L.story,
     registry: at(L.registry || "character-registry.json"),
-    scenes: { file: at(L.scenes.file), key: L.scenes.key || "scenes" },
+    scenes: { file: at(L.scenes.file), key: L.scenes.key || LAYOUT_DEFAULTS.scenes_key },
     editions: at(L.editions),
     parked: { file: at(L.parked.file), list: L.parked.list, key: L.parked.key },
     wardrobe: at(L.wardrobe),
@@ -716,6 +733,9 @@ export function loadLayout(file, rootFlag) {
     slug: L.slug_pattern ? new RegExp(L.slug_pattern) : SLUG,
     pictureRules: (L.picture_rules || []).map((r) => ({ ...r, re: new RegExp(r.refuse, "i") })),
     next: L.next || "",
+    records: Object.fromEntries(RECORD_PATH_KEYS.filter((k) => L[k] !== undefined).map((k) => [k, at(L[k])])),
+    rules: Object.fromEntries(Object.entries(L.rules || {}).map(([k, p]) => [k, at(p)])),
+    credit: L.credit || null,
   };
 }
 
@@ -726,6 +746,8 @@ export function loadLayoutStory(L) {
     if (!fs.existsSync(f)) throw new Refusal(`${shownOf(f)} is missing (${k} in the layout); the gate cannot run. Fix: correct the path in ${rel(process.cwd(), L.file)}`, 2);
   }
   const editionFiles = Object.fromEntries(fs.readdirSync(L.editions).filter((f) => f.endsWith(".json")).sort().map((f) => [f.replace(/\.json$/, ""), path.join(L.editions, f)]));
+  // Hashed before they are read: a file that changes in between no longer matches, and the store refuses to write over it.
+  const read = new Map([L.scenes.file, ...Object.values(editionFiles), L.parked.file, L.records?.provenance].filter(Boolean).map((f) => [f, hashFile(f)]));
   const state = {
     scenes: readJson(L.scenes.file),
     editions: Object.fromEntries(Object.entries(editionFiles).map(([id, f]) => [id, readJson(f)])),
@@ -736,7 +758,8 @@ export function loadLayoutStory(L) {
   const wardrobe = { file: L.wardrobe, json: readJson(L.wardrobe) };
   const labels = atomicLabels(registry.characters || {}, [wardrobe.json]).list;
   const names = { scenes: path.basename(L.scenes.file), editions: path.basename(L.editions), parked: path.basename(L.parked.file) };
-  return { layout: L, root: L.root, editionFiles, state, registry, wardrobe, labels, names };
+  const book = L.records?.provenance && read.get(L.records.provenance) ? readJson(L.records.provenance) : null;
+  return { layout: L, root: L.root, editionFiles, state, read, book, registry, wardrobe, labels, names };
 }
 
 const recordsOf = (story, state = story.state) => state.scenes[story.layout.scenes.key];
@@ -976,6 +999,80 @@ export function layoutSetProp(story, flags) {
   return { after, slug, auth: null, notes, summary: `mutate set-prop ${flags.prop} in ${slug}: ${flags.character}'s ${blocking.intrinsic_wrist} wrist, ${blocking.screen_side}` };
 }
 
+/** The picture a --file flag names: its path from the repo root and its bytes. Refuses a path or a link that leaves the repo. */
+function pictureAt(story, file) {
+  const abs = path.resolve(story.root, file);
+  const shown = rel(story.root, abs);
+  const outside = (from, to) => { const r = path.relative(from, to); return r === "" || r.startsWith("..") || path.isAbsolute(r); };
+  const away = new Refusal(`--file ${file} is outside the repo. Fix: put the picture in the story's art folder first`);
+  if (outside(story.root, abs)) throw away;
+  if (!fs.existsSync(abs)) throw new Refusal(`--file ${shown} is not there. Fix: save the picture first, then name it from the repo root`);
+  if (outside(fs.realpathSync(story.root), fs.realpathSync(abs))) throw away;
+  if (!fs.statSync(abs).isFile() || !story.layout.art.file.test(path.basename(abs))) throw new Refusal(`--file ${shown} is not a picture this layout knows (art.file is ${story.layout.art.file})`);
+  return { shown, bytes: fs.readFileSync(abs) };
+}
+
+/** The story's picture history, or a refusal when the layout names none or the file is broken. */
+function pictureBook(story) {
+  if (!story.layout.records.provenance) throw new Refusal(`the layout names no "provenance" file, so there is no place to record a picture. Fix: add "provenance": "<file>.json" to the layout`, 2);
+  if (story.book === null) return { records: {} };
+  if (!isObject(story.book.records)) throw new Refusal(`${rel(story.root, story.layout.records.provenance)} has no "records" map. Fix: restore it from git`);
+  return clone(story.book);
+}
+
+const pictureRecord = (book, file) => Object.values(book.records).find((r) => r.file === file);
+
+/** add-picture: one new record, always a draft, with the picture's hash, prompt, tool and maker. It never replaces a record. */
+export function layoutAddPicture(story, flags) {
+  requireFlags(flags, ["file", "slug", "tool", "author", "reason"], "add-picture");
+  if ((flags.prompt === undefined) === (flags["prompt-file"] === undefined)) throw new Refusal("add-picture needs --prompt or --prompt-file, and only one of them", 2);
+  if (flags["prompt-file"] !== undefined && !fs.existsSync(flags["prompt-file"])) throw new Refusal(`--prompt-file ${flags["prompt-file"]} does not exist`, 2);
+  const prompt = (flags.prompt ?? fs.readFileSync(flags["prompt-file"], "utf8")).trim();
+  if (!prompt) throw new Refusal("the prompt is empty. Fix: give the words the picture was made from", 2);
+  const book = pictureBook(story);
+  const { shown, bytes } = pictureAt(story, flags.file);
+  const scenes = recordsOf(story);
+  if (!scenes[flags.slug]) throw new Refusal(`${flags.slug} is not a scene${closest(flags.slug, Object.keys(scenes))}`);
+  if (pictureRecord(book, shown)) throw new Refusal(`${shown} is already recorded, and a record is never replaced. Fix: if this is a new picture, save it under a new name and record that`);
+  const hash = sha256(bytes);
+  const twin = Object.values(book.records).find((r) => String(r.sha256).replace("sha256:", "") === hash);
+  if (twin) throw new Refusal(`${shown} is the same picture as ${twin.file}, which is already recorded. Fix: use that one`);
+  book.records[shown] = {
+    slot: flags.slug, file: shown, sha256: hash, bytes: bytes.length, prompt, model: flags.model ?? "unknown", tool: flags.tool,
+    date: today(), date_source: "record", source: "draft", maker: flags.author, evidence: [flags.reason],
+  };
+  return { book, picture: shown, slug: flags.slug, auth: null, notes: [`${shown}: draft, made by ${flags.author}. Someone else must judge it`], summary: `mutate add-picture ${shown} for ${flags.slug}: ${flags.reason}` };
+}
+
+/** judge-picture: approve or reject a recorded picture. Never by its maker, and never once the bytes have changed. */
+export function layoutJudgePicture(story, flags) {
+  requireFlags(flags, ["file", "verdict", "author", "reason"], "judge-picture");
+  if (!VERDICTS.includes(flags.verdict)) throw new Refusal(`--verdict must be ${VERDICTS.join(" or ")}`, 2);
+  const book = pictureBook(story);
+  const { shown } = pictureAt(story, flags.file);
+  const record = pictureRecord(book, shown);
+  if (!record) throw new Refusal(`${shown} has no record, so there is nothing to judge. Fix: its maker runs add-picture first`);
+  const changed = pictureChange(story.root, record);
+  if (changed) throw new Refusal(changed);
+  if (sameWorker(record.maker, flags.author)) throw new Refusal(`${record.maker} made ${shown}, and the maker never judges its own picture. Fix: have someone else look at it`);
+  const old = record.verdict;
+  if (old && old.result === flags.verdict && sameWorker(old.by, flags.author)) throw new Refusal(`${shown} already holds this verdict from ${old.by}; nothing to change`);
+  if (old && old.by.startsWith("human:") && !flags.author.startsWith("human:")) throw new Refusal(`${old.by} already ${old.result} ${shown}, and an agent never overturns a person's verdict. Fix: record a new version of the picture, then judge that`);
+  record.source = flags.verdict;
+  record.verdict = { result: flags.verdict, by: flags.author, date: today(), sha256: record.sha256, note: flags.reason };
+  const notes = [`${shown}: ${flags.verdict} by ${flags.author}${old ? ` (was ${old.result} by ${old.by}; the old verdict is in this entry's diff)` : ""}`];
+  if (!record.maker) notes.push(`${shown}: its record names no maker, so nobody can show that the checker is someone else`);
+  return { book, picture: shown, slug: undefined, auth: null, notes, summary: `mutate judge-picture ${shown} ${flags.verdict}: ${flags.reason}` };
+}
+
+/** A picture history the journal never saw cannot be changed on top of: its old bytes were never recorded. */
+function bookKnown(story, file) {
+  const log = path.join(story.root, story.layout.log.file);
+  if (story.book === null || !fs.existsSync(log)) return;
+  const entries = fs.readFileSync(log, "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l)).filter((e) => Array.isArray(e.state));
+  if (entries.length && !entries.some((e) => e.state.some((s) => s.path === file))) throw new Refusal(`${file} was not made by this gate, and the story's log began without it. Fix: name a new file under "provenance" in the layout; keep the old one as history`);
+}
+
 /** verify for a layout story: structure, names, cast, laterality, the wardrobe, parked art and the picture rules. Writes nothing. */
 export function layoutVerify(story, { strict = false } = {}) {
   const { state } = story;
@@ -991,21 +1088,30 @@ export function layoutVerify(story, { strict = false } = {}) {
   const parked = new Set(parkedListOf(story, clone(state)).map((a) => a[story.layout.parked.key]));
   for (const p of layoutLoaded(story, state)) if (parked.has(p)) problems.push(`${story.names.parked}: ${p} is parked, but a placed scene loads it. Fix: take it off the parked list`);
   for (const [slug, scene] of Object.entries(records)) problems.push(...pictureRuleProblems(story, slug, scene));
+  problems.push(...recordProblems({
+    root: story.root, records: story.layout.records, rules: story.layout.rules, scenes: records,
+    placed: new Set(Object.values(state.editions).flatMap((ed) => ed.order || [])), pictureField: story.layout.fields.picture,
+  }));
   const blocked = Object.values(records).reduce((n, s) => n + Object.keys(s.prop_blocking || {}).length, 0);
   return { problems, gaps: strict ? [] : gaps, summary: `${Object.keys(records).length} scenes, ${Object.keys(state.editions).length} editions, ${blocked} blocked prop(s): structure, tokens, cast, laterality, parked art` };
 }
 
 /** Write a layout story's new state through core/store.mjs, re-check it from disk, log the chained entry; on any failure put every file back. */
-async function layoutCommit({ story, after, flags, command, slug, summary, auth, notes }) {
+export async function layoutCommit({ story, after = story.state, book, picture, flags, command, slug, summary, auth, notes }) {
   const before = story.state;
   const L = story.layout;
   const targets = [[L.scenes.file, after.scenes], ...Object.entries(story.editionFiles).map(([id, f]) => [f, after.editions[id]]), [L.parked.file, after.parked]];
+  if (book) {
+    const file = story.layout.records.provenance;
+    bookKnown(story, rel(story.root, file));
+    targets.push([file, book]);
+  }
   const targetRels = targets.map(([file]) => rel(story.root, file));
   const changes = [];
   for (const [file, value] of targets) {
-    const sample = fs.readFileSync(file, "utf8");
-    if (JSON.stringify(JSON.parse(sample)) === JSON.stringify(value)) continue;
-    changes.push({ path: rel(story.root, file), bytes: formatJsonLike(value, sample) });
+    const sample = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "";
+    if (sample && JSON.stringify(JSON.parse(sample)) === JSON.stringify(value)) continue;
+    changes.push({ path: rel(story.root, file), bytes: formatJsonLike(value, sample), expect: story.read.get(file) });
   }
   const changedFiles = changes.map((c) => c.path);
   const n = story.names;
@@ -1013,9 +1119,10 @@ async function layoutCommit({ story, after, flags, command, slug, summary, auth,
     [n.scenes]: diffJson(before.scenes, after.scenes),
     ...Object.fromEntries(Object.keys(after.editions).map((id) => [`${n.editions}/${id}.json`, diffJson(before.editions[id], after.editions[id])])),
     [n.parked]: diffJson(before.parked, after.parked),
+    ...(book ? { [path.basename(L.records.provenance)]: diffJson(story.book || {}, book) } : {}),
   };
   for (const k of Object.keys(diff)) if (!diff[k].length) delete diff[k];
-  const details = JSON.stringify({ gate: "mutate.mjs", command, layout: rel(story.root, L.file), slug, author: flags.author, reason: flags.reason, authorization: auth || "none needed: the change only adds", art: notes, files: changedFiles, diff });
+  const details = JSON.stringify({ gate: "mutate.mjs", command, layout: rel(story.root, L.file), slug, picture, author: flags.author, reason: flags.reason, authorization: auth || "none needed: the change only adds", art: notes, files: changedFiles, diff });
   const view = buildWorklogView(story.root, {
     author: flags.author, summary, details, tags: ["mutate", command], files: changedFiles.join(", ") || "none",
     verifiedBy: "the layout's structure and laterality, re-read from disk after the write",
@@ -1031,7 +1138,10 @@ async function layoutCommit({ story, after, flags, command, slug, summary, auth,
       story: { layout: L, files: targetRels, logRel: L.log.file },
       verify: () => {
         const reread = loadLayoutStory(L);
-        return layoutLaterality(reread, recordsOf(reread), [slug], "on disk");
+        if (book) return bookProblems(story.root, { records: { [picture]: pictureRecord(reread.book, picture) } }, "on disk");
+        const scene = recordsOf(reread)[slug];
+        const period = L.records.setting && scene && !(slug in recordsOf(story) && same(scene[L.fields.picture], recordsOf(story)[slug][L.fields.picture])) ? neverProblems(readSetting(L.records.setting), slug, scene[L.fields.picture]) : [];
+        return [...layoutLaterality(reread, recordsOf(reread), [slug], "on disk"), ...period];
       },
       view,
     });
@@ -1051,15 +1161,18 @@ async function runLayout(command, flags) {
     if (problems.length) throw new Refusal([...problems, `mutate: verify: fail (${problems.length} problem(s))`]);
     return [...gaps.map((g) => `mutate: gap (the projection is computed from worn_on; --strict fails on it): ${g}`), `mutate: verify: pass (${summary})`];
   }
+  const mainFile = PICTURE_COMMANDS.includes(command) ? story.layout.records.provenance : story.layout.scenes.file;
+  if (mainFile) checkExpect(flags, rel(story.root, mainFile), story.read.get(mainFile));
   const loading = layoutStructure(story);
   if (loading.length) throw new Refusal([...loading, `the story must be valid before it is changed. Fix: correct the problems above (node ${SELF()} verify --layout ${flags.layout} lists them)`]);
-  const plan = { "add-scene": layoutAddScene, "update-scene": layoutUpdateScene, "retire-scene": layoutRetireScene, "set-prop": layoutSetProp }[command](story, flags);
+  const plan = { "add-scene": layoutAddScene, "update-scene": layoutUpdateScene, "retire-scene": layoutRetireScene, "set-prop": layoutSetProp, "add-picture": layoutAddPicture, "judge-picture": layoutJudgePicture }[command](story, flags);
   const { changed, logLine } = await layoutCommit({ story, ...plan, flags, command });
   return [
     `mutate: ${command}: ${plan.summary}`,
     ...(plan.lost || []).map((l) => `mutate: replaced (authorized): ${l}`),
     ...plan.notes.map((n) => `mutate: ${n}`),
     `mutate: wrote ${changed.join(", ") || "nothing"}`,
+    `mutate: hash ${rel(story.root, mainFile)} ${hashFile(mainFile)}`,
     `mutate: logged ${logLine}`,
     ...(story.layout.next ? [`mutate: next: ${story.layout.next}`] : []),
   ];
@@ -1077,15 +1190,22 @@ export async function run(argv) {
     return [`mutate: verify: pass (${summary})`];
   }
   const repo = worklogRepo(dir, flags.worklog);
+  const editionsDir = path.join(dir, "editions");
+  const editionFiles = fs.existsSync(editionsDir) ? fs.readdirSync(editionsDir).map((f) => path.join(editionsDir, f)) : [];
+  // Hashed before they are read, as in loadLayoutStory.
+  const read = new Map([path.join(dir, "scenes.json"), path.join(dir, "parked-art.json"), ...editionFiles].map((f) => [path.resolve(f), hashFile(f)]));
   const story = load(dir, registry);
+  const records = path.resolve(story.file);
+  checkExpect(flags, rel(repo, records), read.get(records));
   const ctx = { wardrobe: readWardrobe(story.dir) };
   const plan = { "add-scene": addScene, "update-scene": updateScene, "retire-scene": retireScene, "set-prop": setProp }[command](story, flags, ctx);
-  const { changed, logLine } = await commit({ story, ...plan, flags, command, registry, repo });
+  const { changed, logLine } = await commit({ story, read, ...plan, flags, command, registry, repo });
   return [
     `mutate: ${command}: ${plan.summary}`,
     ...(plan.lost || []).map((l) => `mutate: replaced (authorized): ${l}`),
     ...plan.notes.map((n) => `mutate: ${n}`),
     `mutate: wrote ${changed.join(", ") || "nothing"}`,
+    `mutate: hash ${rel(repo, records)} ${hashFile(records)}`,
     `mutate: story gates pass; logged ${logLine}`,
   ];
 }

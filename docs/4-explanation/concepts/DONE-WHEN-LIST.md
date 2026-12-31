@@ -44,7 +44,7 @@ All terms: [concept index](../../3-reference/CONCEPT-INDEX.md).
   "description": "A short list, written before the work starts, of what must be true for the work to count as done.",
   "inDefinedTermSet": {
     "@type": "DefinedTermSet",
-    "name": "Continuity bible concepts"
+    "name": "Story Bibler concepts"
   }
 }
 </script>

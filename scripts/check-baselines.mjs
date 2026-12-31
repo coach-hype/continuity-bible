@@ -11,7 +11,7 @@
  *   A count that falls always passes. Exit 0 is pass, 1 is a raise with no approval, 2 is bad usage.
  * Next step: on a raise, put the number back and fix the defect instead. Only the owner may raise one, at a keyboard.
  *
- * Terms, each with its concept page in the continuity bible:
+ * Terms, each with its concept page in Story Bibler:
  *   shrink-only list (baseline): docs/4-explanation/concepts/SHRINK-ONLY-LIST.md
  *   gate: docs/4-explanation/concepts/GATE.md
  */

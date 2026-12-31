@@ -60,7 +60,7 @@ The words each prompt uses for this come from `scripts/vocal-guards.v1.json`. To
 
 ## Check it on a computer
 
-The page checks itself. To run the full checks too, run this in the continuity bible folder:
+The page checks itself. To run the full checks too, run this in the Story Bibler folder:
 
 ```
 node scripts/music-video-maker.mjs build <folder>/project.json

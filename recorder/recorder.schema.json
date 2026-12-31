@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "continuity-bible/recorder.schema.json",
-  "title": "recorder.json: how one project feeds the Continuity Bible recorder",
+  "title": "recorder.json: how one project feeds Story Bibler recorder",
   "type": "object",
   "required": ["world", "sections"],
   "properties": {

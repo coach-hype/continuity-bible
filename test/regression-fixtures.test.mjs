@@ -3,7 +3,7 @@
  * Why it exists: A past mistake must not come back. These regression tests make sure each check catches them.
  * How to use it: Run node --test test/regression-fixtures.test.mjs.
  * Next step: Fix any check that lets a mistake pass.
- * Governance: continuity-bible framework SSOT.
+ * Governance: Story Bibler framework SSOT.
  *
  * ROLE: Historical failure regression and mutation test.
  * READS LIKE: Automated regression suite.

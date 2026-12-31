@@ -6,7 +6,7 @@
     "next": "Run node scripts/check-docs.mjs."
   },
   "schema_version": 1,
-  "repository": "continuity-bible",
+  "repository": "story-bibler",
   "updated_at": "2026-12-03",
   "docs": [
     {
@@ -991,6 +991,15 @@
       "triadic_leg": "diataxis",
       "diataxis_mode": "understand",
       "canonical_path": "docs/4-explanation/decisions/ADR-032-music-video-voice-map-and-mouth-field.md",
+      "status": "active",
+      "canonical": true
+    },
+    {
+      "doc_id": "adr-033-one-repo-one-name-story-bibler",
+      "title": "ADR-033 One repo and one name, Story Bibler",
+      "triadic_leg": "diataxis",
+      "diataxis_mode": "understand",
+      "canonical_path": "docs/4-explanation/decisions/ADR-033-one-repo-one-name-story-bibler.md",
       "status": "active",
       "canonical": true
     },

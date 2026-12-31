@@ -1,12 +1,18 @@
 {
+  "_about": {
+    "what": "The skills manifest: the one list of the Story Bibler agent skills and how people find them.",
+    "why": "Tools read one list to name, check and publish each skill. Two lists would drift apart.",
+    "how": "Read by scripts and tests as JSON. Add one entry per skill folder under skills/.",
+    "next": "Run npm test after you add or rename a skill."
+  },
   "$schema": "./skills-manifest.v1.schema.json",
   "version": "1.0.0",
-  "name": "continuity-bible-skills",
-  "description": "SSOT registry for all Continuity Bible agent skills and customer-facing interfaces.",
+  "name": "story-bibler-skills",
+  "description": "SSOT registry for all Story Bibler agent skills and customer-facing interfaces.",
   "skills": {
-    "continuity-bible": {
-      "path": "skills/continuity-bible/SKILL.md",
-      "plain_title": "Continuity Bible: AI Story Consistency Toolkit",
+    "story-bibler-toolkit": {
+      "path": "skills/story-bibler-toolkit/SKILL.md",
+      "plain_title": "Story Bibler: AI Story Consistency Toolkit",
       "seo_primary": "continuity bible",
       "seo_cluster": [
         "story bible",

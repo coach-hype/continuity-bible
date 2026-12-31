@@ -4,7 +4,7 @@
  * Why it exists: A receipt with typed numbers must fail. Only measured numbers pass.
  * How to use it: Run node scripts/gates/verify-receipt.mjs with a receipt file.
  * Next step: Run it in verify so each saved receipt is replayed.
- * Governance: continuity-bible framework SSOT.
+ * Governance: Story Bibler framework SSOT.
  *
  * ROLE: Command line entry point for receipt replay verification.
  * READS LIKE: Batch audit tool with explicit machine exit codes.

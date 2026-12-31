@@ -5,7 +5,7 @@
 # How to use it: on main, with a clean tree, run bash scripts/publish-to-github.sh. Add --dry-run to see what it would push.
 # Next step: if it refuses, read the one line it prints, fix that, and run it again.
 #
-# Terms, each with its concept page in the continuity bible:
+# Terms, each with its concept page in Story Bibler:
 #   gate: docs/4-explanation/concepts/GATE.md
 #   one home for each fact (the remotes file): docs/4-explanation/concepts/ONE-HOME-FOR-EACH-FACT.md
 #

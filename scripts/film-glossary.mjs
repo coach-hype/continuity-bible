@@ -11,7 +11,7 @@
  *   node scripts/film-glossary.mjs           writes docs/3-reference/FILM-TERMS-GLOSSARY.md and docs/3-reference/assets/film-terms/*.svg
  *   node scripts/film-glossary.mjs --check   fails if the page or a sketch is stale, or if a rule below breaks
  *
- * Terms, each with its concept page in the continuity bible:
+ * Terms, each with its concept page in Story Bibler:
  *   one home for each fact: docs/4-explanation/concepts/ONE-HOME-FOR-EACH-FACT.md
  *   reading grade: docs/4-explanation/concepts/READING-GRADE.md
  *   gate: docs/4-explanation/concepts/GATE.md

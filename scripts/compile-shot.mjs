@@ -27,7 +27,8 @@
  *     scripts/vocal-guards.v1.json, and what sound to give the video maker;
  *   - AVOID: the held props' negative tokens, the negative tokens of every outfit worn in the shot (bare leg, detached
  *     hood: what the model tends to get wrong about that outfit), every other value's words of the sheet surface's
- *     exclusive markers, and the render surface's exclude list (plus the word text when its no_text is true);
+ *     exclusive markers, and the render surface's exclude list (plus the word text when its no_text is true), and with
+ *     --setting <file> the period lock's never list, less the exceptions for this scene;
  *   - for a film shot (ADR-009), after the SHOT line: CAMERA (lens, height, elevation, azimuth, roll, move, speed, easing,
  *     focus band, scale) and TIMING (length, frame rate, timecode, cadence, time scale, transitions). These two lines
  *     are the motion prompt for an image-to-video tool. A video surface adds its frame rate and aspect to the KEEP label.
@@ -49,6 +50,7 @@ import { garmentTopologyConstraints } from "./character-spine.mjs";
 import { guardFor } from "./check-vocal.mjs";
 import { CARD_REQUIRED, SCENE_REQUIRED, WARDROBE_LAYERS, avoidWords, buildIndex, carryContinuity, checkRegistry, continuityStories, copyReader, loadRegistry, outfitOf, readJson, readWardrobe, registryPath, surfacesOf } from "./lib.mjs";
 import { loadStory, projectAtSpread } from "./story.mjs";
+import { neverFor, readSetting } from "./story-records.mjs";
 
 const filled = (v) => v !== null && v !== undefined && String(v).trim() !== "";
 const scalarsOf = (o) => Object.fromEntries(Object.entries(o || {}).filter(([k, v]) => !k.startsWith("_") && ["string", "number", "boolean"].includes(typeof v)));
@@ -189,7 +191,7 @@ export function mouthLines(vocal, r = (t) => t) {
   return [`MOUTH: ${g.prompt.map((p) => r(p)).join(" ")}`, `SOUND: ${g.audio}`];
 }
 
-export function formatShot(scene, shot, { names, story, surface, characters, lead = "look", renderSurfaces = {}, outfits = {} }) {
+export function formatShot(scene, shot, { names, story, surface, characters, lead = "look", renderSurfaces = {}, outfits = {}, never = [] }) {
   const context = { ...scalarsOf(scene), ...scalarsOf(shot) };
   const r = (text, extra = {}) => names.resolveTokens(String(text), story, { context: { ...context, ...extra } });
   const propText = (id) => r(characters[id]?.prompt_tokens || characters[id]?.name || id);
@@ -239,6 +241,7 @@ export function formatShot(scene, shot, { names, story, surface, characters, lea
     ...people.flatMap((p) => p.topology_avoid || []),
     ...avoidWords(surface, scene),
     ...rules.avoid.map((a) => r(a)),
+    ...never,
   ])];
   const lines = [
     `=== ${scene.slug} · shot ${shot.id}${filled(shot.size) ? ` (${shot.size})` : ""}${filled(scene.story_day) ? ` · ${scene.story_day}${filled(scene.day?.label) ? `: ${r(scene.day.label)}` : ""}` : ""} ===`,
@@ -290,7 +293,7 @@ export function assertShotWithinSpreadProjection(compiledShot, projection) {
 }
 
 /** The compiled shots of one scene (or one shot of it): the carry engine's result rendered through names.mjs. */
-export function compileContinuity(registry, { story, scene: slug, shot: shotId } = {}) {
+export function compileContinuity(registry, { story, scene: slug, shot: shotId, setting = null } = {}) {
   const root = registry._root;
   const abs = (rel) => (path.isAbsolute(rel) ? rel : path.join(root, rel));
   const pairs = continuityStories(surfacesOf(registry)).filter((p) => p.sheet && (!story || p.story === story));
@@ -314,17 +317,17 @@ export function compileContinuity(registry, { story, scene: slug, shot: shotId }
   const names = loadNames(root);
   return {
     story: pair.story, scene: slug, failures: carried.failures, gaps: carried.gaps,
-    shots: shots.map((shot) => formatShot(compiled, shot, { names, story: pair.story, surface: pair.sheet, characters, lead: pair.sheet.lead || "look", renderSurfaces: registry.render_surfaces || {}, outfits })),
+    shots: shots.map((shot) => formatShot(compiled, shot, { names, story: pair.story, surface: pair.sheet, characters, lead: pair.sheet.lead || "look", renderSurfaces: registry.render_surfaces || {}, outfits, never: neverFor(setting, slug) })),
   };
 }
 
 const isMain = (() => { try { return fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url); } catch { return false; } })();
 if (isMain) {
   const argv = process.argv.slice(2);
-  const VALUE_FLAGS = new Set(["--shot", "--story", "--out", "--registry", "--as-of", "--story-dir", "--edition"]);
+  const VALUE_FLAGS = new Set(["--shot", "--story", "--out", "--registry", "--as-of", "--story-dir", "--edition", "--setting"]);
   const flag = (n) => { const i = argv.indexOf(n); return i === -1 ? "" : argv[i + 1] || ""; };
   const slug = argv.find((a, i) => !a.startsWith("--") && !VALUE_FLAGS.has(argv[i - 1]));
-  if (!slug) { console.error("usage: node scripts/compile-shot.mjs <scene> [--shot <id>] [--story <id>] [--as-of <spread>] [--story-dir <dir>] [--edition <id>] [--out <file>] [--json] [--registry <path>]"); process.exit(2); }
+  if (!slug) { console.error("usage: node scripts/compile-shot.mjs <scene> [--shot <id>] [--story <id>] [--as-of <spread>] [--story-dir <dir>] [--edition <id>] [--out <file>] [--json] [--registry <path>] [--setting <file>]"); process.exit(2); }
   let registry;
   try { registry = loadRegistry(registryPath(process.argv)); } catch (e) { console.error(`compile-shot: ${e.message}`); process.exit(e.exitCode || 1); }
   const gate = checkRegistry(registry);
@@ -335,7 +338,7 @@ if (isMain) {
   }
   let result;
   try {
-    result = compileContinuity(registry, { story: flag("--story") || undefined, scene: slug, shot: flag("--shot") || undefined });
+    result = compileContinuity(registry, { story: flag("--story") || undefined, scene: slug, shot: flag("--shot") || undefined, setting: argv.includes("--setting") ? readSetting(flag("--setting")) : null });
     const asOf = flag("--as-of");
     if (asOf) {
       const storyDir = flag("--story-dir") || path.join(registry._root, "examples", "story");

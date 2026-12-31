@@ -4,7 +4,7 @@
  * Why it exists: Story pictures show more than one person. Each face must be matched to one character before it is judged.
  * How to use it: node scripts/gates/check-scene-faces.mjs --image <png> --cast a,b --references <jsonl> --calibration <json> [--thresholds <json>] [--companions]
  * Next step: a fail names the character and the score; re-render that face, then run this again.
- * Governance: continuity-bible framework SSOT.
+ * Governance: Story Bibler framework SSOT.
  *
  * ROLE: Multi-face identity gate on the face_embedding slot.
  * READS LIKE: A seating chart: every face gets one seat, then each seat is checked against the guest list.

@@ -1,8 +1,8 @@
 /**
  * store.mjs: the one boundary every change to canon, a record or a story record goes through.
  *
- * What this is: a small transaction. Stage the bytes, run the checks that cannot be skipped, append one history
- *   line, or put every byte back.
+ * What this is: the store, one small transaction. Stage the bytes, run the checks that cannot be skipped,
+ *   append one history line, or put every byte back.
  * Why it exists: a second write path is how the last three-spine mess happened. One door makes "no bypass" true.
  * How to use it: import { applyMutation, applyProposal, readAuthority } from "../core/store.mjs".
  * Next step: run node scripts/gates/g24-props.mjs after a prop change, then node scripts/spine.mjs journal-verify.
@@ -202,7 +202,8 @@ function restoreDerived(derived, saved) {
  * One governed change. Returns {status:"applied", entry, changed} or {status:"already-applied"} or throws
  * with a named reason.
  *
- * changes: [{ path, bytes | value }]. Every path must be a registered target: canon/CANON.md,
+ * changes: [{ path, bytes | value, expect }]. expect is optional: the hash the caller read ("sha256:..."), or null when the
+ * caller saw no file. It is compared under the lock, so a file someone else changed since is never overwritten. Every path must be a registered target: canon/CANON.md,
  * character-registry.json, a record under registry/, or the record file of a story.
  * verify(spine) is optional and can only add problems; the checks for each kind of file always run.
  * story names the files a layout story keeps when their names are not the folder shapes: { layout, files, logRel }.
@@ -236,7 +237,9 @@ export async function applyMutation({ root, op, author, reason, changes, verify 
       const exists = fs.existsSync(full);
       if (exists && !fs.statSync(full).isFile()) throw new StoreError(`${rel} is not a plain file. Fix: the store writes files only.`);
       const after = change.bytes !== undefined ? (Buffer.isBuffer(change.bytes) ? change.bytes : Buffer.from(String(change.bytes))) : Buffer.from(`${JSON.stringify(change.value, null, 2)}\n`);
-      return { path: rel, kind, full, bytes: exists ? fs.readFileSync(full) : null, before: exists ? fileHash(full, fs) : null, after };
+      const before = exists ? fileHash(full, fs) : null;
+      if (change.expect !== undefined && change.expect !== before) throw new StoreError(`${rel} changed while this change was being made (read ${short(change.expect)}, now ${short(before)}). Fix: read the file again, then make the change on top of it.`);
+      return { path: rel, kind, full, bytes: exists ? fs.readFileSync(full) : null, before, after };
     });
 
     const tracked = [...new Set([...authorityFiles(root, { logRel }), ...plan.map((row) => row.path), ...(story?.files || [])])].sort();

@@ -10,7 +10,7 @@
  *   bytes, which is the one move after a merge that touched a generated file.
  * Next step: run --resolve-merge, then commit the rebuilt files with the change that caused them.
  *
- * Terms, each with its concept page in the continuity bible:
+ * Terms, each with its concept page in Story Bibler:
  *   gate: docs/4-explanation/concepts/GATE.md
  *   stale docs (why a generated page is checked): docs/4-explanation/concepts/STALE-DOCS.md
  */

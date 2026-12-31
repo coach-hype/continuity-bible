@@ -46,7 +46,7 @@ All terms: [concept index](../../3-reference/CONCEPT-INDEX.md).
   "description": "Finding the real reason a mistake happened, then changing the process so it cannot happen again.",
   "inDefinedTermSet": {
     "@type": "DefinedTermSet",
-    "name": "Continuity bible concepts"
+    "name": "Story Bibler concepts"
   }
 }
 </script>

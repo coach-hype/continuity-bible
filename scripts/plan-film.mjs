@@ -11,7 +11,7 @@
  *   node scripts/plan-film.mjs --explain <word or question>      what a film word means, with its safe answer
  *   node scripts/plan-film.mjs --looks                            every preset (ready-made look) and what it sets
  *
- * Terms, each with its concept page in the continuity bible:
+ * Terms, each with its concept page in Story Bibler:
  *   one home for each fact: docs/4-explanation/concepts/ONE-HOME-FOR-EACH-FACT.md
  *   gate: docs/4-explanation/concepts/GATE.md
  *

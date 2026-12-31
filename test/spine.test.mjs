@@ -51,7 +51,7 @@ test("the same entry composes to the same hash twice", () => {
   const first = composeEntry({ id: "INV-010", spine });
   const second = composeEntry({ id: "INV-010", spine });
   assert.equal(first.inputHash, second.inputHash);
-  assert.equal(first.owningRepo, "continuity-bible");
+  assert.equal(first.owningRepo, "story-bibler");
 });
 
 test("compose reports every source it read", () => {

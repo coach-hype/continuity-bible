@@ -1,6 +1,6 @@
 # Sound Design & Typology SSOT (Framework Master)
 
-> **What this is:** The Framework Master rulebook for sound design in the Continuity Bible.
+> **What this is:** The Framework Master rulebook for sound design in Story Bibler.
 > **Why it exists:** Keeps shared sound laws apart from story runtime files. Prompts, scripts, and docs then stay in sync.
 > **How to use it:** Follow the 10-stage lifecycle below for every story typology.
 > **Next step:** Map story beats to cues in the Runtime Master, then build from one Asset Manifest.

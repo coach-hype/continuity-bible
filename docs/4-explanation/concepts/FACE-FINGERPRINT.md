@@ -47,7 +47,7 @@ All terms: [concept index](../../3-reference/CONCEPT-INDEX.md).
   "description": "A list of 512 numbers read by a cached face model from a character's pictures to pick one anchor and catch face drift.",
   "inDefinedTermSet": {
     "@type": "DefinedTermSet",
-    "name": "Continuity bible concepts"
+    "name": "Story Bibler concepts"
   }
 }
 </script>

@@ -435,6 +435,31 @@ test("missing checkers, gate implementations, authority files, schemas, and requ
   }
 });
 
+test("G17 lets only plugins/ and apps/ use packages, and keeps the engine away from them", () => {
+  const dir = makeTempRepo();
+  try {
+    const run = () => node(GATE, ["--root", dir, "--only", "G17-no-dependencies", "--fail-on", "info"]);
+    const put = (rel, text) => { fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true }); fs.writeFileSync(path.join(dir, rel), text); };
+    const uses = JSON.stringify({ name: "x", dependencies: { zod: "1.0.0" } });
+    put("plugins/one/package.json", uses);
+    put("apps/two/package.json", JSON.stringify({ name: "y", devDependencies: { electron: "1.0.0" } }));
+    assert.equal(run().code, 0, "a plugin and an app may use packages");
+
+    put("scripts/sub/package.json", uses);
+    const engine = run();
+    assert.equal(engine.code, 1);
+    assert.match(engine.stderr + engine.stdout, /scripts\/sub\/package\.json depends on "zod"/);
+    fs.rmSync(path.join(dir, "scripts/sub"), { recursive: true });
+
+    put("scripts/leak.mjs", 'import { x } from "../plugins/one/index.mjs";\n');
+    const leak = run();
+    assert.equal(leak.code, 1);
+    assert.match(leak.stderr + leak.stdout, /leak\.mjs loads code from plugins\/ or apps\//);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("schema-home enforcement rejects script-side duplicates even with gaps, and fails when canonical schema is missing", async () => {
   const dir = makeTempRepo();
   try {
@@ -512,6 +537,7 @@ test("G31 pin closure fails on missing pin, duplicate pin, and modified source b
       fs.writeFileSync(consumerManifest, `${JSON.stringify(manifest, null, 2)}\n`);
       const syncScript = path.join(dir, "scripts", "sync-continuity-ssot.mjs");
       const env = { ...process.env, CONTINUITY_CONSUMER_ROOT: consumerDir };
+      delete env.STORY_BIBLER_DIR;
       delete env.CONTINUITY_BIBLE_DIR;
 
       const verifyOk = spawnSync(process.execPath, [syncScript, "--check", consumerManifest], { encoding: "utf8", cwd: consumerDir, env });

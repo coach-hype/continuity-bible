@@ -4,8 +4,8 @@
  *   and shows canon, what is derived, what is only proposed, and the evidence, each with a receipt.
  * Why it exists: a person needs one page to see what the story holds and where each part came from. It runs no script,
  *   writes nothing back, and refuses to build while any record it reads has a problem, so a calm page never hides a break.
- * How to use it: node scripts/folio.mjs [--root .] [--story examples/story] [--out folio/index.html]
- * Next step: open folio/index.html, or run node scripts/folio-server.mjs. Deleting the folio changes no gate verdict.
+ * How to use it: node scripts/folio.mjs [--root .] [--story examples/story] [--out <page file>]
+ * Next step: open the page it writes, or run node scripts/folio-server.mjs. Deleting the folio changes no gate verdict.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -17,6 +17,7 @@ import { loadRegistry, surfacesOf, validate, withoutNotes, SHOT_SHEET_SCHEMA_PAT
 import { loadStory } from "./story.mjs";
 import { entryFor, checkReceipt } from "./folio-entry.mjs";
 
+const FOLIO = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "folio.config.json"), "utf8"));
 const DEFAULT_OUT = path.join("folio", "index.html");
 const DEFAULT_STORY = path.join("examples", "story");
 
@@ -24,7 +25,7 @@ const DEFAULT_STORY = path.join("examples", "story");
 export const STATES = { canon: "CANON", derived: "DERIVED — NOT CANON", proposed: "PROPOSED — NOT CANON", evidence: "EVIDENCE" };
 
 /** The page palette. No other colour appears in the style sheet. */
-export const PALETTE = { paper: "#F6F2EA", leaf: "#EFE9DC", ink: "#1E1B18", muted: "#6A6358", canon: "#4A6B53", rule: "#D5CBB8" };
+export const PALETTE = FOLIO.palette;
 
 /** The two columns of the browser, as exact shares of the frame. */
 export const SPLIT = ["52.917%", "47.083%"];
@@ -47,7 +48,7 @@ const refuse = (message) => Object.assign(new Error(`folio refused: ${message}`)
 /** Width and height read from a PNG or JPEG header, so the page keeps each picture's own shape. */
 export function imageSize(file) {
   const bytes = fs.readFileSync(file);
-  if (bytes.length >= 24 && bytes.readUInt32BE(0) === 0x89504e47 && bytes.toString("ascii", 12, 16) === "IHDR") {
+  if (bytes.length >= FOLIO.png_header_bytes && bytes.readUInt32BE(0) === 0x89504e47 && bytes.toString("ascii", 12, 16) === "IHDR") {
     return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) };
   }
   if (bytes[0] === 0xff && bytes[1] === 0xd8) {

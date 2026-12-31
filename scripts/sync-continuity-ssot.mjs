@@ -6,10 +6,10 @@
 //   node scripts/sync-continuity-ssot.mjs --check <manifest.json> [<more manifests>]
 //       Checks each copy against its pinned hash. It needs no bible, so it runs in CI.
 //       It fails on a fork: a file outside the pinned copies that has an engine file's name and most of its lines.
-//       When CONTINUITY_BIBLE_DIR names a bible checkout, it also checks the pins against the bible, fails on a
+//       When STORY_BIBLER_DIR names a bible checkout, it also checks the pins against the bible, fails on a
 //       stale pin (a pinned file the bible changed since), and learns the whole engine from the bible's template.
 //       Pass every manifest the repo has in one run, so a file another manifest pins is not called a fork.
-//   CONTINUITY_BIBLE_DIR=<bible checkout> node scripts/sync-continuity-ssot.mjs --pull <manifest.json> [--ref <commit>] [--migration <file>]
+//   STORY_BIBLER_DIR=<bible checkout> node scripts/sync-continuity-ssot.mjs --pull <manifest.json> [--ref <commit>] [--migration <file>]
 //       Copies each listed file from the bible at one commit, then writes that commit and each hash into the
 //       manifest. The default commit is the manifest's track ref. A changed schema needs a migration file.
 // Next step: list a new framework file in the manifest's "files", then run --pull. Guide: docs/2-how-to/HOW-TO-SYNC-A-PRODUCT-REPO.md.
@@ -21,7 +21,7 @@
 //                    sha256: hash of the pinned file (written by --pull), migration: product-repo file (schemas only) }
 // Paths come from the manifest, the command line or the environment, never from this file.
 // Limits and the template's path come from sync-continuity-ssot.config.json beside this file. It is pinned with it.
-// Env: CONTINUITY_BIBLE_DIR (a bible checkout), CONTINUITY_CONSUMER_ROOT (product repo root; default: current folder).
+// Env: STORY_BIBLER_DIR (a bible checkout), CONTINUITY_CONSUMER_ROOT (product repo root; default: current folder).
 //
 // Also called: vendoring with a lockfile, fork detection, copy detection, dependency freshness check.
 
@@ -169,9 +169,9 @@ export function loadManifest(file) {
 
 /** Find the bible checkout from the environment. Returns null when none is set. Throws when the setting is wrong. */
 export function bibleDir(env = process.env) {
-  const dir = env.CONTINUITY_BIBLE_DIR;
+  const dir = env.STORY_BIBLER_DIR || env.CONTINUITY_BIBLE_DIR; // the second is the old name, still read
   if (!dir) return null;
-  if (!fs.existsSync(path.join(dir, ".git"))) throw new Error(`CONTINUITY_BIBLE_DIR (${dir}) is not a git checkout of the bible. Fix: point it at one, or unset it to check pinned hashes only.`);
+  if (!fs.existsSync(path.join(dir, ".git"))) throw new Error(`STORY_BIBLER_DIR (${dir}) is not a git checkout of the bible. Fix: point it at one, or unset it to check pinned hashes only.`);
   return dir;
 }
 
@@ -199,7 +199,7 @@ export function check({ manifestPath, root, bible }) {
   }
 
   if (!bible) {
-    lines.push(`[INFO] no bible on this machine (CONTINUITY_BIBLE_DIR unset): checked copies against pinned hashes only.`);
+    lines.push(`[INFO] no bible on this machine (STORY_BIBLER_DIR unset): checked copies against pinned hashes only.`);
     return { ok, lines };
   }
   const bibleRegistryPath = path.join(bible, "character-registry.json");
@@ -333,7 +333,7 @@ export function checkAll({ manifestPaths, root, bible, config = loadConfig() }) 
  * that exists in the product repo; it is recorded on the entry so the pin and the migration move together.
  */
 export function pull({ manifestPath, root, bible, ref, migration }) {
-  if (!bible) throw new Error(`--pull needs the bible. Fix: set CONTINUITY_BIBLE_DIR to a bible checkout.`);
+  if (!bible) throw new Error(`--pull needs the bible. Fix: set STORY_BIBLER_DIR to a bible checkout.`);
   const m = loadManifest(manifestPath);
   const want = ref || m.bible.track;
   if (!want) throw new Error(`no commit to pull. Fix: pass --ref <commit>, or set bible.track in the manifest.`);

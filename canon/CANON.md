@@ -1,6 +1,6 @@
 # Continuity canon: the invariants
 
-**What this is:** the list of rules (invariants) that must stay true in continuity-bible and relator-app.
+**What this is:** the list of rules (invariants) that must stay true in story-bibler and relator-app.
 **Why it exists:** Phase 1 found rules that no script checks. Each rule here has a number, proof, an owner and a check.
 **How to use it:** find an INV id. Read its owner and enforcement. Use `docs/continuity-canon/PARITY-RULES.md` for severity and `docs/continuity-canon/OWNERSHIP-MATRIX.md` before fixing.
 **Next step:** Phase 3 builds every check marked "proposed".
@@ -22,35 +22,35 @@ Enforcement states:
 
 Nothing here edits an existing file. Where a rule needs one changed, the entry holds a directive for Phase 3.
 
-Owner names: `continuity-bible` (the bible) and `relator-app`. relator-app is read-only in every phase.
+Owner names: `story-bibler` (the bible) and `relator-app`. relator-app is read-only in every phase.
 
 ## Entries
 
 | ID | Statement | Evidence | Owner | Enforcement |
 | :-- | :--- | :--- | :-- | :--- |
-| INV-001 | No scene or prompt text holds a bare name or pronoun; it uses `{{id}}` tokens. This includes the art ledger. | PM:14 | continuity-bible | existing, partial: `scripts/check.mjs` covers registered surfaces only |
-| INV-002 | For every try with a path and `sha256`, the hash of the file on disk equals the recorded hash. | PM:15, OW:16 | continuity-bible | proposed: `scripts/check-art-ledger.mjs` reads the file and recomputes the hash |
-| INV-003 | The art ledger check runs on each real ledger file, not only on fixtures. | PM:16, OW:15 | continuity-bible | existing, partial: `package.json` runs `--test` only |
-| INV-004 | Every graded try names a maker and a different judge. | PM:17, OW:18 | continuity-bible | existing, partial: `check-art-ledger.mjs:113-114` tests the grade only |
-| INV-005 | A try's prompt is real text; a placeholder does not count. | PM:18 | continuity-bible | existing, partial: any non-empty string passes |
-| INV-006 | A try has a picture path and a hash together, or neither. | PM:19 | continuity-bible | existing: `check-art-ledger.mjs:62-66` |
-| INV-007 | The banned-word list has one home, the ledger schema, and no prompt holds a word from it. | PM:20, OW:17 | continuity-bible | existing: `check-art-ledger.mjs:56-60` |
-| INV-008 | A scene or character picture is placed in one spot only; icons may repeat. | PM:21, OW:19 | continuity-bible | existing, partial: `check-panel-contract.mjs:96` covers panel files only |
-| INV-009 | Every `scripts/check-*.mjs` is called from `verify`, a hook, or a named exception list. | PM:22, OW:30 | continuity-bible | proposed: add three scripts to `verify` and a test that lists unwired checks |
-| INV-010 | Every page under `docs/` scores grade 8.0 or below on `scripts/reading-grade.mjs`. | PM:23, OW:21 | continuity-bible | existing, partial: headers and film glossary only |
-| INV-011 | `main` changes only through a merged request on `origin`; no direct push. | PM:24, OW:23 | continuity-bible | existing, partial: `scripts/git-hooks/pre-push:22-28` runs only where installed |
-| INV-012 | `github` receives `main` only, fast-forward, from the publish script. | PM:25, OW:23 | continuity-bible | existing: `scripts/guard-publish-target.mjs`, `test/publish-guard.test.mjs` |
-| INV-013 | Every trailer a commit needs is written in `AGENTS.md`, and a repo script checks them. | PM:26, OW:24 | continuity-bible | existing, partial: the hook hands off to a guard outside the repo |
-| INV-014 | Files under `.context/scratch/` are never committed. | PM:27, OW:26 | continuity-bible | existing: `scripts/git-hooks/pre-commit:12-22` |
-| INV-015 | No personal data, local path, key or private project name is committed. | PM:28, OW:25 | continuity-bible | existing: `scripts/check-private.mjs` |
-| INV-016 | Each script, doc and schema opens with the four header lines. | PM:29, OW:22 | continuity-bible | existing: `scripts/check-self-explaining.mjs`, shrink-only baseline of 84 parts |
-| INV-017 | `package.json` has no `dependencies` key. | PM:30 | continuity-bible | proposed: a test that fails on any `dependencies` entry |
-| INV-018 | Every path a shipped script reads is in the `files` list in `package.json`. | PM:31, OW:29 | continuity-bible | proposed: a test that checks each relative read path against `files` |
-| INV-019 | Package name, URLs and schema `$id` name the repo they live in. | PM:32, OW:29 | continuity-bible | proposed: a test that compares `package.json` and every `$id` |
-| INV-020 | relator-app pins one engine version and runs `sync-continuity-ssot.mjs` in CI. | PM:33, OW:27 | continuity-bible | existing in the bible; relator-app use UNVERIFIED |
-| INV-021 | `story.mjs check` runs on every story in the repo, not only the example. | PM:34 | continuity-bible | existing, partial: `verify` checks `examples/story` only |
-| INV-022 | No picture, panel, slot or prompt is deleted or overwritten; a new version gets a new file name. | PM:34, OW:20 | continuity-bible | existing, partial: `check-story-retired.mjs` covers the example story only |
-| INV-023 | Schemas live in `schemas/`; no `scripts/*.schema.json` copies exist. | OW:35 | continuity-bible | proposed: a test for stray `scripts/*.schema.json` files |
+| INV-001 | No scene or prompt text holds a bare name or pronoun; it uses `{{id}}` tokens. This includes the art ledger. | PM:14 | story-bibler | existing, partial: `scripts/check.mjs` covers registered surfaces only |
+| INV-002 | For every try with a path and `sha256`, the hash of the file on disk equals the recorded hash. | PM:15, OW:16 | story-bibler | proposed: `scripts/check-art-ledger.mjs` reads the file and recomputes the hash |
+| INV-003 | The art ledger check runs on each real ledger file, not only on fixtures. | PM:16, OW:15 | story-bibler | existing, partial: `package.json` runs `--test` only |
+| INV-004 | Every graded try names a maker and a different judge. | PM:17, OW:18 | story-bibler | existing, partial: `check-art-ledger.mjs:113-114` tests the grade only |
+| INV-005 | A try's prompt is real text; a placeholder does not count. | PM:18 | story-bibler | existing, partial: any non-empty string passes |
+| INV-006 | A try has a picture path and a hash together, or neither. | PM:19 | story-bibler | existing: `check-art-ledger.mjs:62-66` |
+| INV-007 | The banned-word list has one home, the ledger schema, and no prompt holds a word from it. | PM:20, OW:17 | story-bibler | existing: `check-art-ledger.mjs:56-60` |
+| INV-008 | A scene or character picture is placed in one spot only; icons may repeat. | PM:21, OW:19 | story-bibler | existing, partial: `check-panel-contract.mjs:96` covers panel files only |
+| INV-009 | Every `scripts/check-*.mjs` is called from `verify`, a hook, or a named exception list. | PM:22, OW:30 | story-bibler | proposed: add three scripts to `verify` and a test that lists unwired checks |
+| INV-010 | Every page under `docs/` scores grade 8.0 or below on `scripts/reading-grade.mjs`. | PM:23, OW:21 | story-bibler | existing, partial: headers and film glossary only |
+| INV-011 | `main` changes only through a merged request on `origin`; no direct push. | PM:24, OW:23 | story-bibler | existing, partial: `scripts/git-hooks/pre-push:22-28` runs only where installed |
+| INV-012 | `github` receives `main` only, fast-forward, from the publish script. | PM:25, OW:23 | story-bibler | existing: `scripts/guard-publish-target.mjs`, `test/publish-guard.test.mjs` |
+| INV-013 | Every trailer a commit needs is written in `AGENTS.md`, and a repo script checks them. | PM:26, OW:24 | story-bibler | existing, partial: the hook hands off to a guard outside the repo |
+| INV-014 | Files under `.context/scratch/` are never committed. | PM:27, OW:26 | story-bibler | existing: `scripts/git-hooks/pre-commit:12-22` |
+| INV-015 | No personal data, local path, key or private project name is committed. | PM:28, OW:25 | story-bibler | existing: `scripts/check-private.mjs` |
+| INV-016 | Each script, doc and schema opens with the four header lines. | PM:29, OW:22 | story-bibler | existing: `scripts/check-self-explaining.mjs`, shrink-only baseline of 84 parts |
+| INV-017 | `package.json` has no `dependencies` key. | PM:30 | story-bibler | proposed: a test that fails on any `dependencies` entry |
+| INV-018 | Every path a shipped script reads is in the `files` list in `package.json`. | PM:31, OW:29 | story-bibler | proposed: a test that checks each relative read path against `files` |
+| INV-019 | Package name, URLs and schema `$id` name the repo they live in. | PM:32, OW:29 | story-bibler | proposed: a test that compares `package.json` and every `$id` |
+| INV-020 | relator-app pins one engine version and runs `sync-continuity-ssot.mjs` in CI. | PM:33, OW:27 | story-bibler | existing in the bible; relator-app use UNVERIFIED |
+| INV-021 | `story.mjs check` runs on every story in the repo, not only the example. | PM:34 | story-bibler | existing, partial: `verify` checks `examples/story` only |
+| INV-022 | No picture, panel, slot or prompt is deleted or overwritten; a new version gets a new file name. | PM:34, OW:20 | story-bibler | existing, partial: `check-story-retired.mjs` covers the example story only |
+| INV-023 | Schemas live in `schemas/`; no `scripts/*.schema.json` copies exist. | OW:35 | story-bibler | proposed: a test for stray `scripts/*.schema.json` files |
 
 Directives for Phase 3 (the file named is changed by Phase 3, not here):
 
@@ -90,7 +90,7 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
           "line": 173
         }
       ],
-      "owning_repo": "continuity-bible",
+      "owning_repo": "story-bibler",
       "enforcement": {
         "status": "existing",
         "coverage": "partial",
@@ -111,7 +111,7 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
           "line": 174
         }
       ],
-      "owning_repo": "continuity-bible",
+      "owning_repo": "story-bibler",
       "enforcement": {
         "status": "existing",
         "coverage": "partial",
@@ -132,7 +132,7 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
           "line": 175
         }
       ],
-      "owning_repo": "continuity-bible",
+      "owning_repo": "story-bibler",
       "enforcement": {
         "status": "existing",
         "coverage": "partial",
@@ -153,7 +153,7 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
           "line": 179
         }
       ],
-      "owning_repo": "continuity-bible",
+      "owning_repo": "story-bibler",
       "enforcement": {
         "status": "existing",
         "coverage": "partial",
@@ -174,7 +174,7 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
           "line": 180
         }
       ],
-      "owning_repo": "continuity-bible",
+      "owning_repo": "story-bibler",
       "enforcement": {
         "status": "existing",
         "coverage": "partial",
@@ -195,7 +195,7 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
           "line": 181
         }
       ],
-      "owning_repo": "continuity-bible",
+      "owning_repo": "story-bibler",
       "enforcement": {
         "status": "existing",
         "coverage": "full",
@@ -215,7 +215,7 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
           "line": 182
         }
       ],
-      "owning_repo": "continuity-bible",
+      "owning_repo": "story-bibler",
       "enforcement": {
         "status": "existing",
         "coverage": "full",
@@ -235,7 +235,7 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
           "line": 183
         }
       ],
-      "owning_repo": "continuity-bible",
+      "owning_repo": "story-bibler",
       "enforcement": {
         "status": "existing",
         "coverage": "partial",
@@ -256,7 +256,7 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
           "line": 184
         }
       ],
-      "owning_repo": "continuity-bible",
+      "owning_repo": "story-bibler",
       "enforcement": {
         "status": "existing",
         "coverage": "partial",
@@ -277,7 +277,7 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
           "line": 193
         }
       ],
-      "owning_repo": "continuity-bible",
+      "owning_repo": "story-bibler",
       "enforcement": {
         "status": "existing",
         "coverage": "partial",
@@ -298,7 +298,7 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
           "line": 214
         }
       ],
-      "owning_repo": "continuity-bible",
+      "owning_repo": "story-bibler",
       "enforcement": {
         "status": "existing",
         "coverage": "partial",
@@ -319,7 +319,7 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
           "line": 221
         }
       ],
-      "owning_repo": "continuity-bible",
+      "owning_repo": "story-bibler",
       "enforcement": {
         "status": "existing",
         "coverage": "full",
@@ -339,7 +339,7 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
           "line": 225
         }
       ],
-      "owning_repo": "continuity-bible",
+      "owning_repo": "story-bibler",
       "enforcement": {
         "status": "existing",
         "coverage": "partial",
@@ -360,7 +360,7 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
           "line": 234
         }
       ],
-      "owning_repo": "continuity-bible",
+      "owning_repo": "story-bibler",
       "enforcement": {
         "status": "existing",
         "coverage": "full",
@@ -380,7 +380,7 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
           "line": 239
         }
       ],
-      "owning_repo": "continuity-bible",
+      "owning_repo": "story-bibler",
       "enforcement": {
         "status": "existing",
         "coverage": "full",
@@ -400,7 +400,7 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
           "line": 244
         }
       ],
-      "owning_repo": "continuity-bible",
+      "owning_repo": "story-bibler",
       "enforcement": {
         "status": "existing",
         "coverage": "full",
@@ -420,7 +420,7 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
           "line": 249
         }
       ],
-      "owning_repo": "continuity-bible",
+      "owning_repo": "story-bibler",
       "enforcement": {
         "status": "existing",
         "coverage": "full",
@@ -440,7 +440,7 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
           "line": 255
         }
       ],
-      "owning_repo": "continuity-bible",
+      "owning_repo": "story-bibler",
       "enforcement": {
         "status": "existing",
         "coverage": "partial",
@@ -461,7 +461,7 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
           "line": 265
         }
       ],
-      "owning_repo": "continuity-bible",
+      "owning_repo": "story-bibler",
       "enforcement": {
         "status": "existing",
         "coverage": "full",
@@ -481,7 +481,7 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
           "line": 276
         }
       ],
-      "owning_repo": "continuity-bible",
+      "owning_repo": "story-bibler",
       "enforcement": {
         "status": "existing",
         "coverage": "partial",
@@ -502,7 +502,7 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
           "line": 300
         }
       ],
-      "owning_repo": "continuity-bible",
+      "owning_repo": "story-bibler",
       "enforcement": {
         "status": "existing",
         "coverage": "partial",
@@ -523,7 +523,7 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
           "line": 310
         }
       ],
-      "owning_repo": "continuity-bible",
+      "owning_repo": "story-bibler",
       "enforcement": {
         "status": "existing",
         "coverage": "partial",
@@ -544,7 +544,7 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
           "line": 364
         }
       ],
-      "owning_repo": "continuity-bible",
+      "owning_repo": "story-bibler",
       "enforcement": {
         "status": "existing",
         "coverage": "partial",
@@ -565,7 +565,7 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
           "line": 316
         }
       ],
-      "owning_repo": "continuity-bible",
+      "owning_repo": "story-bibler",
       "enforcement": {
         "status": "existing",
         "coverage": "full",
@@ -586,7 +586,7 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
           "line": 317
         }
       ],
-      "owning_repo": "continuity-bible",
+      "owning_repo": "story-bibler",
       "enforcement": {
         "status": "existing",
         "coverage": "full",
@@ -607,7 +607,7 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
           "line": 318
         }
       ],
-      "owning_repo": "continuity-bible",
+      "owning_repo": "story-bibler",
       "enforcement": {
         "status": "existing",
         "coverage": "full",
@@ -628,7 +628,7 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
           "line": 319
         }
       ],
-      "owning_repo": "continuity-bible",
+      "owning_repo": "story-bibler",
       "enforcement": {
         "status": "existing",
         "coverage": "full",
@@ -649,7 +649,7 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
           "line": 320
         }
       ],
-      "owning_repo": "continuity-bible",
+      "owning_repo": "story-bibler",
       "enforcement": {
         "status": "existing",
         "coverage": "full",
@@ -670,7 +670,7 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
           "line": 326
         }
       ],
-      "owning_repo": "continuity-bible",
+      "owning_repo": "story-bibler",
       "enforcement": {
         "status": "existing",
         "coverage": "full",
@@ -691,7 +691,7 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
           "line": 332
         }
       ],
-      "owning_repo": "continuity-bible",
+      "owning_repo": "story-bibler",
       "enforcement": {
         "status": "existing",
         "coverage": "full",
@@ -712,7 +712,7 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
           "line": 338
         }
       ],
-      "owning_repo": "continuity-bible",
+      "owning_repo": "story-bibler",
       "enforcement": {
         "status": "existing",
         "coverage": "full",
@@ -733,7 +733,7 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
           "line": 344
         }
       ],
-      "owning_repo": "continuity-bible",
+      "owning_repo": "story-bibler",
       "enforcement": {
         "status": "existing",
         "coverage": "full",
@@ -754,7 +754,7 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
           "line": 354
         }
       ],
-      "owning_repo": "continuity-bible",
+      "owning_repo": "story-bibler",
       "enforcement": {
         "status": "existing",
         "coverage": "full",
@@ -775,7 +775,7 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
           "line": 364
         }
       ],
-      "owning_repo": "continuity-bible",
+      "owning_repo": "story-bibler",
       "enforcement": {
         "status": "existing",
         "coverage": "full",
@@ -796,7 +796,7 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
           "line": 379
         }
       ],
-      "owning_repo": "continuity-bible",
+      "owning_repo": "story-bibler",
       "enforcement": {
         "status": "existing",
         "coverage": "full",
@@ -817,7 +817,7 @@ The same entries as data. `schemas/canon.schema.json` validates this block. A ru
           "line": 315
         }
       ],
-      "owning_repo": "continuity-bible",
+      "owning_repo": "story-bibler",
       "enforcement": {
         "status": "existing",
         "coverage": "full",

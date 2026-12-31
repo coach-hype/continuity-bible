@@ -45,7 +45,7 @@ All terms: [concept index](../../3-reference/CONCEPT-INDEX.md).
   "description": "The person or tool that checks a piece of work is not the one who made it.",
   "inDefinedTermSet": {
     "@type": "DefinedTermSet",
-    "name": "Continuity bible concepts"
+    "name": "Story Bibler concepts"
   }
 }
 </script>

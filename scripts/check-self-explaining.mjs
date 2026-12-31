@@ -9,7 +9,7 @@
  *   Add --update-baseline to drop fixed parts from the baseline.
  * Next step: read the first failure. It names the file, the missing line and the one fix.
  *
- * Terms, each with its concept page in the continuity bible:
+ * Terms, each with its concept page in Story Bibler:
  *   self-explaining part: docs/4-explanation/concepts/SELF-EXPLAINING-PART.md
  *   rules the computer checks: docs/4-explanation/concepts/RULES-THE-COMPUTER-CHECKS.md
  *   reading grade: docs/4-explanation/concepts/READING-GRADE.md
@@ -224,14 +224,21 @@ export function checkPart(repo, part, cfg) {
   return { sections, problems };
 }
 
-export function readBaseline(repo, cfg) {
-  const file = path.join(repo, cfg.baseline);
+export function readBaseline(repo, cfg, pathName = cfg.baseline) {
+  const file = path.join(repo, pathName);
   return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : null;
 }
 
-function writeBaseline(repo, cfg, parts) {
+/** Every shrink-only part list this check reads: the main one, then any folder-scope one. */
+export function baselineSpecs(cfg) {
+  const specs = [{ path: cfg.baseline, about: cfg.baseline_about }];
+  if (cfg.scope_baseline) specs.push({ path: cfg.scope_baseline, about: cfg.scope_baseline_about });
+  return specs;
+}
+
+function writeBaseline(repo, spec, parts) {
   const sorted = Object.fromEntries(Object.entries(parts).sort(([a], [b]) => a.localeCompare(b)));
-  fs.writeFileSync(path.join(repo, cfg.baseline), `${JSON.stringify({ _about: cfg.baseline_about, parts: sorted }, null, 1)}\n`);
+  fs.writeFileSync(path.join(repo, spec.path), `${JSON.stringify({ _about: spec.about, parts: sorted }, null, 1)}\n`);
 }
 
 /** Run every rule over the repo. Returns { errors, results, stats }. */
@@ -246,12 +253,16 @@ export function runCheck(repo, cfg, { updateBaseline = false, writeNewBaseline =
 
   if (writeNewBaseline) {
     if (readBaseline(repo, cfg)) return { errors: [`${cfg.baseline} already exists. Why: the baseline may only shrink, so it is written once. Fix: use --update-baseline to drop fixed parts.`], results, stats: {} };
-    writeBaseline(repo, cfg, Object.fromEntries(failing.map((r) => [r.file, r.hash])));
+    writeBaseline(repo, { path: cfg.baseline, about: cfg.baseline_about }, Object.fromEntries(failing.map((r) => [r.file, r.hash])));
     return { errors, results, stats: { baselined: failing.length } };
   }
 
-  const base = readBaseline(repo, cfg) || { parts: {} };
-  const baseParts = { ...base.parts };
+  const specs = baselineSpecs(cfg);
+  const baseParts = {}, originOf = {};
+  for (const spec of specs) {
+    const base = readBaseline(repo, cfg, spec.path) || { parts: {} };
+    for (const [file, hash] of Object.entries(base.parts)) { baseParts[file] = hash; originOf[file] = spec; }
+  }
   const byFile = new Map(results.map((r) => [r.file, r]));
   // A pure move is not an edit. Match a baselined path that is gone to one current path with the same content hash,
   // so a schema that moved to its one home is not treated as a new, unexplained file.
@@ -263,11 +274,12 @@ export function runCheck(repo, cfg, { updateBaseline = false, writeNewBaseline =
   }
   const keep = {};
   for (const [file, hash] of Object.entries(baseParts)) {
-    const target = moved.get(file) || file;
+    const target = moved.get(file) || file, listedIn = originOf[file] || specs[0];
     const r = byFile.get(target);
-    if (!r) { if (!updateBaseline) errors.push(`${cfg.baseline}: lists ${file}, which is gone or out of scope. Next step: run node scripts/check-self-explaining.mjs --update-baseline.`); continue; }
-    if (!r.problems.length) { if (!updateBaseline && !moved.has(file)) errors.push(`${file}: now passes, but ${cfg.baseline} still lists it. Next step: run node scripts/check-self-explaining.mjs --update-baseline.`); continue; }
+    if (!r) { if (!updateBaseline) errors.push(`${listedIn.path}: lists ${file}, which is gone or out of scope. Next step: run node scripts/check-self-explaining.mjs --update-baseline.`); continue; }
+    if (!r.problems.length) { if (!updateBaseline && !moved.has(file)) errors.push(`${file}: now passes, but ${listedIn.path} still lists it. Next step: run node scripts/check-self-explaining.mjs --update-baseline.`); continue; }
     keep[target] = r.hash;
+    if (originOf[file]) originOf[target] = originOf[file];
   }
   const baselinedAt = new Map([...moved].map(([oldName, newName]) => [newName, baseParts[oldName]]));
   for (const r of failing) {
@@ -278,8 +290,12 @@ export function runCheck(repo, cfg, { updateBaseline = false, writeNewBaseline =
   for (const m of cfg.known_misleading || []) {
     if (!m.fixed_by && fs.existsSync(path.join(repo, m.path))) errors.push(`${m.path}: its name is known to mislead (${m.why}). Next step: rename it or rewrite its header, then record how in "fixed_by" in the config.`);
   }
-  if (updateBaseline) writeBaseline(repo, cfg, keep);
-  if (updateBaseline && moved.size) writeBaseline(repo, cfg, keep);
+  if (updateBaseline) {
+    for (const spec of specs) {
+      const mine = Object.fromEntries(Object.entries(keep).filter(([file]) => (originOf[file] || specs[0]).path === spec.path));
+      if (spec.path === cfg.baseline || fs.existsSync(path.join(repo, spec.path)) || Object.keys(mine).length) writeBaseline(repo, spec, mine);
+    }
+  }
   const stats = { parts: results.length, passing: results.length - failing.length, baselined: Object.keys(updateBaseline ? keep : baseParts).length };
   return { errors, results, stats };
 }

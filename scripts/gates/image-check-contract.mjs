@@ -28,7 +28,7 @@ function findLocalManifest(manifestPath) {
 }
 
 const LOCAL_MANIFEST_PATH = findLocalManifest();
-if (!LOCAL_MANIFEST_PATH) throw new TypeError("No local Continuity Bible sync manifest was found");
+if (!LOCAL_MANIFEST_PATH) throw new TypeError("No local sync manifest was found");
 export const BIBLE_VERSION = JSON.parse(fs.readFileSync(LOCAL_MANIFEST_PATH, "utf8")).bibleVersion;
 
 function validateShape(definition, value) {
@@ -88,7 +88,7 @@ export function isBibleVersionCompatible(pinnedVersion, currentVersion) {
 
 export function checkBibleCompatibility(pinnedVersion, manifestPath) {
   const localManifestPath = findLocalManifest(manifestPath);
-  if (!localManifestPath) throw new TypeError("No local Continuity Bible sync manifest was found");
+  if (!localManifestPath) throw new TypeError("No local sync manifest was found");
   const manifest = JSON.parse(fs.readFileSync(localManifestPath, "utf8"));
   const current = manifest.bibleVersion;
   if (!current) throw new TypeError(`No bibleVersion in ${localManifestPath}`);

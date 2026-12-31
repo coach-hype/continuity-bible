@@ -1,6 +1,6 @@
 # Recorder
 
-WHAT IS THIS: the Continuity Bible's recorder: a local page for voicing any story world section by section.
+WHAT IS THIS: Story Bibler's recorder: a local page for voicing any story world section by section.
 PURPOSE: one recorder for every project (story panels, course lessons, any later world). Each take keeps raw and clean audio and a raw and clean transcript. The shape is in SPEC.md; a project's settings follow recorder.schema.json.
 NEXT STEP: add a recorder.json next to your project's content, then run the command below.
 

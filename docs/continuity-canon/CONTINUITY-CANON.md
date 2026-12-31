@@ -1,6 +1,6 @@
 # Continuity canon: the invariants
 
-**What this is:** the list of rules (invariants) that must stay true in continuity-bible and story-repo.
+**What this is:** the list of rules (invariants) that must stay true in story-bibler and story-repo.
 **Why it exists:** Phase 1 found rules that no script checks. Each rule here has a number, proof, an owner and a check.
 **How to use it:** find an INV id. Read its owner and enforcement. Use `PARITY-RULES.md` for severity and `OWNERSHIP-MATRIX.md` before fixing.
 **Next step:** Phase 3 builds every check marked "missing" or "proposed".
@@ -143,8 +143,7 @@ Nothing here edits an existing file. Where a rule needs one changed, the entry h
 - **Statement:** `package.json` has no `dependencies` key.
 - **Evidence:** PM:30 (row 17).
 - **Owner:** bible.
-- **Enforcement:** missing. True by state only.
-- **Directive:** add a test that fails if `dependencies` is present and non-empty.
+- **Enforcement:** gate G17, which also covers every other folder except `plugins/` and `apps/` (ADR-033). It is in `scripts/verify-continuity.mjs`, with tests in `test/continuity-gate.test.mjs`.
 
 ### INV-018: Published files include what scripts read
 - **Statement:** Every path a shipped script reads is in the `files` list in `package.json`.

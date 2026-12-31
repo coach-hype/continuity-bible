@@ -1,0 +1,23 @@
+{
+  "_about": {
+    "what": "The viewer's package file: its name, version, entry file and Electron dependency.",
+    "why": "npm and Electron read it to start the window and run its tests.",
+    "how": "Run npm start to open the window, or npm test for the loader tests.",
+    "next": "Change the entry file or Electron version here, then run npm test."
+  },
+  "name": "story-bibler-viewer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "main.mjs",
+  "devDependencies": {
+    "electron": "45.8.3"
+  },
+  "description": "The Story Bibler viewer: frames, characters, world and checks for one story folder, kept live.",
+  "scripts": {
+    "start": "electron .",
+    "app": "node pack.mjs",
+    "test": "node --test test/load-story.test.mjs"
+  },
+  "license": "MIT"
+}

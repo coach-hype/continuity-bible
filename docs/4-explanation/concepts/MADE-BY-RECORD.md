@@ -45,7 +45,7 @@ All terms: [concept index](../../3-reference/CONCEPT-INDEX.md).
   "description": "A short record kept with a picture that says how it was made: which tool, which inputs, when, and whether it was a new render or an edit.",
   "inDefinedTermSet": {
     "@type": "DefinedTermSet",
-    "name": "Continuity bible concepts"
+    "name": "Story Bibler concepts"
   }
 }
 </script>

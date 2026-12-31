@@ -95,7 +95,7 @@ All terms: [concept index](../../3-reference/CONCEPT-INDEX.md).
   "description": "One row per story panel, with one field for each job the panel does: the picture, the note about the picture, the speech, the research line, the thing to try, the guess and the time stamp.",
   "inDefinedTermSet": {
     "@type": "DefinedTermSet",
-    "name": "Continuity bible concepts"
+    "name": "Story Bibler concepts"
   }
 }
 </script>

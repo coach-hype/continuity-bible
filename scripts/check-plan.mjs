@@ -7,7 +7,7 @@
  * How to use it: node scripts/check-plan.mjs --plan <plan.json> runs the gate. Add --strict to fail while any item is open, or --write-baseline to shrink the list.
  * Next step: write a plan file like examples/plan/plan.json, then read docs/2-how-to/HOW-TO-GATE-A-PLAN.md.
  *
- * Terms, each with its concept page in the continuity bible:
+ * Terms, each with its concept page in Story Bibler:
  *   done-when list: docs/4-explanation/concepts/DONE-WHEN-LIST.md
  *   shrink-only list: docs/4-explanation/concepts/SHRINK-ONLY-LIST.md
  *   backslide: docs/4-explanation/concepts/BACKSLIDE.md

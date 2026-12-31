@@ -1,0 +1,28 @@
+{
+  "_about": {
+    "what": "The plugin's settings: where to look for the engine, the words for a missing fact, and the limits of one run.",
+    "why": "The plugin is copied without the rest of the repo, so its facts need a home that travels with it. The product name, plugin name and mediums are checked copies.",
+    "how": "scripts/tools.mjs reads it. Never retype a value from it in code.",
+    "next": "Change a value here, then run npm test in this plugin's folder."
+  },
+  "plugin_name": "story-bibler",
+  "product": "Story Bibler",
+  "mediums": [
+    "dialogue",
+    "art",
+    "voice",
+    "playback"
+  ],
+  "engine_env": [
+    "STORY_BIBLER_ROOT",
+    "CONTINUITY_BIBLE_ROOT"
+  ],
+  "engine_folders": [
+    "story-bibler",
+    "continuity-bible"
+  ],
+  "engine_mark": "scripts/mutate.mjs",
+  "missing_words": "not in Bible yet",
+  "timeout_ms": 120000,
+  "max_output_bytes": 33554432
+}

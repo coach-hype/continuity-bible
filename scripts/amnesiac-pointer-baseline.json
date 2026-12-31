@@ -1,0 +1,23 @@
+{
+ "_about": {
+  "what": "How many old headers in each file still name a file that is not there.",
+  "why": "They were there before the Amnesiac check began. The check fails on any new one, so this list only shrinks.",
+  "how": "Never edit it by hand. node scripts/check-amnesiac.mjs --update-baseline lowers a count after a fix.",
+  "next": "Pick a file below, correct the path in its header, then run that command."
+ },
+ "files": {
+  "schemas/climax-index.schema.json": 1,
+  "schemas/continuity/facts.v1.schema.json": 1,
+  "schemas/continuity/knowledge.v1.schema.json": 1,
+  "schemas/continuity/proposal.v1.schema.json": 1,
+  "schemas/continuity/props.v1.schema.json": 1,
+  "schemas/continuity/timeline.v1.schema.json": 1,
+  "schemas/continuity/world-entry.v1.schema.json": 1,
+  "schemas/speaker-anchors.v1.schema.json": 1,
+  "scripts/dialogue-framework/README.md": 1,
+  "scripts/film-shot-list.mjs": 1,
+  "scripts/inspector-port.mjs": 1,
+  "test/continuity-gates.port.test.mjs": 1,
+  "test/story-noun-contamination.test.mjs": 1
+ }
+}

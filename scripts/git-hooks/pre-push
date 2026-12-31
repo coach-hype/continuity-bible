@@ -5,7 +5,7 @@
 # How to use it: install it once with bash scripts/install-git-hooks.sh. Then git runs it on every push.
 # Next step: if it stops a push, read the line it prints, fix that, and push again.
 #
-# Terms, each with its concept page in the continuity bible:
+# Terms, each with its concept page in Story Bibler:
 #   gate: docs/4-explanation/concepts/GATE.md
 #
 # Set ALLOW_MAIN_PUSH=1 only for an explicitly authorised promotion (scripts/publish-to-github.sh sets it for its one push).

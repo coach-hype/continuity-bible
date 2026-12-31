@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- What this is: the viewer's one page. Why it exists: it holds the frame that ui/app.js fills. How to use it: the app loads it; do not open it in a browser. Next step: edit ui/app.js to change what it shows. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src story-asset:">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true"><defs>
+  <symbol id="ring" viewBox="0 0 100 100" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M57 5C30 1 6 16 4 47c-2 30 18 49 48 48 31-1 46-24 44-50C94 18 72 3 40 8"/></symbol>
+  <symbol id="cross" viewBox="0 0 100 100" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M9 12c26 22 54 49 82 78M90 8C66 34 36 62 11 92"/></symbol>
+</defs></svg>
+<header>
+  <nav aria-label="Views" id="tabs"></nav>
+  <button id="folder" title="Open another story folder"></button>
+</header>
+<div id="banner" role="alert" hidden></div>
+<main id="view" tabindex="-1"></main>
+<footer><span id="live" role="status" aria-live="polite"></span><button id="credit" hidden></button></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -26,7 +26,7 @@ const artGate = (dir, id) => node([path.join(ROOT, "scripts", "verify-continuity
 
 const copyRepo = () => {
   const parent = fs.realpathSync(fs.mkdtempSync(path.join(TMP, "mutate-matrix-")));
-  const dir = path.join(parent, "continuity-bible");
+  const dir = path.join(parent, "story-bibler");
   fs.mkdirSync(dir);
   // The whole tree, so the inventory gate sees every baseline file. Only installed packages stay behind.
   for (const rel of fs.readdirSync(ROOT)) {

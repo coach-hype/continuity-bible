@@ -29,6 +29,26 @@
       "path": "examples/image-provenance/unknown-baseline.json",
       "kind": "counts",
       "why": "It counts the facts each slot still leaves unknown. A slot gains no new unknown fact, and the count only falls as facts are recorded."
+    },
+    {
+      "path": "scripts/one-home-baseline.json",
+      "kind": "counts",
+      "why": "It counts the old engine files that still retype a fact. A new hit fails, and the count may only fall."
+    },
+    {
+      "path": "scripts/amnesiac-baseline.json",
+      "kind": "counts",
+      "why": "It counts the old error messages that still do not say the fix. A new one fails, and the count may only fall."
+    },
+    {
+      "path": "scripts/amnesiac-pointer-baseline.json",
+      "kind": "counts",
+      "why": "It counts the old headers that still name a missing file. A new one fails, and the count may only fall."
+    },
+    {
+      "path": "scripts/self-explaining-scope-baseline.json",
+      "kind": "entries",
+      "why": "It lists the old parts in folders added to the scope later, with a fingerprint. A part leaves when fixed, and none may be added."
     }
   ]
 }

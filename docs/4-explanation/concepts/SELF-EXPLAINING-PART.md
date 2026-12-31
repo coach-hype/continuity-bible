@@ -83,7 +83,7 @@ All terms: [concept index](../../3-reference/CONCEPT-INDEX.md).
   "description": "A file, message or page that tells a newcomer with no memory what it is, why it exists, how to use it and the next step.",
   "inDefinedTermSet": {
     "@type": "DefinedTermSet",
-    "name": "Continuity bible concepts"
+    "name": "Story Bibler concepts"
   }
 }
 </script>

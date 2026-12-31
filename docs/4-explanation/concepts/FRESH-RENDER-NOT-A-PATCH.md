@@ -52,7 +52,7 @@ All terms: [concept index](../../3-reference/CONCEPT-INDEX.md).
   "description": "When a picture is wrong, you make a new one from the character's card. You do not paint over part of the old one.",
   "inDefinedTermSet": {
     "@type": "DefinedTermSet",
-    "name": "Continuity bible concepts"
+    "name": "Story Bibler concepts"
   }
 }
 </script>

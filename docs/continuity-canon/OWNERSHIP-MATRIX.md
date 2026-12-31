@@ -18,29 +18,29 @@
 
 | Invariant | Owner repo | Enforcing file | Backup owner |
 | :-- | :-- | :--- | :-- |
-| INV-001 names and pronouns are tokens | continuity-bible | `scripts/check.mjs`; to build: token test in `scripts/check-art-ledger.mjs` | story-repo (its ledger holds the breaks) |
-| INV-002 hash matches the file | continuity-bible | to build: hash recompute in `scripts/check-art-ledger.mjs` | story-repo (holds pictures) |
-| INV-003 ledger check runs on real data | continuity-bible | `package.json` `verify` (fixtures only); to build: real-ledger call | story-repo (its gate runs it) |
-| INV-004 maker is not judge | continuity-bible | `scripts/check-art-ledger.mjs:113-114`; to build: `maker`, `judge` fields in `schemas/art-ledger.v1.schema.json` | bible maintainers |
-| INV-005 prompt is real text | continuity-bible | `scripts/check-art-ledger.mjs:53-54`; to build: placeholder reject | story-repo (holds the data) |
-| INV-006 path and hash pair | continuity-bible | `scripts/check-art-ledger.mjs:62-66` | bible maintainers |
-| INV-007 banned words, one list | continuity-bible | `scripts/check-art-ledger.mjs:56-60` | story-repo (a second list is UNVERIFIED) |
-| INV-008 one picture, one place | continuity-bible | `scripts/check-panel-contract.mjs:96`; to build: story placements | bible maintainers |
-| INV-009 every check is wired | continuity-bible | to build: test over `scripts/check-*.mjs` and `package.json` `verify` | bible maintainers |
-| INV-010 grade 8 docs | continuity-bible | `scripts/reading-grade.mjs` via `scripts/check-self-explaining.mjs`; to build: all docs | bible maintainers |
-| INV-011 no push to `main` | continuity-bible | `scripts/git-hooks/pre-push`; to build: server pipeline | bible maintainers |
-| INV-012 GitHub gets gated `main` | continuity-bible | `scripts/guard-publish-target.mjs`, `scripts/remotes.config.json` | bible maintainers |
-| INV-013 trailers in the repo | continuity-bible | `scripts/git-hooks/commit-msg`; to build: repo-local `Agent:` check | bible maintainers (the home-folder guard lives outside both repos) |
-| INV-014 scratch not committed | continuity-bible | `scripts/git-hooks/pre-commit` | bible maintainers |
-| INV-015 nothing private | continuity-bible | `scripts/check-private.mjs`, `scripts/check-private.config.json` | bible maintainers |
-| INV-016 four header lines | continuity-bible | `scripts/check-self-explaining.mjs`, `scripts/self-explaining-baseline.json` | bible maintainers |
-| INV-017 no new packages | continuity-bible | to build: test on `package.json` | bible maintainers |
-| INV-018 published files complete | continuity-bible | to build: test on `package.json` `files` | bible maintainers |
-| INV-019 package identity | continuity-bible | to build: test on `package.json` and schema `$id` | bible maintainers |
-| INV-020 sync check in CI | continuity-bible (check); story-repo (its manifest and CI) | `scripts/sync-continuity-ssot.mjs`, `scripts/sync-continuity-ssot.config.json` | story-repo |
-| INV-021 story checks cover every story | continuity-bible | `scripts/story.mjs:374`; to build: loop in `verify` | bible maintainers |
-| INV-022 never delete or overwrite | continuity-bible | `scripts/check-story-retired.mjs` | bible maintainers |
-| INV-023 one home for schemas | continuity-bible | to build: test for `scripts/*.schema.json` | bible maintainers |
+| INV-001 names and pronouns are tokens | story-bibler | `scripts/check.mjs`; to build: token test in `scripts/check-art-ledger.mjs` | story-repo (its ledger holds the breaks) |
+| INV-002 hash matches the file | story-bibler | to build: hash recompute in `scripts/check-art-ledger.mjs` | story-repo (holds pictures) |
+| INV-003 ledger check runs on real data | story-bibler | `package.json` `verify` (fixtures only); to build: real-ledger call | story-repo (its gate runs it) |
+| INV-004 maker is not judge | story-bibler | `scripts/check-art-ledger.mjs:113-114`; to build: `maker`, `judge` fields in `schemas/art-ledger.v1.schema.json` | bible maintainers |
+| INV-005 prompt is real text | story-bibler | `scripts/check-art-ledger.mjs:53-54`; to build: placeholder reject | story-repo (holds the data) |
+| INV-006 path and hash pair | story-bibler | `scripts/check-art-ledger.mjs:62-66` | bible maintainers |
+| INV-007 banned words, one list | story-bibler | `scripts/check-art-ledger.mjs:56-60` | story-repo (a second list is UNVERIFIED) |
+| INV-008 one picture, one place | story-bibler | `scripts/check-panel-contract.mjs:96`; to build: story placements | bible maintainers |
+| INV-009 every check is wired | story-bibler | to build: test over `scripts/check-*.mjs` and `package.json` `verify` | bible maintainers |
+| INV-010 grade 8 docs | story-bibler | `scripts/reading-grade.mjs` via `scripts/check-self-explaining.mjs`; to build: all docs | bible maintainers |
+| INV-011 no push to `main` | story-bibler | `scripts/git-hooks/pre-push`; to build: server pipeline | bible maintainers |
+| INV-012 GitHub gets gated `main` | story-bibler | `scripts/guard-publish-target.mjs`, `scripts/remotes.config.json` | bible maintainers |
+| INV-013 trailers in the repo | story-bibler | `scripts/git-hooks/commit-msg`; to build: repo-local `Agent:` check | bible maintainers (the home-folder guard lives outside both repos) |
+| INV-014 scratch not committed | story-bibler | `scripts/git-hooks/pre-commit` | bible maintainers |
+| INV-015 nothing private | story-bibler | `scripts/check-private.mjs`, `scripts/check-private.config.json` | bible maintainers |
+| INV-016 four header lines | story-bibler | `scripts/check-self-explaining.mjs`, `scripts/self-explaining-baseline.json` | bible maintainers |
+| INV-017 no new packages | story-bibler | to build: test on `package.json` | bible maintainers |
+| INV-018 published files complete | story-bibler | to build: test on `package.json` `files` | bible maintainers |
+| INV-019 package identity | story-bibler | to build: test on `package.json` and schema `$id` | bible maintainers |
+| INV-020 sync check in CI | story-bibler (check); story-repo (its manifest and CI) | `scripts/sync-continuity-ssot.mjs`, `scripts/sync-continuity-ssot.config.json` | story-repo |
+| INV-021 story checks cover every story | story-bibler | `scripts/story.mjs:374`; to build: loop in `verify` | bible maintainers |
+| INV-022 never delete or overwrite | story-bibler | `scripts/check-story-retired.mjs` | bible maintainers |
+| INV-023 one home for schemas | story-bibler | to build: test for `scripts/*.schema.json` | bible maintainers |
 
 ## Split ownership to watch
 
@@ -51,4 +51,4 @@
 
 ## Rule for Phase 4
 
-Before you change a file, find its invariant here. If the owner is `continuity-bible`, change it in this repo. If the data is in `story-repo`, write a proposal in this worktree; do not edit story-repo.
+Before you change a file, find its invariant here. If the owner is `story-bibler`, change it in this repo. If the data is in `story-repo`, write a proposal in this worktree; do not edit story-repo.

@@ -1,0 +1,22 @@
+{
+  "_about": {
+    "what": "The trigger queries for the plugin: prompts that should and should not wake it.",
+    "why": "A skill that wakes on the wrong prompts adds noise, and one that sleeps on the right prompt misses work.",
+    "how": "Read by the plugin check. Put each sample prompt under should_trigger or should_not_trigger.",
+    "next": "Run npm test in the plugin folder after an edit."
+  },
+  "skill_name": "story-bibler",
+  "should_trigger": [
+    "Check this scene for continuity drift against the story bible.",
+    "Run the continuity check on dinner-his-plate and fix what fails.",
+    "Is this locked scene's picture and prompt still protected?",
+    "Compile the panel prompt for this scene from the Bible.",
+    "Run the wardrobe continuity check on the story repo.",
+    "Give me the resolved scene context for this scene."
+  ],
+  "should_not_trigger": [
+    "Write a brand-new short story with no continuity check.",
+    "Change the Story Bibler engine's check rules from inside the story repo.",
+    "Edit this UI component's spacing."
+  ]
+}

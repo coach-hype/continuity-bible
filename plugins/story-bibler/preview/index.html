@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story Bibler: an approved picture check</title>
+<style>
+:root { --table:#dfe5e3; --lit:#f1f5f3; --ink:#14171a; --soft:#56605d; --film:#f2b632; --blue:#1c4fc4; --red:#b3161f; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--table); color:var(--ink); font:17px/1.5 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif; }
+main { max-width:1080px; margin:0 auto; padding:56px 32px; }
+h1 { font-size:44px; line-height:1.1; letter-spacing:-.02em; margin:0 0 8px; }
+.lead { margin:0 0 32px; color:var(--soft); max-width:62ch; }
+.run { background:var(--ink); color:var(--lit); padding:22px 24px; margin:0 0 20px; border-radius:6px; }
+.run h2 { margin:0 0 10px; font-size:18px; }
+.run.pass h2::before, .run.fail h2::before { content:""; display:inline-block; width:16px; height:16px; margin-right:10px; vertical-align:-2px; border:3px solid #7ea2ff; border-radius:50%; }
+.run.fail h2::before { border-color:#ff8a8f; border-radius:0; transform:rotate(45deg) scale(.8); }
+pre { margin:0; font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace; white-space:pre-wrap; overflow-wrap:anywhere; }
+.cmd { color:var(--film); }
+</style>
+</head>
+<body>
+<main>
+  <h1>One picture changed. The check caught it.</h1>
+  <p class="lead">Two real runs of <code>check_approved_locks</code> on the made-up sample story in this repo. For the second run, one byte was added to an approved picture.</p>
+  <section class="run pass"><h2>Before: passed, exit 0</h2><pre><span class="cmd">story-bibler check_approved_locks --config approved-locks.config.json --root examples/approved-locks</span>
+check-approved-locks: PASS — 2 locked pictures unchanged, 4 scenes and 1 beats present, nothing cut, one order and no edition names in 3 files</pre></section>
+  <section class="run fail"><h2>After: failed, exit 1</h2><pre><span class="cmd">story-bibler check_approved_locks --config approved-locks.config.json --root examples/approved-locks</span>
+check-approved-locks: FAIL — 1 problem(s)
+  the locked picture for alpha-scene was changed. Fix: restore story/pictures/alpha-scene.png from git.</pre></section>
+</main>
+</body>
+</html>

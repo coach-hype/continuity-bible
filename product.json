@@ -1,0 +1,13 @@
+{
+  "_about": {
+    "what": "The product's own facts: its name, its app id and the names of its files.",
+    "why": "Each fact is typed here once. Code reads it from here, so a rename is one edit.",
+    "how": "Read it with JSON.parse. Never retype a value from it. The one-home check stops you if you do.",
+    "next": "Change a value here, then run npm run check:norms."
+  },
+  "name": "Story Bibler",
+  "app_id": "app.storybibler.viewer",
+  "layout_file": "story.layout.json",
+  "asset_scheme": "story-asset",
+  "engine_files": ["core", "schemas", "scripts", "package.json", "product.json"]
+}

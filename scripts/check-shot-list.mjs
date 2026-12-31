@@ -11,7 +11,7 @@
  *   sections too: every section of the song needs at least one shot.
  * Next step: read docs/3-reference/MUSIC-VIDEO-SHOT-LIST-AND-STORYBOARD.md for where each field comes from.
  *
- * Terms, each with its concept page in the continuity bible:
+ * Terms, each with its concept page in Story Bibler:
  *   gate: docs/4-explanation/concepts/GATE.md
  *   one home for each fact (no hard coding): docs/4-explanation/concepts/ONE-HOME-FOR-EACH-FACT.md
  *

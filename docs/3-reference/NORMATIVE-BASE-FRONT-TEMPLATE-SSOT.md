@@ -15,7 +15,7 @@ canonical: true
 **Why it exists:** Words like "tall" do not hold a shape. A maker can read them and still draw a head too big or arms too long. File checks pass those pictures. They only see size and format. This book makes shape a measured fact, not a feeling.
 **How to use it:** Read this first. Build the three references. Then build the base-front template. Then stop for approval. Make no other slot until the template passes.
 **Next step:** Read "The three references" below. Then build the geometry reference.
-**Governance:** continuity-bible framework [SSOT](../4-explanation/concepts/ONE-HOME-FOR-EACH-FACT.md).
+**Governance:** Story Bibler framework [SSOT](../4-explanation/concepts/ONE-HOME-FOR-EACH-FACT.md).
 
 ROLE: Single source of truth for the first picture of a character pack: its references, its measure, its gate, and its stop.
 READS LIKE: A workshop drawing: what to build first, what to measure, and where to stop.

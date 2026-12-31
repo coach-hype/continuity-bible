@@ -4,7 +4,7 @@
  * Why it exists: The gate must never report a value it did not measure. This file is the only source of numbers.
  * How to use it: import { measureImage, regionStats } from "./vision-measure.mjs".
  * Next step: Run the gate; it records this file, its version and the hashes in every measured check.
- * Governance: continuity-bible framework SSOT.
+ * Governance: Story Bibler framework SSOT.
  *
  * ROLE: Pixel measurement engine (PNG decode, region statistics, colour classification).
  * READS LIKE: A measuring instrument with a serial number.

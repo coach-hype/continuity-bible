@@ -21,7 +21,7 @@ The Universal [Story Audit](../4-explanation/concepts/STORY-AUDIT.md) Framework 
 
 ## 1. Context and Two Masters Doctrine
 
-We follow the [two masters](../4-explanation/concepts/TWO-MASTERS.md) rule. It has two parts. First is Master 1, the real book. We tested the review console on full graphic novel spreads. Reviewers checked a whole book in five minutes with quick keys and split views. Second is Master 2, the framework [SSOT](../4-explanation/concepts/ONE-HOME-FOR-EACH-FACT.md). Continuity Bible sells the method as a tool for any story and any model. Any creator can plug in scenes and art. You get clear receipts and fix prompts with no lock-in.
+We follow the [two masters](../4-explanation/concepts/TWO-MASTERS.md) rule. It has two parts. First is Master 1, the real book. We tested the review console on full graphic novel spreads. Reviewers checked a whole book in five minutes with quick keys and split views. Second is Master 2, the framework [SSOT](../4-explanation/concepts/ONE-HOME-FOR-EACH-FACT.md). Story Bibler sells the method as a tool for any story and any model. Any creator can plug in scenes and art. You get clear receipts and fix prompts with no lock-in.
 
 ---
 

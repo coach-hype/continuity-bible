@@ -44,7 +44,7 @@ All terms: [concept index](../../3-reference/CONCEPT-INDEX.md).
   "description": "Something that used to work and is broken again after a change.",
   "inDefinedTermSet": {
     "@type": "DefinedTermSet",
-    "name": "Continuity bible concepts"
+    "name": "Story Bibler concepts"
   }
 }
 </script>

@@ -1,0 +1,387 @@
+{
+  "_about": {
+    "what": "The settings of the one-home check: which facts have a home, which code is read, and what never belongs in code.",
+    "why": "A fact typed in two places will one day disagree with itself. These lists let a script stop that.",
+    "how": "Read by scripts/check-one-home.mjs. Add a row to facts when you make a new home. A row in allow needs a reason.",
+    "next": "Run node scripts/check-one-home.mjs after an edit."
+  },
+  "scan": [
+    "apps/",
+    "bin/",
+    "core/",
+    "plugins/",
+    "scripts/"
+  ],
+  "extensions": [
+    ".mjs",
+    ".cjs",
+    ".js",
+    ".html"
+  ],
+  "skip": {
+    "/node_modules/": "other people's code",
+    "/test/": "a test states the answer it expects, so it does not read that answer from the code it tests",
+    "/examples/": "built from a real run",
+    "/preview/": "built from a real run"
+  },
+  "facts": [
+    {
+      "name": "product name",
+      "file": "product.json",
+      "at": "name",
+      "inside": true
+    },
+    {
+      "name": "app id",
+      "file": "product.json",
+      "at": "app_id",
+      "inside": true
+    },
+    {
+      "name": "layout file name",
+      "file": "product.json",
+      "at": "layout_file",
+      "inside": true
+    },
+    {
+      "name": "picture address scheme",
+      "file": "product.json",
+      "at": "asset_scheme",
+      "inside": true
+    },
+    {
+      "name": "turnaround view",
+      "file": "schemas/character-registry.v2.schema.json",
+      "at": "$defs.view.enum"
+    },
+    {
+      "name": "character kind",
+      "file": "schemas/character-registry.v2.schema.json",
+      "at": "$defs.identity.properties.kind.enum"
+    },
+    {
+      "name": "picture verdict",
+      "file": "schemas/image-provenance.v1.schema.json",
+      "at": "properties.records.additionalProperties.properties.verdict.properties.result.enum"
+    },
+    {
+      "name": "scene medium",
+      "file": "schemas/scene-context.v1.schema.json",
+      "at": "properties.medium.enum"
+    },
+    {
+      "name": "missing-fact words",
+      "file": "plugins/story-bibler/scripts/plugin.config.json",
+      "at": "missing_words",
+      "inside": true
+    },
+    {
+      "name": "engine setting name",
+      "file": "plugins/story-bibler/scripts/plugin.config.json",
+      "at": "engine_env",
+      "inside": true
+    },
+    {
+      "name": "plugin package name",
+      "file": "plugins/story-bibler/package.json",
+      "at": "name",
+      "inside": true
+    },
+    {
+      "name": "viewer tab id",
+      "file": "apps/viewer/viewer.config.json",
+      "at": "tabs.*.id",
+      "paths": [
+        "apps/viewer/"
+      ]
+    },
+    {
+      "name": "viewer env setting",
+      "file": "apps/viewer/viewer.config.json",
+      "at": "env.*",
+      "paths": [
+        "apps/viewer/"
+      ]
+    },
+    {
+      "name": "plugin command name",
+      "file": "plugins/story-bibler/scripts/plugin.config.json",
+      "at": "plugin_name",
+      "paths": [
+        "plugins/story-bibler/"
+      ]
+    },
+    {
+      "name": "plugin engine mark",
+      "file": "plugins/story-bibler/scripts/plugin.config.json",
+      "at": "engine_mark",
+      "paths": [
+        "plugins/story-bibler/"
+      ]
+    }
+  ],
+  "never_in_code": [
+    {
+      "name": "web address",
+      "pattern": "https?://[^\\s\"'`<>)]+",
+      "fix": "put the address in a data file and read it"
+    },
+    {
+      "name": "version number",
+      "pattern": "(?<![\\w.])\\d+\\.\\d+\\.\\d+(?![\\w.])",
+      "fix": "read it from package.json"
+    },
+    {
+      "name": "colour",
+      "pattern": "#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![0-9a-zA-Z_-])",
+      "fix": "keep colours in the style sheet, in :root"
+    },
+    {
+      "name": "home folder path",
+      "pattern": "(?:/Users/|/home/|~/)[A-Za-z]",
+      "fix": "read the folder from a setting"
+    }
+  ],
+  "max_plain_number": 20,
+  "number_why": "A bigger number in code is a setting nobody can find. Give it a name in a config file.",
+  "allow": [
+    {
+      "file": "apps/viewer/ui/app.js",
+      "text": "http://www.w3.org/2000/svg",
+      "why": "the fixed name of the SVG language, not an address to visit"
+    },
+    {
+      "file": "apps/viewer/ui/app.js",
+      "text": "group",
+      "why": "the web's own word for a set of buttons, not a character kind"
+    },
+    {
+      "file": "scripts/story-records.mjs",
+      "text": "art",
+      "why": "the layout key for the art rules file, not a scene medium"
+    },
+    {
+      "file": "core/production-state.mjs",
+      "text": "approved",
+      "why": "the state word for a reference or anchor, not a picture verdict"
+    },
+    {
+      "file": "core/production-state.mjs",
+      "text": "rejected",
+      "why": "the state word for a reference or turn, not a picture verdict"
+    },
+    {
+      "file": "core/store.mjs",
+      "text": "approved",
+      "why": "the state of a proposal, not a picture verdict"
+    },
+    {
+      "file": "scripts/asset-catalog.mjs",
+      "text": "approved",
+      "why": "an asset catalog status, not a picture verdict"
+    },
+    {
+      "file": "scripts/asset-catalog.mjs",
+      "text": "rejected",
+      "why": "an asset catalog status, not a picture verdict"
+    },
+    {
+      "file": "scripts/character-spine.mjs",
+      "text": "approved",
+      "why": "a reference slot status, not a picture verdict"
+    },
+    {
+      "file": "scripts/character-spine.mjs",
+      "text": "rejected",
+      "why": "a reference slot status, not a picture verdict"
+    },
+    {
+      "file": "scripts/film-sketches.mjs",
+      "text": "approved",
+      "why": "a state in the approval-status sketch, not a picture verdict"
+    },
+    {
+      "file": "scripts/film-sketches.mjs",
+      "text": "rejected",
+      "why": "a state in the approval-status sketch, not a picture verdict"
+    },
+    {
+      "file": "scripts/gates/check-environment-plate.mjs",
+      "text": "approved",
+      "why": "a plate status, not a picture verdict"
+    },
+    {
+      "file": "apps/viewer/lib/load-story.mjs",
+      "text": "cast",
+      "why": "a check kind for a cast problem, not a tab id"
+    }
+  ],
+  "copies": [
+    {
+      "name": "plugin version in its manifest",
+      "home": "plugins/story-bibler/package.json",
+      "at": "version",
+      "files": [
+        "plugins/story-bibler/open-design.json"
+      ],
+      "pattern": "^  \"version\": \"([^\"]+)\"",
+      "why": "Open Design reads the manifest alone and allows no lookup"
+    },
+    {
+      "name": "plugin version in its skill",
+      "home": "plugins/story-bibler/package.json",
+      "at": "version",
+      "files": [
+        "plugins/story-bibler/SKILL.md"
+      ],
+      "pattern": "^  version: \"([^\"]+)\"",
+      "why": "a skill file is read alone"
+    },
+    {
+      "name": "plugin version in its commands",
+      "home": "plugins/story-bibler/package.json",
+      "at": "version",
+      "files": [
+        "plugins/story-bibler/README.md",
+        "plugins/story-bibler/SECURITY.md",
+        "plugins/story-bibler/references/RUNBOOK.md",
+        "plugins/story-bibler/references/mcp-contract.md",
+        "plugins/story-bibler/references/mcp-tools.md",
+        "plugins/story-bibler/open-design.json"
+      ],
+      "pattern": "story-bibler-mcp@(\\d+\\.\\d+\\.\\d+)",
+      "why": "a person pastes the command as it is written"
+    },
+    {
+      "name": "product name in the plugin",
+      "home": "product.json",
+      "at": "name",
+      "files": [
+        "plugins/story-bibler/scripts/plugin.config.json"
+      ],
+      "pattern": "\"product\": \"([^\"]+)\"",
+      "why": "the plugin is copied without the rest of the repo"
+    },
+    {
+      "name": "product name in the manifest",
+      "home": "product.json",
+      "at": "name",
+      "files": [
+        "plugins/story-bibler/open-design.json"
+      ],
+      "pattern": "^  \"title\": \"([^\"]+)\"",
+      "why": "Open Design reads the manifest alone"
+    },
+    {
+      "name": "scene mediums in the plugin",
+      "home": "schemas/scene-context.v1.schema.json",
+      "at": "properties.medium.enum",
+      "files": [
+        "plugins/story-bibler/scripts/plugin.config.json"
+      ],
+      "pattern": "\"mediums\": (\\[[^\\]]*\\])",
+      "why": "the plugin's help must work before the engine is found"
+    },
+    {
+      "name": "picture address scheme on the page",
+      "home": "product.json",
+      "at": "asset_scheme",
+      "files": [
+        "apps/viewer/ui/index.html"
+      ],
+      "pattern": "img-src ([a-z-]+):",
+      "why": "a browser reads this security line before any script runs"
+    },
+    {
+      "name": "plugin name in its manifest",
+      "home": "plugins/story-bibler/scripts/plugin.config.json",
+      "at": "plugin_name",
+      "files": [
+        "plugins/story-bibler/open-design.json"
+      ],
+      "pattern": "^  \"name\": \"([^\"]+)\"",
+      "why": "Open Design reads the manifest alone"
+    },
+    {
+      "name": "plugin name in its skill",
+      "home": "plugins/story-bibler/scripts/plugin.config.json",
+      "at": "plugin_name",
+      "files": [
+        "plugins/story-bibler/SKILL.md"
+      ],
+      "pattern": "^name: \"?([a-z0-9-]+)\"?$",
+      "why": "a skill file is read alone"
+    },
+    {
+      "name": "plugin name in its evals",
+      "home": "plugins/story-bibler/scripts/plugin.config.json",
+      "at": "plugin_name",
+      "files": [
+        "plugins/story-bibler/evals/evals.json",
+        "plugins/story-bibler/evals/trigger-queries.json"
+      ],
+      "pattern": "\"skill_name\": \"([^\"]+)\"",
+      "why": "an eval file is read alone"
+    },
+    {
+      "name": "plugin name in its docs",
+      "home": "plugins/story-bibler/scripts/plugin.config.json",
+      "at": "plugin_name",
+      "files": [
+        "plugins/story-bibler/README.md",
+        "plugins/story-bibler/references/RUNBOOK.md",
+        "plugins/story-bibler/references/mcp-contract.md"
+      ],
+      "pattern": "od plugin trust ([a-z0-9-]+)",
+      "why": "a person pastes the trust command as it is written"
+    },
+    {
+      "name": "plugin package name in its manifest",
+      "home": "plugins/story-bibler/package.json",
+      "at": "name",
+      "files": [
+        "plugins/story-bibler/open-design.json"
+      ],
+      "pattern": "\"-y\", \"([^\"@]+)@\\d+\\.\\d+\\.\\d+\"",
+      "why": "Open Design reads the manifest alone"
+    },
+    {
+      "name": "plugin package name in its commands",
+      "home": "plugins/story-bibler/package.json",
+      "at": "name",
+      "files": [
+        "plugins/story-bibler/README.md",
+        "plugins/story-bibler/SECURITY.md",
+        "plugins/story-bibler/references/RUNBOOK.md",
+        "plugins/story-bibler/references/mcp-contract.md",
+        "plugins/story-bibler/references/mcp-tools.md"
+      ],
+      "pattern": "([a-z0-9-]+)@\\d+\\.\\d+\\.\\d+",
+      "why": "a person pastes the command as it is written"
+    },
+    {
+      "name": "plugin server name in its manifest",
+      "home": "plugins/story-bibler/scripts/plugin.config.json",
+      "at": "plugin_name",
+      "files": [
+        "plugins/story-bibler/open-design.json"
+      ],
+      "pattern": "^          \"name\": \"([^\"]+)\"",
+      "why": "Open Design reads the manifest alone"
+    }
+  ],
+  "baseline": "scripts/one-home-baseline.json",
+  "units": {
+    "60": "seconds in a minute",
+    "100": "percent",
+    "1000": "milliseconds in a second",
+    "1024": "bytes in a kilobyte",
+    "3600": "seconds in an hour"
+  },
+  "baseline_about": {
+    "what": "How many retyped values each old engine file still holds.",
+    "why": "They were there before the one-home check began. The check fails on any new one, so this list only shrinks.",
+    "how": "Never edit it by hand. node scripts/check-one-home.mjs --update-baseline lowers a count after a fix.",
+    "next": "Pick a file below, move its values to a config, then run that command."
+  }
+}

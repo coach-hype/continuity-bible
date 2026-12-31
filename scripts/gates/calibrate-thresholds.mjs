@@ -4,7 +4,7 @@
  * Why it exists: Limits copied from test pictures are wrong for photographs.
  * How to use it: node scripts/gates/calibrate-thresholds.mjs <manifest.json> [--out <file>]
  * Next step: Paste the proposed values into thresholds.v1.json. Then re-lock its hash.
- * Governance: continuity-bible framework SSOT.
+ * Governance: Story Bibler framework SSOT.
  *
  * ROLE: Threshold calibration from a real probe set. Produces a receipt that names every picture by hash.
  * READS LIKE: A bench calibration sheet: measured values, margin, proposed limits, who and what was used.

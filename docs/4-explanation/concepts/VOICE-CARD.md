@@ -56,7 +56,7 @@ All terms: [concept index](../../3-reference/CONCEPT-INDEX.md).
   "description": "One block on a character entry that says how that person sounds.",
   "inDefinedTermSet": {
     "@type": "DefinedTermSet",
-    "name": "Continuity bible concepts"
+    "name": "Story Bibler concepts"
   }
 }
 </script>

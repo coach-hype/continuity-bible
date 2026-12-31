@@ -70,8 +70,9 @@ function makeProduct() {
 /** Run the sync from the product repo's root, with or without a bible on the machine. */
 function run(product, args, bible) {
   const env = { ...CLEAN_ENV, CONTINUITY_CONSUMER_ROOT: product };
+  delete env.STORY_BIBLER_DIR;
   delete env.CONTINUITY_BIBLE_DIR;
-  if (bible) env.CONTINUITY_BIBLE_DIR = bible;
+  if (bible) env.CONTINUITY_BIBLE_DIR = bible; // the old name on purpose; other cases use the new one
   return spawnSync(process.execPath, [SCRIPT, ...args], { encoding: "utf8", env, cwd: product });
 }
 
@@ -370,10 +371,11 @@ test("following the adoption guide in an empty folder gives a repo whose sync ch
   write(repo, sync, fs.readFileSync(path.join(bible, "scripts/sync-continuity-ssot.mjs")));
   write(repo, "scripts/continuity-sync.json", fs.readFileSync(path.join(bible, TEMPLATE)));
   const env = { ...CLEAN_ENV };
+  delete env.STORY_BIBLER_DIR;
   delete env.CONTINUITY_BIBLE_DIR;
   delete env.CONTINUITY_CONSUMER_ROOT;
   const node = (args, extra = {}) => spawnSync(process.execPath, args, { encoding: "utf8", cwd: repo, env: { ...env, ...extra } });
-  const pulled = node([sync, "--pull", "scripts/continuity-sync.json"], { CONTINUITY_BIBLE_DIR: bible });
+  const pulled = node([sync, "--pull", "scripts/continuity-sync.json"], { STORY_BIBLER_DIR: bible });
   assert.equal(pulled.status, 0, pulled.stderr + pulled.stdout);
   const m = JSON.parse(fs.readFileSync(path.join(repo, "scripts/continuity-sync.json"), "utf8"));
   assert.equal(m.bible.commit, git(bible, "rev-parse", "HEAD"));
@@ -381,7 +383,7 @@ test("following the adoption guide in an empty folder gives a repo whose sync ch
 
   const offline = node([sync, "--check", "scripts/continuity-sync.json"]);
   assert.equal(offline.status, 0, offline.stderr + offline.stdout);
-  const online = node([sync, "--check", "scripts/continuity-sync.json"], { CONTINUITY_BIBLE_DIR: bible });
+  const online = node([sync, "--check", "scripts/continuity-sync.json"], { STORY_BIBLER_DIR: bible });
   assert.equal(online.status, 0, online.stderr + online.stdout);
 
   // The story's own data, then the story checks from the pulled engine.
@@ -412,15 +414,15 @@ test("after the adoption guide's step 1, the guide's own gate and the picture ch
   write(repo, sync, fs.readFileSync(path.join(bible, "scripts/sync-continuity-ssot.mjs")));
   write(repo, "scripts/continuity-sync.json", fs.readFileSync(path.join(bible, TEMPLATE)));
   const env = { ...CLEAN_ENV };
-  for (const k of ["CONTINUITY_BIBLE_DIR", "CONTINUITY_CONSUMER_ROOT", "CHARACTER_REGISTRY"]) delete env[k];
+  for (const k of ["STORY_BIBLER_DIR", "CONTINUITY_BIBLE_DIR", "CONTINUITY_CONSUMER_ROOT", "CHARACTER_REGISTRY"]) delete env[k];
   const node = (args, extra = {}) => spawnSync(process.execPath, args, { encoding: "utf8", cwd: repo, env: { ...env, ...extra } });
-  const pulled = node([sync, "--pull", "scripts/continuity-sync.json"], { CONTINUITY_BIBLE_DIR: bible });
+  const pulled = node([sync, "--pull", "scripts/continuity-sync.json"], { STORY_BIBLER_DIR: bible });
   assert.equal(pulled.status, 0, pulled.stderr + pulled.stdout);
   fs.cpSync("examples", path.join(repo, "examples"), { recursive: true });
   fs.copyFileSync("character-registry.json", path.join(repo, "character-registry.json"));
   git(repo, "add", "scripts", "examples", "character-registry.json");
   git(repo, "commit", "-q", "--no-verify", "-m", "adopt the engine");
-  const online = node([sync, "--check", "scripts/continuity-sync.json"], { CONTINUITY_BIBLE_DIR: bible });
+  const online = node([sync, "--check", "scripts/continuity-sync.json"], { STORY_BIBLER_DIR: bible });
   assert.equal(online.status, 0, online.stderr + online.stdout);
 
   // Step 10 of the guide: the names gate, run from the pulled copy.

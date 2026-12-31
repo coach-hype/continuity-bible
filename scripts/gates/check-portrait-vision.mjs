@@ -4,7 +4,7 @@
  * Why it exists: A portrait must match the character in every picture. Every number must come from pixels.
  * How to use it: Run node scripts/gates/check-portrait-vision.mjs with an image, a registry, a character and an era. npm run verify runs it with --test.
  * Next step: Mint a receipt from the results.
- * Governance: continuity-bible framework SSOT.
+ * Governance: Story Bibler framework SSOT.
  *
  * ROLE: Character-agnostic vision conformance gate and verifier result generator.
  * READS LIKE: Automated machine-vision inspection harness.

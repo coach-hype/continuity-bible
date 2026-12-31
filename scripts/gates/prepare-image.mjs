@@ -4,7 +4,7 @@
  * Why it exists: The pixel engine reads PNG only. Real deliveries arrive as JPEG, WebP, HEIC or TIFF.
  * How to use it: import { prepareImage } from "./prepare-image.mjs"; the gate calls it before measuring.
  * Next step: Run the gate on a JPEG and watch it convert, then measure the converted file.
- * Governance: continuity-bible framework SSOT.
+ * Governance: Story Bibler framework SSOT.
  *
  * ROLE: Format gate + converter dispatcher. Chooses the reader from thresholds data, never from code.
  * READS LIKE: A loading dock: every parcel is opened and checked before it reaches the measuring bench.

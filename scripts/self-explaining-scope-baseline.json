@@ -1,0 +1,18 @@
+{
+ "_about": {
+  "what": "The old parts in folders added to the scope later, each with a fingerprint of its text.",
+  "why": "These files were old when the scope grew. The check must not fail on them all at once, and this list only shrinks.",
+  "how": "Do not add to it. When you fix a part, run node scripts/check-self-explaining.mjs --update-baseline to drop it. A part you edit leaves the list and must pass.",
+  "next": "Pick a part from this list, give it its four lines, and run the update."
+ },
+ "parts": {
+  "core/canon.mjs": "fbeb9f5471368879",
+  "core/compose.mjs": "5adaee2e60def743",
+  "core/correction-contract.mjs": "2a41dbd789928907",
+  "core/hash.mjs": "64fc306ffb9ec9ae",
+  "core/journal.mjs": "8b70eb4ec2ec0332",
+  "core/production-state.mjs": "67d53010ceaeefc6",
+  "core/shot-spatial.mjs": "f31746b9377638d0",
+  "core/spine.mjs": "e12f5a42b6a0f45d"
+ }
+}

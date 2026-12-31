@@ -4,7 +4,7 @@
  * Why it exists: A receipt must be replayable. Numbers that nobody measured are fraud.
  * How to use it: Import the checks, or run verify-receipt.mjs on a minted receipt.
  * Next step: Run node scripts/gates/verify-receipt.mjs <receipt.json>.
- * Governance: continuity-bible framework SSOT.
+ * Governance: Story Bibler framework SSOT.
  *
  * ROLE: Fraud and gaming defences for verification receipts, driven by integrity-rules.json.
  * READS LIKE: Cryptographic replay verifier with structural completeness checks.

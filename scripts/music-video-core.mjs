@@ -11,7 +11,7 @@
  *   its own file (vocal guard lines, shot list profile fields) is passed in, never typed here.
  * Next step: read docs/2-how-to/HOW-TO-MAKE-A-MUSIC-VIDEO-SHOT-LIST.md.
  *
- * Terms, each with its concept page in the continuity bible:
+ * Terms, each with its concept page in Story Bibler:
  *   one home for each fact (no hard coding): docs/4-explanation/concepts/ONE-HOME-FOR-EACH-FACT.md
  */
 

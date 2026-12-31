@@ -1,6 +1,6 @@
-# Recorder structure for the Continuity Bible (spec, 2026-12-23)
+# Recorder structure for Story Bibler (spec, 2026-12-23)
 
-WHAT IS THIS: the shape the Continuity Bible defines for recording the voice part of any story world, section by section.
+WHAT IS THIS: the shape Story Bibler defines for recording the voice part of any story world, section by section.
 PURPOSE: one recorder for every world. A story repo fills it with story panels; a course fills it with lessons. Nothing in the recorder names either one.
 NEXT STEP: a project adds its own recorder.json (shape: recorder.schema.json) and starts `node recorder/serve.mjs`.
 

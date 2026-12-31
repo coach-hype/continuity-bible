@@ -5,7 +5,7 @@
 // How to use it: run node --test test/publish-guard.test.mjs. npm run verify runs it too.
 // Next step: when you change the guard or the publish script, add a case here that fails without the change.
 //
-// Terms, each with its concept page in the continuity bible:
+// Terms, each with its concept page in Story Bibler:
 //   gate: docs/4-explanation/concepts/GATE.md
 //   backslide (what these tests guard against): docs/4-explanation/concepts/BACKSLIDE.md
 import test from "node:test";
@@ -68,6 +68,7 @@ test("the config names GitLab origin as the record and GitHub as the publish tar
   assert.match(CFG.publish.url, /github\.com/);
   assert.equal(isPublishTarget(CFG, "github", ""), true);
   assert.equal(isPublishTarget(CFG, "mirror", "https://github.com/coach-hype/continuity-bible"), true);
+  assert.equal(isPublishTarget(CFG, "mirror", "https://github.com/coach-hype/story-bibler"), true); // the new name is guarded too
   assert.equal(isPublishTarget(CFG, "mirror", "https://github.com/enclave402/continuity-bible"), true); // old address still redirects here
   assert.equal(isPublishTarget(CFG, "origin", CFG.record.url), false);
 });

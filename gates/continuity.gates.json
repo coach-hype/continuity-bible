@@ -242,7 +242,7 @@
       "targets": [
         "package.json"
       ],
-      "message": "The package depends on a package outside Node's own library.",
+      "message": "The engine depends on a package outside Node's own library, or loads code from plugins/ or apps/.",
       "fix": "remove the dependency, or record why it must exist.",
       "state": "firing",
       "requires": []
@@ -291,7 +291,7 @@
       ],
       "retired": {
         "reason": "story-repo will never sit beside the bible. Its sync runs in its own CI against a pinned bible commit.",
-        "owner": "continuity-bible",
+        "owner": "story-bibler",
         "date": "2026-12-11"
       }
     },
@@ -509,7 +509,7 @@
     {
       "file": "scripts/gates/calibrate-thresholds.mjs",
       "reason": "A maintainer tool that tunes vision thresholds from a manifest the bible does not hold. It runs where the pictures live, never in verify.",
-      "owner": "continuity-bible",
+      "owner": "story-bibler",
       "date": "2026-12-11"
     }
   ]

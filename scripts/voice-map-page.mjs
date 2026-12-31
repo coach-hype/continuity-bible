@@ -14,7 +14,7 @@
  *   Add --check to fail when the page is older than the map.
  * Next step: run node scripts/check-vocal.mjs <folder> on the saved map.
  *
- * Terms, each with its concept page in the continuity bible:
+ * Terms, each with its concept page in Story Bibler:
  *   one home for each fact (no hard coding): docs/4-explanation/concepts/ONE-HOME-FOR-EACH-FACT.md
  *
  *   node scripts/voice-map-page.mjs <folder> [--check]

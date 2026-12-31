@@ -47,7 +47,7 @@ All terms: [concept index](../../3-reference/CONCEPT-INDEX.md).
   "description": "A check that a new picture shows each character the way their card says, fact by fact, before the picture is used.",
   "inDefinedTermSet": {
     "@type": "DefinedTermSet",
-    "name": "Continuity bible concepts"
+    "name": "Story Bibler concepts"
   }
 }
 </script>

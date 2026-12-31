@@ -1,8 +1,8 @@
 /**
  * registry.mjs: the core registry, continuity, and validation library behind the spine and gates.
  *
- * What this is: the shared helper module for loading, checking, and carrying character registries.
- * Why it exists: one module holds every registry rule so scripts and gates read the same code.
+ * What this is: the shared helper for character registries. It loads, checks and carries them.
+ * Why it exists: one module holds each rule. Scripts and gates then read the same code.
  * How to use it: import { loadRegistry, validate, checkRegistry, carryContinuity } from "../core/registry.mjs".
  * Next step: run npm test after any change here.
  */
@@ -1576,6 +1576,11 @@ export function checkRegistry(registry) {
     return `character "${m[1]}", field "${m[2]}": ${m[3]}.${hint}`;
   };
   for (const problem of validate(schema, bare)) failures.push(`${registry._file}: ${plainSchema(problem)}`);
+  // Version 2 allows render_surfaces but does not define it, so version 1 stays the one home for a surface's shape.
+  if (registry.registry_version === 2 && bare.render_surfaces !== undefined) {
+    const v1 = readJson(SCHEMA_PATH);
+    for (const problem of validate(v1.properties.render_surfaces, bare.render_surfaces, "$.render_surfaces", v1)) failures.push(`${registry._file}: ${problem.startsWith("$.render_surfaces.") ? explainSchemaProblem(problem, { schema: v1, data: bare }) : problem}`);
+  }
   failures.push(...checkSpineLogDerivedBoundary(registry, spineCfg.boundary));
   const characters = normalizeCharacters(registry.characters || {});
   const { index, failures: indexFailures, retired } = buildIndex(registry);

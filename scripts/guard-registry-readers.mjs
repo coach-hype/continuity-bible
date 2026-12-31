@@ -10,7 +10,7 @@
  *   --update-baseline only lowers a count. --root points at another folder.
  * Next step: read the line named in the failure. Replace the direct read with open() from core/spine.mjs.
  *
- * Terms, each with its concept page in the continuity bible:
+ * Terms, each with its concept page in Story Bibler:
  *   shrink-only list: docs/4-explanation/concepts/SHRINK-ONLY-LIST.md
  *   one home for each fact: docs/4-explanation/concepts/ONE-HOME-FOR-EACH-FACT.md
  *

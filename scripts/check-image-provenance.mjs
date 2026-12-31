@@ -10,7 +10,7 @@
  * Next step: after --write, read the changed records with git diff and fill any fact you actually know. Leave the rest
  *   unknown: a guess here is worse than a gap.
  *
- * Terms, each with its concept page in the continuity bible:
+ * Terms, each with its concept page in Story Bibler:
  *   provenance: docs/4-explanation/concepts/PROVENANCE.md
  */
 import fs from "node:fs";

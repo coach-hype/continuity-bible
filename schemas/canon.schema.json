@@ -81,7 +81,7 @@
           "description": "At least one cited line that shows the rule or its gap."
         },
         "owning_repo": {
-          "enum": ["continuity-bible", "relator-app"],
+          "enum": ["story-bibler", "relator-app"],
           "description": "The repo responsible for the rule."
         },
         "enforcement": { "$ref": "#/$defs/enforcement" },

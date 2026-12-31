@@ -1,13 +1,16 @@
 {
   "_about": {
-    "what": "Starter version 2 character registry for a new story universe.",
-    "why": "Every character fact lives in one record so prompts, pages, and art checks never disagree.",
-    "how": "Replace the sample lead-one entry with your own characters, then run npx continuity-bible check.",
-    "next": "Run npx continuity-bible build-derived --in-place after editing a spine."
+    "what": "The starter character registry for a new story world.",
+    "why": "Each character fact lives in one record so prompts and art checks agree.",
+    "how": "Replace the sample lead-one entry with your own characters, then run npx story-bibler check.",
+    "next": "Run npx story-bibler build-derived --in-place after you edit a spine."
   },
   "registry_version": 2,
   "spine_policy": {
-    "required_for": ["person", "companion"],
+    "required_for": [
+      "person",
+      "companion"
+    ],
     "pending": {}
   },
   "characters": {
@@ -32,11 +35,20 @@
           "height_cm": 172,
           "heads_tall": 7.5,
           "build": "lean build",
-          "face": ["oval face", "brown eyes"],
-          "skin": ["warm medium brown skin"],
-          "hair": ["short dark curls"]
+          "face": [
+            "oval face",
+            "brown eyes"
+          ],
+          "skin": [
+            "warm medium brown skin"
+          ],
+          "hair": [
+            "short dark curls"
+          ]
         },
-        "never": ["straight blonde hair"]
+        "never": [
+          "straight blonde hair"
+        ]
       }
     }
   }

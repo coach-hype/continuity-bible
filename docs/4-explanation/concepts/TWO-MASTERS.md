@@ -44,7 +44,7 @@ All terms: [concept index](../../3-reference/CONCEPT-INDEX.md).
   "description": "Two things kept in step: the product, which is a real story, and the framework, which is the method written down so others can use it.",
   "inDefinedTermSet": {
     "@type": "DefinedTermSet",
-    "name": "Continuity bible concepts"
+    "name": "Story Bibler concepts"
   }
 }
 </script>

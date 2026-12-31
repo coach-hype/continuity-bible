@@ -19,7 +19,7 @@ honest but blind.
 **How to use it:** Read this before changing any number in `scripts/gates/thresholds.v1.json`. Re-run
 `node scripts/gates/calibrate-thresholds.mjs` instead of editing limits by hand.
 **Next step:** Run `npm test` and `npm run verify`, then commit the receipt and the new hash.
-**Governance:** continuity-bible framework [SSOT](../4-explanation/concepts/ONE-HOME-FOR-EACH-FACT.md).
+**Governance:** Story Bibler framework [SSOT](../4-explanation/concepts/ONE-HOME-FOR-EACH-FACT.md).
 
 ROLE: Single source of truth for face location, region geometry, and threshold calibration.
 READS LIKE: A calibration certificate: what was measured, on which pictures, with which margin.

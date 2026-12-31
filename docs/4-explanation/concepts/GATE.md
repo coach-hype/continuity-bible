@@ -46,7 +46,7 @@ All terms: [concept index](../../3-reference/CONCEPT-INDEX.md).
   "description": "A check that must pass before work can move on. If it fails, the work stops until it is fixed.",
   "inDefinedTermSet": {
     "@type": "DefinedTermSet",
-    "name": "Continuity bible concepts"
+    "name": "Story Bibler concepts"
   }
 }
 </script>

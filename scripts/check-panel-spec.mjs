@@ -7,7 +7,7 @@
  * How to use it: node scripts/check-panel-spec.mjs <spec.json | -> [--root <dir>]. Exit 0 is pass, 1 is fail, 2 is a usage error.
  * Next step: fix the line it prints in the scene data or the compiler, never in the spec by hand. Then compile and check again.
  *
- * Terms, each with its concept page in the continuity bible:
+ * Terms, each with its concept page in Story Bibler:
  *   panel contract: docs/4-explanation/concepts/PANEL-CONTRACT.md
  *   character card: docs/4-explanation/concepts/CHARACTER-CARD.md
  *   one home for each fact: docs/4-explanation/concepts/ONE-HOME-FOR-EACH-FACT.md
