@@ -1,0 +1,34 @@
+{
+ "story_days": {
+  "day-1": {
+   "label": "Lock day"
+  }
+ },
+ "cards": {
+  "earned-lead": {
+   "day-1": {
+    "wardrobe": "look L01 \u2014 signature wardrobe; L02B leather crop and L06 sequin evening also locked"
+   }
+  },
+  "milo": {
+   "day-1": {
+    "wardrobe": "white crop top, olive cargo pants, midriff lock from the anxious pack"
+   }
+  },
+  "soren": {
+   "day-1": {
+    "wardrobe": "open burgundy leather coat, bare chest, gold chain from the dismissive pack"
+   }
+  },
+  "vesper": {
+   "day-1": {
+    "wardrobe": "black gown with thigh slit from the fearful pack"
+   }
+  },
+  "coach-hype": {
+   "day-1": {
+    "wardrobe": "gold-trimmed signature robe \u2014 turnaround lock front, three-quarter, side, back"
+   }
+  }
+ }
+}

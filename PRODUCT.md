@@ -1,4 +1,4 @@
-# PRODUCT.md: what this repository ships
+# PRODUCT.md: what Story Bibler ships
 
 **What this is:** the list of what this repo ships, who it is for, and when each piece is done.
 **Why it exists:** so WHAT we build lives in one place, apart from HOW we work (`AGENTS.md`).
@@ -26,9 +26,9 @@ Today the eleven elements stand at the counts the feed printed: `public states: 
 
 Wherever this page mentions the product's numbers, they are simulated-reader numbers. They are not a count of a human audience.
 
-## Where the Bible ends
+## Where Story Bibler ends
 
-The Bible is a story workspace for any story and any model. It holds structures and methods: shapes for records, checks and how-to pages. A story repo holds the facts: its people, plot, theory, brand and pictures. Nothing from a real story lives here.
+Story Bibler is a story workspace for any story and any model. It holds structures and methods: shapes for records, checks and how-to pages. A story repo holds the facts: its people, plot, theory, brand and pictures. Nothing from a real story lives here.
 
 A method moves through four steps:
 

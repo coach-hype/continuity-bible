@@ -97,6 +97,6 @@ If the day comes:
 ## Open items this record does not close
 
 - **`package.json` name: closed.** The package is now `continuity-bible`. The old name `narrative-token-ssot` is gone from the manifest.
-- **README headline: closed.** The page now opens with "Continuity Bible" and names the old name once, as history.
+- **README headline: closed.** The page now opens with "Story Bibler" and names Continuity Bible once, as history.
 - **npm publication status unverified.** `npm view narrative-token-ssot` returned nothing on 2026-10-23; treat as unpublished until confirmed.
 - **The `-launch` folder** (`~/narrative-token-ssot-launch`) is not a git repository; it is unattached working material and still carries the old name in its path.

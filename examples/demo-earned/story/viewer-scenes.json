@@ -1,0 +1,173 @@
+{
+ "title": "Earned \u2014 set plates demo",
+ "scenes": {
+  "courtyard-lock": {
+   "title": "Empty set: compound courtyard",
+   "characters": [],
+   "story_day": "day-1",
+   "place": "e01",
+   "art": [
+    "plates/E01.webp"
+   ],
+   "paragraphs": [
+    "The plate locks place, light, and camera feel. No one is in the plate."
+   ]
+  },
+  "casino-lock": {
+   "title": "Empty set: Mayfair casino",
+   "characters": [],
+   "story_day": "day-1",
+   "place": "e06",
+   "art": [
+    "casino.webp"
+   ],
+   "paragraphs": [
+    "Gilded Bond paneling. The baccarat table waits."
+   ]
+  },
+  "wireframe-lock": {
+   "title": "Empty set: neon wireframe loft (fourth wall)",
+   "characters": [],
+   "story_day": "day-1",
+   "place": "e11",
+   "art": [
+    "wireframe-loft.webp"
+   ],
+   "paragraphs": [
+    "Green and magenta grids. Miniature Manhattan on the glass desk. The set admits it is a set."
+   ]
+  },
+  "signature-front": {
+   "title": "{{earned-lead}} signature front",
+   "characters": [
+    "{{earned-lead}}"
+   ],
+   "story_day": "day-1",
+   "place": "e09",
+   "art": [
+    "signature-front.webp"
+   ],
+   "paragraphs": [
+    "The look lock. Same face every angle."
+   ],
+   "dialogue": [
+    {
+     "speaker": "{{earned-lead}}",
+     "text": "Same person. Every plate."
+    }
+   ]
+  },
+  "leather-crop": {
+   "title": "{{earned-lead}} L02B leather crop",
+   "characters": [
+    "{{earned-lead}}"
+   ],
+   "story_day": "day-1",
+   "place": "e09",
+   "art": [
+    "cast/aleksandr-leather.webp"
+   ],
+   "paragraphs": [
+    "Black leather crop, micro shorts, thigh-high boots. Same face as the signature."
+   ]
+  },
+  "sequin-evening": {
+   "title": "{{earned-lead}} L06 sequin evening",
+   "characters": [
+    "{{earned-lead}}"
+   ],
+   "story_day": "day-1",
+   "place": "e09",
+   "art": [
+    "cast/aleksandr-sequin.webp"
+   ],
+   "paragraphs": [
+    "Silver sequin evening gown. Wardrobe changes. Identity does not."
+   ]
+  },
+  "milo-front": {
+   "title": "{{milo}} pack front",
+   "characters": [
+    "{{milo}}"
+   ],
+   "story_day": "day-1",
+   "place": "e09",
+   "art": [
+    "cast/milo-pack.webp"
+   ],
+   "paragraphs": [
+    "White crop, olive cargo, midriff lock. Anxious pack front."
+   ]
+  },
+  "soren-front": {
+   "title": "{{soren}} pack front",
+   "characters": [
+    "{{soren}}"
+   ],
+   "story_day": "day-1",
+   "place": "e09",
+   "art": [
+    "cast/soren-pack.webp"
+   ],
+   "paragraphs": [
+    "Open burgundy leather, bare chest, gold chain. Dismissive pack front."
+   ]
+  },
+  "vesper-front": {
+   "title": "{{vesper}} pack front",
+   "characters": [
+    "{{vesper}}"
+   ],
+   "story_day": "day-1",
+   "place": "e09",
+   "art": [
+    "cast/vesper-pack.webp"
+   ],
+   "paragraphs": [
+    "Black gown with thigh slit. Fearful pack front."
+   ]
+  },
+  "fourth-wall-scene": {
+   "title": "{{earned-lead}} commands the simulation",
+   "characters": [
+    "{{earned-lead}}"
+   ],
+   "story_day": "day-1",
+   "place": "e11",
+   "art": [
+    "fourth-wall.webp"
+   ],
+   "paragraphs": [
+    "Wireframe Manhattan orbits her hand. The diorama scale is the fourth wall."
+   ]
+  },
+  "coach-signature": {
+   "title": "{{coach-hype}} signature front",
+   "characters": [
+    "{{coach-hype}}"
+   ],
+   "story_day": "day-1",
+   "place": "e09",
+   "art": [
+    "cast/coach-hype-signature.webp"
+   ],
+   "paragraphs": [
+    "Gold-trimmed robe. The brand turnaround lock."
+   ]
+  },
+  "coach-orbit": {
+   "title": "{{coach-hype}} turnaround orbit",
+   "characters": [
+    "{{coach-hype}}"
+   ],
+   "story_day": "day-1",
+   "place": "e09",
+   "art": [
+    "cast/coach-hype-orbit.webp"
+   ],
+   "paragraphs": [
+    "Front, three-quarter, side, back. Same face every angle."
+   ]
+  }
+ }
+}

@@ -25,23 +25,25 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 
 **Next step:** Run node scripts/parts-map.mjs after you add a part. The check fails if this page is out of date.
 
-624 parts. 586 explain themselves. The rest are in the baseline and get their header when next changed.
+626 parts. 588 explain themselves. The rest are in the baseline and get their header when next changed.
 
 ## (top folder)
 
 | Part | What this is |
 |---|---|
+| [ACCESSIBILITY.md](../../ACCESSIBILITY.md) | what we checked for readers who use screen readers, keyboards, or need strong contrast. |
 | [adhd-retention.json](../../adhd-retention.json) | The folders whose words and buttons the ADHD design check reads. |
 | [AGENTS.md](../../AGENTS.md) | the rules for any coding agent in this repo (Claude Code, Codex, Cursor, Copilot, Gemini, and others). |
 | [character-registry.json](../../character-registry.json) | The one file that holds every character's name, forms and look, plus the props and the rules the checker reads. |
 | [CLAUDE.md](../../CLAUDE.md) | A pointer file. It loads AGENTS.md, which holds the rules for agents. |
 | [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md) | The rules for how people treat each other in this project. |
 | [CONTRIBUTING.md](../../CONTRIBUTING.md) | how to send a change to this repo, and where each kind of file goes. |
+| [CREDITS.md](../../CREDITS.md) | who made Story Bibler and what it builds on. |
 | [GEMINI.md](../../GEMINI.md) | the file Gemini tools load first in this repo. |
 | [package.json](../../package.json) | The package file. It names this project and lists the commands you can run with npm. |
 | [product.json](../../product.json) | The product's own facts: its name, its app id and the names of its files. |
 | [PRODUCT.md](../../PRODUCT.md) | the list of what this repo ships, who it is for, and when each piece is done. |
-| [README.md](../../README.md) | a free tool that keeps the people in an AI story the same from the first picture to the last. One file says who they are; a checker catches the slip. |
+| [README.md](../../README.md) | a continuity bible for AI stories. One file says who each person is. Every prompt and picture is checked against that file. If the face drifts, the check fails and you redraw until it matches. |
 | [SECURITY.md](../../SECURITY.md) | How to report a security problem, and what this project keeps out. |
 
 ## apps/
@@ -477,7 +479,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [scripts/git-hooks/pre-merge-commit](../../scripts/git-hooks/pre-merge-commit) | the hook git runs before it records a merge commit. It refuses a merge into main or master on this machine. |
 | [scripts/git-hooks/pre-push](../../scripts/git-hooks/pre-push) | the checks git runs on your machine before each push. |
 | [scripts/guard-engine-boundary-baseline.json](../../scripts/guard-engine-boundary-baseline.json) | The baseline for the engine boundary guard. One count of old bad lines per file. |
-| [scripts/guard-engine-boundary.config.json](../../scripts/guard-engine-boundary.config.json) | The word list for the engine boundary guard, and the one file that guard skips. |
+| [scripts/guard-engine-boundary.config.json](../../scripts/guard-engine-boundary.config.json) | The word list for the engine boundary guard, the config file it skips, and the exemplar paths it allows on purpose. |
 | [scripts/guard-engine-boundary.mjs](../../scripts/guard-engine-boundary.mjs) | the engine boundary guard. It counts bad lines in each tracked file and compares the count to a list. |
 | [scripts/guard-publish-target.mjs](../../scripts/guard-publish-target.mjs) | the check git runs before a push to GitHub. It reads the remote name and the refs being pushed. |
 | [scripts/guard-registry-readers.config.json](../../scripts/guard-registry-readers.config.json) | The settings for the authority reader guard: the files it watches, the one loader allowed to open them, and the scope. |

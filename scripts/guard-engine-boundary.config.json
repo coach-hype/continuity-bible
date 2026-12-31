@@ -1,9 +1,9 @@
 {
   "_about": {
-    "what": "The word list for the engine boundary guard, and the one file that guard skips.",
-    "why": "Each word has one home. The notice and the check read this file instead of copying the list.",
-    "how": "The boundary check reads words and skip. Add no other path to skip.",
-    "next": "Run npm run check:boundary."
+    "what": "The word list for the engine boundary guard, the config file it skips, and the exemplar paths it allows on purpose.",
+    "why": "Story Bibler stays story-agnostic: Master 1 names must not leak into engine code by accident. Intentional exemplars on the public front door (README, sister-product cards, credits) are allowed.",
+    "how": "The boundary check reads words, skip, and exemplars. Put accidental-leak protection in words. Put only intentional public surfaces in exemplars. Keep skip for the config file that holds the words.",
+    "next": "Run npm run check:boundary. To show a sister product on purpose, add its path under exemplars, then use the name."
   },
   "words": [
     "attachment style",
@@ -21,5 +21,13 @@
   ],
   "skip": [
     "scripts/guard-engine-boundary.config.json"
+  ],
+  "exemplars": [
+    "README.md",
+    "CREDITS.md",
+    "visual/LICENSE-ART.md",
+    "visual/more/",
+    "visual/art/",
+    "examples/demo-earned/"
   ]
 }

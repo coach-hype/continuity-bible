@@ -1,0 +1,253 @@
+{
+ "characters": {
+  "coach-hype": {
+   "name": "Coach Hype",
+   "kind": "person",
+   "forms": {
+    "look": "a tall adult coach in a gold-trimmed robe, calm confident presence, 1:6 articulated collector-doll proportions"
+   },
+   "spine": {
+    "reference_pack": {
+     "turnarounds": {
+      "signature": {
+       "front": {
+        "status": "approved",
+        "image": "story/art/cast/coach-hype-signature.webp",
+        "sha256": "4d8a618b4714ff8049a7e86de2e1704f7a22b251cb930c4ef306a5e02e4a8b03",
+        "made_by": "lookbook",
+        "checked_by": "owner",
+        "checked_at": "2026-12-31"
+       },
+       "three_quarter_front_left": {
+        "status": "approved",
+        "image": "story/art/cast/coach-hype-three-quarter.webp",
+        "sha256": "ee77022743f586f4e6945d80328b7a98acf64779afa73bec449b3b1f1fe9c77a",
+        "made_by": "lookbook",
+        "checked_by": "owner",
+        "checked_at": "2026-12-31"
+       },
+       "side_left": {
+        "status": "approved",
+        "image": "story/art/cast/coach-hype-side.webp",
+        "sha256": "0c2723b84c124deb4e4caafe6fe118b95623c5b21961ca3dd52b607b3c199d3b",
+        "made_by": "lookbook",
+        "checked_by": "owner",
+        "checked_at": "2026-12-31"
+       },
+       "three_quarter_back_left": {
+        "status": "approved",
+        "image": "story/art/cast/coach-hype-three-quarter-back.webp",
+        "sha256": "692851059449cbb5bd76365358693be1ec3f9f41474d6f0c350b34bd352941a5",
+        "made_by": "lookbook",
+        "checked_by": "owner",
+        "checked_at": "2026-12-31"
+       },
+       "back": {
+        "status": "approved",
+        "image": "story/art/cast/coach-hype-back.webp",
+        "sha256": "58b19b10218aacf97430c8a2fe1580b08196898eac4fade3818d842928c78a28",
+        "made_by": "lookbook",
+        "checked_by": "owner",
+        "checked_at": "2026-12-31"
+       },
+       "side_right": {
+        "status": "approved",
+        "image": "story/art/cast/coach-hype-side-right.webp",
+        "sha256": "04aea34434eca261ef5604db47192301d17867ee8880188b72c959cc64a089a9",
+        "made_by": "lookbook",
+        "checked_by": "owner",
+        "checked_at": "2026-12-31"
+       }
+      }
+     },
+     "expressions": {
+      "neutral": {
+       "status": "approved",
+       "image": "story/art/cast/coach-hype-neutral-v3.webp",
+       "sha256": "b44413bc1bf54136a01caf0860d6306d3b710d8d336f1454137e625687faa10d",
+       "made_by": "lookbook",
+       "checked_by": "owner",
+       "checked_at": "2026-12-31"
+      },
+      "joy": {
+       "status": "approved",
+       "image": "story/art/cast/coach-hype-joy-v1.webp",
+       "sha256": "b8858b750b67de6c237aa3d3913a389f041eebde09f12b70d8fc1d0e8ea60b2a",
+       "made_by": "lookbook",
+       "checked_by": "owner",
+       "checked_at": "2026-12-31"
+      },
+      "anger": {
+       "status": "approved",
+       "image": "story/art/cast/coach-hype-anger-v1.webp",
+       "sha256": "7b17ae17d3d50452bea846a2d814492a8f757f4fc1b018a75715d38b17af8339",
+       "made_by": "lookbook",
+       "checked_by": "owner",
+       "checked_at": "2026-12-31"
+      }
+     },
+     "hands": {
+      "status": "approved",
+      "image": "story/art/cast/coach-hype-hands-v1.webp",
+      "sha256": "7d2cb8b0bf15a377f375b1dc47dfa9b882f254c769044b6b405c446e5c65edb7",
+      "made_by": "lookbook",
+      "checked_by": "owner",
+      "checked_at": "2026-12-31"
+     }
+    }
+   }
+  },
+  "earned-lead": {
+   "name": "Aleksandr",
+   "kind": "person",
+   "forms": {
+    "look": "a tall statuesque adult with long golden-blonde waves, hazel-green eyes, warm porcelain skin, 1:6 articulated collector-doll proportions"
+   },
+   "spine": {
+    "reference_pack": {
+     "turnarounds": {
+      "L01": {
+       "front": {
+        "status": "approved",
+        "image": "story/art/looks/L01-front.webp",
+        "sha256": "444038c8f277c99258d850bc3600bb3d102b9ea2517b0dc7c6a3dce9b78c61c0",
+        "made_by": "lookbook",
+        "checked_by": "owner",
+        "checked_at": "2026-12-31"
+       },
+       "three_quarter_front_left": {
+        "status": "approved",
+        "image": "story/art/looks/L01-three-quarter-front-left.webp",
+        "sha256": "6fb3793a9639be58450007e9e3943f0b961a966259ad16a1cee818468b289229",
+        "made_by": "lookbook",
+        "checked_by": "owner",
+        "checked_at": "2026-12-31"
+       },
+       "side_left": {
+        "status": "approved",
+        "image": "story/art/looks/L01-side-left.webp",
+        "sha256": "0a91453d380740db923cbbf711e53152992b20facbdf2c0d48b6e95ce033c5dc",
+        "made_by": "lookbook",
+        "checked_by": "owner",
+        "checked_at": "2026-12-31"
+       },
+       "three_quarter_back_left": {
+        "status": "approved",
+        "image": "story/art/looks/L01-three-quarter-back-left.webp",
+        "sha256": "a1ad35edb620058b4b2a7b2a20251b2fdc8596837abf19cc2fee171b6e5c5210",
+        "made_by": "lookbook",
+        "checked_by": "owner",
+        "checked_at": "2026-12-31"
+       },
+       "back": {
+        "status": "approved",
+        "image": "story/art/looks/L01-back.webp",
+        "sha256": "082b3e9c30818ba7efdd489cc764ea4844f764df1d37055fd20aa62a03ddbc56",
+        "made_by": "lookbook",
+        "checked_by": "owner",
+        "checked_at": "2026-12-31"
+       },
+       "side_right": {
+        "status": "approved",
+        "image": "story/art/looks/L01-side-right.webp",
+        "sha256": "be1d1ba6f6fd2f92d4f6b6ed27ac5f891bc3e03fb25b660a9421cb33d781df08",
+        "made_by": "lookbook",
+        "checked_by": "owner",
+        "checked_at": "2026-12-31"
+       }
+      },
+      "L02B": {
+       "front": {
+        "status": "approved",
+        "image": "story/art/looks/L02B-front.webp",
+        "sha256": "de545b9b3dcf4ff49ed265190631efa0d0edf7259dc06b6b779159518f787a1b",
+        "made_by": "lookbook",
+        "checked_by": "owner",
+        "checked_at": "2026-12-31"
+       }
+      },
+      "L06": {
+       "front": {
+        "status": "approved",
+        "image": "story/art/looks/L06-front.webp",
+        "sha256": "78a493da28df126b007bfa8668d520a8e5b2e934bbc23c6f90b4487559074c54",
+        "made_by": "lookbook",
+        "checked_by": "owner",
+        "checked_at": "2026-12-31"
+       }
+      }
+     }
+    }
+   }
+  },
+  "milo": {
+   "name": "Milo",
+   "kind": "person",
+   "forms": {
+    "look": "a young adult with a short blonde bob, soft features, anxious energy, 1:6 articulated collector-doll proportions"
+   },
+   "spine": {
+    "reference_pack": {
+     "turnarounds": {
+      "pack": {
+       "front": {
+        "status": "approved",
+        "image": "story/art/cast/milo-pack.webp",
+        "sha256": "8e11f133ecbe89afe91faf65806ef240c3e12408c8b9fa5443d2b8d79d32e3f7",
+        "made_by": "lookbook",
+        "checked_by": "owner",
+        "checked_at": "2026-12-31"
+       }
+      }
+     }
+    }
+   }
+  },
+  "soren": {
+   "name": "Soren",
+   "kind": "person",
+   "forms": {
+    "look": "a tall adult with short dark hair, sharp cheekbones, cool dismissive presence, 1:6 articulated collector-doll proportions"
+   },
+   "spine": {
+    "reference_pack": {
+     "turnarounds": {
+      "pack": {
+       "front": {
+        "status": "approved",
+        "image": "story/art/cast/soren-pack.webp",
+        "sha256": "80d721aad4ba6c7a11a5e576a65ca27c2ddeb23148bc98f077d48f77f8909a63",
+        "made_by": "lookbook",
+        "checked_by": "owner",
+        "checked_at": "2026-12-31"
+       }
+      }
+     }
+    }
+   }
+  },
+  "vesper": {
+   "name": "Vesper",
+   "kind": "person",
+   "forms": {
+    "look": "an adult with long dark hair, porcelain skin, intense guarded presence, 1:6 articulated collector-doll proportions"
+   },
+   "spine": {
+    "reference_pack": {
+     "turnarounds": {
+      "pack": {
+       "front": {
+        "status": "approved",
+        "image": "story/art/cast/vesper-pack.webp",
+        "sha256": "fb5eba3a20d8e847ec10771759dff1e7f70b1c50b2c722a20fef4423fa89cb69",
+        "made_by": "lookbook",
+        "checked_by": "owner",
+        "checked_at": "2026-12-31"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

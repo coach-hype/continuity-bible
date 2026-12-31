@@ -59,6 +59,19 @@ Cap automated AI review and fix loops so they never spin without end:
 2. **Live review:** at most 3 to 5 rounds. Stop when `npm run verify` passes or when the same failure repeats twice.
 3. **Hard stop:** if a loop hits its ceiling without a clean `npm run verify`, stop editing, record the exact failing check, and escalate.
 
+## Changing anything a person sees
+
+These are the parts of our ADHD retention bar that a change here must pass (same bar as Get What You Want):
+
+1. **One next step.** Each screen names one thing to do now.
+2. **No dead taps.** Every button changes something you can see.
+3. **Nothing to hold in your head.** Show the place, the state and the choice.
+4. **No shame.** Stopping, skipping and coming back late are all fine.
+5. **Still by default.** Nothing moves or plays until the person asks.
+6. **Readable by everyone.** Pictures have words, and text has strong contrast. See [ACCESSIBILITY.md](ACCESSIBILITY.md).
+
+Then run `npm run verify` and paste its output in the merge request.
+
 ## Ethos
 
 One line each. Plain words lead; the trade terms are in the *Also called* list below.
@@ -96,8 +109,9 @@ One line each. Plain words lead; the trade terms are in the *Also called* list b
 
 > [!CAUTION]
 > **Repo boundary.** This is the framework repo. It works for any story, any character and any model.
-> Never add a real story's people, plot, brand or theory here. They belong in that story's own repo.
-> The banned words live in `scripts/guard-engine-boundary.config.json`. Old lines wait on a shrink-only list.
+> Never *accidentally* add a real story's people, plot, brand or theory into engine code. They belong in that story's own repo.
+> Intentional exemplars on the public front door are allowed: list the path under `exemplars` in `scripts/guard-engine-boundary.config.json`, then use the name (README More table, sister-product cards, credits).
+> The banned words and the exemplar paths live in that config. Old accidental lines wait on a shrink-only list.
 > Run `npm run check:boundary` before you commit.
 
 ## Session
