@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/edition.v1.schema.json",
+  "$id": "https://github.com/coach-hype/story-bibler/blob/main/schemas/edition.v1.schema.json",
   "title": "Edition, version 1",
   "description": "What this is: the shape of one edition of a story. Why it exists: the reading order can change and no scene file moves. A retired scene stays on the record and is never deleted. How to use it: write editions/<id>.json in the story folder and let scripts/story.mjs load it. The file name is the edition id. Next step: read docs/3-reference/SCENE-AND-EDITION-FIELDS.md. One reading order of a story's scenes. A spread's number is its position in order, derived at build time and never stored, so a scene moves by moving its slug. A scene that keeps its record and its pictures but is read in no spread of this edition is listed under retired; retiring is never deleting. Every scene of the story must appear in order or in retired, once. Loaded by scripts/story.mjs from the story folder's editions/<id>.json; the file name is the edition id. Field reference: docs/3-reference/SCENE-AND-EDITION-FIELDS.md. An optional banner is one line to the reader above the first spread. Keys starting with _ are notes anywhere and are never checked.",
   "type": "object",

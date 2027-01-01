@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/narrative-semantic-contract.v1.schema.json",
+  "$id": "https://github.com/coach-hype/story-bibler/blob/main/schemas/narrative-semantic-contract.v1.schema.json",
   "title": "Narrative Semantic Contract, version 1",
   "description": "What this is: The narrative semantic contract schema for story scenes. Why it exists: Authors write weak tropes instead of clear inner thoughts. How to use it: Check your scene data against this contract. Next step: Run the check to prove each spread passes.",
   "type": "object",

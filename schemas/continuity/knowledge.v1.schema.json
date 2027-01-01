@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/continuity/knowledge.v1.schema.json",
+  "$id": "https://github.com/coach-hype/story-bibler/blob/main/schemas/continuity/knowledge.v1.schema.json",
   "title": "Continuity character knowledge record, version 1",
   "description": "What this is: The shape for a character knowledge file. Why it exists: A story breaks when someone acts on knowledge they learned later. How to use it: List each fact a character learns, when they learn it, and the proof. Next step: Check the file with node scripts/validate-schemas.mjs.",
   "type": "object",

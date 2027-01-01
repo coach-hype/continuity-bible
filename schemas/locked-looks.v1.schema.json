@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/locked-looks.v1.schema.json",
+  "$id": "https://github.com/coach-hype/story-bibler/blob/main/schemas/locked-looks.v1.schema.json",
   "title": "Locked looks, version 1",
   "description": "What this is: the locked looks file for one story. It holds each approved look text and each locked picture with its recipe and optional render-session lineage. Why it exists: an approved picture and its prompt must keep the same shape, or the look drifts. Optional lineage records stay outside lock digests so existing approved locks never change. How to use it: check a locked looks file against this schema before a check reads it. Next step: run the approved locks check on the story.",
   "type": "object",

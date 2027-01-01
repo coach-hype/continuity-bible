@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/art-ledger.v1.schema.json",
+  "$id": "https://github.com/coach-hype/story-bibler/blob/main/schemas/art-ledger.v1.schema.json",
   "title": "Art run ledger, version 1",
   "description": "What this is: The shape of an art run ledger, one row per plate. Why it exists: Picture tries get lost in chat, and the next try then repeats the same miss. How to use it: Write a ledger file in this shape and run the art ledger check on it. Next step: Open the how-to for an art ledger and log the first plate.",
   "type": "object",

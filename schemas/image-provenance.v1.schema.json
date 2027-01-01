@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/image-provenance.v1.schema.json",
+  "$id": "https://github.com/coach-hype/story-bibler/blob/main/schemas/image-provenance.v1.schema.json",
   "title": "Image provenance, version 1",
   "description": "What this is: the shape of the per-slot image provenance record. Why it exists: a picture that cannot say what made it cannot be re-made or audited, and a file that changed behind its slot goes unseen. How to use it: write each live slot to this shape with node scripts/check-image-provenance.mjs --write, and check it with --check. Next step: add a field here before you add it to a record.",
   "type": "object",

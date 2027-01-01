@@ -244,7 +244,7 @@ These branches are on the server and are not merged. They are not tickets. A wea
 
 Replace `<slug>` with the slug in the step card. Run each line alone.
 
-1. Go to the repo's main folder. It must be named `continuity-bible`. Gate G19 compares names, and a copy with another name once failed a test for no real reason.
+1. Go to the repo's main folder. It must match the package name `story-bibler` (G19 reads the origin remote name). Gate G19 compares names, and a copy with another name once failed a test for no real reason.
 2. Make the worktree:
 
 ```bash
@@ -560,7 +560,7 @@ It is not a story. It holds no real cast, plot or brand. Each story lives in its
 | `check-docs` names a missing entry | Add that entry (section 6.1). |
 | A check says a word needs a link | Write the exact link it prints. Use the path that fits your file. |
 | Reading grade is too high | Use shorter sentences and shorter words. |
-| G19 says the name is wrong | Your folder is not named `continuity-bible`. Use a worktree of the real one. |
+| G19 says the name is wrong | Your checkout name or origin remote does not resolve to `story-bibler`. Use a worktree whose `origin` is `coachhype/story-bibler`. |
 | The commit is refused | Read the line. Fix that one thing. `Delivers:` must be `D` and a number, like `D3`. Never use `--no-verify`. |
 | `check-private` fails | Take out the path, name or key it shows. |
 | The push is refused | Check that the remote is `origin` and the branch is not `main`. |

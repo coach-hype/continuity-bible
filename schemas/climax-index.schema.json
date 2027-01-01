@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/climax-index.schema.json",
+  "$id": "https://github.com/coach-hype/story-bibler/blob/main/schemas/climax-index.schema.json",
   "title": "Climax Index, version 1",
   "description": "What this is: The climax index schema for lead climax plates. Why it exists: Each story needs a bold climax picture for graphic novel spreads. How to use it: Put character climax scene beats in registry/climax-plates.json. Next step: Run the check to prove each climax plate passes.",
   "type": "object",

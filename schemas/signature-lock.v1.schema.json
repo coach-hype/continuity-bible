@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/signature-lock.v1.schema.json",
+  "$id": "https://github.com/coach-hype/story-bibler/blob/main/schemas/signature-lock.v1.schema.json",
   "title": "Signature lock and face lock, version 1 (SIG-LOCK-001)",
   "description": "What this is: Signature lock and face lock, version 1 (SIG-LOCK-001). Why it exists: one schema has one home. How to use it: validate a record against it. Next step: run npm run verify.",
   "$defs": {
@@ -13,7 +13,8 @@
       "additionalProperties": false,
       "properties": {
         "rule": {
-          "const": "SIG-LOCK-001"
+          "const": "SIG-LOCK-001",
+          "description": "The fixed signature-lock rule id this record obeys."
         },
         "items": {
           "type": "array",
@@ -43,7 +44,8 @@
                   "accessory",
                   "hair",
                   "prop"
-                ]
+                ],
+                "description": "Where on the body or pack this locked item sits."
               },
               "desc": {
                 "type": "string",

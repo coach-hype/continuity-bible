@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/customer-simulation.v1.schema.json",
+  "$id": "https://github.com/coach-hype/story-bibler/blob/main/schemas/customer-simulation.v1.schema.json",
   "title": "Customer simulation run, version 1",
   "description": "What this is: the shape of one simulated reader run. It holds the reader cards, the run settings and, once the run is done, the findings. Why it exists: every run is then written the same way, so two runs can be compared and a made-up quote or a quiz that needs no reading is caught. How to use it: write a run file to this shape and check it against docs/3-reference/CUSTOMER-SIMULATION-FRAMEWORK.md. Next step: set status to planned, fill personas and config, run the readers, then add results and set status to complete.",
   "type": "object",

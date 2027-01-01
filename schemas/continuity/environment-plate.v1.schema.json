@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/continuity/environment-plate.v1.schema.json",
+  "$id": "https://github.com/coach-hype/story-bibler/blob/main/schemas/continuity/environment-plate.v1.schema.json",
   "title": "Environment plate record, version 1",
   "description": "What this is: The shape for one environment plate record. Why it exists: A plate locks one empty set from one camera and one light, without copying character identity or wardrobe. How to use it: Write one versioned file per plate and fill the fields this schema names. Next step: Validate the plate record against this schema.",
   "type": "object",

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/art-manifest-slot.v1.schema.json",
+  "$id": "https://github.com/coach-hype/story-bibler/blob/main/schemas/art-manifest-slot.v1.schema.json",
   "title": "Art manifest slot, version 1",
   "description": "What this is: the shape of one slot in an art manifest. A slot is one place a picture goes, and the manifest lists every slot under 'slots'. Why it exists: the list people read is built from this data, so it cannot drift from what the pages show. How to use it: write each slot to this shape; scripts/art-manifest.mjs checks it and writes the list. Next step: add a field here before you add it to a slot. Uses only type, enum, minLength, items and additionalProperties, so small checkers can read it.",
   "type": "object",

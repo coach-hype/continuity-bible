@@ -79,6 +79,10 @@ test("guard() lets a branch go to origin, refuses a branch or a deletion to gith
   const branch = guard(CFG, "github", "", [line], {});
   assert.equal(branch.ok, false);
   assert.ok(branch.problems.some((p) => p.includes("branch push")), branch.problems.join("\n"));
+  const pages = guard(CFG, "github", "", ["refs/heads/gh-pages abc refs/heads/gh-pages def"], { BIBLE_PUBLISH: "1" });
+  assert.equal(pages.ok, true, pages.problems.join("\n"));
+  const pagesNoFlag = guard(CFG, "github", "", ["refs/heads/gh-pages abc refs/heads/gh-pages def"], {});
+  assert.equal(pagesNoFlag.ok, false);
   const del = guard(CFG, "github", "", ["(delete) 0000000000000000000000000000000000000000 refs/heads/main 1111111"], { BIBLE_PUBLISH: "1" });
   assert.equal(del.ok, false);
   assert.ok(del.problems.some((p) => p.includes("deleting")), del.problems.join("\n"));

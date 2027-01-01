@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/continuity/place-profile.v1.schema.json",
+  "$id": "https://github.com/coach-hype/story-bibler/blob/main/schemas/continuity/place-profile.v1.schema.json",
   "title": "Place profile (fields.place), version 1",
   "description": "What this is: The shape for the structured fields.place object in a world entry. Why it exists: A place needs typed facts such as address, map link and reference-only status without changing the existing fields.location string. How to use it: Put this object under fields.place and keep fields.location as the one-line look. Next step: Validate fields.place against this profile.",
   "type": "object",

@@ -154,7 +154,7 @@ Nothing here edits an existing file. Where a rule needs one changed, the entry h
 
 ### INV-019: Package identity matches the repo
 - **Statement:** Package name, URLs and schema `$id` name the repo they live in.
-- **Evidence:** PM:32 (row 19). Package says `narrative-token-ssot`. Schema and `AGENTS.md` say `enclave402/continuity-bible`.
+- **Evidence:** PM:32 (row 19). Package says `narrative-token-ssot`. Schema and `AGENTS.md` say `coach-hype/story-bibler`.
 - **Owner:** bible.
 - **Enforcement:** missing.
 - **Directive:** one source for the repo name. A test compares `package.json` and every `$id`.

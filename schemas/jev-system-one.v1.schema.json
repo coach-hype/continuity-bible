@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/jev-system-one.v1.schema.json",
+  "$id": "https://github.com/coach-hype/story-bibler/blob/main/schemas/jev-system-one.v1.schema.json",
   "title": "JEV System One Decision Primitives and Narrative Questions Schema, Version 1",
   "description": "What this is: JEV System One Decision Primitives and Narrative Questions Schema, Version 1. Why it exists: one schema has one home. How to use it: validate a record against it. Next step: run npm run verify.",
   "type": "object",

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/continuity/facts.v1.schema.json",
+  "$id": "https://github.com/coach-hype/story-bibler/blob/main/schemas/continuity/facts.v1.schema.json",
   "title": "Continuity facts record, version 1",
   "description": "What this is: The shape for the story facts file. Why it exists: Each fact needs a fixed spot in story time so earlier scenes never leak it. How to use it: List each fact, when it is set, and its proof. Next step: Check the file with node scripts/validate-schemas.mjs.",
   "type": "object",
