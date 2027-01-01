@@ -5,7 +5,7 @@ triadic_leg: diataxis
 diataxis_mode: understand
 canonical_path: docs/4-explanation/decisions/ADR-033-one-repo-one-name-story-bibler.md
 status: active
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-01
 canonical: true
 what: The decision to keep the engine, the plugin and the viewer in one repo, and to call all of it Story Bibler.
 why: The plugin cannot run without the engine. Two repos and two names would mean two copies that drift apart.
@@ -31,12 +31,16 @@ The checks and rules lived here, under the name Continuity Bible. The Open Desig
 ## What keeps the old name
 
 - **The `scripts/continuity-bible/` folder in a story repo.** Story repos already hold their copy of the engine there. Moving it would break their hooks.
-- **Schema ids.** An id is a fixed label. Files in story repos point at it.
 - **Old records.** Decisions, the changelog and dated reports say what was true then.
-- **The GitHub address**, until the public repo is renamed.
 - **"Continuity bible" in plain prose.** It is the trade's own word for the record a production keeps.
 
 Three old names still work and point to the new one: the `continuity-bible` command, the `continuity-bible` skill and the `CONTINUITY_BIBLE_DIR` setting.
+
+## What was healed (2027-01-01)
+
+- **GitHub public repo:** `coach-hype/story-bibler`. The old `coach-hype/continuity-bible` address redirects.
+- **Schema `$id` URLs:** now `https://github.com/coach-hype/story-bibler/...`. Story repos pick up the new ids on the next sync pull.
+- **Package links, clone URLs, SEO docs, and the gh-pages site** point at Story Bibler.
 
 ## Consequences
 

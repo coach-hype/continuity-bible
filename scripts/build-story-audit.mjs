@@ -1802,7 +1802,7 @@ ${jsonBlob}
     const windowSpreads = storyData.spreads.slice(start, currentSpreadIdx + 1);
 
     const payload = {
-      $schema: "https://github.com/enclave402/continuity-bible/blob/main/schemas/story-audit.v1.schema.json",
+      $schema: "https://github.com/coach-hype/story-bibler/blob/main/schemas/story-audit.v1.schema.json",
       _about: {
         what: "A story review receipt with checkbox checks for each spread.",
         why: "Story audits need clear fix lists that agents can read.",

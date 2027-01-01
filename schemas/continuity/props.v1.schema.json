@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/continuity/props.v1.schema.json",
+  "$id": "https://github.com/coach-hype/story-bibler/blob/main/schemas/continuity/props.v1.schema.json",
   "title": "Continuity props record, version 1",
   "description": "What this is: The shape for the props record file. Why it exists: Props change hands and states across scenes, so each one needs an owner and proof. How to use it: List each prop with its owner, state and evidence lines. Next step: Check the file with node scripts/validate-schemas.mjs.",
   "type": "object",

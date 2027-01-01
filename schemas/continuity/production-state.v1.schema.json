@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/continuity/production-state.v1.schema.json",
+  "$id": "https://github.com/coach-hype/story-bibler/blob/main/schemas/continuity/production-state.v1.schema.json",
   "title": "Production state, version 1",
   "description": "What this is: the production state shape for shots, pictures, and render turns. Why it exists: it keeps each picture and its inputs in one record. How to use it: run node scripts/production-state.mjs check. Next step: add the record under registry/production-state.json.",
   "type": "object",

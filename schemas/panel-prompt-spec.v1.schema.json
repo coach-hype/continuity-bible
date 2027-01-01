@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/panel-prompt-spec.v1.schema.json",
+  "$id": "https://github.com/coach-hype/story-bibler/blob/main/schemas/panel-prompt-spec.v1.schema.json",
   "title": "Panel prompt specification, version 1",
   "description": "What this is: The compiled panel prompt specification for an image run. Why it exists: When prompt text is typed by hand, clothes, negative tokens and anchors drift. How to use it: Run compile-panel.mjs to build this file and validate it with a JSON schema validator. Next step: Pass the positive prompt, negative prompt and attachments to the image tool.",
   "type": "object",

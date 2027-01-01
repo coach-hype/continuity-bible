@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/panel-contract.v1.schema.json",
+  "$id": "https://github.com/coach-hype/story-bibler/blob/main/schemas/panel-contract.v1.schema.json",
   "title": "Panel contract, version 1",
   "description": "What this is: The shape of one story chapter as panels, with one field for each job a panel does. Why it exists: When one note holds both the picture and the words, the words end up telling what the picture already shows. How to use it: Write each panel as a row, then run node scripts/check-panel-contract.mjs on the file. Next step: Read the panel contract concept page, then copy the sample chapter.",
   "type": "object",

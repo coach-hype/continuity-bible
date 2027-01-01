@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/character-art-log.v1.schema.json",
+  "$id": "https://github.com/coach-hype/story-bibler/blob/main/schemas/character-art-log.v1.schema.json",
   "title": "Character art log, version 1",
   "description": "What this is: The shape of a character art log, one file per character with one row for each picture of them. Why it exists: A picture left in a scratch folder or in chat is lost, and no one can find it again. How to use it: Write one log for each character, keyed by the registry token, and add a row the day a picture is made. Next step: Open the character art log concept page and copy the sample log.",
   "type": "object",

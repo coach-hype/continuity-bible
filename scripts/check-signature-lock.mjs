@@ -4,7 +4,7 @@
 // How to use it: Run node scripts/check-signature-lock.mjs with a config path.
 // Next step: Fix any listed match, or update the hash in the config after a sync.
 //
-// ONE ENGINE, TWO REPOS: this file is byte-identical in the public continuity repo (enclave402/continuity-bible,
+// ONE ENGINE, TWO REPOS: this file is byte-identical in the public continuity repo (coach-hype/story-bibler,
 // scripts/check-signature-lock.mjs, the source) and in each product repo that vendors it. The config records the
 // engine's sha256 under "engine"; a copy whose hash differs fails, so an edit lands in the source first and is copied
 // over whole (docs: the public repo's docs/2-how-to/signature-lock.md).

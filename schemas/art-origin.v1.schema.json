@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/art-origin.v1.schema.json",
+  "$id": "https://github.com/coach-hype/story-bibler/blob/main/schemas/art-origin.v1.schema.json",
   "title": "Art origin contract, version 1",
   "description": "What this is: The art origin contract for an image run. Why it exists: When art engines swap or use forbidden cutouts, the look drifts. How to use it: Put this block in each story file and check it before a run. Next step: Add the forbidden redo paths for your tool.",
   "type": "object",

@@ -25,7 +25,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 
 **Next step:** Run node scripts/parts-map.mjs after you add a part. The check fails if this page is out of date.
 
-626 parts. 588 explain themselves. The rest are in the baseline and get their header when next changed.
+626 parts. 589 explain themselves. The rest are in the baseline and get their header when next changed.
 
 ## (top folder)
 
@@ -319,7 +319,7 @@ next: Run node scripts/parts-map.mjs after you add a part. The check fails if th
 | [schemas/shot-sheet.v1.schema.json](../../schemas/shot-sheet.v1.schema.json) | the shape of a shot sheet. It lists a story's scenes and shots in order. |
 | [schemas/shot-sheet.v2.schema.json](../../schemas/shot-sheet.v2.schema.json) | the shape of a shot sheet. It lists a story's scenes and shots in order. |
 | [schemas/shot-spatial.v1.schema.json](../../schemas/shot-spatial.v1.schema.json) | A scene with places, actions and views. |
-| [schemas/signature-lock.v1.schema.json](../../schemas/signature-lock.v1.schema.json) | Signature lock and face lock, version 1 (SIG-LOCK-001). *(header not finished; in the baseline)* |
+| [schemas/signature-lock.v1.schema.json](../../schemas/signature-lock.v1.schema.json) | Signature lock and face lock, version 1 (SIG-LOCK-001). |
 | [schemas/speaker-anchors.v1.schema.json](../../schemas/speaker-anchors.v1.schema.json) | the shape of site-src/speaker-anchors.json. |
 | [schemas/story-audit.v1.schema.json](../../schemas/story-audit.v1.schema.json) | A story review receipt with checkbox checks for each spread. |
 | [schemas/story-roster.v1.schema.json](../../schemas/story-roster.v1.schema.json) | the story roster file: every scene the story must have and every beat it may not lose. |

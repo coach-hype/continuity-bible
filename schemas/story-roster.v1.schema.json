@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/story-roster.v1.schema.json",
+  "$id": "https://github.com/coach-hype/story-bibler/blob/main/schemas/story-roster.v1.schema.json",
   "title": "Story roster, version 1",
   "description": "What this is: the story roster file: every scene the story must have and every beat it may not lose. Why it exists: scenes and beats went missing with no error, so the roster says what has to be there. How to use it: check a story roster file against this schema. Next step: run the approved locks check on the story.",
   "type": "object",

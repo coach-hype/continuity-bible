@@ -35,6 +35,6 @@
   "known_violations": [],
   "engine": {
     "source": "scripts/check-signature-lock.mjs (this repo is the source)",
-    "sha256": "028f1eef7ada6604e8dd259696738af6d49c8418f7a12135006b7f25e0003c0c"
+    "sha256": "c82597949443b2c752450fb55aae0b5530b28002b551e5fa8470bff0e255fe07"
   }
 }

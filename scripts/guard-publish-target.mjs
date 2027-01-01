@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * guard-publish-target.mjs: refuses a push to the publish target (GitHub) unless it is main sent by the publish script.
+ * guard-publish-target.mjs: refuses a push to the publish target (GitHub) unless it is main or gh-pages sent by a publish script.
  *
  * What this is: the check git runs before a push to GitHub. It reads the remote name and the refs being pushed.
- * Why it exists: GitHub only gets finished main from the publish script. A branch pushed there by hand makes the two remotes drift apart.
+ * Why it exists: GitHub only gets finished main (and the gh-pages site) from a publish script. A branch pushed there by hand makes the two remotes drift apart.
  * How to use it: scripts/git-hooks/pre-push runs it with the remote name, the remote url and git's ref lines on stdin.
  * Next step: if it refuses, push your branch to origin and open a merge request there. To publish main, run bash scripts/publish-to-github.sh.
  *
@@ -38,15 +38,17 @@ export function isPublishTarget(cfg, remoteName, remoteUrl) {
 export function guard(cfg, remoteName, remoteUrl, refLines, env = process.env) {
   if (!isPublishTarget(cfg, remoteName, remoteUrl)) return { ok: true, problems: [] };
   const want = `refs/heads/${cfg.publish.branch}`;
+  const pages = "refs/heads/gh-pages";
+  const allowed = new Set([want, pages]);
   const problems = [];
   const lines = refLines.map((l) => l.trim()).filter(Boolean);
   if (lines.length === 0) problems.push(`nothing to push was listed, so the push cannot be checked.`);
   for (const line of lines) {
     const [localRef, localSha, remoteRef] = line.split(/\s+/);
     if (/^0+$/.test(localSha || "")) problems.push(`deleting ${remoteRef} on ${cfg.publish.host} is refused: the publish target is never edited by hand.`);
-    else if (remoteRef !== want) problems.push(`${localRef} -> ${remoteRef} is a branch push to ${cfg.publish.host}. Only ${want} goes there.`);
+    else if (!allowed.has(remoteRef)) problems.push(`${localRef} -> ${remoteRef} is a branch push to ${cfg.publish.host}. Only ${want} or ${pages} goes there.`);
   }
-  if (env[cfg.publish_env] !== "1") problems.push(`${cfg.publish_env}=1 is not set. Only scripts/publish-to-github.sh sets it, so only that script may push to ${cfg.publish.host}.`);
+  if (env[cfg.publish_env] !== "1") problems.push(`${cfg.publish_env}=1 is not set. Only a publish script sets it, so only that script may push to ${cfg.publish.host}.`);
   return { ok: problems.length === 0, problems };
 }
 

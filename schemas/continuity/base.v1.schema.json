@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/continuity/base.v1.schema.json",
+  "$id": "https://github.com/coach-hype/story-bibler/blob/main/schemas/continuity/base.v1.schema.json",
   "title": "Continuity base record contract, version 1",
   "description": "What this is: The base shape every continuity record must match. Why it exists: Every record needs a schema name and version so tools never guess. How to use it: Check any continuity JSON file against this base shape first. Next step: Validate the full file with its own record schema.",
   "type": "object",

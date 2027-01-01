@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/design-canon.v1.schema.json",
+  "$id": "https://github.com/coach-hype/story-bibler/blob/main/schemas/design-canon.v1.schema.json",
   "title": "Design canon, version 1",
   "description": "What this is: The shape of a design canon, one entry for each design rule of a site. Why it exists: A design rule kept in chat is lost, and the next page is built without it. How to use it: Write each rule as an entry with one test, then run the tests on the built pages. Next step: Open the design canon concept page and write the first entry.",
   "type": "object",

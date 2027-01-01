@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/enclave402/continuity-bible/blob/main/schemas/canon.schema.json",
+  "$id": "https://github.com/coach-hype/story-bibler/blob/main/schemas/canon.schema.json",
   "title": "Continuity canon entries, version 1",
   "description": "What this is: The shape of the canon entries in canon/CANON.md, written as data. Why it exists: A rule with no owner, proof or check is a wish, so the shape demands all three. How to use it: Copy the json block under 'Entries as data' in canon/CANON.md and validate it against this file. Next step: Read docs/2-how-to/authoring-rules.md to add or change an entry.",
   "type": "object",

@@ -49,15 +49,15 @@ Use it in ordinary prose only where it is genuinely accurate. Never stuff it. Ne
 
 | Surface | Requirement | State |
 |---|---|---|
-| Repository name | `story-bibler`; the description carries the term | GitHub rename waits for the owner |
+| Repository name | `story-bibler`; the description carries the term | done 2027-01-01 (`continuity-bible` redirects) |
 | Repository description (GitHub) | leads with the term | done |
-| GitHub topics | `continuity-bible`, `story-bible`, `series-bible`, `narrative-continuity` | done |
+| GitHub topics | `story-bibler`, `continuity-bible`, `story-bible`, `series-bible`, `narrative-continuity` | done |
 | `README.md` H1 | Story Bibler | done |
 | `README.md` first paragraph | defines the term in one plain sentence | done |
 | `package.json` description | term first, human line second | done |
 | `package.json` keywords | the four exact phrase variants | done |
 | A tutorial titled with the term | *Build a continuity bible for a story* | **not yet — next tutorial** |
-| The published site (`enclave402.com/continuity-bible/`, gh-pages branch) | title, description, canonical, og tags and a lede that defines the term in one sentence | done 2026-10-23 |
+| The published site (`enclave402.com/story-bibler/`, gh-pages branch) | title, description, canonical, og tags and a lede that defines the term in one sentence | healed 2027-01-01 to Story Bibler |
 | Every doc that explains the artifact | term used once, in prose, no repetition | in force |
 
 ## Cross-pollination: related surfaces we can sweep in
@@ -76,7 +76,7 @@ The phrase travels only where a narrative artifact is genuinely involved. Anythi
 
 ## Measurement, honestly
 
-There is one indexable surface: the GitHub Pages site at `https://enclave402.com/continuity-bible/`, served from the `gh-pages` branch. As of 2026-10-23 its title, meta description, canonical URL, Open Graph tags and lede all carry the term. The lede also defines it in a sentence. That is what a search engine needs to link the page to the phrase at all.
+There is one indexable surface: the GitHub Pages site at `https://enclave402.com/story-bibler/`, served from the `gh-pages` branch. As of 2027-01-01 its title, meta description, canonical URL, Open Graph tags and lede carry Story Bibler and still define the trade term "continuity bible" in one sentence. That is what a search engine needs to link the page to the phrase at all.
 
 The domain question is separate and still parked: no new domain was bought. The Pages site is enough to rank for a term nobody is competing for.
 

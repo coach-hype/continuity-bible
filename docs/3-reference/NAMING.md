@@ -5,7 +5,7 @@ triadic_leg: diataxis
 diataxis_mode: lookup
 canonical_path: docs/3-reference/NAMING.md
 status: active
-last_reviewed: 2026-12-31
+last_reviewed: 2027-01-01
 canonical: true
 what: The record of the project name, what was rejected, and the parked domain.
 why: A name choice made in a chat dies with the chat, so nobody can check it later.
@@ -96,7 +96,7 @@ If the day comes:
 
 ## Open items this record does not close
 
-- **`package.json` name: closed.** The package is now `continuity-bible`. The old name `narrative-token-ssot` is gone from the manifest.
+- **`package.json` name: closed.** The package is `story-bibler`. The CLI alias `continuity-bible` still runs the same binary. Older name `narrative-token-ssot` is gone.
 - **README headline: closed.** The page now opens with "Story Bibler" and names Continuity Bible once, as history.
 - **npm publication status unverified.** `npm view narrative-token-ssot` returned nothing on 2026-10-23; treat as unpublished until confirmed.
 - **The `-launch` folder** (`~/narrative-token-ssot-launch`) is not a git repository; it is unattached working material and still carries the old name in its path.
