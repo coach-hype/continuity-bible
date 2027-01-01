@@ -149,7 +149,7 @@ On your phone? This runs on a computer. Send yourself the link.
 
 ```text
 Set up Story Bibler for me.
-It is here: https://github.com/coach-hype/continuity-bible
+It is here: https://github.com/coach-hype/story-bibler
 Read AGENTS.md and docs/1-tutorials/START-HERE.md first.
 Then run node scripts/new-character.mjs for me.
 Ask me its questions one at a time.
@@ -161,7 +161,7 @@ If you can't run programs or keep files, tell me and stop.
 
 ```text
 Set up Story Bibler for me.
-It is here: https://github.com/coach-hype/continuity-bible
+It is here: https://github.com/coach-hype/story-bibler
 Read AGENTS.md and docs/1-tutorials/START-HERE.md first.
 Then run node scripts/new-character.mjs for me.
 Ask me its questions one at a time.
@@ -172,7 +172,7 @@ If you can't run programs or keep files, tell me and stop.
 <details>
 <summary><b>No coding agent — do it by hand</b></summary>
 
-1. Download the ZIP from [the project page](https://github.com/coach-hype/continuity-bible) (product name Story Bibler; GitHub folder still `continuity-bible` until the rename lands).
+1. Download the ZIP from [the project page](https://github.com/coach-hype/story-bibler) (GitHub repo `coach-hype/story-bibler`).
 2. Open a terminal in that folder. Run `node --version` (need 18+).
 3. `mkdir my-story && cd my-story`
 4. `node ../scripts/new-character.mjs` and answer each question.

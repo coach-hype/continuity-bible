@@ -29,7 +29,7 @@ next: Read "Parked: the domain" before you register continuitybible.com.
 
 - **Repository and product name: Story Bibler.** Chosen 2026-12-31. The reasons for one name and one repo are in [ADR-033](../4-explanation/decisions/ADR-033-one-repo-one-name-story-bibler.md).
 - **Before that:** Continuity Bible, from 2026-10-23, and Narrative Token [SSOT](../4-explanation/concepts/ONE-HOME-FOR-EACH-FACT.md).
-- **GitHub:** still `coach-hype/continuity-bible` until the owner renames it. GitHub then redirects the old address.
+- **GitHub:** `coach-hype/story-bibler` (renamed 2027-01-01 from `coach-hype/continuity-bible`; the old address redirects).
 - **Checked 2026-12-30:** the US trademark list has no "storybibler". No GitHub project has the name. The npm name was free. This is not legal advice. I did not check state or foreign lists.
 - **Why not "Story Bible":** it is an everyday term, and other writing tools already use it.
 
