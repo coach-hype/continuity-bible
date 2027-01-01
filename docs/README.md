@@ -21,7 +21,7 @@ A research process any agent can run on a local model. And a policy engine. It p
 
 ## Where this repo lives
 
-The private test and work repo is GitLab `coachhype/story-bibler` (the remote named `origin`). Every branch happens there. So does every merge request. So does every merge. GitHub `github.com/coach-hype/continuity-bible` (the remote named `github`) is the public repo where finished, published work goes. It gets finished `main` from `bash scripts/publish-to-github.sh`. Nothing else goes there.
+The private test and work repo is GitLab `coachhype/story-bibler` (the remote named `origin`). Every branch happens there. So does every merge request. So does every merge. GitHub `github.com/coach-hype/story-bibler` (the remote named `github`) is the public repo where finished, published work goes. It gets finished `main` from `bash scripts/publish-to-github.sh`. Nothing else goes there.
 
 It is public and stays public (Owner, 2026-12-23: GitHub is where finished, published work goes; GitLab is the private test and work repo). Reasons: [Repository norms](4-explanation/REPOSITORY-NORMS.md) section 8.
 

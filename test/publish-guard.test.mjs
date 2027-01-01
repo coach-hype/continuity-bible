@@ -67,9 +67,9 @@ test("the config names GitLab origin as the record and GitHub as the publish tar
   assert.equal(CFG.publish.remote, "github");
   assert.match(CFG.publish.url, /github\.com/);
   assert.equal(isPublishTarget(CFG, "github", ""), true);
-  assert.equal(isPublishTarget(CFG, "mirror", "https://github.com/coach-hype/continuity-bible"), true);
-  assert.equal(isPublishTarget(CFG, "mirror", "https://github.com/coach-hype/story-bibler"), true); // the new name is guarded too
-  assert.equal(isPublishTarget(CFG, "mirror", "https://github.com/enclave402/continuity-bible"), true); // old address still redirects here
+  assert.equal(isPublishTarget(CFG, "mirror", "https://github.com/coach-hype/story-bibler"), true);
+  assert.equal(isPublishTarget(CFG, "mirror", "https://github.com/coach-hype/continuity-bible"), true); // old address still redirects here
+  assert.equal(isPublishTarget(CFG, "mirror", "https://github.com/enclave402/continuity-bible"), true); // older address still matches
   assert.equal(isPublishTarget(CFG, "origin", CFG.record.url), false);
 });
 

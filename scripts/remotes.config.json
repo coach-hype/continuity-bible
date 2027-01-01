@@ -19,8 +19,8 @@
   "publish": {
     "remote": "github",
     "host": "GitHub",
-    "project": "coach-hype/continuity-bible",
-    "url": "https://github.com/coach-hype/continuity-bible.git",
+    "project": "coach-hype/story-bibler",
+    "url": "https://github.com/coach-hype/story-bibler.git",
     "url_match": "github\\.com[/:](coach-hype|enclave402)/(continuity-bible|story-bibler)",
     "branch": "main",
     "job": "the public repo where finished, published work goes: it receives finished main from scripts/publish-to-github.sh and nothing else",

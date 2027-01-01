@@ -117,13 +117,13 @@
   ],
   "author": "Coach Hype (https://coachhype.com)",
   "license": "MIT",
-  "homepage": "https://github.com/coach-hype/continuity-bible#readme",
+  "homepage": "https://github.com/coach-hype/story-bibler#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/coach-hype/continuity-bible.git"
+    "url": "git+https://github.com/coach-hype/story-bibler.git"
   },
   "bugs": {
-    "url": "https://github.com/coach-hype/continuity-bible/-/issues"
+    "url": "https://github.com/coach-hype/story-bibler/-/issues"
   },
   "engines": {
     "node": ">=18"
