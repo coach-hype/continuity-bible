@@ -19,11 +19,11 @@
 
 ## See it work
 
-Open [`examples/demo-earned/`](examples/demo-earned/) in the desktop viewer. Coach Hype’s turnaround is the teaching lock. Aleksandr, Milo, Soren, and Vesper prove the same method scales.
+The demo is a full loop, not a slideshow. Open [`examples/demo-earned/`](examples/demo-earned/) in the desktop viewer (`apps/viewer`). Press **1 Story → 2 Cast → 3 World → 4 Checks**. Coach Hype is the teaching lock. The empty angles and the broken file are intentional.
 
-### 1. Lock one face — every angle
+### 1. Lock the face once
 
-Write the person once in the registry. Attach a turnaround: front, three-quarter, side, back. Expressions and hands sit next to it. The Cast tab turns that pack into a dial.
+Write the person in the registry. Attach a turnaround: front, three-quarter, side, back. Add expressions and hands. Scenes never type the name — they write `{{coach-hype}}`.
 
 <img src="visual/show/coach-signature.webp" width="49%" alt="Coach Hype signature front: gold-trimmed robe, calm stance, locked face."> <img src="visual/show/lineup.webp" width="49%" alt="Full Coach Hype turnaround lineup plate: every angle on one sheet.">
 
@@ -33,52 +33,33 @@ Write the person once in the registry. Attach a turnaround: front, three-quarter
 
 <img src="visual/show/hands.webp" width="100%" alt="Coach Hype hands lock plate.">
 
-### 2. Same system, more looks
+### 2. Cast turns the lock into a dial
 
-Wardrobe changes. Identity does not. Aleksandr keeps one face across L01, leather crop, and sequin evening. Milo, Soren, and Vesper lock their pack fronts the same way.
-
-<img src="visual/show/cast-glam.webp" width="100%" alt="Five locked fronts: Coach Hype, Aleksandr leather crop, Milo pack, Soren pack, Vesper pack.">
-
-<img src="visual/show/cast-glam-looks.webp" width="100%" alt="More locked looks: Aleksandr sequin evening, Aleksandr pink sequin signature, Milo trench, Soren burgundy.">
-
-<img src="visual/show/glam-leather-crop.webp" width="49%" alt="Aleksandr L02B leather crop look lock."> <img src="visual/show/glam-sequin-evening.webp" width="49%" alt="Aleksandr L06 sequin evening look lock.">
-
-<img src="visual/show/look-contact.webp" width="100%" alt="Aleksandr L01 look contact sheet: front, three-quarter, side, and back.">
-
-<img src="visual/show/glam-pack-anxious.webp" width="24%" alt="Milo pack front."> <img src="visual/show/glam-pack-dismissive.webp" width="24%" alt="Soren pack front."> <img src="visual/show/glam-pack-fearful.webp" width="24%" alt="Vesper pack front."> <img src="visual/show/glam-signature-sequin.webp" width="24%" alt="Aleksandr pink sequin signature.">
-
-### 3. Empty rooms the story walks into
-
-Set plates lock place, light, and camera before anyone enters. The wireframe loft is the fourth-wall break — miniature Manhattan on the glass desk.
-
-<img src="visual/show/set-plates-contact.webp" width="100%" alt="Contact sheet of twelve earned music-video set plates E01 through E12.">
-
-<img src="visual/show/set-plates-row.webp" width="100%" alt="Four standout set plates: courtyard, casino, Fifth Avenue, neon wireframe loft.">
-
-<img src="visual/show/set-plate-wireframe.webp" width="49%" alt="E11 neon wireframe loft set plate."> <img src="visual/show/set-plate-casino.webp" width="49%" alt="E06 Mayfair casino set plate.">
-
-<img src="visual/show/scene-fourth-wall.webp" width="100%" alt="Scene still: Aleksandr in the wireframe loft as miniature Manhattan orbits her hand.">
-
-### 4. The viewer shows the same facts the gate uses
-
-Story walks the edition. Cast turns the locked angles. World lists places. Checks names every empty angle and every swapped file.
-
-<picture>
-  <source media="(max-width: 600px)" srcset="visual/show/1-story-phone.webp">
-  <img src="visual/show/1-story.webp" width="100%" alt="Story Bibler viewer: Coach Hype signature scene open, Approve ready.">
-</picture>
+Press **2**. The Cast tab reads `spine.reference_pack` and shows each angle. Spin the dial. Filled angles prove the lock. Empty right-side three-quarters stay empty on purpose.
 
 <img src="visual/show/4-cast.webp" width="100%" alt="Story Bibler viewer, Cast tab: Coach Hype turnaround dial with locked angles.">
 
-<img src="visual/show/3-approved.webp" width="100%" alt="Story Bibler viewer after Approve on a locked plate.">
+<img src="visual/show/5-cast-empty-angle.webp" width="100%" alt="Cast dial on an empty three-quarter-right angle — the gap the Checks tab will name.">
 
-<img src="visual/show/6-world.webp" width="100%" alt="Story Bibler viewer, World tab listing earned places.">
+### 3. Checks names the debt
+
+Press **4**. Checks lists every empty angle still owed and every approved picture whose bytes no longer match. The gate and the window share one record.
 
 <img src="visual/show/7-checks.webp" width="100%" alt="Story Bibler viewer, Checks tab listing empty turnaround angles still owed.">
 
-<img src="visual/show/check-pass-fail.webp" width="100%" alt="One picture changed. The check caught it: pass before the edit, fail after one byte changed in an approved picture.">
+### 4. Approve a plate — then break it
 
-More gate diagrams: [the showcase](docs/SHOWCASE.md). Peacock media: [`visual/art/set-plates/`](visual/art/set-plates/), [`visual/art/turnarounds/`](visual/art/turnarounds/).
+Press **1**, approve a locked plate. The viewer writes the sha256 into `pictures.json`. Change one byte of that file, or edit the scene live, or cut the scene file in half. Checks fails. Put the bytes back. Checks passes.
+
+<img src="visual/show/1-story.webp" width="100%" alt="Story Bibler viewer: Coach Hype signature scene open, Approve ready.">
+
+<img src="visual/show/3-approved.webp" width="100%" alt="Story Bibler viewer after Approve on a locked plate.">
+
+<img src="visual/show/8-live-edit.webp" width="100%" alt="Live edit: scene title changed while the viewer watched; the window shows the new text.">
+
+<img src="visual/show/9-broken-file.webp" width="100%" alt="Broken scene file: half the JSON deleted; the viewer keeps the last good frame and names the break.">
+
+<img src="visual/show/check-pass-fail.webp" width="100%" alt="One picture changed. The check caught it: pass before the edit, fail after one byte changed in an approved picture.">
 
 <details>
 <summary><b>What the name checker prints</b></summary>
@@ -92,6 +73,32 @@ check: fail
 When the registry and the scene agree, it prints `check: pass` and you paste the rendered prompt.
 
 </details>
+
+### 5. Same lock, more faces and rooms
+
+Wardrobe changes. Identity does not. World lists the places the story walks into. The wireframe loft is the fourth-wall break.
+
+<img src="visual/show/cast-glam.webp" width="100%" alt="Five locked fronts: Coach Hype, Aleksandr leather crop, Milo pack, Soren pack, Vesper pack.">
+
+<img src="visual/show/cast-glam-looks.webp" width="100%" alt="More locked looks: Aleksandr sequin evening, Aleksandr pink sequin signature, Milo trench, Soren burgundy.">
+
+<img src="visual/show/glam-leather-crop.webp" width="49%" alt="Aleksandr L02B leather crop look lock."> <img src="visual/show/glam-sequin-evening.webp" width="49%" alt="Aleksandr L06 sequin evening look lock.">
+
+<img src="visual/show/look-contact.webp" width="100%" alt="Aleksandr L01 look contact sheet: front, three-quarter, side, and back.">
+
+<img src="visual/show/glam-pack-anxious.webp" width="24%" alt="Milo pack front."> <img src="visual/show/glam-pack-dismissive.webp" width="24%" alt="Soren pack front."> <img src="visual/show/glam-pack-fearful.webp" width="24%" alt="Vesper pack front."> <img src="visual/show/glam-signature-sequin.webp" width="24%" alt="Aleksandr pink sequin signature.">
+
+<img src="visual/show/6-world.webp" width="100%" alt="Story Bibler viewer, World tab listing earned places.">
+
+<img src="visual/show/set-plates-contact.webp" width="100%" alt="Contact sheet of twelve earned music-video set plates E01 through E12.">
+
+<img src="visual/show/set-plates-row.webp" width="100%" alt="Four standout set plates: courtyard, casino, Fifth Avenue, neon wireframe loft.">
+
+<img src="visual/show/set-plate-wireframe.webp" width="49%" alt="E11 neon wireframe loft set plate."> <img src="visual/show/set-plate-casino.webp" width="49%" alt="E06 Mayfair casino set plate.">
+
+<img src="visual/show/scene-fourth-wall.webp" width="100%" alt="Scene still: Aleksandr in the wireframe loft as miniature Manhattan orbits her hand.">
+
+More gate diagrams: [the showcase](docs/SHOWCASE.md). Peacock media: [`visual/art/set-plates/`](visual/art/set-plates/), [`visual/art/turnarounds/`](visual/art/turnarounds/). Walk script: [`examples/demo-earned/README.md`](examples/demo-earned/README.md).
 
 ## How a story stays straight
 

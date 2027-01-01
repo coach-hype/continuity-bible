@@ -32,7 +32,11 @@ const said = await js(`document.querySelector(".said")?.textContent`); await sho
 key("2"); await shot("4-cast"); key("Right"); await shot("5-cast-empty-angle");
 key("3"); await wait(T.settle_ms); await js(`document.querySelector(".item")?.click()`); await shot("6-world");
 key("4"); await shot("7-checks");
-const scenes = path.join(story, "story/scenes.json"), good = fs.readFileSync(scenes, "utf8");
+const layoutPath = path.join(story, VOCAB.product.layout_file);
+const layout = JSON.parse(fs.readFileSync(layoutPath, "utf8"));
+const scenesRel = layout?.scenes?.file || "story/scenes.json";
+const scenes = path.join(story, scenesRel);
+const good = fs.readFileSync(scenes, "utf8");
 fs.writeFileSync(scenes, good.replace(before, "A Live Edit")); await wait(T.settle_ms); key("1"); await shot("8-live-edit");
 fs.writeFileSync(scenes, good.slice(0, good.length >> 1)); await wait(T.settle_ms); await shot("9-broken-file");
 fs.writeFileSync(scenes, good); w.setSize(T.small.width, T.small.height); await wait(T.settle_ms); await shot("10-small");
